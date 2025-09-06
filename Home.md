@@ -52,7 +52,7 @@ See the latest changes and improvements in our [[Changelog]].
         * Tips for **Incremental Writing**.
         * How to use document/folder-specific queues for **Subset Review**.
 
-* **6. Keyboard Shortcuts**
+* **6. [[Keyboard Shortcuts]]**
     * **Purpose:** A quick reference "cheatsheet" for power users.
     * **Content:** A simple table listing all the plugin-related shortcuts (e.g., creating incremental Rem, opening the priority menu).
 
