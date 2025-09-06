@@ -11,24 +11,20 @@ See the latest changes and improvements in our [[Changelog]].
 ---
 ## Planned Wiki Structure
 
-"Home" page as a master Table of Contents that links to all the others.
 
-* **1. Home**
-    * **Purpose:** The main landing page. A brief welcome message and a table of contents linking to all other pages in the manual.
-
-* **2. Getting Started**
+* **1. Getting Started**
     * **Purpose:** The first stop for any new user.
     * **Content:**
         * How to install the plugin.
         * A simple, step-by-step guide to creating your very first Incremental Rem (e.g., from a regular Rem and from a PDF highlight).
 
-* **3. The Philosophy: What is Incrementalism?**
+* **2. The Philosophy: What is Incrementalism?**
     * **Purpose:** To explain the "why" behind the plugin. "Flow of incremental reading" explained.
     * **Content:**
         * A brief introduction to the concepts of Incremental Reading, Writing, and Video.
         * Explain the benefits: avoiding burnout, fostering creativity, and tackling large volumes of material in parallel.
 
-* **4. The Core Loop: [[Reviewing Items in the Queue]]**
+* **3. The Core Loop: [[Reviewing Items in the Queue]]**
     * **Purpose:** This is the main "how-to" guide for daily use. Button functions explained.
     * **Content:** A visual guide to the Answer Buttons bar.
         * **Next:** How it works and what the interval text means.
@@ -38,14 +34,14 @@ See the latest changes and improvements in our [[Changelog]].
         * **Review & Open:** The workflow for moving from the queue to the editor.
         * **Scroll to Highlight:** Its function for PDF extracts.
 
-* **5. Mastering the Queue: Prioritization & Sorting**
+* **4. Mastering the Queue: Prioritization & Sorting**
     * **Purpose:** Explain the priority and sorting menus in a comprehensive guide for advanced queue management.
     * **Content:**
         * **The Priority System Explained:** Why priority is important.
         * **The "Set Priority" Popup:** A detailed breakdown of the redesigned popup, explaining the absolute vs. relative sliders and the color gradient.
         * **The "Sorting Criteria" Menu:** An explanation of the Flashcard Ratio and Randomness sliders and how they affect what you see in the queue.
 
-* **6. Advanced Workflows & Use Cases**
+* **5. Advanced Workflows & Use Cases**
     * **Purpose:** Practical, step-by-step guides for specific tasks.
     * **Content:**
         * A detailed guide on **Incremental Reading** with PDFs and web pages.
@@ -53,16 +49,16 @@ See the latest changes and improvements in our [[Changelog]].
         * Tips for **Incremental Writing**.
         * How to use document/folder-specific queues for **Subset Review**.
 
-* **7. Keyboard Shortcuts**
+* **6. Keyboard Shortcuts**
     * **Purpose:** A quick reference "cheatsheet" for power users.
     * **Content:** A simple table listing all the plugin-related shortcuts (e.g., creating incremental Rem, opening the priority menu).
 
-* **8. FAQ & Troubleshooting**
+* **7. FAQ & Troubleshooting**
     * **Purpose:** A crucial section to help users solve common problems.
     * **Content:**
         * Answers to frequently asked questions.
         * Details on the "Known Issues" listed in the README (e.g., PDF scroll position, keyboard conflicts).
         * A place to direct users for further help (e.g., the Discord channel).
 
-* **9. [[Changelog]]**
+* **8. [[Changelog]]**
     * **Purpose:** Detail the history of updates.
