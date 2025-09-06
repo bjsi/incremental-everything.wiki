@@ -4,7 +4,7 @@ This page documents the major changes and improvements for each version of the I
 
 ---
 
-## v0.1.5 (Plus Version) - September 5, 2025
+## v0.1.5 - September 5, 2025
 
 * Improved the visibility of buttons for mobile.
 
