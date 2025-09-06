@@ -37,6 +37,8 @@ This button appears **only for PDF or web highlights**. If you've scrolled away 
 * **Press 'P' to Edit:**
 This is a non-clickable hint that appears **only for certain card types** (like regular Rem or PDFs). It reminds you that you can press the "P" key to open the Rem in the pop-up "previewer" for quick edits. This is the recommended way to edit, as typing directly in the queue can sometimes cause keyboard shortcut conflicts.
 
+![Answer Buttons](https://raw.githubusercontent.com/bjsi/incremental-everything/main/img/in-answer-buttons.png)
+
 ___
 
 ## A Strategic Guide to the Answer Buttons
@@ -56,17 +58,17 @@ In simple terms: each time you review an item, the plugin looks at how many time
 
 #### The "One Memory, One Action" Principle
 
-The single most important rule in incremental learning is to **always take meaningful action** on an item before clicking "Next". [cite_start]Simply viewing an item and immediately dismissing it is a "futile review" that wastes time[cite: 1].
+The single most important rule in incremental learning is to **always take meaningful action** on an item before clicking "Next". Simply viewing an item and immediately dismissing it is a "futile review" that wastes time.
 
-[cite_start]The "One memory, one action" principle demands that every review should leave a trace in your memory[cite: 1]. Before clicking "Next," you should always perform at least one small, productive step, such as:
+The "[One memory, one action](https://help.supermemo.org/wiki/Incremental_learning#One_memory,_one_action)" principle, first enunciated by Piotr Wozniak, author of SuperMemo, demands that **every review should leave a trace in your memory**. Before clicking "Next," you should **always perform at least one small, productive step**, such as:
 
-* **Reading** a sentence or paragraph.
 * **Rephrasing** a difficult sentence to make it clearer.
 * **Creating** a highlight on a key passage.
-* **Extracting** a "golden nugget" of information into its own Rem.
+* **Extracting** a "golden nugget" of information into its own Rem (that is, tagging a new incremental rem).
+* **Importing** to your knowledge base an article or page that will bring foundational knowledge that you will need to fully grasp the current incremental rem (and tagging this new article "Incremental", using `Alt+X` or `Alt+Shift+X`, to bring it into your learning flow).
 * **Creating** a cloze deletion or standard flashcard from a sentence.
 
-[cite_start]Conversely, avoid "item perfectionism"—doing too much work on a single item in one session[cite: 1]. [cite_start]It is highly inefficient to spend a long time formatting, adding images, and perfecting a single topic[cite: 1]. Spread these actions over time. The goal is one meaningful interaction per review.
+Conversely, **avoid "item perfectionism"**—doing too much work on a single item in one session. It is highly inefficient to spend a long time formatting, adding images, and perfecting a single piece of information. Spread these actions over time. The goal is one meaningful interaction per review.
 
 ### Reschedule
 
@@ -75,14 +77,17 @@ This button is your tool for strategic postponement.
 **When to use it:**
 Use "Reschedule" when you encounter a complex topic that you're not mentally prepared for yet. For example, you might be reviewing an advanced physics paper but realize you need to brush up on a foundational concept first.
 
-Instead of struggling or just clicking "Next" (a futile review), you can use "Reschedule" to punt the advanced topic a month into the future. This gives you time to encounter and process the more basic material first, so you'll be ready when the complex topic reappears.
+Instead of struggling or just clicking "Next" (a futile review), you can use "Reschedule" to punt the advanced topic a month into the future. This gives you time to encounter and process first the more basic foundational material you have already imported to your knowledge base, so you'll be ready when the complex topic reappears.
+
+**A caveat:**
+Using "Reschedule" is a **one-time override**. The custom interval you set applies only to the next review. After that, the "Next" button will resume its normal scheduling based on your total number of reviews, not the custom interval you previously set. If an interval feels off again in the future, simply use "Reschedule" again.
 
 ### Done
 
-This button signifies the end of an item's life cycle in your incremental reading queue.
+This button signifies the end of a passive item's life cycle in your incremental reading queue.
 
 **When to use it:**
-The primary goal of incremental reading is to process large source materials (like articles or book chapters) and extract the most valuable, "golden nugget" pieces of information. You do this by turning them into active recall prompts (flashcards and clozes).
+The primary goal of incremental reading is to process source materials (like articles, book chapters or paragraphs) and extract the most valuable, "golden nugget" pieces of information. You do this by turning them into active recall prompts (flashcards and clozes).
 
 Once you have reviewed the entire source and are confident you've extracted all the key knowledge into flashcards, the original passive material has served its purpose. Click "Done" to remove the source text from your queue, leaving only the efficient, active-recall cards you created from it.
 
@@ -99,10 +104,20 @@ For a deep dive into how the priority system works, please see the [[Mastering t
 
 This button provides a seamless bridge between the focused queue environment and the full-power RemNote editor.
 
-**When to use it:**
-Use "Review & Open" whenever the queue interface feels too limited for the task at hand. This is ideal for situations where you need to:
+It performs two actions at once: it first **registers your review** (rescheduling the item for the future, just like the "Next" button) and then instantly **navigates you to the editor** for that Rem, exiting the queue.
+
+####  When to use it
+
+Use "Review & Open" whenever the queue interface feels too limited for the task at hand. This workflow is ideal for situations where you need to:
 * See the broader **context** of a Rem within your outliner.
 * Perform **heavy editing** or restructuring.
-* Use other plugin features like **"Ask AI"** or create complex flashcards from an extract.
+* Use other features not fully available in the queue, like **"Ask AI"** or AI **Create Flashcards**.
 
-The button first registers your review and then instantly navigates you to the editor, ensuring you never lose your review progress when you need to switch contexts.
+
+#### Why use this instead of the native "Go to Rem" (Shortcut: G)?
+
+If you use RemNote's native "Go to Rem" command while in the queue, you will be taken to the editor, but your review of the card will **not be logged**. This means the same card will likely reappear later in your session, which is inefficient.
+
+The **"Review & Open"** button solves this problem. By clicking it, you ensure the repetition is registered *before* you leave the queue, so the card is properly scheduled and won't reappear until it's due again.
+
+*After finishing your work in the editor, you will need to manually restart your queue session to continue.*
