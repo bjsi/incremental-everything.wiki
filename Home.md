@@ -9,7 +9,9 @@ ___
 See the latest changes and improvements in our [[Changelog]].
 
 ---
-## Planned Wiki Structure
+## Planned User's Manual Structure
+
+*We will make these contents available incrementally!* 
 
 
 * **1. Getting Started**
@@ -26,13 +28,14 @@ See the latest changes and improvements in our [[Changelog]].
 
 * **3. The Core Loop: [[Reviewing Items in the Queue]]**
     * **Purpose:** This is the main "how-to" guide for daily use. Button functions explained.
-    * **Content:** A visual guide to the Answer Buttons bar.
+    * **Content:** A guide to the Answer Buttons bar.
         * **Next:** How it works and what the interval text means.
         * **Reschedule:** How to manually set a new interval.
         * **Done:** How to finish an item and remove it from the queue.
         * **Change Priority:** Its basic function of opening the priority menu.
         * **Review & Open:** The workflow for moving from the queue to the editor.
         * **Scroll to Highlight:** Its function for PDF extracts.
+        * **[Strategic Guide to the Answer Buttons](Reviewing-Items-in-the-Queue#a-strategic-guide-to-the-answer-buttons):** In-depth explanation of when to use each action.
 
 * **4. Mastering the Queue: Prioritization & Sorting**
     * **Purpose:** Explain the priority and sorting menus in a comprehensive guide for advanced queue management.
