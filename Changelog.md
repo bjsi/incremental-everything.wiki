@@ -9,7 +9,7 @@ This page documents the major changes and improvements for each version of the I
 * Improved the visibility of buttons for mobile.
 
 
-## v0.1.4 (Plus Version) - September 3, 2025
+## v0.1.4 (Plus Version release) - September 3, 2025
 
 This initial version is a fork of the original Incremental Everything plugin, focused on enhancing the user interface, adding powerful new features for prioritization, and fixing core layout and compatibility issues.
 
