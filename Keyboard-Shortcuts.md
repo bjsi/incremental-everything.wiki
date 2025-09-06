@@ -1,0 +1,24 @@
+# Keyboard Shortcuts
+
+Using keyboard shortcuts is the fastest way to interact with the Incremental Everything plugin. This page provides a reference for all the shortcuts added by the plugin, as well as native RemNote shortcuts that are essential to the workflow.
+
+---
+## Plugin Shortcuts
+
+This table lists all the custom keyboard shortcuts that are unique to the Incremental Everything plugin.
+
+| Shortcut | Command Name | Function | Context |
+| :--- | :--- | :--- | :--- |
+| `Alt` + `X` | Incremental Everything | Tags the currently focused or selected Rem as "Incremental", attributing the user's defined default priority. | Editor Only |
+| `Alt` + `Shift` + `X` | Extract with Priority | Tags the currently focused or selected Rem as "Incremental" and immediately opens the "Set Priority" popup. | Editor Only |
+| `Alt` + `P` | Set Priority | Opens the "Set Priority" popup for the currently focused Rem. (If the rem is not an Incremental Rem, it will work exactly like `Alt` + `Shift` + `X`) | Editor Only |
+
+---
+## Important Native RemNote Shortcuts
+
+While not part of the plugin itself, these native RemNote shortcuts are crucial for an efficient incremental learning workflow.
+
+| Shortcut | Name | Function | Context |
+| :--- | :--- | :--- | :--- |
+| `P` | Open in Previewer | Opens the current incremental Rem in a popup editor for quick edits. | Queue Only |
+| `G` | Go to Rem | Exits the queue and navigates to the current Rem in the main editor. **Note:** This does *not* register your review of the card. For that, use the "Review & Open" button. | Queue Only |
