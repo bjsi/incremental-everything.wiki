@@ -4,6 +4,31 @@ This page documents the major changes and improvements for each version of the I
 
 ---
 
+## v0.1.6 - September 17, 2025
+
+### New Feature: Priority Shield & History Graph (= Priority Protection)
+
+Inspired by advanced metrics in SuperMemo, this update introduces the **Priority Shield**, a powerful diagnostic tool to help you understand and manage your learning process. This feature gives you a clear, numerical value for your "Priority Protection"—your capacity to process high-priority material on any given day.
+
+The core purpose of the Priority Shield is to move beyond guessing and provide you with concrete data to build a sustainable and effective study strategy. By knowing the exact priority of the most important item you have yet to review, you can answer critical questions about your learning habits:
+
+-   **Am I creating new material faster than I can review it?** If you consistently see a low Priority Shield value (e.g., your Relative Priority Shield is only protecting 4% of your top priority Incremental Rems), it's a strong indicator that the inflow of new Incremental Rems is too high, and your most important knowledge is at risk of being forgotten.
+-   **Is my "Sorting Criteria" setting right for me?** The Priority Shield gives you direct feedback on your randomness setting. If your shield value is too low, you might want to decrease the randomness to focus more strictly on high-priority items. Conversely, if you feel your reviews are too rigid, you can increase randomness and watch how it affects your shield value over time.
+-   **Am I at risk of burnout?** The history graph allows you to see trends. If you notice your Priority Shield value steadily declining over days or weeks, it may be a sign that your workload is becoming unmanageable, allowing you to adjust your strategy *before* you feel overwhelmed.
+
+This new feature includes:
+
+* **Real-Time Status in the Queue**: A "Priority Shield" display appears below the answer buttons, giving you an at-a-glance status of your protection for both your entire Knowledge Base and the current document you are studying.
+<img width="1802" height="238" alt="image" src="https://github.com/user-attachments/assets/8353b2ed-a2a1-4ee7-999d-9abd97f82734" />
+
+* **Historical Graph**: A new "Priority Shield History" menu item in the queue opens a popup with a detailed graph, allowing you to track your performance over time with two key metrics: **Absolute Priority** and **Relative Priority (%)**.
+<img width="805" height="549" alt="image" src="https://github.com/user-attachments/assets/717ed7e3-f42a-413a-a695-432d24346473" />
+<img width="5120" height="2880" alt="image" src="https://github.com/user-attachments/assets/ffef4686-c8c4-4f18-82f0-12c5de2ff285" />
+
+* **Customizable Display**: The real-time display can be toggled on or off in the plugin's settings to keep your UI as clean as you prefer.
+<img width="1022" height="939" alt="image" src="https://github.com/user-attachments/assets/97104082-fd43-4fd3-8ee7-7d9cbba01798" />
+
+
 ## v0.1.5 - September 5, 2025
 
 * Improved the visibility of buttons for mobile.
