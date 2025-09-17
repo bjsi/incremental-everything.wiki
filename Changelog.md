@@ -21,8 +21,9 @@ This new feature includes:
 * **Real-Time Status in the Queue**: A "Priority Shield" display appears below the answer buttons, giving you an at-a-glance status of your protection for both your entire Knowledge Base and the current document you are studying.
 <img width="1000" alt="image" src="https://github.com/user-attachments/assets/8353b2ed-a2a1-4ee7-999d-9abd97f82734" />
 
+
 * **Historical Graph**: A new "Priority Shield History" menu item in the queue opens a popup with a detailed graph, allowing you to track your performance over time with two key metrics: **Absolute Priority** and **Relative Priority (%)**.
-<img width="800" alt="image" src="https://github.com/user-attachments/assets/717ed7e3-f42a-413a-a695-432d24346473" />
+<img width="800" alt="piority-shield-graph" src="https://github.com/user-attachments/assets/e8c50e59-c8b2-45b0-8a51-73c57fb3e078" />
 <img width="800" alt="image" src="https://github.com/user-attachments/assets/3b0b226f-e3c8-419d-9791-9695eb6e4f69" />
 
 * **Customizable Display**: The real-time display can be toggled on or off in the plugin's settings to keep your UI as clean as you prefer.
