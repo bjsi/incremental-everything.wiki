@@ -4,9 +4,9 @@ This page documents the major changes and improvements for each version of the I
 
 ---
 
-## v0.1.6 - September 17, 2025
+## v0.1.6 - September 18, 2025
 
-### New Feature: Priority Shield & History Graph (= Priority Protection)
+### ✨ New Feature: Priority Shield & History Graph (= Priority Protection)
 
 Inspired by advanced metrics in SuperMemo, this update introduces the **Priority Shield**, a powerful diagnostic tool to help you understand and manage your learning process. This feature gives you a clear, numerical value for your "Priority Protection"—your capacity to process high-priority material on any given day.
 
