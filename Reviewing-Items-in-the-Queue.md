@@ -10,22 +10,22 @@ Each button is designed for a specific action to manage your learning flow effic
 
 Here is a breakdown of each button and its function, from left to right.
 
-* **[Next:](#Next)**
+* **[Next](#Next):**
 This is your primary action. Clicking "Next" marks the item as reviewed, calculates the next time you should see it based on the scheduling algorithm, and advances to the next card in your queue. The subtitle (e.g., "in 3 days") shows you the new interval that was just calculated.
 
-* **[Reschedule:](#Reschedule)**
+* **[Reschedule](#Reschedule):**
 This button opens a popup that gives you manual control over the item's schedule and priority. You can set a custom interval in days and adjust the priority value at the same time.
 
-* **[Done:](#Done)**
+* **[Done](#Done):**
 When you have finished processing an item and no longer wish to see it in your queue, click "Done." This permanently finishes the item by removing its `Incremental` power-up.
 
-* **Change Priority:**
+* **[Change Priority](#Change-Priority):**
 This opens the advanced priority popup. The label on the button itself provides rich, at-a-glance information:
   * **The Number:** The Rem's absolute priority value (0-100, lower is more important).
   * **The Percentiles:** The Rem's rank within your entire Knowledge Base (`% of KB`) and within the current document (`% of Doc`).
   * **The Color:** The background color shifts from red (high priority) to blue (low priority) for an instant visual cue of its importance.
 
-* **Review & Open:**
+* **[Review & Open](#Review-&-Open):**
 This is a powerful workflow tool. It performs two actions at once:
   1. It first **reviews** the item, just like the "Next" button.
   2. It then immediately **opens** the Rem in the main RemNote editor, exiting the queue.
@@ -37,7 +37,7 @@ This button appears **only for PDF or web highlights**. If you've scrolled away 
 * **Press 'P' to Edit:**
 This is a non-clickable hint that appears **only for certain card types** (like regular Rem or PDFs). It reminds you that you can press the "P" key to open the Rem in the pop-up "previewer" for quick edits. This is the recommended way to edit, as typing directly in the queue can sometimes cause keyboard shortcut conflicts.
 
-* **Open Editor in New Tab** (for PDFs):
+* **[Open Editor in New Tab](#Open-Editor-in-New-Tab-(for-PDFs))** (for PDFs):
 This button appears in the answer bar exclusively for PDF and PDF highlight rems. Clicking it instantly opens the full source document in a new browser tab, right at the location of your highlight/PDF document. Use it to take notes of what you are reading in a PDF section, to paste highlighted extracts right there (tagging it "incremental" in the editor note rather than in the PDF highlight itself, for easier manipulation and future flashcard creation), to have access to all of RemNote's formatting tools, and to link to other ideas.
 
 <img width="800" alt="incremental-plugin-buttons" src="https://github.com/user-attachments/assets/06fede4b-ff1d-4012-bf3d-4e304ea2077a" />
@@ -127,7 +127,7 @@ The **"Review & Open"** button solves this problem. By clicking it, you ensure t
 *After finishing your work in the editor, you will need to manually restart your queue session to continue.*
 
 
-### "Open Editor in New Tab" (for PDFs)
+### Open Editor in New Tab (for PDFs)
 
 This button is a direct response to a recent RemNote UI change and serves as an essential workaround to restore a seamless PDF review workflow.
 
