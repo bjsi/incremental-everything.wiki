@@ -10,13 +10,13 @@ Each button is designed for a specific action to manage your learning flow effic
 
 Here is a breakdown of each button and its function, from left to right.
 
-* **Next:**
+* **[Next:](#Next)**
 This is your primary action. Clicking "Next" marks the item as reviewed, calculates the next time you should see it based on the scheduling algorithm, and advances to the next card in your queue. The subtitle (e.g., "in 3 days") shows you the new interval that was just calculated.
 
-* **Reschedule:**
+* **[Reschedule:](#Reschedule)**
 This button opens a popup that gives you manual control over the item's schedule and priority. You can set a custom interval in days and adjust the priority value at the same time.
 
-* **Done:**
+* **[Done:](#Done)**
 When you have finished processing an item and no longer wish to see it in your queue, click "Done." This permanently finishes the item by removing its `Incremental` power-up.
 
 * **Change Priority:**
@@ -145,7 +145,7 @@ A highlight sparks a complex new idea that requires more space than a simple com
 <img width="800" alt="open-editor-new-tab" src="https://github.com/user-attachments/assets/32fefa9b-a770-4009-8006-b9276b3c704b" />
 
 
-####  ⚙️  New Setting: Preferred RemNote Environment
+####  ⚙️  Related Setting: Preferred RemNote Environment
 
 For users who primarily work on the beta version of RemNote, a new "Preferred RemNote Environment" setting has been added. This dropdown menu in the plugin settings allows you to choose whether the "Open Editor in New Tab" button directs you to the stable (`www.remnote.com`) or beta (`beta.remnote.com`) environment. This ensures a seamless workflow by keeping you in your preferred version of RemNote.
 
