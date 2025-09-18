@@ -6,6 +6,8 @@ This page documents the major changes and improvements for each version of the I
 
 ## v0.1.6 - September 18, 2025
 
+This update introduces three powerful new features designed to make your workflow faster and more intuitive: **Priority Shield** to allow you to grasp your degree of processing of your high priority material, **Priority Inheritance** for smarter topic management and an "**Open Editor in New Tab**" button to restore a critical PDF review workflow.
+
 ### ✨ New Feature: Priority Shield & History Graph (= Priority Protection)
 
 Inspired by advanced metrics in SuperMemo, this update introduces the **Priority Shield**, a powerful diagnostic tool to help you understand and manage your learning process. This feature gives you a clear, numerical value for your "Priority Protection"—your capacity to process high-priority material on any given day.
@@ -30,6 +32,56 @@ This new feature includes:
 <img width="700" alt="image" src="https://github.com/user-attachments/assets/462f56e5-c179-4e5e-a3b9-fd8ce6469886" />
 
 
+### ✨ New Feature: Priority Inheritance System
+
+This feature mimics SuperMemo's hierarchical priority system, making the management of complex topics effortless.
+
+#### The Problem It Solves
+
+When breaking down a large topic (like a key chapter in a textbook) into smaller incremental rems (sections, extracts...), you had to manually set the priority for each new item. This was repetitive and made it easy for child rems to be badly prioritized.
+
+#### How It Works & When to Use It
+
+Now, when you create a new incremental rem, it automatically inherits the priority of its closest parent or ancestor that is also an incremental rem.
+
+-  **Use Case 1: Deconstructing a High-Priority Document**
+
+Imagine you have a PDF of a crucial research paper with a priority of 10. As you read and create highlights (extracts) from it, each new highlight will automatically be assigned a priority of 10. This ensures that all the core concepts from that paper are reviewed together and with the urgency they deserve, without any manual adjustments.
+
+-  **Use Case 2: Hierarchical Note-Taking**
+
+If you have a parent rem for a broad topic like "Quantum Mechanics" with a set priority, any new child rems you create under it (e.g., "Wave-Particle Duality," "Superposition") will inherit that priority. This keeps your knowledge hierarchy organized and ensures that foundational topics and their sub-topics are treated with the same level of importance in your reviews.
+
+The "Set Priority" and "Reschedule" popups have also been updated to display the ancestor's priority, giving you immediate context when you decide to manually override the inherited value.
+
+<img width="315" alt="priority-popup-ancestor-context" src="https://github.com/user-attachments/assets/2b00dfb4-e02f-4769-a831-6a60910d38dc" />
+
+
+
+### ✨ New Feature:  "Open Editor in New Tab" Button for PDFs
+
+This button is a direct response to a recent RemNote UI change and serves as an essential workaround to restore a seamless PDF review workflow.
+
+####  The Problem It Solves
+
+RemNote recently removed the ability to open an editor pane on the left side of the screen when reviewing a PDF highlight in the queue (PDFWebViewer). This made it impossible to take notes and paste extracts without exiting the queue entirely, breaking the review flow (not always the *Previewer* - pressing "P" - is sufficient to this flow, nor does it allow having the PDF and editor side by side).
+
+####  How It Works & When to Use It
+
+This new button appears in the answer bar exclusively for PDF and PDF highlight rems. Clicking it instantly opens the full source document in a new browser tab, right at the location of your highlight/PDF document.
+
+-  **Use Case: In-Depth Note-Taking During Review**
+A highlight sparks a complex new idea that requires more space than a simple comment. Or you want to take notes of what you are reading in a PDF section, and paste highlighted extracts right there (tagging it "incremental" in the editor note rather than in the PDF highlight itself, for easier manipulation and future flashcard creation). Use the button to open the full editor, where you have access to all of RemNote's formatting tools, can link to other ideas, and can write extensive notes alongside the original PDF. This allows you to capture detailed thoughts without being constrained by the queue's limited interface.
+
+<img width="800" alt="open-editor-new-tab" src="https://github.com/user-attachments/assets/32fefa9b-a770-4009-8006-b9276b3c704b" />
+
+
+####  ⚙️  New Setting: Preferred RemNote Environment
+
+For users who primarily work on the beta version of RemNote, a new "Preferred RemNote Environment" setting has been added. This dropdown menu in the plugin settings allows you to choose whether the "Open Editor in New Tab" button directs you to the stable (`www.remnote.com`) or beta (`beta.remnote.com`) environment. This ensures a seamless workflow by keeping you in your preferred version of RemNote.
+
+
+<img width="750" alt="remnote-environment" src="https://github.com/user-attachments/assets/3f69d55a-75b4-4696-9a55-61969eabefa0" />
 
 
 
