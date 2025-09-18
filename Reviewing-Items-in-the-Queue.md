@@ -37,7 +37,7 @@ This button appears **only for PDF or web highlights**. If you've scrolled away 
 * **Press 'P' to Edit:**
 This is a non-clickable hint that appears **only for certain card types** (like regular Rem or PDFs). It reminds you that you can press the "P" key to open the Rem in the pop-up "previewer" for quick edits. This is the recommended way to edit, as typing directly in the queue can sometimes cause keyboard shortcut conflicts.
 
-* **Open Editor in New Tab** (for PDFs)
+* **Open Editor in New Tab** (for PDFs):
 This button appears in the answer bar exclusively for PDF and PDF highlight rems. Clicking it instantly opens the full source document in a new browser tab, right at the location of your highlight/PDF document. Use it to take notes of what you are reading in a PDF section, to paste highlighted extracts right there (tagging it "incremental" in the editor note rather than in the PDF highlight itself, for easier manipulation and future flashcard creation), to have access to all of RemNote's formatting tools, and to link to other ideas.
 
 <img width="800" alt="incremental-plugin-buttons" src="https://github.com/user-attachments/assets/06fede4b-ff1d-4012-bf3d-4e304ea2077a" />
