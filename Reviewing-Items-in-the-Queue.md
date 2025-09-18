@@ -37,7 +37,11 @@ This button appears **only for PDF or web highlights**. If you've scrolled away 
 * **Press 'P' to Edit:**
 This is a non-clickable hint that appears **only for certain card types** (like regular Rem or PDFs). It reminds you that you can press the "P" key to open the Rem in the pop-up "previewer" for quick edits. This is the recommended way to edit, as typing directly in the queue can sometimes cause keyboard shortcut conflicts.
 
-![Answer Buttons](https://raw.githubusercontent.com/bjsi/incremental-everything/main/img/in-answer-buttons.png)
+* **Open Editor in New Tab** (for PDFs)
+This button appears in the answer bar exclusively for PDF and PDF highlight rems. Clicking it instantly opens the full source document in a new browser tab, right at the location of your highlight/PDF document. Use it to take notes of what you are reading in a PDF section, to paste highlighted extracts right there (tagging it "incremental" in the editor note rather than in the PDF highlight itself, for easier manipulation and future flashcard creation), to have access to all of RemNote's formatting tools, and to link to other ideas.
+
+<img width="800" alt="incremental-plugin-buttons" src="https://github.com/user-attachments/assets/06fede4b-ff1d-4012-bf3d-4e304ea2077a" />
+
 
 ___
 
@@ -121,3 +125,30 @@ If you use RemNote's native "Go to Rem" command while in the queue, you will be 
 The **"Review & Open"** button solves this problem. By clicking it, you ensure the repetition is registered *before* you leave the queue, so the card is properly scheduled and won't reappear until it's due again.
 
 *After finishing your work in the editor, you will need to manually restart your queue session to continue.*
+
+
+### "Open Editor in New Tab" (for PDFs)
+
+This button is a direct response to a recent RemNote UI change and serves as an essential workaround to restore a seamless PDF review workflow.
+
+####  The Problem It Solves
+
+RemNote recently removed the ability to open an editor pane on the left side of the screen when reviewing a PDF highlight in the queue (PDFWebViewer). This made it impossible to take notes and paste extracts without exiting the queue entirely, breaking the review flow (not always the *Previewer* - pressing "P" - is sufficient to this flow, nor does it allow having the PDF and editor side by side).
+
+####  How It Works & When to Use It
+
+This new button appears in the answer bar exclusively for PDF and PDF highlight rems. Clicking it instantly opens the full source document in a new browser tab, right at the location of your highlight/PDF document.
+
+-  **Use Case: In-Depth Note-Taking During Review**
+A highlight sparks a complex new idea that requires more space than a simple comment. Or you want to take notes of what you are reading in a PDF section, and paste highlighted extracts right there (tagging it "incremental" in the editor note rather than in the PDF highlight itself, for easier manipulation and future flashcard creation). Use the button to open the full editor, where you have access to all of RemNote's formatting tools, can link to other ideas, and can write extensive notes alongside the original PDF. This allows you to capture detailed thoughts without being constrained by the queue's limited interface.
+
+<img width="800" alt="open-editor-new-tab" src="https://github.com/user-attachments/assets/32fefa9b-a770-4009-8006-b9276b3c704b" />
+
+
+####  ⚙️  New Setting: Preferred RemNote Environment
+
+For users who primarily work on the beta version of RemNote, a new "Preferred RemNote Environment" setting has been added. This dropdown menu in the plugin settings allows you to choose whether the "Open Editor in New Tab" button directs you to the stable (`www.remnote.com`) or beta (`beta.remnote.com`) environment. This ensures a seamless workflow by keeping you in your preferred version of RemNote.
+
+
+<img width="750" alt="remnote-environment" src="https://github.com/user-attachments/assets/3f69d55a-75b4-4696-9a55-61969eabefa0" />
+
