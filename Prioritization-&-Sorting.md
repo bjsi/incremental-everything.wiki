@@ -1,4 +1,4 @@
-# Mastering the Queue: Prioritization & Sorting
+**Mastering the Queue: Prioritization & Sorting**
 
 ## How the Plugin Prioritizes Due Items
 
