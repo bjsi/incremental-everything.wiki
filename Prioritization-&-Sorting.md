@@ -23,7 +23,7 @@ To streamline workflow and make priority management more intuitive, new incremen
 
 This system is particularly useful for hierarchically organized notes. For example, if you have an important book summary with a high priority (e.g., 5), any new extracts or notes you create within that summary will automatically inherit the same priority, saving you from setting it manually each time.
 
-The ["Set Priority"](#"set-priority"-popup) and "Reschedule" popups also display the ancestor's priority, giving you immediate context when you decide to manually override the inherited value.
+The [["Set Priority" | #"set-priority"-popup]] and "Reschedule" popups also display the ancestor's priority, giving you immediate context when you decide to manually override the inherited value.
 
 
 ## "Set Priority" Popup
