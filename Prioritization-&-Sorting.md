@@ -111,11 +111,14 @@ Use the Flashcard Ratio slider to tailor each study session to your goals.
 
 ## Priority Shield
 
-The **Priority Shield** is a real-time diagnostic tool that helps you understand and manage your learning load. It gives you a clear, numerical value for your "Priority Protection"—your capacity to process high-priority material.
+Inspired by advanced metrics in SuperMemo (Priority Protection), the **Priority Shield** is a real-time diagnostic tool that helps you understand and manage your learning load. It gives you a clear, numerical value for your "Priority Protection" — your capacity to process high-priority material.
 
 You can find it displayed below the answer buttons in the queue (this can be toggled in settings).
 
-  * **What it Measures:** The shield displays the priority of the **most important due item that you have not yet reviewed**. It provides separate metrics for your entire **Knowledge Base (KB)** and the current **Document** (if you are studying a specific document).
+
+
+
+  * **What it Measures:** The shield displays the priority of the **most important due Incremental Rem that you have not yet reviewed**. It provides separate metrics for your entire **Knowledge Base (KB)** and the current **Document** (if you are studying a specific document).
 
   * **How to Interpret It:**
 
@@ -126,6 +129,8 @@ You can find it displayed below the answer buttons in the queue (this can be tog
   * **Priority Shield History:**
 
       * You can track your performance over time by accessing the **"Priority Shield History"** graph from the queue menu (the three-dot icon). This graph plots your daily shield values, helping you identify trends and adjust your workload or priorities accordingly.
+
+<img width="800" alt="priority-shield-graph" src="https://github.com/user-attachments/assets/a0ca9daf-72dd-4a65-a0c7-ac10dd5be17b" />
 
 ## How the Plugin Prioritizes Due Items
 
@@ -145,7 +150,5 @@ Here is a complete breakdown of how the plugin decides which incremental item to
 4.  **Selects the Top Card**
     Finally, the plugin picks the item at the very top of this final, potentially shuffled list and presents it to you in the queue.
 
----
-### Summary
 
 The system is built to surface your highest-priority due material first, regardless of how long it has been overdue. The **Sorting Randomness** setting is a tool that allows you to introduce variability, preventing the queue from becoming too rigid and ensuring that even lower-priority items get a chance to surface over time.
