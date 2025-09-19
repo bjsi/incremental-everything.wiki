@@ -8,7 +8,7 @@ This page documents the major changes and improvements for each version of the I
 
 This update introduces three powerful new features designed to make your workflow faster and more intuitive: **Priority Shield** to allow you to grasp your degree of processing of your high priority material, **Priority Inheritance** for smarter topic management and an "**Open Editor in New Tab**" button to restore a critical PDF review workflow.
 
-### ✨ New Feature: Priority Shield & History Graph (= Priority Protection)
+### ✨ New Feature: [[Priority Shield | Prioritization-&-Sorting#priority-shield]] & History Graph (= Priority Protection)
 
 Inspired by advanced metrics in SuperMemo, this update introduces the **Priority Shield**, a powerful diagnostic tool to help you understand and manage your learning process. This feature gives you a clear, numerical value for your "Priority Protection"—your capacity to process high-priority material on any given day.
 
