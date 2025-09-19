@@ -25,6 +25,16 @@ This system is particularly useful for hierarchically organized notes. For examp
 
 The "[Set Priority](#set-priority)" and "Reschedule" popups also display the ancestor's priority, giving you immediate context when you decide to manually override the inherited value.
 
+### Use Cases
+
+-  **Use Case 1: Deconstructing a High-Priority Document**
+
+Imagine you have a PDF of a crucial research paper with a priority of 10. As you read and create highlights (extracts) from it, each new highlight will automatically be assigned a priority of 10. This ensures that all the core concepts from that paper are reviewed together and with the urgency they deserve, without any manual adjustments.
+
+-  **Use Case 2: Hierarchical Note-Taking**
+
+If you have a parent rem for a broad topic like "Quantum Mechanics" with a set priority, any new child rems you create under it (e.g., "Wave-Particle Duality," "Superposition") will inherit that priority. This keeps your knowledge hierarchy organized and ensures that foundational topics and their sub-topics are treated with the same level of importance in your reviews.
+
 
 ## Set Priority Popup
 
