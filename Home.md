@@ -59,6 +59,7 @@ See the latest changes and improvements in our [[Changelog]].
 * **7. FAQ & Troubleshooting**
     * **Purpose:** A crucial section to help users solve common problems.
     * **Content:**
+        * [[Does the plugin prioritise items that are due today over older items?]]
         * Answers to frequently asked questions.
         * Details on the "Known Issues" listed in the README (e.g., PDF scroll position, keyboard conflicts).
         * A place to direct users for further help (e.g., the Discord channel).
