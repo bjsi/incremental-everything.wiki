@@ -115,7 +115,7 @@ Inspired by advanced metrics in SuperMemo (Priority Protection), the **Priority 
 
 You can find it displayed below the answer buttons in the queue (this can be toggled in settings).
 
-
+<img width="1000" alt="image" src="https://github.com/user-attachments/assets/8353b2ed-a2a1-4ee7-999d-9abd97f82734" />
 
 
   * **What it Measures:** The shield displays the priority of the **most important due Incremental Rem that you have not yet reviewed**. It provides separate metrics for your entire **Knowledge Base (KB)** and the current **Document** (if you are studying a specific document).
