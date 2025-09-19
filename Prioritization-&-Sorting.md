@@ -115,20 +115,29 @@ Inspired by advanced metrics in SuperMemo (Priority Protection), the **Priority 
 
 You can find it displayed below the answer buttons in the queue (this can be toggled in settings).
 
+
+
+### What it Measures
+
+The shield displays the priority of the **most important due Incremental Rem that you have not yet reviewed**. It provides separate metrics for your entire **Knowledge Base (KB)** and the current **Document** (if you are studying a specific document).
+
 <img width="1000" alt="image" src="https://github.com/user-attachments/assets/8353b2ed-a2a1-4ee7-999d-9abd97f82734" />
 
+###  How to Interpret It
 
-  * **What it Measures:** The shield displays the priority of the **most important due Incremental Rem that you have not yet reviewed**. It provides separate metrics for your entire **Knowledge Base (KB)** and the current **Document** (if you are studying a specific document).
+* A **HIGH** shield value (e.g., Absolute: 30, Percentile: 32%) is **GOOD**. It means you have successfully reviewed all your high-priority items, and the most important one remaining is of relatively lower importance. Your critical material is "shielded" and protected.
+* A **LOW** shield value (e.g., Absolute: 5, Percentile: 4%) is a **WARNING**. It indicates that you are falling behind on highly important material.
+* A shield reading `100%` means you have no overdue items in that scope—the ideal state\!
 
-  * **How to Interpret It:**
+The core purpose of the Priority Shield is to move beyond guessing and provide you with concrete data to build a sustainable and effective study strategy. By knowing the exact priority of the most important Incremental Rem you have yet to review, you can answer critical questions about your learning habits:
 
-      * A **HIGH** shield value (e.g., Absolute: 90, Percentile: 95%) is **GOOD**. It means you have successfully reviewed all your high-priority items, and the most important one remaining is of very low importance. Your critical material is "shielded" and protected.
-      * A **LOW** shield value (e.g., Absolute: 5, Percentile: 4%) is a **WARNING**. It indicates that you are falling behind on highly important material.
-      * A shield reading `100%` means you have no overdue items in that scope—the ideal state\!
+-   **Am I creating new material faster than I can review it?** If you consistently see a low Priority Shield value (e.g., your Relative Priority Shield is only protecting 4% of your top priority Incremental Rems), it's a strong indicator that the inflow of new Incremental Rems is too high, and your most important knowledge is at risk of being forgotten.
+-   **Is my "[Sorting Criteria](sorting-criteria)" [Ramdomness](randomness) setting right for me?** The Priority Shield gives you direct feedback on your randomness setting. If your shield value is too low, you might want to decrease the randomness to focus more strictly on high-priority items. Conversely, if you feel your reviews are too rigid, you can increase randomness and watch how it affects your shield value over time.
+-   **Am I at risk of burnout?** The history graph allows you to see trends. If you notice your Priority Shield value steadily declining over days or weeks, it may be a sign that your workload is becoming unmanageable, allowing you to adjust your strategy *before* you feel overwhelmed.
 
-  * **Priority Shield History:**
+###  Priority Shield History
 
-      * You can track your performance over time by accessing the **"Priority Shield History"** graph from the queue menu (the three-dot icon). This graph plots your daily shield values, helping you identify trends and adjust your workload or priorities accordingly.
+You can track your performance over time by accessing the **"Priority Shield History"** graph from the queue menu (the three-dot icon). This graph plots your daily shield values, helping you identify trends and adjust your workload or priorities accordingly.
 
 <img width="800" alt="priority-shield-graph" src="https://github.com/user-attachments/assets/a0ca9daf-72dd-4a65-a0c7-ac10dd5be17b" />
 
