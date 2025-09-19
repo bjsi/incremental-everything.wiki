@@ -32,7 +32,7 @@ This new feature includes:
 <img width="700" alt="image" src="https://github.com/user-attachments/assets/462f56e5-c179-4e5e-a3b9-fd8ce6469886" />
 
 
-### ✨ New Feature: Priority Inheritance System
+### ✨ New Feature: [[Priority Inheritance System | Prioritization-&-Sorting#priority-inheritance-system]]
 
 This feature mimics SuperMemo's hierarchical priority system, making the management of complex topics effortless.
 
