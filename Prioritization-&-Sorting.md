@@ -67,9 +67,9 @@ The two sliders are linked. Adjusting one will automatically update the other, g
 
 <img width="315" alt="priority-popup-ancestor-context" src="https://github.com/user-attachments/assets/2b00dfb4-e02f-4769-a831-6a60910d38dc" />
 
-## "Sorting Criteria" Menu
+## Sorting Criteria
 
-Accessed via the three-dot menu in the top-right of the queue, the **"Sorting Criteria"** popup lets you control the mix and order of cards in your review session.
+Accessed via the *three-dot menu in the top-right of the queue*, the **"Sorting Criteria"** popup lets you control the mix and order of cards in your review session.
 
 <img width="309" alt="Screenshot of the 'Sorting Criteria' menu" src="https://github.com/user-attachments/assets/42bae411-0247-4f55-a283-c0f129403034" />
 
