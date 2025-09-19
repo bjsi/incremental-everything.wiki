@@ -102,7 +102,7 @@ Prioritization is essential for managing a large volume of learning material.
 **When to use it:**
 As your collection grows, you'll naturally have items of varying importance. Use the "Change Priority" button to open the priority popup and adjust an item's importance on the fly, directly from the queue. This ensures you see your most critical material more often than less important topics.
 
-For a deep dive into how the priority system works, please see the [[Prioritization-&-Sorting]] page.
+For a deep dive into how the priority system works, please see the [Prioritization & Sorting](Prioritization-&-Sorting) page.
 
 ### Review & Open
 
