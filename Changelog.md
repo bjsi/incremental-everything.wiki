@@ -58,7 +58,7 @@ The "Set Priority" and "Reschedule" popups have also been updated to display the
 
 
 
-### ✨ New Feature:  "Open Editor in New Tab" Button for PDFs
+### ✨ New Feature:  "[Open Editor in New Tab](Reviewing-Items-in-the-Queue#open-editor-in-new-tab-for-pdfs)" Button for PDFs
 
 This button is a direct response to a recent RemNote UI change and serves as an essential workaround to restore a seamless PDF review workflow.
 
