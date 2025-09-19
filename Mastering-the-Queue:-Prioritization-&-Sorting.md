@@ -1,3 +1,5 @@
+## How the Plugin Prioritizes Due Items
+
 Here is a complete breakdown of how the plugin decides which incremental item to show you next. The process balances strict priority with controlled variability.
 
 1.  **Sorts All Items by Priority First**
