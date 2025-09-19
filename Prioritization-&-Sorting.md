@@ -1,3 +1,5 @@
+# Mastering the Queue: Prioritization & Sorting
+
 ## How the Plugin Prioritizes Due Items
 
 Here is a complete breakdown of how the plugin decides which incremental item to show you next. The process balances strict priority with controlled variability.
