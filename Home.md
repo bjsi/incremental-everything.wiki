@@ -43,6 +43,7 @@ See the latest changes and improvements in our [[Changelog]].
         * **The Priority System Explained:** Why priority is important.
         * **The "Set Priority" Popup:** A detailed breakdown of the redesigned popup, explaining the absolute vs. relative sliders and the color gradient.
         * **The "Sorting Criteria" Menu:** An explanation of the Flashcard Ratio and Randomness sliders and how they affect what you see in the queue.
+        * [[How the Plugin Prioritizes Due Items]]
 
 * **5. Advanced Workflows & Use Cases**
     * **Purpose:** Practical, step-by-step guides for specific tasks.
