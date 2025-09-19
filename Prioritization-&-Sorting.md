@@ -58,20 +58,21 @@ The full 0-100 range is included for maximum flexibility and to align with the w
 
 ###  Relative Priority
 
-      * A percentile rank from 1% to 100%.
-      * This slider positions the current Rem relative to all other incremental items in your entire knowledge base. Setting it to 10% means this item is more important than 90% of your other items.
-      * The slider features a color gradient from red (high priority) to blue (low priority) for instant visual feedback.
+  * A percentile rank from 0% to 100%.
+  * This slider positions the current Rem relative to all other incremental items in your entire knowledge base. Setting it to 10% means this item is more important than 90% of your other items.
+  * The slider features a color gradient from red (high priority) to blue (low priority) for instant visual feedback.
 
 The two sliders are linked. Adjusting one will automatically update the other, giving you both precise numerical control and intuitive visual ranking.
 
 
 <img width="315" alt="priority-popup-ancestor-context" src="https://github.com/user-attachments/assets/2b00dfb4-e02f-4769-a831-6a60910d38dc" />
 
-## The "Sorting Criteria" Menu
+## "Sorting Criteria" Menu
 
 Accessed via the three-dot menu in the top-right of the queue, the **"Sorting Criteria"** popup lets you control the mix and order of cards in your review session.
 
-<img width="314" alt="Screenshot of the 'Sorting Criteria' menu" src="https://github.com/user-attachments/assets/042a6d4a-42b9-4df2-b423-ee206bf6a4d0" />
+<img width="309" alt="Screenshot of the 'Sorting Criteria' menu" src="https://github.com/user-attachments/assets/42bae411-0247-4f55-a283-c0f129403034" />
+
 
 
 
@@ -82,6 +83,10 @@ Accessed via the three-dot menu in the top-right of the queue, the **"Sorting Cr
   *  **`1.00` (Max):** Priority is completely ignored, and all due incremental items are presented in a random order.
   *  Increasing randomness can be useful for discovering older, lower-priority items you might otherwise not see.
 
+**💡 Pro-Tip for an Efficient Learning:**
+
+The default is set to "0" (strict priority ordering) only to avoid confusion to new users. As soon as you get used to Incremental Reading, set a degree of randomness to ensure you will dedicate a small amount of your study time to dive into material that can bring you valuable insights and "golden nuggets"!
+
 
 ### Flashcard Ratio
 
@@ -90,15 +95,21 @@ The core idea is to strike a balance between learning new things and retaining w
 
 > Only a small proportion of time-consuming topics [= passive reading Incremental Rem] is allowed in the learning queue. This proportion is chosen to maximize the fun and efficiency of learning: sufficient inflow of new material combined with the necessary review of your previous investment.
 
-  * This slider controls the balance between regular RemNote flashcards and incremental items.
-  * **Slide Left:** Decreases the number of regular flashcards shown between incremental items. All the way to the left (`Only Incremental Rem`) will hide flashcards completely.
-  * **Slide Right:** Increases the number of flashcards. All the way to the right (`Only Flashcards`) will hide incremental items.
+  * This slider controls the balance between regular RemNote flashcards (= active recall) and Incremental Rems (= passive reading).
+  * **Slide Left:** Decreases the number of regular flashcards shown between incremental rems. All the way to the left (`Only Incremental Rem`) will hide flashcards completely.
+  * **Slide Right:** Increases the number of flashcards. All the way to the right (`Only Flashcards`) will hide Incremental Rems.
   * The default is a balanced mix, showing a set number of flashcards for every one incremental rem.
 
+💡 **Pro-Tip: Finding Your Ideal Balance**
+
+Use the Flashcard Ratio slider to tailor each study session to your goals.
+
+*  **To manage a large flashcard backlog:** Set the slider to a higher ratio, like **8-10 cards** per incremental rem. This dedicates more time to your existing reviews, ensuring you don't fall behind while still introducing new material to keep sessions engaging, while at the same time avoids boredom for not seeing new material.
+
+*  **To focus on new content:** If your flashcard queue is manageable, set the slider to a lower ratio, like **4-6 cards** per incremental rem. This prioritizes your incremental reading and learning, allowing you to make faster progress through your articles, books, and videos, while ensures your review material will not be forgotten.
 
 
-
-## The "Priority Shield"
+## Priority Shield
 
 The **Priority Shield** is a real-time diagnostic tool that helps you understand and manage your learning load. It gives you a clear, numerical value for your "Priority Protection"—your capacity to process high-priority material.
 
