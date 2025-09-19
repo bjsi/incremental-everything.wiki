@@ -37,7 +37,7 @@ See the latest changes and improvements in our [[Changelog]].
         * **Scroll to Highlight:** Its function for PDF extracts.
         * **[Strategic Guide to the Answer Buttons](Reviewing-Items-in-the-Queue#a-strategic-guide-to-the-answer-buttons):** In-depth explanation of when to use each action.
 
-* **4. Mastering the Queue: Prioritization & Sorting**
+* **4. [[Mastering the Queue: Prioritization & Sorting|Prioritization-&-Sorting]]**
     * **Purpose:** Explain the priority and sorting menus in a comprehensive guide for advanced queue management.
     * **Content:**
         * **The Priority System Explained:** Why priority is important.
@@ -45,7 +45,7 @@ See the latest changes and improvements in our [[Changelog]].
         * **The "Set Priority" Popup:** A detailed breakdown of the redesigned popup, explaining the absolute vs. relative sliders and the color gradient.
         * **The "Sorting Criteria" Menu:** An explanation of the Flashcard Ratio and Randomness sliders and how they affect what you see in the queue.
         * **The "Priority Shield":** diagnostic tool to help you understand and manage your learning process, giving you a clear, numerical value for your "Priority Protection" — your capacity to process high-priority material on any given day and over time.
-        * [[How the Plugin Prioritizes Due Items|Mastering-the-Queue:-Prioritization-&-Sorting#how-the-plugin-prioritizes-due-items]]
+        * [[How the Plugin Prioritizes Due Items|Prioritization-&-Sorting#how-the-plugin-prioritizes-due-items]]
 
 * **5. Advanced Workflows & Use Cases**
     * **Purpose:** Practical, step-by-step guides for specific tasks.
