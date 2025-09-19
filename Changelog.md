@@ -25,7 +25,7 @@ This new feature includes:
 
 
 * **Historical Graph**: A new "Priority Shield History" menu item in the queue opens a popup with a detailed graph, allowing you to track your performance over time with two key metrics: **Absolute Priority** and **Relative Priority (%)**.
-<img width="800" alt="priority-shield-history-graph" src="https://github.com/user-attachments/assets/17a44f8c-cec6-48f7-9749-7d90df03b69f" />
+
 <img width="800" alt="priority-shield-graph" src="https://github.com/user-attachments/assets/a0ca9daf-72dd-4a65-a0c7-ac10dd5be17b" />
 
 * **Customizable Display**: The real-time display can be toggled on or off in the plugin's settings to keep your UI as clean as you prefer.
