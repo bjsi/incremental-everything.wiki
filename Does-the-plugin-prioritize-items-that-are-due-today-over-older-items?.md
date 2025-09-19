@@ -1,4 +1,4 @@
-(username Morte_, Sept 19, 2025, Reddit)
+>  Does the plugin still prioritise items that are due today over older items? This always caused my older items to get buried and never surface again. (username Morte_, Sept 19, 2025, Reddit)
 
 No, the plugin is designed to prevent older, overdue items from getting buried. The primary factor for sorting is the **Priority** value you set on a Rem, not how long it has been due. You also have direct control over the queue's predictability via the "Sorting Randomness" setting.
 
