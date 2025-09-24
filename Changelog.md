@@ -4,9 +4,16 @@ This page documents the major changes and improvements for each version of the I
 
 ---
 
-## v0.1.6 - September 19, 2025
+## v0.1.6 - September 24, 2025
 
-This update introduces three powerful new features designed to make your workflow faster and more intuitive: **Priority Shield** to allow you to grasp your degree of processing of your high priority material, **Priority Inheritance** for smarter topic management and an "**Open Editor in New Tab**" button to restore a critical PDF review workflow.
+This update introduces four powerful new features designed to make your workflow faster and more intuitive: **PDF Advanced page controls** to help you track your progress within longer PDFs, **Priority Shield** to allow you to grasp your degree of processing of your high priority material, **Priority Inheritance** for smarter topic management and an "**Open Editor in New Tab**" button to restore a critical PDF review workflow.
+
+### ✨ New Feature: Advanced PDF Page Controls
+
+- You can now set specific start and end page ranges for any Rem that has a PDF source, allowing you to break large documents into smaller, manageable incremental items (e.g., chapters).
+- A new **"Set Page Range" popup** can be opened from the editor or directly from the queue.
+- The popup intelligently discovers and lists all other Rems using the same PDF, with visual indicators for those that are also incremental items.
+- Page range settings are saved persistently and remain even if a Rem is untagged as incremental.
 
 ### ✨ New Feature: [[Priority Shield | Prioritization-&-Sorting#priority-shield]] & History Graph (= Priority Protection)
 
@@ -83,6 +90,14 @@ For users who primarily work on the beta version of RemNote, a new "Preferred Re
 
 <img width="750" alt="remnote-environment" src="https://github.com/user-attachments/assets/3f69d55a-75b4-4696-9a55-61969eabefa0" />
 
+### ⚙️ UI/UX Improvements
+
+####  Enhanced Queue Viewer UI
+
+- **Breadcrumbs**: Both the PDF Reader and the Extract Viewer now feature a breadcrumb navigator at the top to show the document's position in your knowledge base.
+- **Metadata Footers**: A rich metadata footer has been added to the viewers, displaying useful statistics like direct children, descendant, flashcard, and highlight counts.
+- **PDF Page registry**: The PDF Reader now includes a footer bar where you can manually track your current page number (easier to find where you were in the next review).
+-- **Automatic Page Saving**: The reader automatically saves your last-viewed page for each incremental PDF item and returns to it on your next review.
 
 
 ## v0.1.5 - September 5, 2025
