@@ -40,7 +40,11 @@ Redesigned the answer buttons and PDF reader metadata section to improve visual 
 - Optimized reading history to prevent duplicate entries
 - Improved component performance with proper React hooks usage
 
-<img width="800" alt="new answer buttons and pdf metadata screenshot" src="https://github.com/user-attachments/assets/0517a29f-e4bf-4afd-9e48-d30d513f1ba7" />
+<img width="1000" alt="new-answer-buttons-and-pdf-metadata2" src="https://github.com/user-attachments/assets/ee717077-8319-48a4-a010-c0afeeb7a3f1" />
+
+
+<img width="1000" alt="new-answer-buttons-and-pdf-metadata" src="https://github.com/user-attachments/assets/cf63f571-a1e4-4b49-ba91-1d5e90bbb205" />
+
 
 
 
@@ -48,12 +52,19 @@ Redesigned the answer buttons and PDF reader metadata section to improve visual 
 
 This update introduces four powerful new features designed to make your workflow faster and more intuitive: **PDF Advanced page controls** to help you track your progress within longer PDFs, **Priority Shield** to allow you to grasp your degree of processing of your high priority material, **Priority Inheritance** for smarter topic management and an "**Open Editor in New Tab**" button to restore a critical PDF review workflow.
 
-### ✨ New Feature: Advanced PDF Page Controls
+### ✨ New Feature: PDF Control Panel (Advanced PDF Page Controls)
 
 - You can now set specific start and end page ranges for any Rem that has a PDF source, allowing you to break large documents into smaller, manageable incremental items (e.g., chapters).
 - A new **"Set Page Range" popup** can be opened from the editor or directly from the queue.
 - The popup intelligently discovers and lists all other Rems using the same PDF, with visual indicators for those that are also incremental items.
+- From the PDF Control Panel you can **set the page ranges** of *all other rems using the same PDF* source, as well as their priorities, and even tag one of these rems "incremental".
 - Page range settings are saved persistently and remain even if a Rem is untagged as incremental.
+- You can also see the **Reading History** of any of these PDF "Chapters", making a full assessment of your progress in that PDF.
+
+<img width="608" alt="pdf-control-panel" src="https://github.com/user-attachments/assets/62a32b02-e517-4600-9875-4c71c3a14da1" />
+<img width="900" alt="set-page-range-in-queue" src="https://github.com/user-attachments/assets/2e84cb06-578f-4f84-a5fc-0396e1f37f57" />
+<img width="871" alt="pdf-control-panel-command-in-editor" src="https://github.com/user-attachments/assets/945be4b9-edf6-43e6-aa58-30026d431f0f" />
+
 
 ### ✨ New Feature: [[Priority Shield | Prioritization-&-Sorting#priority-shield]] & History Graph (= Priority Protection)
 
