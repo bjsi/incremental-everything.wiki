@@ -4,7 +4,44 @@ This page documents the major changes and improvements for each version of the I
 
 ---
 
-## v0.1.6 - September 24, 2025
+## v0.1.7 - September 26, 2025
+
+### ⚙️ UI/UX Improvements for Answer Buttons and PDF Reader Metadata
+
+#### Summary
+Redesigned the answer buttons and PDF reader metadata section to improve visual hierarchy and user experience.
+
+#### Changes Made
+
+##### Answer Buttons (`answer_buttons.tsx`)
+- **Improved visual hierarchy**: 
+  - Primary actions (Next, Reschedule, Done) grouped together
+  - Secondary actions separated by visual dividers
+  - Color-coded buttons (blue primary, gray secondary, red destructive)
+- **Enhanced priority display**: Combined priority badge and shield info into single compact bar with dynamic color visualization
+- **Highlight button emphasis**: Added golden color scheme and pulse animation to "Scroll to Highlight" button for better visibility when reviewing highlights
+
+##### PDF Reader Metadata (`Reader.tsx`)
+- **Streamlined metadata bar**: 
+  - Reduced padding (6px → 4px vertical)
+  - Removed redundant "Incremental Rem" label
+  - Prevented line wrapping with `flexWrap: 'nowrap'`
+- **Fixed reading history**: Changed to record only one entry per reading session (on component unmount) instead of multiple entries during navigation
+- **Improved page controls**: Fixed input field to properly track page changes in real-time
+
+#### Visual Improvements
+- More compact design saves ~60px of vertical space
+- Cleaner, more professional appearance with consistent spacing
+- Better accessibility with clear button labels and sublabels
+- Responsive design maintains functionality on different screen sizes
+
+#### Technical Improvements
+- Fixed page tracking reliability by removing DOM detection methods
+- Optimized reading history to prevent duplicate entries
+- Improved component performance with proper React hooks usage
+
+
+## v0.1.6 - September 25, 2025
 
 This update introduces four powerful new features designed to make your workflow faster and more intuitive: **PDF Advanced page controls** to help you track your progress within longer PDFs, **Priority Shield** to allow you to grasp your degree of processing of your high priority material, **Priority Inheritance** for smarter topic management and an "**Open Editor in New Tab**" button to restore a critical PDF review workflow.
 
