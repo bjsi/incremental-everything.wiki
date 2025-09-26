@@ -40,6 +40,9 @@ Redesigned the answer buttons and PDF reader metadata section to improve visual 
 - Optimized reading history to prevent duplicate entries
 - Improved component performance with proper React hooks usage
 
+<img width="800" alt="new answer buttons and pdf metadata screenshot" src="https://github.com/user-attachments/assets/0517a29f-e4bf-4afd-9e48-d30d513f1ba7" />
+
+
 
 ## v0.1.6 - September 25, 2025
 
