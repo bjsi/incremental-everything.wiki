@@ -77,6 +77,7 @@ Redesigned the answer buttons and PDF reader metadata section to improve visual 
 
 - As RemNote SDK `queueInfo.numCardsRemaining` info wasn't showing to be reliable, we ensured the plugin will not interfere in the queue card counter, except by adding the <+ nr of inc rem> after the remaining number of flashcards.
 - Reverted a change to the "Done" button that was causing the untagged rem to reappear in the same session.
+- Solved strange rendering issues of iOS (iPhone) that were crashing RemNote and making the plugin unusable; in my testes PDF Reader and ExtractViewer now render in iOS, although PDFs will not show the metadata section (will be hidden by the PDFWebViewer). Best possible solution for the moment.
 
 ## v0.1.6 - September 25, 2025
 
