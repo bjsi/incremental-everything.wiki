@@ -4,7 +4,35 @@ This page documents the major changes and improvements for each version of the I
 
 ---
 
-## v0.1.7 - September 26, 2025
+## v0.1.7 - September 29, 2025
+
+### ✨ New Feature: **🚀 Introducing Batch Priority Change!**
+
+This version introduces a powerful new widget for managing the priorities of multiple incremental Rems at once. This feature is designed to streamline your workflow, especially in large documents with many nested items. Now you can modify all incremental Rems under a specific parent with a single, unified interface. You can use it after a test to batch decrease priority of a document/branch, or when you interest for a given subject increases or decreases.
+
+* **Access the widget in multiple ways:**
+    * Via the **Command Palette** by searching for "Batch Priority Change".
+    * Using the new keyboard shortcut `Option+Shift+P` (`opt+shift+p`).
+    * From the **Document Menu** (`...` on a Rem) on any Rem to act on it and its descendants.
+<img width="250" alt="batch-priority-change-documentmenuitem" src="https://github.com/user-attachments/assets/8589e1e8-1af1-410c-b705-5b56c9e6ee56" />
+<img width="800" alt="batch-priority-change-command" src="https://github.com/user-attachments/assets/228dbe9d-7f53-4969-b7b3-3400989d3b92" />
+
+
+* **Powerful Priority Operations:** Select a group of Rems and apply one of four bulk operations:
+    * **Increase Priority**: Makes items more important by multiplying their priority value by a percentage.
+    * **Decrease Priority**: Makes items less important.
+    * **Spread Evenly**: Distributes priorities linearly across a range you define.
+    * **Adjust Proportionally**: Remaps priorities to a new range while maintaining their relative spacing.
+
+* **Advanced Table and Filtering:**
+    * View all incremental Rems within a hierarchy in a single, interactive table.
+    * See detailed information including current priority, percentile rank, type, next repetition date, and repetition count.
+    * **Filter** your view by name, item type (e.g., Extract, PDF, YouTube), or a specific priority range.
+    * **Sort** the table by any column to organize your Rems exactly how you need them.
+    * Includes a "Preview Changes" mode to see the impact of your operations before committing and an "Export to CSV" option for external analysis.
+
+<img width="800" alt="batch-priority-change-widget" src="https://github.com/user-attachments/assets/823c53ef-c6dc-4def-b4b7-1c85cbd6f345" />
+
 
 ### ⚙️ UI/UX Improvements for Answer Buttons and PDF Reader Metadata
 
@@ -45,8 +73,9 @@ Redesigned the answer buttons and PDF reader metadata section to improve visual 
 
 <img width="1000" alt="new-answer-buttons-and-pdf-metadata" src="https://github.com/user-attachments/assets/cf63f571-a1e4-4b49-ba91-1d5e90bbb205" />
 
+### Other minor improvements
 
-
+As RemNote SDK `queueInfo.numCardsRemaining` info wasn't showing to be reliable, we ensured the plugin will not interfere in the queue card counter, except by adding the <+ nr of inc rem> after the remaining number of flashcards.
 
 ## v0.1.6 - September 25, 2025
 
