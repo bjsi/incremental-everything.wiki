@@ -8,7 +8,7 @@ This page documents the major changes and improvements for each version of the I
 
 ### ✨ New Feature: **🚀 Introducing Batch Priority Change!**
 
-This version introduces a powerful new widget for managing the priorities of multiple incremental Rems at once. This feature is designed to streamline your workflow, especially in large documents with many nested items. Now you can modify all incremental Rems under a specific parent with a single, unified interface. You can use it after a test to batch decrease priority of a document/branch, or when you interest for a given subject increases or decreases.
+This version introduces a powerful new widget for managing the priorities of multiple incremental Rems at once. This feature is designed to streamline your workflow, especially in large documents with many nested items. Now you can modify all incremental Rems under a specific parent with a single, unified interface. You can use it after a test to batch decrease priority of a document/branch, or when your interest for a given subject increases or decreases.
 
 * **Access the widget in multiple ways:**
     * Via the **Command Palette** by searching for "Batch Priority Change".
