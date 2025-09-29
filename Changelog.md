@@ -73,9 +73,10 @@ Redesigned the answer buttons and PDF reader metadata section to improve visual 
 
 <img width="1000" alt="new-answer-buttons-and-pdf-metadata" src="https://github.com/user-attachments/assets/cf63f571-a1e4-4b49-ba91-1d5e90bbb205" />
 
-### Other minor improvements
+### Other minor improvements / bug fixes
 
-As RemNote SDK `queueInfo.numCardsRemaining` info wasn't showing to be reliable, we ensured the plugin will not interfere in the queue card counter, except by adding the <+ nr of inc rem> after the remaining number of flashcards.
+- As RemNote SDK `queueInfo.numCardsRemaining` info wasn't showing to be reliable, we ensured the plugin will not interfere in the queue card counter, except by adding the <+ nr of inc rem> after the remaining number of flashcards.
+- Reverted a change to the "Done" button that was causing the untagged rem to reappear in the same session.
 
 ## v0.1.6 - September 25, 2025
 
