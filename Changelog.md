@@ -4,7 +4,7 @@ This page documents the major changes and improvements for each version of the I
 
 ---
 
-## v0.1.7 - September 29, 2025
+## v0.1.7 - September 30, 2025
 
 ### ✨ New Feature: **🚀 Introducing Batch Priority Change!**
 
@@ -32,6 +32,24 @@ This version introduces a powerful new widget for managing the priorities of mul
     * Includes a "Preview Changes" mode to see the impact of your operations before committing and an "Export to CSV" option for external analysis.
 
 <img width="800" alt="batch-priority-change-widget" src="https://github.com/user-attachments/assets/823c53ef-c6dc-4def-b4b7-1c85cbd6f345" />
+
+
+### ✨ New Feature:  No Incremental Rem Mode (especially for mobile)
+
+- **15-minute timer:** When activated, incremental rems are disabled for exactly 15 minutes
+_ **Auto-cleanup:** The timer automatically clears itself when expired
+- **Visual feedback:** Toast notifications inform the user when the timer is activated/cancelled
+- **Manual cancel option:** Users can cancel the timer early via a command
+- **Queue refresh:** The queue automatically updates when the timer is set or expires
+- **Mobile-friendly:** Allows mobile users to focus on flashcard review without incremental rem editing
+
+This solution effectively creates a temporary "flashcards-only" mode that's designed for mobile users who want to review without dealing with the complexities of incremental reading on a small screen.
+
+<img width="300" alt="no-inc-rem-queue-menu" src="https://github.com/user-attachments/assets/819d37a0-94d2-40eb-af92-0dc97935666b" />
+
+<img width="800" alt="no-inc-rem-indicator-widget" src="https://github.com/user-attachments/assets/affc9547-ccca-4336-a828-5b49f1eafe1b" />
+
+<img width="312" alt="no-inc-rem-sorting-criteria" src="https://github.com/user-attachments/assets/afe2eb81-460b-4734-90c4-4dcb5b99c85f" />
 
 
 ### ⚙️ UI/UX Improvements for Answer Buttons and PDF Reader Metadata
@@ -72,6 +90,7 @@ Redesigned the answer buttons and PDF reader metadata section to improve visual 
 
 
 <img width="1000" alt="new-answer-buttons-and-pdf-metadata" src="https://github.com/user-attachments/assets/cf63f571-a1e4-4b49-ba91-1d5e90bbb205" />
+
 
 ### Other minor improvements / bug fixes
 
