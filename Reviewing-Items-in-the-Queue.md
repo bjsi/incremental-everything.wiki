@@ -37,8 +37,8 @@ This button appears **only for PDF or web highlights**. If you've scrolled away 
 * **Press 'P' to Edit:**
 This is a non-clickable hint that appears **only for certain card types** (like regular Rem or PDFs). It reminds you that you can press the "P" key to open the Rem in the pop-up "previewer" for quick edits. This is the recommended way to edit, as typing directly in the queue can sometimes cause keyboard shortcut conflicts.
 
-* **[Open Editor in New Tab](#Open-Editor-in-New-Tab-(for-PDFs))** (for PDFs):
-This button appears in the answer bar exclusively for PDF and PDF highlight rems. Clicking it instantly opens the full source document in a new browser tab, right at the location of your highlight/PDF document. Use it to take notes of what you are reading in a PDF section, to paste highlighted extracts right there (tagging it "incremental" in the editor note rather than in the PDF highlight itself, for easier manipulation and future flashcard creation), to have access to all of RemNote's formatting tools, and to link to other ideas.
+* **[Open Editor in New Tab](#Open-Editor-in-New-Tab-(for-PDFs))**:
+Clicking this button instantly opens the full source document in a new browser tab, right at the location of your highlight/PDF document/Rem. Use it to take notes of what you are reading in a PDF section, to paste highlighted extracts right there (tagging it "incremental" in the editor note rather than in the PDF highlight itself, for easier manipulation and future flashcard creation), to have access to all of RemNote's formatting tools, and to link to other ideas.
 
 <img width="800" alt="incremental-plugin-buttons" src="https://github.com/user-attachments/assets/06fede4b-ff1d-4012-bf3d-4e304ea2077a" />
 
@@ -127,7 +127,7 @@ The **"Review & Open"** button solves this problem. By clicking it, you ensure t
 *After finishing your work in the editor, you will need to manually restart your queue session to continue.*
 
 
-### Open Editor in New Tab (for PDFs)
+### Open Editor in New Tab
 
 This button is a direct response to a recent RemNote UI change and serves as an essential workaround to restore a seamless PDF review workflow.
 
@@ -137,7 +137,7 @@ RemNote recently removed the ability to open an editor pane on the left side of 
 
 ####  How It Works & When to Use It
 
-This new button appears in the answer bar exclusively for PDF and PDF highlight rems. Clicking it instantly opens the full source document in a new browser tab, right at the location of your highlight/PDF document.
+This new button instantly opens the full source document in a new browser tab, right at the location of your highlight/PDF document/Rem.
 
 -  **Use Case: In-Depth Note-Taking During Review**
 A highlight sparks a complex new idea that requires more space than a simple comment. Or you want to take notes of what you are reading in a PDF section, and paste highlighted extracts right there (tagging it "incremental" in the editor note rather than in the PDF highlight itself, for easier manipulation and future flashcard creation). Use the button to open the full editor, where you have access to all of RemNote's formatting tools, can link to other ideas, and can write extensive notes alongside the original PDF. This allows you to capture detailed thoughts without being constrained by the queue's limited interface.
