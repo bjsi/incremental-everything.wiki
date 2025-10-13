@@ -7,7 +7,7 @@ To get the most out of Incremental Everything, it's essential to understand how 
 
 With incremental reading, you can quickly accumulate thousands of articles, notes, and videos. Without a system to manage this volume, the learning process can become chaotic. This is where the priority system comes in.
 
-By assigning a priority to each item, you tell the plugin what is most important to you. The plugin then uses this information to intelligently sort your queue, ensuring that you review the most critical material first. This concept is central to methodologies like the one used in SuperMemo. For a deeper dive into the theory, see SuperMemo's article on the [Priority queue](https://help.supermemo.org/wiki/Priority_queue).
+By assigning a priority to each item, you tell the plugin what is most important to you. The plugin then uses this information to intelligently sort your queue, ensuring that you review the most critical material first. So, **priorities are there to manage information overflow**. This concept is central to methodologies like the one used in SuperMemo. For a deeper dive into the theory, see SuperMemo's article on the [Priority queue](https://help.supermemo.org/wiki/Priority_queue).
 
 
 Setting priorities helps you manage the balance of [Volume vs. retention](https://help.supermemo.org/wiki/Priority_queue#Volume_vs._retention_battle_in_learning) in learning effectively. It prevents your queue from being overloaded with low-value items, which could prevent you from reviewing your high-value investments.
