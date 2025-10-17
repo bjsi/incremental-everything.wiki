@@ -6,6 +6,60 @@ This page documents the major changes and improvements for each version of the I
 
 ## v0.2.0 - [to be released]
 
+
+### 🎯 New Feature: Priority Review Document
+
+Create custom review sessions that combine flashcards and Incremental Reading items based on their priorities, ensuring you review the most important content first.
+
+#### Key Capabilities
+
+- **Create Mixed Review Documents**: Generate documents containing both flashcards and Incremental Rems (IncRems) sorted by priority
+- **Flexible Scope Selection**: Review from a specific document/folder or your entire knowledge base
+- **Customizable Content Mix**: Control the ratio of flashcards to IncRems (e.g., 6 flashcards per IncRem, only flashcards, or only IncRems)
+- **Priority-Based Selection**: Items are selected using the same sorting criteria and randomness settings as your regular queue
+- **Rem Reference-Based Review**: All items appear as rem references in the review document
+- **Tagged for Easy Management**: Documents are tagged with "Priority Review Queue" for easy finding and bulk management
+
+#### Use Cases
+
+- **Overwhelmed Queues**: When you have thousands of due items, create a manageable review session of your top 50-100 priority items
+- **Focused Study Sessions**: Review high-priority content from a specific course or project without distractions
+- **Priority Triage**: Ensure critical information gets reviewed even when you can't complete your entire queue (what is the norm in Incremental Reading flows)
+- **Document-Specific Practice**: Review due items from a particular document while respecting their priorities
+
+#### Access Points
+
+- **Keyboard Shortcut**: `Opt+Shift+R` to create from current document
+- **Document Menu**: Right-click any document to create a review from its scope
+- **Queue Menu**: Create while in queue to use current queue scope
+- **Command Palette**: "Create Priority Review Document" command
+
+#### 🔧 Technical Implementation
+
+- **Smart Scope Detection**: Priority Review Documents identify their original scope document (IncRem and Card document-level Relative Priorities and Priority Shield refer to the original scope document, not to the generated filtered document itself)
+- **Rem References in Titles**: Document titles contain actual rem references to their source scope
+- **Accurate Priority Shields**: When reviewing through a Priority Review Document, priority shields and percentiles reflect the original document's scope, not the temporary review document
+- **Persistent History Tracking**: Priority Shield history is saved under the original document, ensuring continuity even after the review document is deleted
+- **Comprehensive Scope Calculation**: Reviews include all relevant content:
+  - Document descendants
+  - Portal contents
+  - Referenced rems (to the scope rem)
+  - Sources and backlinks (to the scope rem)
+  - Folder queue items
+
+#### Workflow
+
+1. Navigate to a document or focus on a rem
+2. Create a Priority Review Document (via shortcut or menu)
+3. Choose number of items and review in the generated document
+4. Practice using RemNote's standard queue from this curated list
+5. Delete the review document after completion
+6. Priority history and statistics are preserved under the original scope
+
+This feature is essential for managing information overflow - a core challenge in Incremental Reading workflows where the volume of material naturally exceeds available review time.
+
+
+
 ### 🎯 Comprehensive Scope System
 
 ### Overview
