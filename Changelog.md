@@ -4,6 +4,75 @@ This page documents the major changes and improvements for each version of the I
 
 ---
 
+## v0.2.0 - [to be released]
+
+### 🎯 Comprehensive Scope System
+
+### Overview
+Implemented a **comprehensive scope calculation system** that significantly expands what Incremental Rems are included when studying a document queue or what Incremental Rems and Flashcards are included when generating a Priority Review Document. The plugin now captures all semantically related content, not just hierarchical descendants.
+
+#### What's Included in Document Scope
+
+When you study a document, the queue now includes (only IncRems for regular RemNote queue, IncRems + Flashcards for Priority Review Documents):
+
+1. **Hierarchical descendants** - All child rems (as before)
+2. **Document/Portal context** - Rems appearing in portals, tables, and search portals within the document
+3. **Folder queue rems** - Content from RemNote's native folder queue system
+4. **Sources** - Sources, like PDFs, of the scope document
+5. **Backlinks** - Rems that reference this document (with smart filtering to exclude property values)
+
+#### What Changed
+
+##### Updated Components:
+- **QueueEnter Event Handler** - Builds comprehensive scope cache at queue start for ultra-fast lookups
+- **Priority Widget** - Uses comprehensive scope for accurate relative priority calculations
+- **Card Priority Shield** and **IncRem Priority Shield** - Display shield values based on comprehensive scope
+- **Priority Review Document Generator** - Creates review documents with comprehensive scope
+
+##### Performance Optimization:
+- Scope is calculated **once** at queue start and cached in session storage
+- All subsequent lookups use the pre-calculated cache for instant performance
+- Cache includes pre-calculated percentiles for both Incremental Rems and Flashcards
+
+#### Why This Matters
+
+**Before:** Studying a literature note would only show IncRems (+flashcards in case of Priority Review Document) from that note's children.
+
+**After:** Studying a literature note now includes IncRems (+flashcards in case of Priority Review Document):
+- from the note itself and its children
+- from source papers referenced in the note  
+- from notes that reference this literature note
+- appearing in any portals/tables within the note
+
+This creates a much more **contextually complete** study session, especially useful for:
+- 📚 Literature review documents with many source citations
+- 🗂️ Index documents that aggregate content via portals
+- 🔗 Hub notes with extensive backlinks
+- 📊 Documents using tables and search portals to organize content
+
+#### Technical Implementation
+
+The comprehensive scope uses RemNote SDK methods:
+- `scopeRem.getDescendants()` - Hierarchical children
+- `scopeRem.allRemInDocumentOrPortal()` - Portal/table context
+- `scopeRem.allRemInFolderQueue()` - Folder queue rems
+- `scopeRem.getSources()` - Sources (of the scope document only!; do not include sources of its descendants)
+- `scopeRem.remsReferencingThis()` - Backlinks (with property filtering) (to the scope document only!; do not include links to its descendants)
+
+All sources are deduplicated and stored in `currentScopeRemIdsKey` session storage for consistent access across the plugin.
+
+#### User Experience
+
+No configuration needed - the comprehensive scope is **automatic**! When you:
+- Enter a document queue → Scope is calculated and cached
+- View priority in queue → Uses fast cached scope
+- Check priority shield → Reflects comprehensive scope
+- Create review document → Includes comprehensive scope
+
+The plugin now provides a more **complete and intelligent** view of what content is truly related to the document you're studying.
+
+
+
 ## v0.1.7 - September 30, 2025
 
 ### ✨ New Feature: **🚀 Introducing Batch Priority Change!**
