@@ -6,6 +6,79 @@ This page documents the major changes and improvements for each version of the I
 
 ## v0.2.0 - [to be released]
 
+### 🎯 Major Feature: Flashcard Priority System
+
+Implemented a comprehensive priority management system for flashcards, bringing the same level of control to spaced repetition that already exists for Incremental Reading.
+
+#### Core Capabilities
+
+- **Manual Priority Assignment**: Set priorities (0-100) on any flashcard Rem through an integrated priority widget
+- **Automatic Inheritance**: Child flashcards inherit priorities from parent Rems (both from IncRem priorities and flashcard priorities)
+- **Priority Sources**: Three priority types tracked:
+  - **Manual**: Explicitly set by user
+  - **Inherited**: Automatically inherited from ancestors
+  - **Default**: Unset (priority 50)
+- **Dual Priority Management**: Rems can have both IncRem priority and flashcard priority independently, with smart conflict resolution UI
+- **Relative Priority Percentiles**: View each flashcard's ranking within its scope (document or full KB)
+- **Priority Shield for Flashcards**: Track your capacity to keep up with high-priority flashcard reviews
+- **Comprehensive Caching**: High-performance system pre-calculates all flashcard priorities and due counts at queue start
+
+#### Priority Widget Enhancements
+
+The priority widget now handles both Incremental Rems and flashcards:
+
+- **Unified Interface**: Single widget manages both IncRem and flashcard priorities
+- **Smart Sections**: Shows relevant sections based on content type:
+  - IncRem section for Incremental Rems
+  - Flashcard section for Rems with cards
+  - Inheritance section for setting priorities on parent Rems
+- **Context-Aware Scope**: 
+  - Calculate relative priorities against document scope or entire KB
+  - Automatic scope detection when in Priority Review Documents (uses original document scope)
+  - Fast cache utilization when in queue sessions
+- **Conflict Resolution**: When IncRem and flashcard priorities differ, offers clear options:
+  - Save both as-is
+  - Sync flashcard priority to IncRem priority
+  - Sync IncRem priority to flashcard priority
+- **Inheritance Visualization**: Shows closest ancestor with priority and its source type
+- **Universe Statistics**: Display total items in scope and breakdown by priority source
+
+#### Priority Shield for Flashcards
+
+Track your progress on high-priority flashcard reviews:
+
+- **KB-Level Shield**: Shows highest missed priority across all flashcards
+- **Document-Level Shield**: Shows highest missed priority within document scope
+- **Historical Tracking**: Graph displays both absolute priority and percentile over time
+- **Dual Graphs**: Separate visualizations for IncRem shields and flashcard shields
+- **Session Awareness**: Updates automatically as you review items
+
+#### Technical Implementation
+
+- **Global Cache System**: `allCardPriorityInfoKey` stores all flashcard priorities in session
+- **Queue Session Cache**: Pre-calculated percentiles for ultra-fast lookups during review
+- **Incremental Updates**: Light cache updates during review, bulk refresh on queue exit
+- **Priority Inheritance Algorithm**: Traverses ancestor tree to find closest priority source
+- Flashcards start with inherited priorities from their ancestors, or default priority (the one specified in your plugin settings, default: 50), until manually set
+- Users shall use the "Pre-compute Card Priorities" command regularly to update the automatically added card priorities (by inheritance, of default if there is no ancestor to inherit priority from)
+- **Comprehensive Scope Integration**: Flashcard priorities respect the same scope calculation as IncRems
+
+#### Access Points
+
+- **Keyboard Shortcut**: `Alt+P` to open priority widget on any Rem
+- **Queue Widget**: Opens automatically when clicking priority indicators in queue
+- **Command Palette**: "Set Priority" command
+
+#### Performance Considerations
+
+⚠️ **Important**: This feature adds significant computational overhead:
+- Initial cache building: may take more than 2 min on plugin load (depending on KB size) [in the Desktop App, for a KB with 41k rems with cards, it took 2 min 15 sec]
+- Queue entry calculations: May be up to 25 seconds for large documents
+- Memory usage: Maintains cache of all flashcard Rems with priorities
+
+**Recommended**: Use Desktop App for best performance. Browser version may experience lag, especially on large knowledge bases (>10,000 flashcards).
+
+---
 
 ### 🎯 New Feature: Priority Review Document
 
@@ -24,55 +97,82 @@ Create custom review sessions that combine flashcards and Incremental Reading it
 
 - **Overwhelmed Queues**: When you have thousands of due items, create a manageable review session of your top 50-100 priority items
 - **Focused Study Sessions**: Review high-priority content from a specific course or project without distractions
-- **Priority Triage**: Ensure critical information gets reviewed even when you can't complete your entire queue (what is the norm in Incremental Reading flows)
+- **Priority Triage**: Ensure critical information gets reviewed even when you can't complete your entire queue (the norm in Incremental Reading workflows)
 - **Document-Specific Practice**: Review due items from a particular document while respecting their priorities
+- **Mixed Learning Sessions**: Alternate between passive reading (IncRems) and active recall (flashcards) in a single session
 
 #### Access Points
 
-- **Keyboard Shortcut**: `Opt+Shift+R` to create from current document
-- **Document Menu**: Right-click any document to create a review from its scope
-- **Queue Menu**: Create while in queue to use current queue scope
+- **Keyboard Shortcut**: `Opt+Shift+R` (Mac) / `Alt+Shift+R` (Windows/Linux) to create from current document
+- **Document Menu**: use the 3-dots menu at the top right of any document to create a review from its scope
+- **Queue Menu**: Create while in queue to use current queue scope (using the 3-dots menu)
 - **Command Palette**: "Create Priority Review Document" command
 
-#### 🔧 Technical Implementation
-
-- **Smart Scope Detection**: Priority Review Documents identify their original scope document (IncRem and Card document-level Relative Priorities and Priority Shield refer to the original scope document, not to the generated filtered document itself)
-- **Rem References in Titles**: Document titles contain actual rem references to their source scope
-- **Accurate Priority Shields**: When reviewing through a Priority Review Document, priority shields and percentiles reflect the original document's scope, not the temporary review document
-- **Persistent History Tracking**: Priority Shield history is saved under the original document, ensuring continuity even after the review document is deleted
-- **Comprehensive Scope Calculation**: Reviews include all relevant content:
-  - Document descendants
-  - Portal contents
-  - Referenced rems (to the scope rem)
-  - Sources and backlinks (to the scope rem)
-  - Folder queue items
-
-#### Workflow
+#### Priority Review Document Workflow
 
 1. Navigate to a document or focus on a rem
 2. Create a Priority Review Document (via shortcut or menu)
-3. Choose number of items and review in the generated document
-4. Practice using RemNote's standard queue from this curated list
-5. Delete the review document after completion
-6. Priority history and statistics are preserved under the original scope
+3. Configure:
+   - **Scope**: Current document, parent folder, or full KB
+   - **Item Count**: Number of items to include (e.g., 50, 100)
+   - **Card Ratio** and **Sorting Criteria**: Mix of flashcards to IncRems (e.g., 6:1, cards only, IncRems only) and priority randomness are inherited from your queue randomness settings
+4. Review the generated document as a regular RemNote document queue
+5. Priority Widget and Priority Shields reflect the **original document scope**, not the review document
+6. Delete the review document after completion (or keep for later)
+7. Priority history and statistics are preserved under the original scope
 
-This feature is essential for managing information overflow - a core challenge in Incremental Reading workflows where the volume of material naturally exceeds available review time.
+#### 🔧 Technical Implementation
 
+##### Smart Scope Detection
+Priority Review Documents maintain awareness of their original source:
+- **Rem Reference in Title**: Document titles contain actual rem references to their source scope
+- **Dual Scope System**: 
+  - Item selection uses Priority Review Document contents
+  - Priority calculations use original document scope
+- **Session Storage**: `originalScopeId` tracks the source document throughout the session
 
+##### Accurate Priority Calculations
+When reviewing through a Priority Review Document:
+- **Priority Widget**: Displays relative priorities against original document, not the filtered review document
+- **Priority Shields**: Calculate highest missed priorities from original scope
+- **Scope Indicator**: Visual indicator in the Priority popup shows "Scope: [Original Document] (Original Document)"
+- **History Tracking**: All priority shield history saved under original document ID
+
+##### Comprehensive Scope Calculation
+Reviews include all relevant content from the source:
+- Document descendants
+- Portal contents  
+- Table Views 
+- Referenced rems (backlinks to scope rem)
+- Sources (of scope rem)
+- Folder queue items
+
+This ensures Priority Review Documents capture the full semantic context of the source material.
+
+##### Performance Optimizations
+- **Pre-calculated Cache**: Queue entry builds session cache with percentiles for instant lookups
+- **Fast Path**: Subsequent priority widget opens use cached data
+- **Fallback Path**: Comprehensive scope recalculated only when cache unavailable
+
+#### Why This Matters
+
+Priority Review Documents solve the fundamental challenge of Incremental Reading: **information overflow**. When you have thousands of due items, you need a way to guarantee that your most important material gets reviewed first. This feature makes that guarantee tangible by creating focused, priority-based review sessions that respect both your time constraints and learning priorities.
+
+---
 
 ### 🎯 Comprehensive Scope System
 
-### Overview
-Implemented a **comprehensive scope calculation system** that significantly expands what Incremental Rems are included when studying a document queue or what Incremental Rems and Flashcards are included when generating a Priority Review Document. The plugin now captures all semantically related content, not just hierarchical descendants.
+#### Overview
+Implemented a **comprehensive scope calculation system** that significantly expands what content is included when studying a document queue or generating a Priority Review Document. The plugin now captures all semantically related content, not just hierarchical descendants.
 
 #### What's Included in Document Scope
 
-When you study a document, the queue now includes (only IncRems for regular RemNote queue, IncRems + Flashcards for Priority Review Documents):
+When you study a document, the queue now includes (IncRems only for regular RemNote queue; IncRems + Flashcards for Priority Review Documents):
 
-1. **Hierarchical descendants** - All child rems (as before)
-2. **Document/Portal context** - Rems appearing in portals, tables, and search portals within the document
-3. **Folder queue rems** - Content from RemNote's native folder queue system
-4. **Sources** - Sources, like PDFs, of the scope document
+1. **Hierarchical Descendants** - All child rems (as before)
+2. **Document/Portal Context** - Rems appearing in portals, tables, and search portals within the document
+3. **Folder Queue Rems** - Content from RemNote's native folder queue system
+4. **Sources** - Source documents (e.g., PDFs) attached to the scope document
 5. **Backlinks** - Rems that reference this document (with smart filtering to exclude property values)
 
 #### What Changed
@@ -90,13 +190,14 @@ When you study a document, the queue now includes (only IncRems for regular RemN
 
 #### Why This Matters
 
-**Before:** Studying a literature note would only show IncRems (+flashcards in case of Priority Review Document) from that note's children.
+**Before:** Studying a literature note would only show IncRems (+ flashcards in Priority Review Documents) from that note's children.
 
-**After:** Studying a literature note now includes IncRems (+flashcards in case of Priority Review Document):
-- from the note itself and its children
-- from source papers referenced in the note  
-- from notes that reference this literature note
-- appearing in any portals/tables within the note
+**After:** Studying a literature note now includes IncRems (+ flashcards in Priority Review Documents):
+- From the note itself and its children
+- From source papers referenced in the note  
+- From notes that reference this literature note
+- Appearing in any portals/tables within the note
+- From the document's folder queue
 
 This creates a much more **contextually complete** study session, especially useful for:
 - 📚 Literature review documents with many source citations
@@ -110,8 +211,8 @@ The comprehensive scope uses RemNote SDK methods:
 - `scopeRem.getDescendants()` - Hierarchical children
 - `scopeRem.allRemInDocumentOrPortal()` - Portal/table context
 - `scopeRem.allRemInFolderQueue()` - Folder queue rems
-- `scopeRem.getSources()` - Sources (of the scope document only!; do not include sources of its descendants)
-- `scopeRem.remsReferencingThis()` - Backlinks (with property filtering) (to the scope document only!; do not include links to its descendants)
+- `scopeRem.getSources()` - Sources (of the scope document only; does not include sources of descendants)
+- `scopeRem.remsReferencingThis()` - Backlinks (with property filtering; to scope document only; does not include backlinks to descendants)
 
 All sources are deduplicated and stored in `currentScopeRemIdsKey` session storage for consistent access across the plugin.
 
@@ -121,9 +222,44 @@ No configuration needed - the comprehensive scope is **automatic**! When you:
 - Enter a document queue → Scope is calculated and cached
 - View priority in queue → Uses fast cached scope
 - Check priority shield → Reflects comprehensive scope
-- Create review document → Includes comprehensive scope
+- Create Priority Review Document → Includes comprehensive scope
 
 The plugin now provides a more **complete and intelligent** view of what content is truly related to the document you're studying.
+
+---
+
+### 🐛 Bug Fixes & Improvements
+
+- **Priority Widget Scope Management**: Fixed scope initialization to correctly handle Priority Review Documents
+- **Cache Consistency**: Improved cache synchronization between queue sessions and widget interactions
+- **Memory Management**: Optimized cache storage to prevent memory leaks during long review sessions
+- **Visual Feedback**: Added loading states and progress indicators for cache building operations
+- **Error Handling**: Enhanced error recovery for malformed priority data and missing rem references
+
+---
+
+### ⚠️ Breaking Changes
+
+None. This release is fully backward compatible with existing Incremental Rem priorities and workflows.
+
+---
+
+### 📝 Migration Notes
+
+If upgrading from v0.1.x:
+- Existing IncRem priorities are preserved
+- Flashcards start with inherited priorities from their ancestors, or default priority (the one specified in your plugin settings, default: 50), until manually set
+- Cache will build automatically on first plugin load (may take more than 2 min for large KB)
+- No action required from users
+
+---
+
+### 🔮 Known Limitations
+
+- **Performance**: Initial cache building can be slow on large knowledge bases (>10,000 flashcards)
+- **Mobile Support**: Not optimized for mobile devices; use Desktop App for best experience
+- **Browser Performance**: May experience lag in browser version with large KBs
+- **Cache Invalidation**: Requires manual plugin reload if priorities changed outside of queue session
 
 
 
