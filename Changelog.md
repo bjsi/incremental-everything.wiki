@@ -4,6 +4,15 @@ This page documents the major changes and improvements for each version of the I
 
 ---
 
+## v0.2.1 - [to be released]
+
+### 🐛 Bug Fixes & Improvements
+
+- Now the Priority Review Document creator popup widget is visible properly when in dark mode.
+<img width="400" alt="image" src="https://github.com/user-attachments/assets/46ea4201-b42f-434a-989d-64d485e30c02" />
+
+
+
 ## v0.2.0 - October 28, 2025
 
 ### 🎯 Major Feature: Flashcard Priority System
