@@ -4,7 +4,7 @@ This page documents the major changes and improvements for each version of the I
 
 ---
 
-## v0.2.0 - [to be released]
+## v0.2.0 - October 28, 2025
 
 ### 🎯 Major Feature: Flashcard Priority System
 
@@ -230,6 +230,7 @@ The plugin now provides a more **complete and intelligent** view of what content
 
 ### 🐛 Bug Fixes & Improvements
 
+- Fixed register powerup error of version 0.1.7
 - **Priority Widget Scope Management**: Fixed scope initialization to correctly handle Priority Review Documents
 - **Cache Consistency**: Improved cache synchronization between queue sessions and widget interactions
 - **Memory Management**: Optimized cache storage to prevent memory leaks during long review sessions
@@ -263,7 +264,7 @@ If upgrading from v0.1.x:
 
 
 
-## v0.1.7 - September 30, 2025
+## v0.1.7 - October 27, 2025
 
 ### ✨ New Feature: **🚀 Introducing Batch Priority Change!**
 
