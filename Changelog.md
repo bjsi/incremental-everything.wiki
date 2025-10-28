@@ -4,7 +4,7 @@ This page documents the major changes and improvements for each version of the I
 
 ---
 
-## v0.2.1 - [to be released]
+## v0.2.1 - October 28, 2025
 
 ### 🐛 Bug Fixes & Improvements
 
