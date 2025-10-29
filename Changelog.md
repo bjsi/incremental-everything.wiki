@@ -4,6 +4,18 @@ This page documents the major changes and improvements for each version of the I
 
 ---
 
+## v0.2.2 - October 29, 2025
+
+### 🐛 Bug Fixes & Improvements
+
+- Added a plugin setting to hide cardPriority tags in the editor to reduce clutter, as the priority_editor widget already gives visual feedback.
+<img width="700" alt="image" src="https://github.com/user-attachments/assets/01afc5dd-b429-4a70-baac-e9aee555bf9f" />
+
+<img width="700" alt="image" src="https://github.com/user-attachments/assets/f148c4cf-5c0c-45c8-a159-ae7f4d0a0c8e" />
+
+- Corrected IncRem counter CSS injection and adapted it to the Light mode.
+
+
 ## v0.2.1 - October 28, 2025
 
 ### 🐛 Bug Fixes & Improvements
