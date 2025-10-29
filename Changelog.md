@@ -4,6 +4,37 @@ This page documents the major changes and improvements for each version of the I
 
 ---
 
+
+
+## v0.2.3 - October 30, 2025 - Card Priority System Enhancements
+
+This update introduces powerful new tools for managing card priorities in bulk and provides clearer visual feedback in the editor.
+
+### ✨ New Widget: Batch Card Priority Assignment
+
+
+* You can now assign `CardPriority` to hundreds of rems at once, based on a tag.
+* **Use Case:** If you used to use tags to prioritize your cards (before Incremental Everything prioritization system), like `#important!`, `#P1`, `#P2`, `#P3`, you can convert your old and more primitive system to the new one in bulk.
+* Access by focusing a tag rem and using the command `Batch Assign Card Priority for tagged rems` (or via the Document Menu).
+* **Features:**
+    * Assign random priorities within a specific range (e.g., 20-40).
+    * Intelligently handles IncRems, allowing you to use their existing IncRem priority as their Card Priority.
+    * Safely updates rems with existing `manual` priorities by requiring explicit "Overwrite" confirmation.
+
+<img width="450" alt="image" src="https://github.com/user-attachments/assets/b4fed324-d03d-4fb6-871f-2c643ed63467" />
+
+
+
+### 🎨 Improvements
+
+* **Priority Editor Widget: Manual Priority Feedback**
+    * The `priority_editor` (the small widget in the right-hand editor margin) now provides immediate visual feedback.
+    * The priority number for **Cards** will appear **bold** if its source is `"manual"`, making it easy to distinguish manually-set priorities from inherited or default ones.
+
+<img width="600" alt="image" src="https://github.com/user-attachments/assets/4db11892-29a7-414d-b4f7-8c0857111557" />
+
+
+
 ## v0.2.2 - October 29, 2025
 
 ### 🐛 Bug Fixes & Improvements
