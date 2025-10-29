@@ -87,10 +87,6 @@ New description added to help users understand:
 - Old history entries without universe size display as 0 or handle gracefully
 - No migration required
 
-### 🐛 Bug Fixes
-- Fixed double scrollbar issue in Priority Shield Graph widget
-- Improved widget container sizing for better display
-
 ---
 
 *This enhancement provides users with a complete picture of their learning queue dynamics, enabling more informed decisions about content management and review strategies in the Incremental Reading workflow.*
