@@ -10,7 +10,7 @@ This page documents the major changes and improvements for each version of the I
 
 This update introduces powerful new tools for managing card priorities in bulk and provides clearer visual feedback in the editor.
 
-### ✨ New Widget: Batch Card Priority Assignment
+### ✨ New Widget: Batch Card Priority Assignment by Tag
 
 
 * You can now assign `CardPriority` to hundreds of rems at once, based on a tag.
