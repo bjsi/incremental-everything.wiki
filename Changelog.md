@@ -5,6 +5,102 @@ This page documents the major changes and improvements for each version of the I
 ---
 
 
+## v0.2.4 - October 30, 2025 -  Priority Shield Enhancement - Universe Size Tracking
+
+### 🎯 Overview
+Enhanced the Priority Shield system to display the total universe size (count of items) being tracked, providing crucial context for understanding priority changes over time.
+
+### 📊 What's New
+
+#### **Priority Shield Graph Improvements**
+- **Added Universe Size Tracking**: A third metric line (dashed) now displays the total count of IncRems/Cards in each scope
+- **Triple Y-Axis Display**: 
+  - Left axis: Absolute Priority (0-100)
+  - Right axis: Relative Priority Percentile (0-100%)
+  - Far-right axis: Universe Size (with smart formatting: "1.5k" for 1500+ items)
+- **Enhanced Tooltips**: Custom tooltips now clearly show all three values when hovering over data points
+
+#### **Data Tracking Enhancements**
+- **Universe Size History**: Now stores the total count of items alongside priority shield values
+- **Comprehensive Scope Tracking**: 
+  - Knowledge Base level: Total IncRems and Cards across entire KB
+  - Document level: Total items within document/folder scopes reviewed in a given day
+  - Priority Review Documents: Correctly tracks original document scope, not the review document itself
+
+### 💡 Why This Matters
+
+#### **Better Context for Priority Changes**
+Users can now distinguish:
+- **Genuine Progress**: Priority shield improving due to processing high-priority items
+- **Progress hidden by the Universe Shrinkage of IncRems**: Percentiles remain low due to processed IncRems (and therefore untagged) being removed from the IncRem queue
+- **Queue Growth**: Understanding how new content affects relative priorities
+
+#### **Workflow Insights**
+The universe size line reveals:
+- **Processing Efficiency of IncRems**: Decreasing universe = successful completion and untagging of IncRems
+- **Content Inflow Rate**: Increasing universe = new material being added
+- **Optimal Queue Size**: Helps users find their sustainable learning capacity
+
+### 🔧 Technical Changes
+
+#### **Modified Files**
+1. **`priority_shield_graph.tsx`**
+   - Added universe size as third line in all charts
+   - Implemented three Y-axes layout
+   - Added smart number formatting for large values
+   - Fixed container scrolling issues
+
+2. **`priority_shield.ts`**
+   - Extended `PriorityShieldStatus` and `CardPriorityShieldStatus` interfaces
+   - Added `universeSize` field tracking
+   - Returns universe size even when no items are due
+
+3. **`index.tsx`**
+   - Updated QueueExit event handler to save universe sizes:
+     - KB IncRem: `allRems.length`
+     - Doc IncRem: `scopedRems.length`
+     - KB Card: `allCardInfos.length`
+     - Doc Card: `docCardInfos.length`
+
+### 📈 Visual Examples
+
+The graph now shows three synchronized metrics:
+- **Solid lines**: Absolute and Relative Priority (existing metrics)
+- **Dashed line**: Universe Size (new metric)
+<img width="800" alt="image" src="https://github.com/user-attachments/assets/9b27e119-0b55-4cc4-a5ab-36149f63ff50" />
+
+
+Example insights from the new visualization:
+- "Priority dropped from 10% to 5%, but universe size halved" → Good progress, not regression
+- "Priority stable at 4%, universe growing" → Need to increase review volume or reduce inflow
+- "Universe size stable, priority improving" → Workflow is optimally balanced
+
+### 🎓 User Guidance
+
+New description added to help users understand:
+- **Universe Size Changes**: How item removal/addition affects percentiles
+- **Priority Shield Interpretation**: Context-aware understanding of shield values
+- **Workflow Optimization**: Using universe size trends to adjust learning strategies
+
+### ⚙️ Backward Compatibility
+- Fully backward compatible with existing data
+- Old history entries without universe size display as 0 or handle gracefully
+- No migration required
+
+### 🐛 Bug Fixes
+- Fixed double scrollbar issue in Priority Shield Graph widget
+- Improved widget container sizing for better display
+
+---
+
+*This enhancement provides users with a complete picture of their learning queue dynamics, enabling more informed decisions about content management and review strategies in the Incremental Reading workflow.*
+
+
+### Other Improvements
+
+- Priority widget in Editor can now be set to show for both IncRem and Cards, only for IncRem or be disabled.
+<img width="600" alt="image" src="https://github.com/user-attachments/assets/2c75af6c-fe8d-47d2-aff4-9b1ee9fd6ebd" />
+
 
 ## v0.2.3 - October 30, 2025 - Card Priority System Enhancements
 
