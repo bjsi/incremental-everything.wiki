@@ -4,8 +4,13 @@ This page documents the major changes and improvements for each version of the I
 
 ---
 
+## v0.2.5 - October 30, 2025
 
-## v0.2.4 - October 30, 2025 -  Priority Shield Enhancement - Universe Size Tracking
+- **Light Mode** in now default performance mode. It keeps manual priority tools for flashcards, while all the automatic, performance-intensive background work (including pre-tagging flashcards) are reserved for the "Full Mode".
+- **Light Mode** enhancements: Event Listeners AppEvents.QueueCompleteCard and AppEvents.GlobalRemChanged are now conditional, to ensure that no automatic caching or priority assignment happens in "Light Mode".
+
+
+## v0.2.4 - October 29, 2025 -  Priority Shield Enhancement - Universe Size Tracking
 
 ### 🎯 Overview
 Enhanced the Priority Shield system to display the total universe size (count of items) being tracked, providing crucial context for understanding priority changes over time.
@@ -98,7 +103,7 @@ New description added to help users understand:
 <img width="600" alt="image" src="https://github.com/user-attachments/assets/2c75af6c-fe8d-47d2-aff4-9b1ee9fd6ebd" />
 
 
-## v0.2.3 - October 30, 2025 - Card Priority System Enhancements
+## v0.2.3 - October 29, 2025 - Card Priority System Enhancements
 
 This update introduces powerful new tools for managing card priorities in bulk and provides clearer visual feedback in the editor.
 
@@ -127,7 +132,7 @@ This update introduces powerful new tools for managing card priorities in bulk a
 
 
 
-## v0.2.2 - October 29, 2025
+## v0.2.2 - October 28, 2025
 
 ### 🐛 Bug Fixes & Improvements
 
