@@ -4,6 +4,15 @@ This page documents the major changes and improvements for each version of the I
 
 ---
 
+## v0.2.8 - October 31, 2025
+
+### 🐛 Bug Fixes & Improvements
+
+-  In reader metadata page control section, added self-check for IncRem (now PDF directly tagged Incremental will also show page controls)
+-  Reader breadcrumb and metadata sections now adapt to dark and light modes.
+<img width="800" alt="image" src="https://github.com/user-attachments/assets/3f4611c3-fe90-4c18-89dc-8808bb28e39b" />
+
+
 ## v0.2.5 - October 30, 2025
 
 - **Light Mode** in now default performance mode. It keeps manual priority tools for flashcards, while all the automatic, performance-intensive background work (including pre-tagging flashcards) are reserved for the "Full Mode".
