@@ -154,7 +154,7 @@ Happy learning! 📚✨
         * How to install the plugin.
         * A simple, step-by-step guide to creating your very first Incremental Rem (e.g., from a regular Rem and from a PDF highlight).
 
-* **2. The Philosophy: What is Incrementalism?**
+* **2. The Philosophy: [[What is Incrementalism?]]**
     * **Purpose:** To explain the "why" behind the plugin. "Flow of incremental reading" explained.
     * **Content:**
         * A brief introduction to the concepts of Incremental Reading, Writing, and Video.
