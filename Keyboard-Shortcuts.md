@@ -12,8 +12,10 @@ This table lists all the custom keyboard shortcuts that are unique to the Increm
 | `Alt` + `X` | Incremental Everything | Tags the currently focused or selected Rem as "Incremental", attributing the user's defined default priority. | Editor Only |
 | `Alt` + `Shift` + `X` | Extract with Priority | Tags the currently focused or selected Rem as "Incremental" and immediately opens the "Set Priority" popup. | Editor Only |
 | `Alt` + `P` | Set Priority | Opens the "Set Priority" popup for the currently focused Rem. (If the rem is not an Incremental Rem, it will work exactly like `Alt` + `Shift` + `X`) | Editor and Queue |
-| `Alt` + `Shift` + `R` | Create Priority Review Document | Creates a Priority Review Document with IncRems and cards selected by their priorities. | Editor Only |
 | `Ctrl` + `J` | Reschedule | Opens the "Reschedule" popup for the currently focused Incremental Rem. (If the rem is not an Incremental Rem, a toast will inform the user that the rem is not incremental) (In **MacOS** the shortcut is also `⌃+J`, not ~~⌘+J~~!) | Editor and Queue |
+| `Alt` + `Shift` + `R` | Create Priority Review Document | Creates a Priority Review Document with IncRems and cards selected by their priorities. | Editor Only |
+| `Alt` + `Shift` + `P` | Batch Priority Change for IncRems | Opens the popup to change priorities of Incremental Rems in bulk of the current selected rem (Increase, Decrease, Spread evenly or Adjust proportionally). | Editor Only |
+| `Alt` + `Shift` + `C` | Batch Assign Card Priority for tagged rems | Opens the popup to attribute card priorities in bulk for all flashcard tagged with the currently focused rem. | Editor Only |
 
 ---
 ## Important Native RemNote Shortcuts
