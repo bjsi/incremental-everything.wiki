@@ -11,7 +11,7 @@ This table lists all the custom keyboard shortcuts that are unique to the Increm
 | :--- | :--- | :--- | :--- |
 | `Alt` + `X` | Incremental Everything | Tags the currently focused or selected Rem as "Incremental", attributing the user's defined default priority. | Editor Only |
 | `Alt` + `Shift` + `X` | Extract with Priority | Tags the currently focused or selected Rem as "Incremental" and immediately opens the "Set Priority" popup. | Editor Only |
-| `Alt` + `P` | Set Priority | Opens the "Set Priority" popup for the currently focused Rem. (If the rem is not an Incremental Rem, it will work exactly like `Alt` + `Shift` + `X`) | Editor Only |
+| `Alt` + `P` | Set Priority | Opens the "Set Priority" popup for the currently focused Rem. (If the rem is not an Incremental Rem, it will work exactly like `Alt` + `Shift` + `X`) | Editor and Queue |
 | `Alt` + `Shift` + `R` | Create Priority Review Document | Creates a Priority Review Document with IncRems and cards selected by their priorities. | Editor Only |
 
 ---
