@@ -4,6 +4,56 @@ This page documents the major changes and improvements for each version of the I
 
 ---
 
+## v0.2.9 - November 1st, 2025 - New Feature: Mobile Light Mode Auto-Switch 📱⚡
+
+### What's New
+
+Added a new setting **"Always use Light Mode on Mobile"** that automatically optimizes performance when using RemNote on mobile devices (iOS/Android).
+
+### Why This Matters
+
+The Full performance mode can be resource-intensive and potentially cause crashes on mobile devices. This new feature automatically switches to Light Mode when you open RemNote on your phone or tablet, ensuring a stable and smooth experience.
+
+### How It Works
+
+- **Automatic Detection**: The plugin detects your device's operating system on startup
+- **Smart Switching**: When on mobile (iOS/Android), the plugin automatically uses Light Mode regardless of your performance mode setting
+- **Desktop Freedom**: On desktop (macOS/Windows/Linux), your chosen performance mode setting is always respected
+- **Toast Notifications**: You'll see a friendly notification showing what was detected and which mode is active
+
+### Settings
+
+**Location**: Plugin Settings → "Always use Light Mode on Mobile"
+
+- **Default**: Enabled (recommended)
+- **When Enabled**: Light Mode is automatically used on mobile devices for stability
+- **When Disabled**: Your performance mode setting applies on all devices (use with caution on mobile)
+
+<img width="800" alt="image" src="https://github.com/user-attachments/assets/594dd4e3-b73d-47e0-be99-f2078189cf5d" />
+
+
+### Benefits
+
+✅ **Prevents mobile crashes** - No more app freezes or force closes on phones/tablets  
+✅ **Seamless experience** - Works automatically without manual intervention  
+✅ **Device-aware** - Remembers which device you're on  
+✅ **User control** - Can be disabled if you want to use Full Mode on mobile (not recommended)
+
+### Toast Examples
+
+When you open the plugin, you'll see messages like:
+- 📱 `"iOS detected: using Light Mode (Full Mode disabled on mobile for stability)"`
+- 💻 `"macOS detected: running in Full Mode"`
+- ⚠️ `"Android detected: Full Mode can crash mobile. Consider enabling 'Always use Light Mode on mobile' in settings"`
+
+### Technical Details
+
+The plugin now tracks your device type and automatically adjusts which features run:
+- **Light Mode**: Essential features only, fast and stable
+- **Full Mode Override**: When on mobile with auto-switch enabled, intensive features like priority shields and relative percentiles are disabled for performance
+
+This ensures RemNote remains responsive and stable on all devices! 🎉
+
 ## v0.2.8 - October 31, 2025
 
 ### 🐛 Bug Fixes & Improvements
