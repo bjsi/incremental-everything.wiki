@@ -88,7 +88,7 @@ The priority shield graphs show you exactly how well you're keeping up with impo
 
 ## 💡 Why This Matters for SRS Enthusiasts
 
-If you're familiar with Anki, SuperMemo, or any SRS system, you know the pain:
+If you're familiar with Anki or any SRS system (except SuperMemo), you know the pain:
 - **Queue explosion** when life gets busy
 - **All-or-nothing** review sessions
 - **No way to triage** when overwhelmed
