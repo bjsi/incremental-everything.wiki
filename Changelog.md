@@ -4,6 +4,14 @@ This page documents the major changes and improvements for each version of the I
 
 ---
 
+## v0.2.10 - November 1st, 2025 
+
+### New Feature: Reschedule Command
+
+Added keyboard shortcut **Ctrl+J** (Windows and macOS) to quickly reschedule Incremental Rems. Works both in the queue (same as pressing the Reschedule button) and in the editor when focused on an Incremental Rem.
+
+**Note:** This command only works with Incremental Rems, not regular flashcards.
+
 ## v0.2.9 - November 1st, 2025 - New Feature: Mobile Light Mode Auto-Switch 📱⚡
 
 ### What's New
