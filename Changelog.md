@@ -4,6 +4,59 @@ This page documents the major changes and improvements for each version of the I
 
 ---
 
+## v0.2.11 - November 3rd, 2025 
+
+### Summary of 🐛 Bug Fixes & Improvements
+- **PDF Viewer and Extract Viewer:** metadata section statistics now do not block the UI. For long documents, the viewer will show the PDF/Document immediately, and when the stats calculation is finished, the Metadata section updates to show the statistics.
+- **Card Priority Display Widget" in the queue is now clickable. In the mobile, tap over it to change card priority.
+- **"Done (untag)" button** intelligently handle card priority inheritance when removing the Incremental tag from a Rem.
+
+### "Done (untag)" button smart Card Priority Inheritance Implementation
+
+#### Overview
+Enhanced the "Done (untag)" button in the Incremental Everything Plugin to intelligently handle card priority inheritance when removing the Incremental tag from a Rem.
+
+#### Problem Solved
+When removing the Incremental tag from a Rem, descendant flashcards could lose their priority reference for inheritance. This implementation ensures that if the Rem or any of its descendants have flashcards, the Rem is automatically tagged with cardPriority to maintain the inheritance chain.
+
+#### Implementation Details
+
+**Key Features:**
+1. **Smart Detection**: Only adds cardPriority tag when actually needed (Rem or descendants up to the 3rd level have flashcards)
+2. **Early Termination**: Stops searching as soon as any flashcard is found for optimal performance
+3. **Batch Processing**: Processes descendants in batches of 50 for better performance
+4. **Reasonable Limits**: Checks up to 500 descendants to avoid performance issues with very large hierarchies
+5. **Error Handling**: Fails gracefully without interrupting the Done action if errors occur
+
+**Function: `handleCardPriorityInheritance`**
+
+This function:
+1. First checks if the Rem already has a cardPriority set (avoids redundant work)
+2. Checks if the Rem itself has flashcards (immediate return if found)
+3. Processes descendants in batches with early termination
+4. Sets cardPriority with source='manual' using the IncRem's priority value
+
+**Performance impact:**
+- **Synchronous execution**: Despite the effort to reduce impact of performance, the new function can block the UI for a few seconds after pressing the Done button, while the check for flashcards in the descendants takes place.
+
+**Benefits:**
+1. **Minimal UI clutter**: Only adds cardPriority tags when necessary
+2. **Inheritance Preservation**: Ensures flashcard priorities are maintained
+3. **Backward Compatible**: Works with existing priority system
+
+**Console Logging:**
+The implementation includes console logging for debugging:
+- `[Done Button] Set card priority X for Rem with direct flashcards` - when Rem has its own cards
+- `[Done Button] Set card priority X for Rem with descendant flashcards` - when descendants have cards
+- `[Done Button] No flashcards found in Rem or descendants, skipping card priority` - when no cards found
+- `[Done Button] Error in handleCardPriorityInheritance:` - if any error occurs
+
+**Files Modified:**
+- `answer_buttons.tsx`: Added the smart card priority inheritance logic to the Done button
+- `pdfUtils.ts`: Now getDescendantsToDepth function is exported.
+
+
+
 ## v0.2.10 - November 1st, 2025 
 
 ### New Feature: Reschedule Command
