@@ -1,3 +1,172 @@
+# Performance Modes: Quick Reference Card
+
+## 🎯 Choose Your Mode in 30 Seconds
+
+### Are you on Desktop App?
+- **YES** → Go to Question 2
+- **NO** (Web/Mobile) → **Use Light Mode** ✅ (automatic)
+
+### Do you have an extremely overloaded workflow?
+- **YES** (50+ articles, 10k+ cards, complex hierarchies) → **Full Mode** 🖥️
+- **NO** (Standard learning) → **Light Mode** ⚡
+
+---
+
+## 📊 At a Glance
+
+### Full Mode 🖥️
+```
+Platform:    💻 Desktop App ONLY
+Performance: 🐢 Slower but feature-rich
+Features:    🎛️ All advanced features
+Startup:     ⏱️ up to 3 min (depending on KB size)
+Best For:    🔬 Overloaded Students, Power Users
+```
+
+**Key Features:**
+- KB-scoped and Document-scoped relative priority percentiles
+- Priority Shield (KB and Document scope)
+- Priority Shield stats are stored for historical comparison used the Priority Shield Graph
+- Complex hierarchy support
+
+### Light Mode ⚡
+```
+Platform:    🌐 Web, 📱 Mobile, 💻 Desktop
+Performance: 🚀 Fast and responsive
+Features:    ⚡ Essential features
+Startup:     ⚡ <10 seconds
+Best For:    🎓 Beginner and eventual users, Mobile and Web-browser users, users with few flashcards
+```
+
+**Key Features:**
+- Absolute Priorities (flashcards and IncRems)
+- No need for cache mounting of the startup / queue Enter
+- Universal platform support
+
+---
+
+## 🚦 Platform Recommendations
+
+| Platform | Default | Recommended | Can Override? |
+|----------|---------|-------------|---------------|
+| 🌐 **Web Browser** | Light | Light ✅ | Yes (not recommended) |
+| 📱 **Mobile** | Light | Light ✅ | Yes (not recommended) |
+| 💻 **Desktop App** | Light | Full/Light ⚡ | Yes (configurable) |
+
+---
+
+## 💡 Common Scenarios
+
+### "I study on my phone during commute"
+→ **Light Mode** ✅ (automatic)  
+Optimized for mobile, won't make the app heavy
+
+### "I process 5 articles a week on web browser"
+→ **Light Mode** ✅ (automatic)  
+Fast, stable, perfect for standard IR
+
+### "I'm researching my PhD with 100+ papers"
+→ **Full Mode** on Desktop App  
+Need document percentiles and advanced features
+
+### "I have 500 cards, use desktop app"
+→ **Light Mode** works great! ⚡  
+Unless you want document-level analytics
+
+### "I have 20K+ cards, a large backlog, a huge inflow of information, and a use desktop app"
+→ **Full Mode** ! ⚡  
+You need the full power of relative priorities and priority shield.
+
+### "I switch between web and desktop daily"
+→ **Hybrid**: Full on Desktop, Light on Web  
+Automatic switching, best of both worlds
+
+---
+
+## 🔧 How to Change Modes
+
+### Automatic (Recommended)
+The plugin auto-detects your platform (if you chose Full Mode):
+```
+✅ Web → Light Mode
+✅ Mobile → Light Mode  
+✅ Desktop → Full Mode
+```
+
+### Manual Override
+**Settings → Performance Mode**
+- Choose "Light Mode" or "Full Mode"
+
+**Platform-Specific Settings:**
+- "Always use Light Mode on Mobile" (default: ON)
+- "Always use Light Mode on Web Browser" (default: ON)
+
+---
+
+## ⚠️ Warning Signs
+
+### Using Full Mode on Wrong Platform
+
+**Web Browser + Full Mode:**
+```
+❌ Slow loading
+❌ Browser freezing
+❌ High memory usage
+→ Solution: Enable "Light Mode on Web" setting
+```
+
+**Mobile + Full Mode:**
+```
+❌ App crashes
+❌ Battery drain
+❌ Sluggish interface
+→ Solution: Enable "Light Mode on Mobile" setting
+```
+
+---
+
+## 🎓 Feature Availability
+
+| Feature | Full Mode | Light Mode |
+|---------|:---------:|:----------:|
+| Flashcard Review | ✅ | ✅ |
+| Incremental Reading | ✅ | ✅ |
+| Priority System | ✅ | ✅ |
+| Absolute Priority Number (IncRems and Cards) | ✅ | ✅ |
+| KB Relative Priorities Percentiles | ✅ | ❌ |
+| Document Relative Priorities Percentiles | ✅ | ❌ |
+| KB Priority Shield (IncRems and Cards) | ✅ | ❌ |
+| Doc Priority Shield (IncRems and Cards) | ✅ | ❌ |
+| Priority Review Docs | ✅ | ✅ |
+| Card Priority Tagging | ✅ Deep | ✅ Instant |
+| Fast Startup | ❌ | ✅ |
+| Mobile Stability | ❌ | ✅ |
+
+---
+
+## 🎯 Decision Tree
+
+```
+Start Here
+    ↓
+Are you on Mobile?
+    ├─ YES → Light Mode ✅ (required)
+    └─ NO → Continue
+              ↓
+         Are you on Web?
+              ├─ YES → Light Mode ✅ (recommended)
+              └─ NO → Desktop App
+                        ↓
+                   Do you need document-level analytics?
+                        ├─ YES → Full Mode 🖥️
+                        └─ NO → Light Mode ⚡ (faster)
+```
+
+
+---
+
+
+
 ## shouldUseLightMode() Decision Flow
 
 ```
