@@ -8,7 +8,7 @@ This page documents the major changes and improvements for each version of the I
 
 ### Summary of 🐛 Bug Fixes & Improvements
 - **PDF Viewer and Extract Viewer:** metadata section statistics now do not block the UI. For long documents, the viewer will show the PDF/Document immediately, and when the stats calculation is finished, the Metadata section updates to show the statistics.
-- **Card Priority Display Widget" in the queue is now clickable. In the mobile, tap over it to change card priority.
+- **Card Priority Display Widget** in the queue is now clickable. In the mobile, tap over it to change card priority.
 - **"Done (untag)" button** intelligently handle card priority inheritance when removing the Incremental tag from a Rem.
 
 ### "Done (untag)" button smart Card Priority Inheritance Implementation
