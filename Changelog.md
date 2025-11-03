@@ -4,6 +4,15 @@ This page documents the major changes and improvements for each version of the I
 
 ---
 
+## v0.2.13 - November 3rd, 2025
+
+### Web Browser Light Mode Detection 
+
+No need to fear the **Full Mode** anymore! This implementation adds automatic Light Mode detection for web browsers, similar to the existing mobile detection feature. When users access RemNote through a web browser, the plugin will automatically use Light Mode for better performance and stability.
+
+<img width="800" alt="image" src="https://github.com/user-attachments/assets/10250030-ed46-40ae-a53e-c8c8117fe331" />
+
+
 ## v0.2.12 - November 3rd, 2025
 
 ### Mobile Detection Fix - Session Storage Migration
