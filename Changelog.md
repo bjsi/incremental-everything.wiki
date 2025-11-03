@@ -4,6 +4,47 @@ This page documents the major changes and improvements for each version of the I
 
 ---
 
+## v0.2.12 - November 3rd, 2025
+
+### Mobile Detection Fix - Session Storage Migration
+
+**Problem**
+When using RemNote on both mobile and desktop simultaneously, the mobile detection was syncing across devices via synced storage, causing the desktop app to incorrectly switch to Light Mode.
+
+**Root Cause**
+The `isMobileDeviceKey` was stored in **synced storage** (`plugin.storage.getSynced()`), which synchronizes data across all devices connected to the same RemNote account.
+
+**Solution**
+Change `isMobileDeviceKey` from **synced storage** to **session storage** (`plugin.storage.getSession()`), which is device-specific and doesn't sync. (File: `mobileUtils.ts`)
+
+**Why This Works**
+
+**Session Storage**
+- **Device-specific**: Each device maintains its own value
+- **No sync**: Data stays on the current device only
+- **Perfect for device detection**: Mobile stays mobile, desktop stays desktop
+
+**Synced Storage** (kept for `lastDetectedOSKey`)
+- **Cross-device**: Values sync across all devices
+- **Good for**: User preferences, history tracking
+- **Not good for**: Device-specific hardware characteristics
+
+**Impact**
+
+✅ **Mobile device**: Will correctly detect as mobile and use Light Mode (if enabled)
+
+✅ **Desktop device**: Will correctly detect as desktop and use Full Mode (if selected)
+
+✅ **Concurrent usage**: Both can run simultaneously without interfering with each other
+
+**Note on lastDetectedOSKey**
+
+The `lastDetectedOSKey` intentionally remains in **synced storage** because:
+- It tracks OS history across devices for comparison
+- Used for the "switched from mobile to desktop" detection message
+- Doesn't affect the actual mode determination, only informational toasts
+
+
 ## v0.2.11 - November 3rd, 2025 
 
 ### Summary of 🐛 Bug Fixes & Improvements
