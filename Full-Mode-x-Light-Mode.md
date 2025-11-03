@@ -2,13 +2,9 @@
 
 ## 🎯 Choose Your Mode in 30 Seconds
 
-### Are you on Desktop App?
-- **YES** → Go to Question 2
-- **NO** (Web/Mobile) → **Use Light Mode** ✅ (automatic)
-
 ### Do you have an extremely overloaded workflow?
 - **YES** (50+ articles, 10k+ cards, complex hierarchies) → **Full Mode** 🖥️
-- **NO** (Standard learning) → **Light Mode** ⚡
+- **NO** (Standard learning / Beginner) → **Light Mode** ⚡
 
 ---
 
@@ -144,30 +140,10 @@ The plugin auto-detects your platform (if you chose Full Mode):
 
 ---
 
-## 🎯 Decision Tree
-
-```
-Start Here
-    ↓
-Are you on Mobile?
-    ├─ YES → Light Mode ✅ (required)
-    └─ NO → Continue
-              ↓
-         Are you on Web?
-              ├─ YES → Light Mode ✅ (recommended)
-              └─ NO → Desktop App
-                        ↓
-                   Do you need document-level analytics?
-                        ├─ YES → Full Mode 🖥️
-                        └─ NO → Light Mode ⚡ (faster)
-```
-
-
----
 
 
 
-## shouldUseLightMode() Decision Flow
+## If you regularly uses RemNote in the Desktop App, don't fear the FULL MODE: shouldUseLightMode() Decision Flow
 
 ```
 ┌─────────────────────────────────────────────────────────────┐
