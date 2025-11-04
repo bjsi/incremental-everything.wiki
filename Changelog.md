@@ -4,6 +4,12 @@ This page documents the major changes and improvements for each version of the I
 
 ---
 
+## v0.2.16 - November 4, 2025
+
+### 🐛 Bug Fixes & Improvements
+
+Solved card_priority_display widget Light Mode compatibility bug that prevented it from being shown on web browser and Android.
+
 ## v0.2.14 - November 4, 2025
 
 ### Performance Optimization: Pre-compute Card Priorities
