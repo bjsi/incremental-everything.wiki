@@ -8,7 +8,7 @@ This page documents the major changes and improvements for each version of the I
 
 ### 🐛 Bug Fixes & Improvements
 
-Solved card_priority_display widget Light Mode compatibility bug that prevented it from being shown on web browser and Android.
+Solved card_priority_display widget Light Mode detection bug that prevented it from being shown on web browser and Android.
 
 ## v0.2.14 - November 4, 2025
 
