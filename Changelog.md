@@ -4,11 +4,14 @@ This page documents the major changes and improvements for each version of the I
 
 ---
 
-## v0.2.17 - November 6, 2025
+## v0.2.17 - November 7, 2025
 
 ### New Feature (Execute IncRem Repetition): Review Incremental Rems Directly in the Editor
 
 You can now review Incremental Rems without entering the queue! Use the new command **"Execute Incremental Rem Repetition (Review in Editor)" (Ctrl+Shift+J)** to register the processing of IncRems while working in the Editor.
+
+<img width="650" alt="image" src="https://github.com/user-attachments/assets/37f55794-e95d-4e1e-9c57-4a209299b943" />
+
 
 #### Key Features:
 
@@ -18,10 +21,16 @@ You can now review Incremental Rems without entering the queue! Use the new comm
 - Adjust the next review interval and priority
 - Click "Confirm" to save your review
 
+<img width="400" alt="image" src="https://github.com/user-attachments/assets/2118aecf-9220-4a03-a54f-8a788cf04aed" />
+
+
 **Timer Mode:**
 - Click "Start Timer" to track your review time automatically
 - A timer appears above your document while you work
 - Click "End Review" when finished to save everything with precise timing
+
+<img width="800" alt="image" src="https://github.com/user-attachments/assets/8abda311-f0dc-4aa5-81c5-747055cf5ccc" />
+
 
 #### Use Cases:
 
