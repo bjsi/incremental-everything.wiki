@@ -18,7 +18,7 @@ You can now review Incremental Rems without entering the queue! Use the new comm
 **Manual Review Mode:**
 - Focus on any IncRem and trigger the command
 - Enter how long you spent reviewing (in minutes)
-- Adjust the next review interval and priority
+- Adjust the next review interval (the initially suggested one is that you would get if reviewing in the queue) and priority
 - Click "Confirm" to save your review
 
 <img width="400" alt="image" src="https://github.com/user-attachments/assets/2118aecf-9220-4a03-a54f-8a788cf04aed" />
