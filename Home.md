@@ -197,6 +197,7 @@ Happy learning! 📚✨
     * **Purpose:** A crucial section to help users solve common problems.
     * **Content:**
         * [[Does the plugin prioritize items that are due today over older items?]]
+        * [[How to hide card priorities?]]
         * Answers to frequently asked questions.
         * Details on the "Known Issues" listed in the README (e.g., PDF scroll position, keyboard conflicts).
         * A place to direct users for further help (e.g., the Discord channel).
