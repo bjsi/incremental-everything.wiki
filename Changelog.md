@@ -4,6 +4,47 @@ This page documents the major changes and improvements for each version of the I
 
 ---
 
+## v0.2.17 - November 6, 2025
+
+### New Feature (Execute IncRem Repetition): Review Incremental Rems Directly in the Editor
+
+You can now review Incremental Rems without entering the queue! Use the new command **"Execute Incremental Rem Repetition (Review in Editor)" (Ctrl+Shift+J)** to register the processing of IncRems while working in the Editor.
+
+#### Key Features:
+
+**Manual Review Mode:**
+- Focus on any IncRem and trigger the command
+- Enter how long you spent reviewing (in minutes)
+- Adjust the next review interval and priority
+- Click "Confirm" to save your review
+
+**Timer Mode:**
+- Click "Start Timer" to track your review time automatically
+- A timer appears above your document while you work
+- Click "End Review" when finished to save everything with precise timing
+
+#### Use Cases:
+
+- **Deep work sessions:** Review a complex document in the editor with full editing capabilities, then log your review time when done
+- **Flexible scheduling:** Manually set longer or shorter intervals based on how well you understood the content
+- **Batch processing:** Quickly review multiple IncRems during a focused editor session without switching to queue mode
+- **Interruption recovery:** If you exit the queue mid-session, you can still record reviews for IncRems you studied
+
+All reviews are tracked with the same rich history data as queue reviews, including timing, interval, and scheduling metrics for your learning analytics.
+
+### 🐛 Bug Fix #1: Priority Editor Widget Not Rendering for Inheritance-Only Rems
+
+- Files: index.tsx (2 functions)
+- Fix: Cache now includes Rems with cardPriority tag even without flashcards
+- Impact: Inheritance priorities now work correctly
+
+### 🐛 Bug Fix #2: Priority Value 0 Treated as Missing
+
+- Files: cardPriority.ts, priority_editor.tsx, batch_card_priority.tsx
+- Fix: Replaced || with ?? operator and proper NaN checks
+- Impact: Priority 0 (highest priority) now works throughout the plugin
+
+
 ## v0.2.16 - November 4, 2025
 
 ### 🐛 Bug Fixes & Improvements
