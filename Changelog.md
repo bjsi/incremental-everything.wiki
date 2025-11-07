@@ -4,6 +4,17 @@ This page documents the major changes and improvements for each version of the I
 
 ---
 
+## v0.2.18 - November 7, 2025
+
+### Improvement: Visual feedback for Incremental PDF Highlights
+
+- Toggle PDF highlights incremental now turn the highlights blue when tagged a yellow when untagged.
+- Obs: you would have to adopt this convention (blue highlights are incremental; yellow highlights are non incremental).
+
+
+![Screen Recording 2025-11-07 at 09 21 31](https://github.com/user-attachments/assets/ca329f28-8eef-4e32-b0c2-265d4c91f903)
+
+
 ## v0.2.17 - November 7, 2025
 
 ### New Feature (Execute IncRem Repetition): Review Incremental Rems Directly in the Editor
