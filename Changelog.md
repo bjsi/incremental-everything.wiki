@@ -6,6 +6,8 @@ This page documents the major changes and improvements for each version of the I
 
 ## v0.2.20 - November 8, 2025
 
+### 🐛 Bug Fix
+
 - Fixed race condition preventing IncRems from displaying in queues empty of flashcards. (Thanks to [@randygrok](https://github.com/randygrok) )
 
 ## v0.2.19 - November 8, 2025
