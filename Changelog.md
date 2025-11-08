@@ -4,15 +4,28 @@ This page documents the major changes and improvements for each version of the I
 
 ---
 
-## v0.2.18 - November 7, 2025
+## v0.2.19 - November 8, 2025
 
 ### Improvement: Visual feedback for Incremental PDF Highlights
 
-- Toggle PDF highlights incremental now turn the highlights blue when tagged a yellow when untagged.
-- Obs: you would have to adopt this convention (blue highlights are incremental; yellow highlights are non incremental).
+- Toggle PDF highlights incremental now turn the highlights **blue** *(or other user-configured setting)* when *tagged* and **yellow** when *untagged*.
+- Obs: you would have to adopt this convention (blue highlights [or your configured color] are incremental; yellow highlights are non incremental).
 
 
 ![Screen Recording 2025-11-07 at 09 21 31](https://github.com/user-attachments/assets/ca329f28-8eef-4e32-b0c2-265d4c91f903)
+
+#### Available Colors
+Users can choose from 5 highlight colors:
+- 🔴 Red
+- 🟠 Orange
+- 🟢 Green
+- 🔵 Blue (default)
+- 🟣 Purple
+
+#### Behavior
+- **Toggling ON (Adding Incremental tag):** Uses the color selected in settings
+- **Toggling OFF (Removing Incremental tag):** Always resets to Yellow
+- **Default:** If no setting is configured, defaults to Blue
 
 
 ## v0.2.17 - November 7, 2025
