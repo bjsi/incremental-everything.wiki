@@ -4,6 +4,13 @@ This page documents the major changes and improvements for each version of the I
 
 ---
 
+## v0.2.22 - November 10, 2025
+
+- Improved Closest Ancestor info in the Priority widget (corrected logic and improved styling).
+
+<img width="350" alt="image" src="https://github.com/user-attachments/assets/2c9d0f68-c7e9-464f-9513-eca9afd914d2" />
+
+
 ## v0.2.21 - November 10, 2025
 
 - Major code refactor (thanks to [@randygrok](https://github.com/randygrok) )
