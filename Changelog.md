@@ -4,6 +4,10 @@ This page documents the major changes and improvements for each version of the I
 
 ---
 
+## v0.2.21 - November 10, 2025
+
+- Major code refactor (thanks to [@randygrok](https://github.com/randygrok) )
+
 ## v0.2.20 - November 8, 2025
 
 ### 🐛 Bug Fix
