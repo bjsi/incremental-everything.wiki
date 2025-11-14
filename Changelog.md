@@ -4,6 +4,15 @@ This page documents the major changes and improvements for each version of the I
 
 ---
 
+## v0.2.24 - November 14, 2025
+
+### 🐛 Bug Fixes & Improvements
+
+- Optimized priority widget loading and ensure proper IncRem initialization (thanks to [@randygrok](https://github.com/randygrok) )
+
+## v0.2.23 - November 13, 2025
+
+
 ## v0.2.22 - November 10, 2025
 
 - Improved Closest Ancestor info in the Priority widget (corrected logic and improved styling).
