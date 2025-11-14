@@ -12,6 +12,8 @@ This page documents the major changes and improvements for each version of the I
 
 ## v0.2.23 - November 13, 2025
 
+- Reorganized code structure with better module boundaries (thanks to [@randygrok](https://github.com/randygrok) )
+
 
 ## v0.2.22 - November 10, 2025
 
