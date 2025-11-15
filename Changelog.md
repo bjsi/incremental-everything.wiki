@@ -4,6 +4,17 @@ This page documents the major changes and improvements for each version of the I
 
 ---
 
+## v0.2.25 - November 15, 2025
+
+### ✨ New Widgets (thanks to [@randygrok](https://github.com/randygrok) ) 
+
+- Added a document-scoped counter widget that displays due/total incremental rems for the current document
+<img width="700" alt="counter widget" src="https://github.com/user-attachments/assets/b20670de-0087-40f9-aa98-7c64d63f97be" />
+
+- Added a clickable popup that shows a detailed list of all incremental rems with their status, priority, and review history
+<img width="600" alt="incremental rems list pop up" src="https://github.com/user-attachments/assets/4ddc7677-4c01-4f28-957d-b6587bdb3042" />
+
+
 ## v0.2.24 - November 14, 2025
 
 ### 🐛 Bug Fixes & Improvements
