@@ -11,7 +11,11 @@ This page documents the major changes and improvements for each version of the I
 - Added menu item in PDF viewer (Document Menu) for direct access to control panel (3-dot icon at the top-right of Documents)
 - Replaced hardcoded colors with RemNote CSS variables for theme consistency
 
+<img width="700" alt="Screenshot 2025-11-15 at 12 23 19" src="https://github.com/user-attachments/assets/a8b4431f-48ea-45a3-8682-bff4a3744238" />
+
+
 <img width="500" alt="image" src="https://github.com/user-attachments/assets/cbe9760e-a985-4880-9418-6268bf58517d" />
+
 
 <img width="500" alt="image" src="https://github.com/user-attachments/assets/33ac0900-573c-4034-a47d-978aca7ef31b" />
 
