@@ -12,7 +12,8 @@ This page documents the major changes and improvements for each version of the I
 <img width="700" alt="counter widget" src="https://github.com/user-attachments/assets/b20670de-0087-40f9-aa98-7c64d63f97be" />
 
 - Added a clickable popup that shows a detailed list of all incremental rems with their status, priority, and review history
-<img width="600" alt="incremental rems list pop up" src="https://github.com/user-attachments/assets/4ddc7677-4c01-4f28-957d-b6587bdb3042" />
+<img width="600" alt="incremental rems list popup" src="https://github.com/user-attachments/assets/26ba6acd-00c0-4835-9602-8c499d01fb7e" />
+
 
 
 ## v0.2.24 - November 14, 2025
