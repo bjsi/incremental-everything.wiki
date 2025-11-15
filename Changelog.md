@@ -3,6 +3,21 @@
 This page documents the major changes and improvements for each version of the Incremental Everything (Plus) plugin.
 
 ---
+## v0.2.27 - November 15, 2025
+
+### ✨ PDF Control Panel improvements 
+(thanks to [@randygrok](https://github.com/randygrok) )
+- Modernized PDF Control Panel UI
+- Added menu item in PDF viewer (Document Menu) for direct access to control panel (3-dot icon at the top-right of Documents)
+- Replaced hardcoded colors with RemNote CSS variables for theme consistency
+
+<img width="500" alt="image" src="https://github.com/user-attachments/assets/cbe9760e-a985-4880-9418-6268bf58517d" />
+
+<img width="500" alt="image" src="https://github.com/user-attachments/assets/33ac0900-573c-4034-a47d-978aca7ef31b" />
+
+
+<img width="500" alt="image" src="https://github.com/user-attachments/assets/46ab5012-6273-48a0-8bbd-7563599451e6" />
+
 
 ## v0.2.26 - November 15, 2025
 
