@@ -4,7 +4,7 @@ This page documents the major changes and improvements for each version of the I
 
 ---
 
-## v0.2.25 - November 15, 2025
+## v0.2.26 - November 15, 2025
 
 ### ✨ New Widgets (thanks to [@randygrok](https://github.com/randygrok) ) 
 
