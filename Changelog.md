@@ -3,6 +3,24 @@
 This page documents the major changes and improvements for each version of the Incremental Everything (Plus) plugin.
 
 ---
+
+## v0.2.28 - November 17, 2025
+
+### ✨ Main view for incremental rems with filtering and sorting 
+(thanks to [@randygrok](https://github.com/randygrok) )
+
+- New comprehensive main view widget for managing incremental rems
+- Advanced filtering by status (all/due/scheduled), priority range, and text search
+- Sorting by priority, due date, or review count with ascending/descending toggle
+- "View All" button added to counter widget with keyboard shortcut (Opt+Shift+I)
+- Auto-close popup when clicking on a rem item
+
+<img width="700" alt="view all button" src="https://github.com/user-attachments/assets/efcbb2e8-4ee7-4d00-bcff-fcc253559f86" />
+
+<img width="800" alt="main view for incremental rem" src="https://github.com/user-attachments/assets/0899cfc0-8f01-4567-866a-e298a757349b" />
+
+
+
 ## v0.2.27 - November 15, 2025
 
 ### ✨ PDF Control Panel improvements 
