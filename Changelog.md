@@ -7,6 +7,7 @@ This page documents the major changes and improvements for each version of the I
 ## v0.2.29 - November 18, 2025
 
 ### 🐛 Bug Fixes & Improvements
+(thanks to [@randygrok](https://github.com/randygrok) )
 
 - Fixed PDF highlights and extracts not being counted in incremental rem scopes.
 
