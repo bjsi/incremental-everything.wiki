@@ -18,7 +18,7 @@ See the latest changes and improvements in our [[Changelog]].
 
 ---
 
-# 🚀 Incremental Everything (Plus): Your Complete Learning System is Here
+# 🚀 Incremental Everything: Your Complete Learning System is Here
 
 **TL;DR:** The plugin now delivers a complete learning workflow from first encounter with material to lifetime retention, with robust prioritization to handle information overload. Works seamlessly on mobile too!
 
