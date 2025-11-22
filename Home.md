@@ -6,7 +6,7 @@ Use the pages in this manual to guide you from your first steps to advanced work
 
 ___
 
-## 🎥 Videos to explain the basics
+### 🎥 Videos about the basics
 
 - **Introductory Video**: [Incremental Reading in RemNote](https://youtu.be/SL7wjgntrbg?si=MwsqzyCeI3LwY9Ag)
 
