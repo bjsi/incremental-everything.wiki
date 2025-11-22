@@ -4,6 +4,14 @@ This page documents the major changes and improvements for each version of the I
 
 ---
 
+## v0.2.30 - November 22, 2025
+
+### Improvements
+
+- Added a blue left border to Incremental Rems, to make it easier to spot them among other rems (if you prefer, you can disable this in your settings).
+
+<img width="750" alt="CleanShot 2025-11-22 at 16 46 29" src="https://github.com/user-attachments/assets/089a7e66-b385-41ae-a3d7-6c5177da666a" />
+
 ## v0.2.29 - November 18, 2025
 
 ### 🐛 Bug Fixes & Improvements
