@@ -4,6 +4,27 @@ This page documents the major changes and improvements for each version of the I
 
 ---
 
+## v0.2.32 - November 25, 2025
+
+### 🚀 **New Features & Improvements**
+* **PDF Time Tracking:** The PDF Control Panel now displays the time spent in each session and the total review time for the document.
+
+<img width="550" alt="CleanShot 2025-11-25 at 10 09 22@2x" src="https://github.com/user-attachments/assets/12d40948-fa3d-48a3-9589-1a604a259f40" />
+
+
+<img width="550" alt="PDF Control Panel" src="https://github.com/user-attachments/assets/b4efa027-aed6-4e1e-ac7c-f8d310af2f88" />
+
+
+* **Persistent Reading Stats:** Reading statistics and history are now visible for all Rems associated with a PDF, even after they have been marked as "Done" (untagged).
+
+<img width="600" alt="PDF Control Panel" src="https://github.com/user-attachments/assets/7f61d981-0e15-47c2-bdfe-141f730d1c64" />
+
+
+
+### 🐛 **Bug Fixes**
+* **Fixed History Duplication:** Resolved an issue where history entries were duplicated on every page turn. History is now saved correctly only when leaving the card.
+* **Queue Stability Fix:** Fixed a bug where removing the `Incremental` powerup from the current item would break the queue. The queue now detects this change and automatically advances to the next item.
+
 ## v0.2.30 - November 22, 2025
 
 ### Improvements
