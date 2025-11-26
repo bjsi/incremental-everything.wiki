@@ -44,15 +44,22 @@ This page documents the major changes and improvements for each version of the I
 
 
 
-**Incremental Rem List Improvements**
+### Incremental Rem List Improvements
 - Redesigned with compact layout, sorting, and aligned columns
 - Type badges with descriptive tooltips
 - Time spent tracking displayed in Inc Rem list
 - Redesigned "View All" with compact professional layout
+<img width="700" alt="IncRem List bar" src="https://github.com/user-attachments/assets/e90b85f8-fcb2-4733-b07f-f6d071e55e1b" />
+
+<img width="700" alt="IncRem List" src="https://github.com/user-attachments/assets/ca71cf88-cf3a-48eb-9a63-efc4b0964f89" />
+
 
 **PDF Control Panel Enhancements**
 - Time spent tracking per session and total time spent in a PDF
 - Review history and data persists even after rem is marked Done
+<img width="500" alt="priority dialog" src="https://github.com/user-attachments/assets/7eea3d5c-6e4f-4cbe-b75f-bd120d6b33b5" />
+
+
 
 ### 🐛 Bug Fixes
 
