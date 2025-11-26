@@ -4,6 +4,10 @@ This page documents the major changes and improvements for each version of the I
 
 ---
 
+## v0.2.33 - November 26, 2025
+
+
+
 ## v0.2.32 - November 25, 2025
 
 ### 🚀 **New Features & Improvements**
