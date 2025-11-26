@@ -54,7 +54,7 @@ This page documents the major changes and improvements for each version of the I
 <img width="700" alt="IncRem List" src="https://github.com/user-attachments/assets/ca71cf88-cf3a-48eb-9a63-efc4b0964f89" />
 
 
-**PDF Control Panel Enhancements**
+### PDF Control Panel Enhancements
 - Time spent tracking per session and total time spent in a PDF
 - Review history and data persists even after rem is marked Done
 <img width="500" alt="priority dialog" src="https://github.com/user-attachments/assets/7eea3d5c-6e4f-4cbe-b75f-bd120d6b33b5" />
