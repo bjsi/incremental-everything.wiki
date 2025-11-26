@@ -8,22 +8,41 @@ This page documents the major changes and improvements for each version of the I
 
 ### ✨ New Features
 
-**Isolated Card Viewer for PDF Highlights**
+### Isolated Card Viewer for PDF Highlights
 - Added isolated card view for highlights and rems in queue, providing a focused review experience
-- Create Rem button allows creating new rems directly from the viewer
-- Create Inc Rem button with option to remove incremental status from original
+<img width="600" alt="Isolated Card Viewer" src="https://github.com/user-attachments/assets/18fca0ba-34a7-4a61-85da-70911a38ec9f" />
+
+
+- **Create Rem** button allows creating new rems directly from the viewer
+- **Create Inc Rem** button with option to remove incremental status from original
+- **Parent Selection** for PDF Highlights
+  - New parent selection feature when creating rems from PDF highlights
+  - Shows all PDF rems that has the specific PDF as source, including Done/untagged ones
 - Type badge and hover feedback for better visual distinction
+<img width="600" alt="Parent Selection" src="https://github.com/user-attachments/assets/0dce82d5-a4fd-4eb2-9c2a-2a14d443cb04" />
 
-**Parent Selection for PDF Highlights**
-- New parent selection feature when creating rems from PDF highlights
-- Shows all PDF rems in parent selector including Done/untagged ones
-- Clickable breadcrumbs in PDF Reader for easy navigation
+<img width="600" alt="Where the extract goes" src="https://github.com/user-attachments/assets/3491c836-b8e0-45ea-bfa0-10c190267aa4" />
 
-**Priority Dialog Redesign**
+
+
+### Priority Dialog Redesign
 - Visual priority slider with unified badges
 - Keeps the direct input field for typing priority values
 - Relative priority for slider color feedback
 - Improved UI and badge design
+
+<img width="500" alt="new priority dialog" src="https://github.com/user-attachments/assets/457026b6-0e93-44c4-be9c-84c230ee8b4a" />
+
+- What is displays:
+  - (1) [Absolute] Priority input field (selected when the dialog opens, so that you can just type the priority and press Enter to save)
+  - (2) Priority Badge: the number shows the absolute priority; the **color code** provides visual indication of the **relative priority** (shown in 4)
+  - (3) You can slide this button to select the priority. Pay attention that the **position on the slider** indicates **absolute priority**, but the **color** of the button indicates the **relative priority** (shown in 4)
+  - (4) Relative priority of the IncRem (or flashcard), in the scope shown on 6, as well as the number of items that form this scope
+  - (5) The priority of the closest ancestor, for reference. Shows the name of the closest ancestor, its relationship with the current rem (e.g. parent, grandparent), and if it is an IncRem or a flashcard.
+  - (6) The **scope** to be used for the calculation of the **Relative Priority**. May be "All KB" or a Document. If you select the Document tab, it will display a document scope. You can then use the arrows to go up and down on the hierarchy, and see how the current rem is proportionally positioned in relation to each of these scopes.
+
+
+
 
 **Incremental Rem List Improvements**
 - Redesigned with compact layout, sorting, and aligned columns
@@ -46,6 +65,7 @@ This page documents the major changes and improvements for each version of the I
 
 ### ⚙️ UI/UX Improvements
 
+- Clickable breadcrumbs in PDF Reader for easy navigation
 - Modernized queue buttons with dark mode support
 - Green left border for IncRem indicator (changed from blue to avoid confusion with portals)
 - Now uses RemNote CSS variables throughout for consistent theming:
