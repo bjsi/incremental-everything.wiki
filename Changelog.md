@@ -8,7 +8,7 @@ This page documents the major changes and improvements for each version of the I
 
 ### ✨ New Features
 
-**Isolated Card Viewer**
+**Isolated Card Viewer for PDF Highlights**
 - Added isolated card view for highlights and rems in queue, providing a focused review experience
 - Create Rem button allows creating new rems directly from the viewer
 - Create Inc Rem button with option to remove incremental status from original
