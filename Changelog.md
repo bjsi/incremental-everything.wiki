@@ -6,6 +6,61 @@ This page documents the major changes and improvements for each version of the I
 
 ## v0.2.33 - November 26, 2025
 
+### ✨ New Features
+
+**Isolated Card Viewer**
+- Added isolated card view for highlights and rems in queue, providing a focused review experience
+- Create Rem button allows creating new rems directly from the viewer
+- Create Inc Rem button with option to remove incremental status from original
+- Type badge and hover feedback for better visual distinction
+
+**Parent Selection for PDF Highlights**
+- New parent selection feature when creating rems from PDF highlights
+- Shows all PDF rems in parent selector including Done/untagged ones
+- Clickable breadcrumbs in PDF Reader for easy navigation
+
+**Priority Dialog Redesign**
+- Visual priority slider with unified badges
+- Keeps the direct input field for typing priority values
+- Relative priority for slider color feedback
+- Improved UI and badge design
+
+**Incremental Rem List Improvements**
+- Redesigned with compact layout, sorting, and aligned columns
+- Type badges with descriptive tooltips
+- Time spent tracking displayed in Inc Rem list
+- Redesigned "View All" with compact professional layout
+
+**PDF Control Panel Enhancements**
+- Time spent tracking per session and total time spent in a PDF
+- Review history and data persists even after rem is marked Done
+
+### 🐛 Bug Fixes
+
+- Fixed: PDF extracts now properly counted in document scope
+- Fixed: Queue advances correctly when incremental powerup is removed
+- Fixed: Review history no longer recorded twice with incorrect page
+- Fixed: CSS properly imported in inc_rem widgets in an attempt to improve mobile styling
+- Fixed: Show highlight name instead of PDF name in View In Context metadata
+- Fixed: Context-independent function used for parent selector PDF search
+
+### ⚙️ UI/UX Improvements
+
+- Modernized queue buttons with dark mode support
+- Green left border for IncRem indicator (changed from blue to avoid confusion with portals)
+- Now uses RemNote CSS variables throughout for consistent theming:
+  - Answer buttons
+  - PDF control panel
+  - IsolatedCardViewer
+
+### 🔧 Refactoring
+
+- Extracted reusable components: Breadcrumb, StatBadge, IncRemTable
+- Consolidated editing state in page-range widget
+- Extracted shared incRem helper functions and formatCountdown utility
+- Improved page-range.tsx with component extraction and cleanup
+- Uses tracker for incremental rems with fixed priority badge colors
+
 
 
 ## v0.2.32 - November 25, 2025
