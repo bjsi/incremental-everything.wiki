@@ -28,7 +28,7 @@ This is particularly useful for content you're actively working through, like re
 <img width="700" alt="Next for Tomorrow or Today" src="https://github.com/user-attachments/assets/492c7b49-8279-421a-93ce-d81e9e3fa7a4" />
 
 
-### "Create Incremental Rem" from PDF Highlights
+### ✨ New Feature: "Create Incremental Rem" from PDF Highlights
 
 **New "Create Incremental Rem" Button in PDF Highlight Menu**
 
