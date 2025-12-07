@@ -28,6 +28,44 @@ This is particularly useful for content you're actively working through, like re
 <img width="700" alt="Next for Tomorrow or Today" src="https://github.com/user-attachments/assets/492c7b49-8279-421a-93ce-d81e9e3fa7a4" />
 
 
+### "Create Incremental Rem" from PDF Highlights
+
+**New "Create Incremental Rem" Button in PDF Highlight Menu**
+
+A new option has been added to the PDF highlight popup menu that streamlines the process of turning extracts into standalone incremental reading items.
+
+<img width="700" alt="Create Inc Rem pdf highlight menu button" src="https://github.com/user-attachments/assets/b54cc992-2610-4bfa-9bfd-3196a5c377ff" />
+
+
+**How it works:**
+
+1. When you select text in a PDF and create a highlight, click on it to open the highlight menu
+2. Click **"Create Incremental Rem"** (identified by the second puzzle icon)
+3. A **Parent Selector popup** appears, showing all Rems associated with this PDF (sorted with Incremental Rems first, ordered by priority)
+4. Select the parent where you want to place your new Rem
+5. The plugin creates a new Incremental Rem under your chosen parent, containing the highlight text plus a pinned reference back to the original highlight
+
+**What happens automatically:**
+- The new Rem inherits the Incremental tag and gets scheduled for review
+- The original highlight is "consumed" — its Incremental tag is removed (if existing) and its color resets to yellow
+- The new Rem maintains a link to the source highlight for easy navigation back to the PDF context
+
+**When to use:**
+
+This is ideal for workflows where you want to:
+- Extract key ideas from PDFs into your main note structure rather than leaving them as orphan highlights (it will be **much easier to process this extract, cloze keywords, create flashcards**, etc)
+- Organize extracts under topic-specific Incremental Rems (e.g., placing all extracts about "Navigation Systems" under a dedicated parent)
+- Build a hierarchical structure where child extracts inherit context and priority from their parent
+
+**Difference from "Toggle Incremental Rem":**
+
+- **Toggle Incremental Rem**: Marks the highlight *itself* as an Incremental Rem (stays in place inside the PDF structure)
+- **Create Incremental Rem**: Creates a *new* Rem with the highlight content under a parent of your choice, with a reference back to the source
+
+
+<img width="700" alt="Create Inc Rem pdf highlight menu item" src="https://github.com/user-attachments/assets/045887cb-76a0-4aa8-9fb9-41bae48a8051" />
+
+
 ## v0.2.33 - November 26, 2025
 
 ### ✨ New Features
