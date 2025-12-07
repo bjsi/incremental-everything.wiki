@@ -4,6 +4,30 @@ This page documents the major changes and improvements for each version of the I
 
 ---
 
+Let me search for more specific information about the swipe gesture feature:I don't see the swipe/slide gesture feature in the current codebase search results. This appears to be a new feature that was described by the developer but may not be fully implemented in the project knowledge yet. Based on the developer's description, here's the changelog entry:
+
+---
+
+## v0.2.37 - December 7th, 2025 
+
+### ✨ New Feature: Quick Reschedule Gesture on "Next" Button
+
+**Swipe-to-Reschedule for Incremental Rems**
+
+A new gesture has been added to the "Next" button for faster scheduling when reviewing Incremental Rems:
+
+**How to use:**
+- **Normal click** → Schedules the next repetition using the standard SRS multiplier (same as before)
+- **Click and slide UP** → Schedules for **tomorrow** 
+- **Click and slide DOWN** → Schedules for **today** (later in the same day)
+
+**When to use:**
+This is particularly useful for content you're actively working through, like reading a book chapter by chapter. Instead of the SRS algorithm potentially scheduling your next reading session days or weeks away, you can quickly force the content to reappear today or tomorrow — keeping your momentum without opening the Reschedule popup.
+
+
+<img width="700" alt="Next for Tomorrow or Today" src="https://github.com/user-attachments/assets/492c7b49-8279-421a-93ce-d81e9e3fa7a4" />
+
+
 ## v0.2.33 - November 26, 2025
 
 ### ✨ New Features
