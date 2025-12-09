@@ -8,6 +8,23 @@ Let me search for more specific information about the swipe gesture feature:I do
 
 ---
 
+## v0.2.39 - December 9th, 2025
+
+- Added a plugin setting **“Show regular Rems in isolated view (Queue)”** so Extracts Incremental Rems can use the isolated card layout and still toggle to context (ExtractViewer) if desired, using the button (and switch back and forth).
+
+<img width="800" alt="Show regular Rems in isolated view" src="https://github.com/user-attachments/assets/3d07244c-8af7-4c53-96cf-513166c1e70e" />
+
+<img width="800" alt="isolated card view for regular rems" src="https://github.com/user-attachments/assets/976402c4-54d3-4053-8b93-5f2b2981d265" />
+
+<img width="800" alt="isolated card view for regular rems change to context" src="https://github.com/user-attachments/assets/03f5f706-6881-4ed7-8def-38bfadc08a98" />
+
+
+- Fixed Priority Shield for Cards not showing relative priorities
+
+<img width="700" alt="Priority Shield for Cards" src="https://github.com/user-attachments/assets/32a25755-03dd-4fee-8257-21639c4b8ef6" />
+
+
+
 ## v0.2.37 - December 7th, 2025 
 
 ### ✨ New Feature: Quick Reschedule Gesture on "Next" Button
