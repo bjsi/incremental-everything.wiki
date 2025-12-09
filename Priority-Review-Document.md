@@ -1,0 +1,93 @@
+
+
+The **Priority Review Document** is a powerful feature designed to solve the "information overflow" problem inherent to Incremental Reading. It allows you to generate a custom, disposable review queue containing your highest-priority material — both Flashcards and Incremental Rems — sorted exactly how you want them.
+
+## The Problem: Why do I need this?
+
+In the standard RemNote queue, plugins like *Incremental Everything* can control when **Incremental Rems** (articles, videos, notes) appear. However, plugins **cannot control the order of standard Flashcards**. RemNote's native scheduler decides which flashcard comes next, regardless of the priority you set in this plugin.
+
+This creates a problem when you are overwhelmed. If you have 1000 due flashcards, but only time to review 50, you want to ensure those 50 are your *most important* ones. In the standard queue, you might spend your time reviewing low-priority trivia while critical exams or project knowledge remains unseen.
+
+## The Solution
+
+The **Priority Review Document** bypasses this limitation by creating a temporary document filled with **Rem References (Portals)** to your most important due items.
+
+When you practice this specific document, you are guaranteed to see:
+1.  **High-Priority Flashcards** first.
+2.  **High-Priority Incremental Rems** interleaved according to your ratio settings.
+3.  A manageable workload (e.g., exactly 50 items) instead of an endless queue.
+
+## How to Create a Priority Review Document
+
+You can create a review document from anywhere in RemNote:
+
+### 1. Access the Creator
+* **Command Palette:** Type `/Create Priority Review Document` and press Enter.
+<img width="700" alt="CleanShot 2025-12-09 at 12 12 49@2x" src="https://github.com/user-attachments/assets/d3dd2dcf-f0f0-4720-b6d2-ec6b5850eeee" />
+
+
+* **Document Menu:** Click the 3-dots menu (`...`) at the top right of any document → "Create Priority Review Document".
+<img width="700" alt="Create Priority Review Document" src="https://github.com/user-attachments/assets/3191b597-1b5e-4af3-b172-ee70784c5311" />
+
+
+* **Queue Menu:** Inside the queue, click the plugin menu icon (puzzle piece or 3-dots) → "Create Priority Review Document".
+<img width="700" alt="queue menu create priority review doc" src="https://github.com/user-attachments/assets/70378912-9b7a-4bd1-b13c-2de2aec75b9f" />
+
+
+* **Keyboard Shortcut:** Press `Opt+Shift+R` (Mac) or `Alt+Shift+R` (Windows).
+
+### 2. Configure Your Session
+A popup will appear allowing you to tailor the session:
+
+* **(1) Scope:**
+    * **Current Document:** Selects high-priority items only from the document you were just viewing (and its descendants/references).
+    * **Full Knowledge Base:** Scans your entire database to find the absolute highest priority items due today.
+* **(2) Number of Items:** Set a hard limit (e.g., 50, 100, or 200). This helps prevent burnout by giving you a finish line.
+  * Note: Due to RemNote queue [gathering rules](https://help.remnote.com/en/articles/8892109-how-does-remnote-decide-what-flashcards-are-part-of-a-document) and its _recursive_ nature, the size of the queue when you click "Practice" and enter the queue will probably be larger, as RemNote will gather e.g. rems that are referenced within the selected items.
+* **(3) Content Mix:** Displays the current ratio of Flashcards to Incremental Rems (e.g., "6 flashcards for every incremental rem"). 
+  * Note: This ratio is pulled from your "Sorting Criteria" settings. _If the ratio is not the desired or if you can check the randomness, press the button (4) **Change Sorting Criteria Settings**_.
+
+<img width="600" alt="create priority review doc popup" src="https://github.com/user-attachments/assets/e35f166e-79a0-423c-adc2-b38c50773b27" />
+
+
+### 3. Review
+Click (5) **"Create Review Document"**.
+The plugin will generate a new document tagged `#Priority Review Queue` and automatically open it.
+1.  Click the **Practice** button (Flashcards) on this new document.
+2.  Review your items as normal.
+3.  When finished, you can safely **delete** the Priority Review Document. The actual items (your cards and notes) are just references; deleting the review document **does not** delete your actual data.
+
+<img width="800" alt="Priority Review Document" src="https://github.com/user-attachments/assets/10db4390-8299-4167-be38-7afc431d1aec" />
+
+<img width="800" alt="deleting priority review document" src="https://github.com/user-attachments/assets/afd7a2d7-3318-4496-b69b-0f5b29dbe0c9" />
+
+---
+
+## How Items Are Selected
+
+The plugin uses a sophisticated selection process to ensure you see the right material:
+
+1.  **Filtering:** It gathers all items (Flashcards and Incremental Rems) that are **Due** (scheduled for today or in the past).
+2.  **Scoping:** It filters these items based on your selected scope (Specific Document or Full KB).
+3.  **Sorting:** It ranks them by **Priority** (0 is highest, 100 is lowest).
+4.  **Randomness:** It applies your **Sorting Criteria** randomness settings.
+    * *Low randomness* = Strict adherence to priority (0, 1, 2...).
+    * *High randomness* = Introduces serendipity, allowing lower priority items to surface occasionally.
+5.  **Mixing:** It interleaves the lists based on your **Flashcard Ratio**.
+    * *Example:* If your ratio is "6 cards per rem", the document will contain roughly 6 flashcard references followed by 1 incremental rem reference, repeating until the item limit is reached.
+
+## Smart Scope & Priority Shield Integration
+
+Even though you are reviewing a generated list, the plugin is smart enough to know where the items came from.
+
+* **Original Scope Awareness:** While reviewing a Priority Review Document, the plugin "pretends" you are reviewing the original source.
+* **Priority Shield:** The Priority Shield (the stats below the answer buttons) will calculate your protection based on the **Original Scope**.
+    * *Example:* If you generate a review doc for "Biology 101", the shield will show you how well you are protecting priorities within the "Biology 101" folder, not just the temporary review document.
+* **Stats Tracking:** The history graph will record your progress against the original document or Full KB, keeping your long-term stats accurate.
+
+## Best Practices
+
+* **The "Overwhelmed" Workflow:** If you wake up to 1000+ due cards, don't panic. Create a Priority Review Document for 100 items (Full KB). Review them. If you have energy left, create another. If not, you can stop knowing you tackled the most important 100 items.
+* **The "Deep Dive" Workflow:** If you want to focus specifically on one project, navigate to that folder, create a Priority Review Document (Current Document scope), and finish that queue completely before moving on.
+* **Maintain Priority Hygiene:** To ensure your Priority Review Documents accurately catch your most critical content, regularly set priorities on your key documents and flashcards. Crucially, run the "**Pre-compute Card Priorities**" command periodically (e.g., weekly). This updates the priority inheritance across your entire knowledge base, ensuring that every single flashcard — even those you haven't manually touched — inherits the correct priority from its parent document.
+* **Cleanup:** Get in the habit of deleting these documents after you finish the queue. They are meant to be temporary snapshots of your priorities at that specific moment. Leaving them in your collection will create unnecessary rem references to your items, cluttering the UI and making your KB heavier and slower.
