@@ -179,14 +179,14 @@ Happy learning! 📚✨
         * **Scroll to Highlight:** Its function for PDF extracts.
         * **[Strategic Guide to the Answer Buttons](Reviewing-Items-in-the-Queue#a-strategic-guide-to-the-answer-buttons):** In-depth explanation of when to use each action.
 
-* **4. [[Mastering the Queue: Prioritization & Sorting|Prioritization-&-Sorting]]**
+* **4. Mastering the Queue: [[Prioritization & Sorting|Prioritization-&-Sorting]]**
     * **Purpose:** Explain the priority and sorting menus in a comprehensive guide for advanced queue management.
     * **Content:**
-        * **The Priority System Explained:** Why priority is important.
-        * **Priority Inheritance System:** when you create a new incremental rem, it automatically inherits the priority of its closest parent or ancestor that is also an incremental rem.
-        * **The "Set Priority" Popup:** A detailed breakdown of the redesigned popup, explaining the absolute vs. relative sliders and the color gradient.
+        * **[[The Priority System Explained|Prioritization-&-Sorting#the-priority-system-explained]]:** Why priority is important.
+        * **[[Priority Inheritance System|Prioritization-&-Sorting#priority-inheritance-system]]:** when you create a new incremental rem, it automatically inherits the priority of its closest parent or ancestor that is also an incremental rem.
+        * **The [["Set Priority" Popup|Prioritization-&-Sorting#set-priority-popup]]:** A detailed breakdown of the redesigned popup, explaining the absolute vs. relative sliders and the color gradient.
         * **The [[Sorting Criteria|Prioritization-&-Sorting#sorting-criteria]] Menu:** An explanation of the Flashcard Ratio and Randomness sliders and how they affect what you see in the queue.
-        * **The "Priority Shield":** diagnostic tool to help you understand and manage your learning process, giving you a clear, numerical value for your "Priority Protection" — your capacity to process high-priority material on any given day and over time.
+        * **The [[Priority Shield|Prioritization-&-Sorting#priority-shield]]:** diagnostic tool to help you understand and manage your learning process, giving you a clear, numerical value for your "Priority Protection" — your capacity to process high-priority material on any given day and over time.
         * **The [[Priority Review Document]]:** this is the only reason for having a flashcard priority system. This priority review document is an intermediate step necessary to give you the ability to select flashcards by priority.
         * [[How the Plugin Prioritizes Due Items|Prioritization-&-Sorting#how-the-plugin-prioritizes-due-items]]
 
