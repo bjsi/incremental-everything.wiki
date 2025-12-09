@@ -91,12 +91,12 @@ The two sliders are linked. Adjusting one will automatically update the other, g
 
 Accessed via the *three-dot menu in the top-right of the queue*, the **"Sorting Criteria"** popup lets you control the mix and order of cards in your review session.
 
-<img width="309" alt="Screenshot of the 'Sorting Criteria' menu" src="https://github.com/user-attachments/assets/42bae411-0247-4f55-a283-c0f129403034" />
+
+<img width="350" alt="Screenshot of the 'Sorting Criteria' menu" src="https://github.com/user-attachments/assets/3f2d965a-c4f8-4e35-9a56-1f81431d2ce0" />
 
 
 
-
-###  Randomness
+###  1) Incremental Rem Randomness
 
   *  This slider adjusts how strictly the queue follows your priority settings.
   *  **`0.00` (Default):** The queue is sorted strictly by priority. Your highest-priority (lowest number) items will always appear first.
@@ -108,7 +108,12 @@ Accessed via the *three-dot menu in the top-right of the queue*, the **"Sorting 
 The default is set to "0" (strict priority ordering) only to avoid confusion to new users. As soon as you get used to Incremental Reading, set a degree of randomness to ensure you will dedicate a small amount of your study time to dive into material that can bring you valuable insights and "golden nuggets"!
 
 
-### Flashcard Ratio
+###  2) Flashcard Randomness
+
+- Similar purposes of the Incremental Rem Randomness, but this setting is used solely to the creation of [[Priority Review Document]]s. It does not affect the regular RemNote flashcard queue (it cannot be managed by a plugin). If you want review your high priority flashcards first, you MUST create a [[Priority Review Document]] and enter the queue in that document.
+
+
+### 3) Flashcard Ratio
 
 
 The core idea is to strike a balance between learning new things and retaining what you've already learned. As the SuperMemo guide states:
