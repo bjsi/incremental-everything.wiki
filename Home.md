@@ -187,6 +187,7 @@ Happy learning! 📚✨
         * **The [["Set Priority" Popup|Prioritization-&-Sorting#set-priority-popup]]:** A detailed breakdown of the redesigned popup, explaining the absolute vs. relative sliders and the color gradient.
         * **The [[Sorting Criteria|Prioritization-&-Sorting#sorting-criteria]] Menu:** An explanation of the Flashcard Ratio and Randomness sliders and how they affect what you see in the queue.
         * **The [[Priority Shield|Prioritization-&-Sorting#priority-shield]]:** diagnostic tool to help you understand and manage your learning process, giving you a clear, numerical value for your "Priority Protection" — your capacity to process high-priority material on any given day and over time.
+        * **[[Priorities for Flashcards]]:** understand how can you benefit from this plugin to manage overload of due flashcards. It will allow you to intelligently focus on what is most important with only a few manual prioritization inputs, giving you confidence even when your backlog remains large.
         * **The [[Priority Review Document]]:** this is the only reason for having a flashcard priority system. This priority review document is an intermediate step necessary to give you the ability to select flashcards by priority.
         * [[How the Plugin Prioritizes Due Items|Prioritization-&-Sorting#how-the-plugin-prioritizes-due-items]]
 
