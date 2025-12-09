@@ -185,7 +185,7 @@ Happy learning! 📚✨
         * **The Priority System Explained:** Why priority is important.
         * **Priority Inheritance System:** when you create a new incremental rem, it automatically inherits the priority of its closest parent or ancestor that is also an incremental rem.
         * **The "Set Priority" Popup:** A detailed breakdown of the redesigned popup, explaining the absolute vs. relative sliders and the color gradient.
-        * **The "Sorting Criteria" Menu:** An explanation of the Flashcard Ratio and Randomness sliders and how they affect what you see in the queue.
+        * **The [[Prioritization-&-Sorting#sorting-criteria|"Sorting Criteria"]] Menu:** An explanation of the Flashcard Ratio and Randomness sliders and how they affect what you see in the queue.
         * **The "Priority Shield":** diagnostic tool to help you understand and manage your learning process, giving you a clear, numerical value for your "Priority Protection" — your capacity to process high-priority material on any given day and over time.
         * **The [[Priority Review Document]]:** this is the only reason for having a flashcard priority system. This priority review document is an intermediate step necessary to give you the ability to select flashcards by priority.
         * [[How the Plugin Prioritizes Due Items|Prioritization-&-Sorting#how-the-plugin-prioritizes-due-items]]
