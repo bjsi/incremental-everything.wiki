@@ -112,3 +112,8 @@ Because priorities rely heavily on inheritance, changes to a parent (e.g., chang
   * Now, when you create a [[Priority Review Document]] of this book (or whatever scope that includes this book), the plugin will make sure you review the rems of this valuable chapter first!
 
 <img width="700" alt="image" src="https://github.com/user-attachments/assets/263d4d0d-4951-4b30-b737-1f097f481aad" />
+
+## See also
+
+* [[Priority Review Document]]
+* [[Prioritization & Sorting|Prioritization-&-Sorting]]
