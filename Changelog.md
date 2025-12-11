@@ -8,6 +8,36 @@ Let me search for more specific information about the swipe gesture feature:I do
 
 ---
 
+## v0.2.42 - December 11th, 2025
+
+### ✨ Improvement - "Create Incremental Rem" from PDF Highlights: Enhanced Parent Selector with Hierarchical Navigation
+
+The Parent Selector popup (used when creating Incremental Rems from PDF highlights) has been significantly improved with **hierarchical tree navigation** and **inline child creation**.
+
+**Hierarchical Tree Navigation:**
+- Nodes can now be **expanded to reveal children**, allowing you to navigate deep into your note structure
+- Use `→` to expand a node, `←` to collapse (or jump to parent)
+- The tree **remembers your last destination** and auto-expands to it on next use
+- Incremental Rems are shown first, sorted by priority
+
+**Inline Child Creation:**
+- Press `+` or `n` on any selected node to create a child
+- Type the name and press `Enter` — the new Rem appears immediately in the tree
+- Press `Enter` again to select it as your destination
+
+This eliminates the friction of closing the popup, navigating to the editor to create a missing parent, and returning to the PDF highlight.
+
+| Shortcut | Action |
+|----------|--------|
+| `↑` / `↓` | Navigate up/down |
+| `→` or `Tab` | Expand node |
+| `←` | Collapse node or jump to parent |
+| `+` or `n` | Create child for selected node |
+| `Enter` | Confirm selection |
+| `Escape` | Close popup |
+
+![Creat Inc Rem parent selection](https://github.com/user-attachments/assets/9cbcdd80-b782-4dcc-b033-cda82fc91be8)
+
 ## v0.2.39 - December 9th, 2025
 
 - Added a plugin setting **“Show regular Rems in isolated view (Queue)”** so Extracts Incremental Rems can use the isolated card layout and still toggle to context (ExtractViewer) if desired, using the button (and switch back and forth).
