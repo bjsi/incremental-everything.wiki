@@ -194,7 +194,10 @@ Happy learning! 📚✨
 * **5. Advanced Workflows & Use Cases**
     * **Purpose:** Practical, step-by-step guides for specific tasks.
     * **Content:**
-        * A detailed guide on **Incremental Reading** with PDFs and web pages.
+        * **Incremental Reading** with PDFs
+          * [[PDF Incremental Reading Workflow]]
+          * [[Create Incremental Rem from PDF Highlights]]
+        * **Incremental Reading** with web pages.
         * A walkthrough of **Incremental Video**.
         * Tips for **Incremental Writing**.
         * How to use document/folder-specific queues for **Subset Review**.
