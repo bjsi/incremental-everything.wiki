@@ -18,6 +18,8 @@ The Parent Selector shows all Rems associated with the current PDF, sorted with 
 - **Expand/collapse nodes** to see children
 - **Create new child Rems inline** without leaving the popup
 
+**Note:** In case you don’t find the desired rem with that PDF as source, make sure you made it incremental, otherwise it will not be cached as necessary. (You can untag it later, and the cache will keep it)
+
 ### Keyboard Shortcuts
 
 | Key | Action |
