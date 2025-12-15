@@ -8,6 +8,10 @@ Let me search for more specific information about the swipe gesture feature:I do
 
 ---
 
+## v0.2.43 - December 15th, 2025
+
+- **Fixed:** Priority popup incorrectly showing "neither Incremental Rem nor flashcards" message for rems with flashcards
+
 ## v0.2.42 - December 11th, 2025
 
 ### ✨ Improvement - "Create Incremental Rem" from PDF Highlights: Enhanced Parent Selector with Hierarchical Navigation
