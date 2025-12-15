@@ -8,6 +8,10 @@ Let me search for more specific information about the swipe gesture feature:I do
 
 ---
 
+## v0.2.45 - December 15th, 2025
+
+- **Improvement:** When using the pdf highlight menu button "Create Inc Rem", now the parent selector has a better powerups and PDF Metadata filter, to avoid clutter.
+
 ## v0.2.44 - December 15th, 2025
 
 - **Fixed:** In priority.tsx, replaced RemObject.getCards() failing function by plugin.card.getAll() [Filtered], as the former was failing in old large DB
