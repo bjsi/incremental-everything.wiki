@@ -10,7 +10,17 @@ Let me search for more specific information about the swipe gesture feature:I do
 
 ## v0.2.45 - December 15th, 2025
 
-- **Improvement:** When using the pdf highlight menu button "Create Inc Rem", now the parent selector has a better powerups and PDF Metadata filter, to avoid clutter.
+### Enhance parent selector filtering and improve highlight IncRem creation UX
+
+**Description:**
+* **Refined Powerup Filtering:** Significantly expanded `powerupSlotFilter.ts` to filter out internal RemNote metadata and structural Rems that should not be used as parents. This includes:
+    * Search Portals and queries (e.g., "Automatic Backlink Search Portal").
+    * PDF/Reader state Rems (e.g., "Pages", "Highlights", "Last Zoom Workspace Point", "ShouldOpenInTextReader").
+    * Common powerup slots (Headers, AutoSort, Aliases, Todos).
+    * Empty/"Untitled" nodes and generic "Query" Rems.
+* **Improved Highlight IncRem Creation Workflow:** Updated `createRemFromHighlight` to consistently open the Parent Selector popup.
+    * Removed the auto-creation fallback when no existing candidates are found (or only the PDF is found). Now the parent selector always open, giving the user the opportunity to create a parent holder to place the highlight in an organized way.
+
 
 ## v0.2.44 - December 15th, 2025
 
