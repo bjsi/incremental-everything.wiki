@@ -8,6 +8,10 @@ Let me search for more specific information about the swipe gesture feature:I do
 
 ---
 
+## v0.2.48 - December 16th, 2025
+
+**"Create Incremental Rem"** button support for HTML and HTML-highlight IncRems, enabling the parent selector widget to work with web page highlights just like it does with PDF highlights.
+
 ## v0.2.47 - December 16th, 2025
 
 ### ✨ New Button for HTML IncRem: Open URL for Web Clipper
