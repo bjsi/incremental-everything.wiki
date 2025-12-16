@@ -8,6 +8,24 @@ Let me search for more specific information about the swipe gesture feature:I do
 
 ---
 
+## v0.2.46 - December 15th, 2025
+
+### Fix SDK rem.getCards() Inconsistency (in old large DB)
+
+#### Problem
+`rem.getCards()` intermittently returns empty array `[]` for valid flashcard rems due to SDK bug, causing:
+- Priority popup showing "neither Incremental Rem nor flashcards" incorrectly
+- Potential missed cards in Priority Review Document creation
+- Incorrect flashcard counts in Reader/ExtractViewer metadata
+
+#### Solution
+Replace all `rem.getCards()` calls with reliable alternatives:
+
+1. **priority.tsx**: Three-tier fallback with `hasPowerup('cardPriority')` check first
+2. **getDueCardsWithPriorities**: Use cache's `dueCards > 0` instead of fetching cards (cards array was never used by callers anyway)
+3. **Reader/ExtractViewer metadata**: Use `allCardPriorityInfoKey` cache for card counts
+
+
 ## v0.2.45 - December 15th, 2025
 
 ### Enhance parent selector filtering and improve highlight IncRem creation UX
@@ -21,10 +39,6 @@ Let me search for more specific information about the swipe gesture feature:I do
 * **Improved Highlight IncRem Creation Workflow:** Updated `createRemFromHighlight` to consistently open the Parent Selector popup.
     * Removed the auto-creation fallback when no existing candidates are found (or only the PDF is found). Now the parent selector always open, giving the user the opportunity to create a parent holder to place the highlight in an organized way.
 
-
-## v0.2.44 - December 15th, 2025
-
-- **Fixed:** In priority.tsx, replaced RemObject.getCards() failing function by plugin.card.getAll() [Filtered], as the former was failing in old large DB
 
 ## v0.2.43 - December 15th, 2025
 
