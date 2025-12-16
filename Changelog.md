@@ -19,6 +19,7 @@ Added a new "📎 Open URL" button to the answer bar for HTML-type Incremental R
 
 <img width="1000" alt="IR on RemNote Clipper" src="https://github.com/user-attachments/assets/842393b8-0787-47ef-9ad6-5a2304145efa" />
 
+See also: [Using the RemNote Clipper](https://help.remnote.com/en/articles/6030855-using-the-remnote-clipper).
 
 ## v0.2.46 - December 15th, 2025
 
