@@ -8,7 +8,7 @@ Let me search for more specific information about the swipe gesture feature:I do
 
 ---
 
-## v0.2.47 - December 15th, 2025
+## v0.2.47 - December 16th, 2025
 
 ### ✨ New Button for HTML IncRem: Open URL for Web Clipper
 
