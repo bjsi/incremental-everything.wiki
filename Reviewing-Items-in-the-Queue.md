@@ -4,6 +4,16 @@ This is where you'll spend most of your time with the plugin. During a study ses
 
 Each button is designed for a specific action to manage your learning flow efficiently.
 
+The first important consideration the user has to have is that, from now on, his queue will have a dual nature, intermingling elements with different characters and purposes:
+
+
+Rem Type | Primary Purpose | Typical Form | Repetition Behavior | Role in the Ecosystem
+-- | -- | -- | -- | --
+Incremental Rem | Introduce new information for passive review and processing. | Full articles, book chapters, paragraphs, web pages, notes, images, videos. | Presented in increasing intervals for further reading; tag deleted once fully processed (Done). User-controlled schedule. | **Ingestion/Food:** Raw material imported into the knowledge base to be broken down and learned.
+Flashcard Rem | Test and strengthen memory of atomic knowledge through active recall. | Question-Answer pairs, cloze deletions, multi-line sets/lists, multiple-choice tests. | Presented in algorithmically determined intervals to ensure near-perfect long-term retention. | **Functional Tissue:** The durable, assimilated knowledge that constitutes the organism's long-term memory.
+
+(Table adapted from the [Pleasurable Learning channel](https://www.youtube.com/watch?v=W9gZZ_UOJhg))
+
 
 ---
 ## The Answer Buttons
@@ -34,13 +44,18 @@ This is perfect for when an item inspires you to do more detailed work, like ext
 * **Scroll to Highlight:**
 This button appears **only for PDF or web highlights**. If you've scrolled away from a highlight while reading the document, clicking this will instantly snap your view back to the highlight's position.
 
+
+* **[Open Editor in New Tab](#Open-Editor-in-New-Tab)**:
+Clicking this button instantly opens the full source document in a new browser tab, right at the location of your highlight/PDF document/Rem. Use it to take notes of what you are reading in a PDF section, to paste highlighted extracts right there (tagging it "incremental" in the editor note rather than in the PDF highlight itself, for easier manipulation and future flashcard creation), to have access to all of RemNote's formatting tools, and to link to other ideas.
+
+* **[Open URL for Web Clipper](#Open-URL-to-use-Web-Clipper)** 📎 (for HTML-type Incremental Rems): When reviewing IncRems with web pages sources, this button opens the original URL in a new browser tab, allowing you to use the Clipper's side panel for additional notes and extracts, improving the experience of Incremental Reading web pages. The button features an animated design to highlight when you're reviewing web content.
+
 * **Press 'P' to Edit:**
 This is a non-clickable hint that appears **only for certain card types** (like regular Rem or PDFs). It reminds you that you can press the "P" key to open the Rem in the pop-up "previewer" for quick edits. This is the recommended way to edit, as typing directly in the queue can sometimes cause keyboard shortcut conflicts.
 
-* **[Open Editor in New Tab](#Open-Editor-in-New-Tab-(for-PDFs))**:
-Clicking this button instantly opens the full source document in a new browser tab, right at the location of your highlight/PDF document/Rem. Use it to take notes of what you are reading in a PDF section, to paste highlighted extracts right there (tagging it "incremental" in the editor note rather than in the PDF highlight itself, for easier manipulation and future flashcard creation), to have access to all of RemNote's formatting tools, and to link to other ideas.
 
-<img width="800" alt="incremental-plugin-buttons" src="https://github.com/user-attachments/assets/06fede4b-ff1d-4012-bf3d-4e304ea2077a" />
+<img width="900" alt="answer buttons bar" src="https://github.com/user-attachments/assets/94b5bfab-4860-46f3-8997-bea085d8f595" />
+
 
 
 ___
@@ -142,7 +157,8 @@ This new button instantly opens the full source document in a new browser tab, r
 -  **Use Case: In-Depth Note-Taking During Review**
 A highlight sparks a complex new idea that requires more space than a simple comment. Or you want to take notes of what you are reading in a PDF section, and paste highlighted extracts right there (tagging it "incremental" in the editor note rather than in the PDF highlight itself, for easier manipulation and future flashcard creation). Use the button to open the full editor, where you have access to all of RemNote's formatting tools, can link to other ideas, and can write extensive notes alongside the original PDF. This allows you to capture detailed thoughts without being constrained by the queue's limited interface.
 
-<img width="800" alt="open-editor-new-tab" src="https://github.com/user-attachments/assets/32fefa9b-a770-4009-8006-b9276b3c704b" />
+
+<img width="900" alt="open editor new tab button" src="https://github.com/user-attachments/assets/138c8770-1786-41c8-87a5-2fb3c4e12979" />
 
 
 ####  ⚙️  Related Setting: Preferred RemNote Environment
@@ -151,4 +167,19 @@ For users who primarily work on the beta version of RemNote, a new "Preferred Re
 
 
 <img width="750" alt="remnote-environment" src="https://github.com/user-attachments/assets/3f69d55a-75b4-4696-9a55-61969eabefa0" />
+
+### Open URL to use Web Clipper 📎
+
+This button only appears for HTML-type Incremental Rems. When reviewing IncRems with web pages sources, this button opens the original URL in a new browser tab, allowing you to use the Clipper's side panel for additional notes and extracts, improving the experience of Incremental Reading web pages. The button features an animated design to highlight when you're reviewing web content.
+
+<img width="900" alt="open url use clipper button" src="https://github.com/user-attachments/assets/c4609bf8-4250-4b58-aa1c-933607599ed2" />
+
+
+<img width="800" alt="Open html IncRem in browser for Clipper" src="https://github.com/user-attachments/assets/c6539d74-6b00-4e20-8d37-6fbe6bae2d03" />
+
+
+<img width="1000" alt="IR on RemNote Clipper" src="https://github.com/user-attachments/assets/842393b8-0787-47ef-9ad6-5a2304145efa" />
+
+See also: [Using the RemNote Clipper](https://help.remnote.com/en/articles/6030855-using-the-remnote-clipper).
+
 
