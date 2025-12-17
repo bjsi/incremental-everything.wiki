@@ -1,8 +1,6 @@
 # The Core Loop: Reviewing Items in the Queue
 
-This is where you'll spend most of your time with the plugin. During a study session, Incremental Everything presents your Incremental Rems one by one (intermingled with your flashcards). To interact with them, you'll use the Answer Buttons bar at the bottom of the screen.
-
-Each button is designed for a specific action to manage your learning flow efficiently.
+This is where you'll spend most of your time with the plugin. 
 
 The first important consideration the user has to have is that, from now on, his queue will have a dual nature, intermingling elements with different characters and purposes:
 
@@ -14,6 +12,9 @@ Flashcard Rem | Test and strengthen memory of atomic knowledge through active re
 
 (Table adapted from the [Pleasurable Learning channel](https://www.youtube.com/watch?v=W9gZZ_UOJhg))
 
+During a study session, Incremental Everything presents your Incremental Rems one by one (intermingled with your flashcards). To interact with them, you'll use the Answer Buttons bar at the bottom of the screen.
+
+Each button is designed for a specific action to manage your learning flow efficiently.
 
 ---
 ## The Answer Buttons
