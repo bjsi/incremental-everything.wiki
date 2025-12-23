@@ -8,7 +8,7 @@ Let me search for more specific information about the swipe gesture feature:I do
 
 ---
 
-## v0.2.50 - December 23th, 2025
+## v0.2.51 - December 23th, 2025
 
 **Improved Card Priority inheritance logic:** Updated to prioritize **Manual** Card Priorities over Incremental Rem priorities, while keeping Incremental Rem priorities higher than **Inherited/Default** Card Priorities (in the case of the closest ancestor having both Incremental and CardPriority powerups, with different priorities set in each one).
 
