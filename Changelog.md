@@ -8,6 +8,10 @@ Let me search for more specific information about the swipe gesture feature:I do
 
 ---
 
+## v0.2.50 - December 23th, 2025
+
+**Improved Card Priority inheritance logic:** Updated to prioritize **Manual** Card Priorities over Incremental Rem priorities, while keeping Incremental Rem priorities higher than **Inherited/Default** Card Priorities (in the case of the closest ancestor having both Incremental and CardPriority powerups, with different priorities set in each one).
+
 ## v0.2.48 - December 16th, 2025
 
 **"Create Incremental Rem"** button support for HTML and HTML-highlight IncRems, enabling the parent selector widget to work with web page highlights just like it does with PDF highlights.
