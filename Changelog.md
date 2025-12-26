@@ -46,7 +46,7 @@ Replace all `rem.getCards()` calls with reliable alternatives:
 2. **getDueCardsWithPriorities**: Use cache's `dueCards > 0` instead of fetching cards (cards array was never used by callers anyway)
 3. **Reader/ExtractViewer metadata**: Use `allCardPriorityInfoKey` cache for card counts
 
-**PS:** RemNote developers informed that `rem.getCards()` does not return cards that are disabled (or paused). This may be the reason why empty array `[]` were being returned for valid flashcard rems.
+**PS:** RemNote developers informed that `rem.getCards()` does not return cards that are disabled (or paused). This may be the reason why empty arrays `[]` were being returned for valid flashcard rems.
 
 
 ## v0.2.45 - December 15th, 2025
