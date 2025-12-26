@@ -8,6 +8,21 @@ Let me search for more specific information about the swipe gesture feature:I do
 
 ---
 
+## v0.2.52 - December 26th, 2025 - Injected css to hide Priority and Priority Source slots from Editor and Queue
+
+This aims to declutter the interface from these usually unhelpful information.
+
+What was this:
+
+<img width="600" alt="clutter priority slots" src="https://github.com/user-attachments/assets/b0775d2e-50a7-4299-8bf3-bc124f95164c" />
+
+
+Now looks like this:
+
+<img width="600" alt="no more clutter priority slots" src="https://github.com/user-attachments/assets/4af46856-9fc2-4344-ae39-392b4c920a02" />
+
+
+
 ## v0.2.51 - December 23th, 2025
 
 **Improved Card Priority inheritance logic:** Updated to prioritize **Manual** Card Priorities over Incremental Rem priorities, while keeping Incremental Rem priorities higher than **Inherited/Default** Card Priorities (in the case of the closest ancestor having both Incremental and CardPriority powerups, with different priorities set in each one).
