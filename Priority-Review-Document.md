@@ -70,11 +70,23 @@ The plugin uses a sophisticated selection process to ensure you see the right ma
 1.  **Filtering:** It gathers all items (Flashcards and Incremental Rems) that are **Due** (scheduled for today or in the past).
 2.  **Scoping:** It filters these items based on your selected scope (Specific Document or Full KB).
 3.  **Sorting:** It ranks them by **Priority** (0 is highest, 100 is lowest).
-4.  **Randomness:** It applies your **Sorting Criteria** randomness settings.
+4.  **Randomness:** It applies your **[[Sorting Criteria|Prioritization-&-Sorting#sorting-criteria]]** randomness settings.
     * *Low randomness* = Strict adherence to priority (0, 1, 2...).
     * *High randomness* = Introduces serendipity, allowing lower priority items to surface occasionally.
 5.  **Mixing:** It interleaves the lists based on your **Flashcard Ratio**.
     * *Example:* If your ratio is "6 cards per rem", the document will contain roughly 6 flashcard references followed by 1 incremental rem reference, repeating until the item limit is reached.
+
+### Priority Review Document Graph View
+
+To help users visualize how the items are selected, at the end of the Priority Review Document you will see the **Priority Distribution Graph** in a rem with the **Priority Review Graph** _powerup_, exhibiting a visual distribution of IncRems and Flashcards by priority ranges. 
+
+This feature appends a bar chart to the end of newly created review documents, visualizing the priority distribution of the included Incremental Rems and Flashcards. This helps users verify the effect of the requested randomness parameters in his [Sorting Criteria](https://github.com/bjsi/incremental-everything/wiki/Prioritization-%26-Sorting#sorting-criteria), and that the "Priority Shield" logic is correctly prioritizing high-value items.
+
+<img width="400" alt="Sorting Criteria randomness" src="https://github.com/user-attachments/assets/544ec922-131d-4017-95dd-df6a6798b8c1" />
+
+<img width="500" alt="Create Priority Review Doc dialog" src="https://github.com/user-attachments/assets/6f8f9a49-16e9-469f-b204-420e90814f40" />
+
+<img width="800" alt="Priority Review Graph" src="https://github.com/user-attachments/assets/aa809587-3b29-4cb9-9e0c-eefe962d87a0" />
 
 ## Smart Scope & Priority Shield Integration
 
