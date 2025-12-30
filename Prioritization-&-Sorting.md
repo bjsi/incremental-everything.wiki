@@ -138,15 +138,21 @@ Use the Flashcard Ratio slider to tailor each study session to your goals.
 
 Inspired by advanced metrics in SuperMemo (Priority Protection), the **Priority Shield** is a real-time diagnostic tool that helps you understand and manage your learning load. It gives you a clear, numerical value for your "Priority Protection" — your capacity to process high-priority material.
 
-You can find it displayed below the answer buttons in the queue (this can be toggled in settings).
+You can find it displayed below the answer buttons in the queue (this can be toggled in settings) on IncRems, and above the answer buttons on Flashcards.
 
 
 
 ### What it Measures
 
-The shield displays the priority of the **most important due Incremental Rem that you have not yet reviewed**. It provides separate metrics for your entire **Knowledge Base (KB)** and the current **Document** (if you are studying a specific document).
+The shield displays the priority of the **most important due Incremental Rem / Flashcard that you have not yet reviewed**. It provides separate metrics for your entire **Knowledge Base (KB)** and the current **Document** (if you are studying a specific document). 
 
-<img width="1000" alt="image" src="https://github.com/user-attachments/assets/8353b2ed-a2a1-4ee7-999d-9abd97f82734" />
+The Shield metric for Incremental Rems is separate of that for Flashcards; each one consider exclusively its own scope (IncRems or Flashcards).
+
+<img width="1000" alt="priority-shield-increm" src="https://github.com/user-attachments/assets/b698cb43-4f16-4907-a92a-ab1cda800ca7" />
+
+<img width="1000" alt="priority-shield-cards" src="https://github.com/user-attachments/assets/206bcc27-a186-42be-9d52-66afccc16b9e" />
+
+
 
 ###  How to Interpret It
 
@@ -164,7 +170,10 @@ The core purpose of the Priority Shield is to move beyond guessing and provide y
 
 You can track your performance over time by accessing the **"Priority Shield History"** graph from the queue menu (the three-dot icon). This graph plots your daily shield values, helping you identify trends and adjust your workload or priorities accordingly.
 
-<img width="800" alt="priority-shield-graph" src="https://github.com/user-attachments/assets/a0ca9daf-72dd-4a65-a0c7-ac10dd5be17b" />
+
+<img width="900" alt="priority-shield-history" src="https://github.com/user-attachments/assets/1a1591e2-7aaf-4304-be75-48f4e1260fc9" />
+
+
 
 ## How the Plugin Prioritizes Due Items
 
