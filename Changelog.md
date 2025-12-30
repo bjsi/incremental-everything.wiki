@@ -8,6 +8,22 @@ Let me search for more specific information about the swipe gesture feature:I do
 
 ---
 
+## v0.2.53 - December 30th, 2025
+
+### 📊 Feature: Priority Review Document Graph View
+
+Implemented a visual distribution graph for Priority Review Documents. This feature appends a bar chart to the end of newly created review documents, visualizing the priority distribution of the included Incremental Rems and Flashcards. This helps users verify the effect of the requested randomness parameters in his Sorting Criteria, and that the "Priority Shield" logic is correctly prioritizing high-value items.
+
+<img width="500" alt="Sorting Criteria randomness" src="https://github.com/user-attachments/assets/544ec922-131d-4017-95dd-df6a6798b8c1" />
+
+<img width="600" alt="Create Priority Review Doc dialog" src="https://github.com/user-attachments/assets/6f8f9a49-16e9-469f-b204-420e90814f40" />
+
+<img width="850" alt="Priority Review Graph" src="https://github.com/user-attachments/assets/aa809587-3b29-4cb9-9e0c-eefe962d87a0" />
+
+
+
+
+
 ## v0.2.52 - December 26th, 2025 - Injected css to hide Priority and Priority Source slots from Editor and Queue
 
 This aims to declutter the interface from these usually unhelpful information.
