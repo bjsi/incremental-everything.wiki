@@ -45,7 +45,7 @@ A popup will appear allowing you to tailor the session:
 * **(2) Number of Items:** Set a hard limit (e.g., 50, 100, or 200). This helps prevent burnout by giving you a finish line.
   * Note: Due to RemNote queue [gathering rules](https://help.remnote.com/en/articles/8892109-how-does-remnote-decide-what-flashcards-are-part-of-a-document) and its _recursive_ nature, the size of the queue when you click "Practice" and enter the queue will probably be larger, as RemNote will gather e.g. rems that are referenced within the selected items.
 * **(3) Content Mix:** Displays the current ratio of Flashcards to Incremental Rems (e.g., "6 flashcards for every incremental rem"). 
-  * Note: This ratio is pulled from your "Sorting Criteria" settings. _If the ratio is not the desired or if you can check the randomness, press the button (4) **Change Sorting Criteria Settings**_.
+  * Note: This ratio is pulled from your "[[Sorting Criteria|Prioritization-&-Sorting#sorting-criteria]]" settings. _If the ratio is not the desired or if you can check the randomness, press the button (4) **Change Sorting Criteria Settings**_.
 
 <img width="600" alt="create priority review doc popup" src="https://github.com/user-attachments/assets/e35f166e-79a0-423c-adc2-b38c50773b27" />
 
