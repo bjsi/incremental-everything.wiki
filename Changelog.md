@@ -12,7 +12,7 @@ Let me search for more specific information about the swipe gesture feature:I do
 
 ### 📊 Feature: [[Priority Review Document]] Graph View
 
-Implemented a visual distribution graph for Priority Review Documents. This feature appends a bar chart to the end of newly created review documents, visualizing the priority distribution of the included Incremental Rems and Flashcards. This helps users verify the effect of the requested randomness parameters in his [[Sorting Criteria|Prioritization-&-Sorting#sorting-criteria]], and that the "[[Priority Shield|Prioritization-&-Sorting#sorting-criteria]]" logic is correctly prioritizing high-value items.
+Implemented a visual distribution graph for Priority Review Documents. This feature appends a bar chart to the end of newly created review documents, visualizing the priority distribution of the included Incremental Rems and Flashcards. This helps users verify the effect of the requested randomness parameters in his [[Sorting Criteria|Prioritization-&-Sorting#sorting-criteria]], and that the "[[Priority Shield|Prioritization-&-Sorting#priority-shield]]" logic is correctly prioritizing high-value items.
 
 <img width="500" alt="Sorting Criteria randomness" src="https://github.com/user-attachments/assets/544ec922-131d-4017-95dd-df6a6798b8c1" />
 
