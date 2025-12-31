@@ -8,6 +8,15 @@ Let me search for more specific information about the swipe gesture feature:I do
 
 ---
 
+## v0.2.54 - December 31th, 2025 - Improved [[Priority Review Document Graph View|Priority-Review-Document#priority-review-document-graph-view]] and Metadata for Summary
+
+Graph View now can also show distributions by relative priority percentile.
+
+Summary now shows scope size data (total number of IncRems, Rems with Cards and Cards).
+
+<img width="750" src="https://github.com/user-attachments/assets/ac603000-cfa0-476a-8588-4f98399870c6" />
+
+
 ## v0.2.53 - December 30th, 2025
 
 ### 📊 Feature: [[Priority Review Document]] Graph View
