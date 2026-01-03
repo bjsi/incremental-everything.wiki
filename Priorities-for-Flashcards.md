@@ -97,11 +97,11 @@ You can view the history of your Card Shield in the "Priority Shield History" gr
 <img width="800" alt="Card Priority Shield history" src="https://github.com/user-attachments/assets/d082cc01-a089-41c0-a6c0-24ece4662400" />
 
 
-## Maintenance: The "Pre-compute" Command
+## Maintenance: The "Update all inherited Card Priorities" Command
 
 Because priorities rely heavily on inheritance, changes to a parent (e.g., changing a Folder's priority) need to propagate to thousands of children. To keep RemNote fast, this doesn't always happen instantly for every single card in the background.
 
-**Best Practice:** Run the command **"Pre-compute Card Priorities"** regularly (e.g., once a week).
+**Best Practice:** Run the command **"Update all inherited Card Priorities"** regularly (e.g., once a week).
 
 * **What it does:** It traverses your entire database, recalculates inheritance for every card, and ensures the cache is 100% accurate.
 * **Why run it:** To ensure the few priorities you have manually set in between will be inherited by many other cards, significantly improving the flashcard prioritization based on a few manual inputs that can be inherited by many other flashcards. E.g.:
