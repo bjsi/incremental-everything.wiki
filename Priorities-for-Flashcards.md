@@ -111,7 +111,8 @@ Because priorities rely heavily on inheritance, changes to a parent (e.g., chang
   * But what about the flashcards that you already have? When you run this command, not only the new cards you create will have the high priority of its ancestor, but all cards that were there beforehand (and to which you never manually assigned a priority).
   * Now, when you create a [[Priority Review Document]] of this book (or whatever scope that includes this book), the plugin will make sure you review the rems of this valuable chapter first!
 
-<img width="700" alt="image" src="https://github.com/user-attachments/assets/263d4d0d-4951-4b30-b737-1f097f481aad" />
+
+<img width="700" alt="CleanShot 2026-01-03 at 16 06 53@2x" src="https://github.com/user-attachments/assets/c04bec93-9af1-4de3-946c-959601f97d34" />
 
 ## See also
 
