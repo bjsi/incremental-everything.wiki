@@ -9,7 +9,7 @@ Let me search for more specific information about the swipe gesture feature:I do
 ---
 
 ## v0.2.55 - January 3rd, 2026
-* Moved the **Summary** and **[[Priority Distribution Graph|Priority-Review-Document#priority-review-document-graph-view]]** to the top of [[Priority Review Document]]s (instead of the bottom).
+* Moved the **Summary** and [[Priority Distribution Graph|Priority-Review-Document#priority-review-document-graph-view]] to the top of [[Priority Review Document]]s (instead of the bottom).
 
 <img width="800" alt="priority-review-doc-graphattop" src="https://github.com/user-attachments/assets/4cbed8d9-dda8-4120-a3d9-06df42d4695a" />
 
