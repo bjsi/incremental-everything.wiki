@@ -8,6 +8,16 @@ Let me search for more specific information about the swipe gesture feature:I do
 
 ---
 
+## v0.2.55 - January 3rd, 2026
+* Moved the **Summary** and **[[Priority Distribution Graph|Priority-Review-Document#priority-review-document-graph-view]]** to the top of [[Priority Review Document]]s (instead of the bottom).
+
+<img width="800" alt="priority-review-doc-graphattop" src="https://github.com/user-attachments/assets/4cbed8d9-dda8-4120-a3d9-06df42d4695a" />
+
+
+* Changed the name of the "**Pre-compute all card priorities**" command to "**[[Update all inherited Card Priorities|Priorities-for-Flashcards#maintenance-the-update-all-inherited-card-priorities-command]]**".
+
+<img width="700" alt="CleanShot 2026-01-03 at 16 06 53@2x" src="https://github.com/user-attachments/assets/c04bec93-9af1-4de3-946c-959601f97d34" />
+
 ## v0.2.54 - December 31th, 2025 - Improved [[Priority Review Document Graph View|Priority-Review-Document#priority-review-document-graph-view]] and Metadata for Summary
 
 Graph View now can also show distributions by relative priority percentile.
