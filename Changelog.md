@@ -8,6 +8,22 @@ Let me search for more specific information about the swipe gesture feature:I do
 
 ---
 
+## v0.2.59 - January 8th, 2026
+
+## 🎨 Improved PDF Highlighting Experience
+We've completely overhauled how PDF highlights are styled to give you immediate visual feedback on their status.
+
+- **Meaningful Colors**: Highlighs now automatically change color to tell you see at a glance their state:
+  - 🟢 **Green**: This highlight has been **Toggled Incremental**. It's active and waiting for your review, but is not an extract yet: it will be shown to you in the PDF context (the PDF highlight itself) in an uneditable form.
+  - 🔵 **Blue**: You have successfully **extracted** this highlight into a new Rem using the **"Create Incremental Rem"** feature (recommended approach). This means you have already processed this highlight, as its content has been extracted, prioritized and transferred to a regular rem (that will be presented to you incrementally), where you will be able to edit, break the complexity, polish text, rephrase and finally create flashcards!
+
+- **Simplified Settings**: We've removed the manual "Incremental PDF Highlight Color" setting. The plugin now manages this for you automatically using the smart colors above, keeping your experience consistent and clutter-free. 
+
+(Note: This update was only possible because RemNote recently exposed the data-rem-tags of PDF highlights in the DOM.)
+
+<img alt="pdf-highlights" src="https://github.com/user-attachments/assets/f375e389-b3d9-4e4c-9cda-b8958f60dc27" />
+
+
 ## v0.2.58 - January 8th, 2026
 
 ### Priority Widget Performance & UX Improvements
