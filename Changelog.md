@@ -8,6 +8,18 @@ Let me search for more specific information about the swipe gesture feature:I do
 
 ---
 
+## v0.2.60 - January 8th, 2026
+
+### 🚀 Priority Widget: Performance & UX Improvements
+
+*   **Instant Priority Popup**: The priority settings now open immediately, loading heavy stats in the background for a snappier experience.
+*   **Pro Keyboard Controls**: Adjustable step sizes! **Tap arrow keys up and down** rapidly to jump by +5, +10, or +20, or hold to accelerate. Tab cycling between sliders is now supported.
+*   **Adaptive Visuals**: Priority sliders now intelligently switch between absolute colors (for immediate feedback) and relative percentile colors (for context).
+*   **Smart Inheritance**: New items automatically "snap" to inherited priority values or your configured defaults.
+
+<img width="450" alt="priority" src="https://github.com/user-attachments/assets/9800abee-cb4b-44a0-a3ba-8b97f0c43ef4" />
+
+
 ## v0.2.59 - January 8th, 2026
 
 ## 🎨 Improved PDF Highlighting Experience
