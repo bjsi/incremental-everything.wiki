@@ -8,6 +8,14 @@ Let me search for more specific information about the swipe gesture feature:I do
 
 ---
 
+## [0.2.61] - 2026-01-10
+
+### 📆 Enhanced Reschedule Widget
+- Added advanced keyboard navigation:
+  - Use `Arrow Up`/`Arrow Down` to adjust Days and Priority values with acceleration (hold for faster changes).
+  - Use [Tab](cci:1://file:///Users/hugomarins/incremental-everything/src/widgets/reschedule.tsx:146:2-158:4) to cycle focus between Days and Priority inputs.
+  - Press `Esc` to close the popup without saving.
+
 ## v0.2.60 - January 8th, 2026
 
 ### 🚀 Priority Widget: Performance & UX Improvements
