@@ -8,7 +8,19 @@ Let me search for more specific information about the swipe gesture feature:I do
 
 ---
 
-## [0.2.61] - 2026-01-10
+## v0.2.64 - January 21st, 2026
+
+### ⚡ Performance & Optimization
+*   **Instant Priority Updates:** Implemented optimistic cache updates and non-blocking "fire-and-forget" writes, eliminating lag when closing the priority widget.
+
+### ✨ Features & UX
+*   **Streamlined Workflow:** The priority popup now automatically opens when **making a document Incremental** using the Document Menu.
+
+### 🐛 Bug Fixes
+*   **Visual Logic:** Fixed priority slider and input background colors not updating correctly with value changes.
+*   **State Stability:** Resolved an issue where input values could be overwritten during the loading state.
+
+## v0.2.61 - January 10th, 2026
 
 ### 📆 Enhanced Reschedule Widget
 - Added advanced keyboard navigation:
