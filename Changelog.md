@@ -8,6 +8,12 @@ Let me search for more specific information about the swipe gesture feature:I do
 
 ---
 
+## v0.2.65 - January 21st, 2026
+
+**Fix:** Resolved an issue where [[Priority Shield history|Prioritization-&-Sorting#priority-shield-history]] was recorded with incorrect data if the queue was exited before the cache fully loaded. This eliminates spurious "humps" in the history graph caused by partial universe sizes, ensuring history is only saved when the cache is complete.
+
+
+
 ## v0.2.64 - January 21st, 2026
 
 ### ⚡ Performance & Optimization
