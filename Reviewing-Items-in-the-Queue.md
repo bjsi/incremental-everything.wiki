@@ -109,6 +109,8 @@ Instead of struggling or just clicking "Next" (a futile review), you can use "Re
 **A caveat:**
 Using "Reschedule" is a **one-time override**. The custom interval you set applies only to the next review. After that, the "Next" button will resume its normal scheduling based on your total number of reviews, not the custom interval you previously set. If an interval feels off again in the future, simply use "Reschedule" again.
 
+<img src="./assets/reschedule.png" width="400" alt="Reschedule Widget" />
+
 ### Done
 
 This button signifies the end of a passive item's life cycle in your incremental reading queue.

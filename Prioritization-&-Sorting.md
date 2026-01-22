@@ -142,7 +142,7 @@ This widget provides a persistent visual indicator of the item's priority.
 
 **When to use:** When editing a document and you want to manage priorities without using keyboard shortcuts.
 
-<img src="./assets/priority-editor.png" width="600" alt="Priority Editor" />
+<img src="./assets/priority-editor.png" width="800" alt="Priority Editor" />
 
 ---
 
@@ -185,6 +185,9 @@ Designed specifically for **Flashcards**. You can now assign `CardPriority` to h
 ### Other Methods
 
 *   **Reschedule Command (`Ctrl+J`):** The reschedule popup also includes a priority slider, allowing you to change both the due date and the priority in one go.
+
+<img src="./assets/reschedule.png" width="400" alt="Reschedule Widget" />
+
 *   **Extract with Priority (`Opt+Shift+X`):** When creating a new extract, you can hold `Shift` to immediately open the priority popup for the new item.
 
 ---

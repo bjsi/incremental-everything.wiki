@@ -4,6 +4,13 @@ This page documents the major changes and improvements for each version of the I
 
 ---
 
+## v0.2.70 - January 22nd, 2026
+
+* Improved **Reschedule** widget appearance and behavior.
+<img src="./assets/reschedule.png" width="400" alt="Reschedule Widget" />
+
+
+
 ## v0.2.69 - January 22nd, 2026
 
 ### 🚀 Priority System Overhaul
