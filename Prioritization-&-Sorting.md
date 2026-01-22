@@ -14,6 +14,28 @@ Setting priorities helps you manage the balance of [Volume vs. retention](https:
 
 > If you want to ensure that you keep a high retention of previously added material, you cannot overload the learning process with new material (new topics[= passive reading Incremental Rem]) because you will not have enough time left to do your daily item review.
 
+###  Priority Value (Absolute Priority)
+
+  * A numerical value from 0 to 100.
+  * This is the number that is stored in the "Priority" property of the Incremental Rem or Card Rem.
+  * **Lower numbers mean higher priority.** `0` is for your most critical material, while `100` is for the least important.
+
+
+**💡 Pro-Tip for an Efficient Workflow:**
+
+For faster and more effective prioritization, we recommend using a smaller range of values, such as **1-10**.
+
+  * **Why?** It helps reduce decision fatigue. Spending mental energy deciding if an item is a 53 or a 58 has a negligible practical effect on your queue.
+  * **Benefits:** Sticking to a smaller scale makes prioritizing quicker and more intuitive. You still get the full benefit of the **Relative Priority** percentile, which automatically ranks the item against everything else.
+
+The full 0-100 range is included for maximum flexibility and to align with the well stablished standard of SuperMemo, but a simpler scale is often more powerful in practice.
+
+
+###  Relative Priority
+
+  * A percentile rank from 0% to 100%.
+  * Positions the current Rem relative to all other incremental items OR Card Rems in your entire knowledge base. Setting it to 10% means this item is more important than 90% of your other items.
+
 ## Priority Inheritance System
 
 To streamline workflow and make priority management more intuitive, new incremental rems automatically inherit their priority from their closest parent or ancestor that is also an incremental rem.
@@ -35,47 +57,35 @@ Imagine you have a PDF of a crucial research paper with a priority of 10. As you
 
 If you have a parent rem for a broad topic like "Quantum Mechanics" with a set priority, any new child rems you create under it (e.g., "Wave-Particle Duality," "Superposition") will inherit that priority. This keeps your knowledge hierarchy organized and ensures that foundational topics and their sub-topics are treated with the same level of importance in your reviews.
 
+## Setting Priorities
 
-## Set Priority Popup
+There are several ways to set priorities in Incremental Everything, each designed for a different context.
 
-You can manually set or adjust an item's priority at any time using the **"Set Priority"** popup. Access it by:
+*   **Main Priority Popup (`Opt+P`):** The comprehensive tool. Best for deep analysis, seeing relative priorities, ancestors, and using the "Shield" logic.
+*   **Light Priority Popup (`Ctrl+Opt+P`):** A streamlined, instant-opening version. Best for quick, friction-free adjustments during study sessions.
+*   **Quick Priority Shortcuts (`Ctrl+Shift+↑/↓`):** The fastest method. Adjusts absolute priority instantly without any UI popping up.
+*   **Priority Editor Widget:** An always-on visual control in the editor or queue.
+*   **Batch Tools:** Advanced tables for managing priorities en masse for documents or tags.
 
-  * Using the `/Prioritize` command.
-  * Pressing the shortcut `alt/opt+p`.
-  * Clicking the "Change Priority" button in the queue's answer bar.
-  * Creating a new highlight from a PDF (the popup will appear automatically).
+---
 
-This popup provides two interconnected ways to manage priority:
+### Main Priority Popup
+**Shortcut:** `Opt+P` (or `/Prioritize`)
 
-###  Priority Value (Absolute Priority)
+This is the fully-featured priority interface. Access it by pressing `Opt+P` or clicking the "Change Priority" button in the queue.
 
-  * A numerical value from 0 to 100.
-  * This is the number that is stored in the "Priority" property of the Incremental Rem.
-  * **Lower numbers mean higher priority.** `0` is for your most critical material, while `100` is for the least important.
-  * You can type a value directly or use the top slider for quick adjustments.
+It displays detailed context, including:
+1.  **Absolute Priority Value:** The number (0-100) stored in the Rem.
+2.  **Relative Priority:** Where this item stands compared to the rest of your knowledge base (as a percentile).
+3.  **Visual Slider:** A slider for absolute value, giving you both precise control and intuitive visual ranking. The color of the slider indicates the absolute priority, while the color of the selector circle indicates the relative priority.
+4.  **Ancestor Context:** Shows the priority of the closest parent prioritized Rem, helping you check inheritance.
+5.  **Scope Analysis:** Lets you see how this item ranks within specific documents vs. the entire knowledge base.
 
+<img width="500" alt="Main priority dialog" src="https://github.com/user-attachments/assets/457026b6-0e93-44c4-be9c-84c230ee8b4a" />
 
+**When to use:** When you need full context or want to analyze your priority distribution.
 
-**💡 Pro-Tip for an Efficient Workflow:**
-
-For faster and more effective prioritization, we recommend using a smaller range of values, such as **1-10**.
-
-  * **Why?** It helps reduce decision fatigue. Spending mental energy deciding if an item is a 53 or a 58 has a negligible practical effect on your queue.
-  * **Benefits:** Sticking to a smaller scale makes prioritizing quicker and more intuitive. You still get the full benefit of the **Relative Priority** percentile, which automatically ranks the item against everything else.
-
-The full 0-100 range is included for maximum flexibility and to align with the well stablished standard of SuperMemo, but a simpler scale is often more powerful in practice.
-
-
-###  Relative Priority
-
-  * A percentile rank from 0% to 100%.
-  * This slider positions the current Rem relative to all other incremental items in your entire knowledge base. Setting it to 10% means this item is more important than 90% of your other items.
-  * The slider features a color gradient from red (high priority) to blue (low priority) for instant visual feedback.
-
-The two sliders are linked. Adjusting one will automatically update the other, giving you both precise numerical control and intuitive visual ranking.
-
-
-### What the Priority dialog displays:
+#### What the Priority dialog displays:
 
 <img width="500" alt="new priority dialog" src="https://github.com/user-attachments/assets/457026b6-0e93-44c4-be9c-84c230ee8b4a" />
 
@@ -85,6 +95,89 @@ The two sliders are linked. Adjusting one will automatically update the other, g
   - (4) Relative priority of the IncRem (or flashcard), in the scope shown on 6, as well as the number of items that form this scope
   - (5) The priority of the closest ancestor, for reference. Shows the name of the closest ancestor, its relationship with the current rem (e.g. parent, grandparent), and if it is an IncRem or a flashcard.
   - (6) The **scope** to be used for the calculation of the **Relative Priority**. May be "All KB" or a Document. If you select the Document tab, it will display a document scope. You can then use the arrows to go up and down on the hierarchy, and see how the current rem is proportionally positioned in relation to each of these scopes.
+
+---
+
+### Light Priority Popup
+**Shortcut:** `Ctrl+Opt+P`
+
+Designed for speed. This popup opens instantly and provides just the essentials:
+*   A slider for the **Incremental Rem** priority or/and
+*   A slider for the **Flashcard** priority.
+
+It works exactly like the main popup but skips the heavy calculations (like checking ancestor trees or calculating precise universe percentiles) to ensure zero lag.
+
+**When to use:** For routine day-to-day adjustments when speed is paramount.
+
+<img src="./assets/light-priority-widget.png" width="400" alt="Light Priority Widget" />
+
+---
+
+### Quick Priority Shortcuts
+**Shortcuts:** 
+*   `Ctrl+Shift+Up Arrow`: **Increase** priority number (make **less** important). E.g., 10 → 20.
+*   `Ctrl+Shift+Down Arrow`: **Decrease** priority number (make **more** important). E.g., 20 → 10.
+
+*Note: In this system, lower numbers mean higher importance (1 is top priority, 100 is low).*
+
+These shortcuts allow you to adjust priorities on the fly without breaking your flow. You can use them on the current item in the queue or any focused Rem in the editor. A small toast notification will confirm the change.
+
+The step in which priorities will increase or decrease can be configured in the settings.
+
+**When to use:** During review sessions when you want to adjust an item's priority up or down in a predefined step without stopping.
+
+<img src="./assets/quick-priority-queue.gif" width="600" alt="Quick Priority in the Queue" />
+
+---
+
+### Priority Editor Widget
+**Location:** Right side of the editor (when a Incremental Rem or a Card is focused) or potentially inline.
+
+This widget provides a persistent visual indicator of the item's priority.
+*   **Clicking it** opens the full priority popup.
+*   **Expanding it** reveals quick `+` / `-` buttons to adjust priority by 1 or 10 points directly.
+
+**When to use:** When editing a document and you want to manage priorities without using keyboard shortcuts.
+
+<img src="./assets/priority-editor.png" width="600" alt="Priority Editor" />
+
+---
+
+### Batch Priority Change (Incremental Rems)
+**Access:** Document Menu (top right 3 dots) → "Batch Priority Change"
+
+A powerful table view for managing **Incremental Rem** priorities across an entire document tree.
+
+*   **View:** Displays a hierarchical list of all Incremental Rems in the document.
+*   **Bulk Operations:**
+    *   **Increase/Decrease:** Adjust all selected priorities by a percentage.
+    *   **Spread:** Distribute priorities evenly across a range (e.g., set selected items from 10 to 50).
+    *   **Set Fixed:** Set all selected items to a specific value.
+*   **Sorting/Filtering:** Sort by name, priority, next repetition date, etc.
+
+**Note:** This tool only affects **Incremental Rems**, not Flashcards.
+
+<img width="800" alt="main view for incremental rem" src="https://github.com/user-attachments/assets/0899cfc0-8f01-4567-866a-e298a757349b" /> *(Image representative of batch list view)*
+
+---
+
+### Batch Card Priority (Flashcards)
+**Access:** Focus on a Tag Rem → Document Menu → "Batch Assign Card Priority for tagged Rems"
+
+Designed specifically for **Flashcards**. If you organize your cards using tags (e.g., `#Important`, `#Exam1`), you can use this tool to prioritize all cards with that tag at once.
+
+*   **Range:** Set a minimum and maximum priority.
+*   **Randomization:** Assigns priorities randomly within that range to all tagged cards (distributing them so they don't all appear at once).
+*   **Overwrite:** Option to overwrite existing manual priorities or only fill in creating/inherited ones.
+
+**When to use:** When you have a specific topic or exam tag and want to ensure all related flashcards are prioritized highly.
+
+---
+
+### Other Methods
+
+*   **Reschedule Command (`Ctrl+J`):** The reschedule popup also includes a priority slider, allowing you to change both the due date and the priority in one go.
+*   **Extract with Priority (`Opt+Shift+X`):** When creating a new extract, you can hold `Shift` to immediately open the priority popup for the new item.
 
 
 ## Sorting Criteria

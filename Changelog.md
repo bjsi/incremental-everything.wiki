@@ -11,7 +11,7 @@ This page documents the major changes and improvements for each version of the I
 This release brings a significant refactoring of how priorities are handled, focusing on speed and usability:
 
 *   **Minimum-Lag Main Priority Widget (Opt+P):** We've optimized the main priority widget to eliminate lag, making interactions fast even in large Knowledge Bases. You should use this widget whenever you want to make analytics about your priority distribution.
-*   **New Zero-Lag "Light Priority Widget" (Opt+Shift+P):** Implemented a streamlined version of the priority controls for even faster day-to-day adjustments.
+*   **New Zero-Lag "Light Priority Widget" (Opt+Ctrl+P):** Implemented a streamlined version of the priority controls for even faster day-to-day adjustments.
 <img src="./assets/light-priority-widget.png" width="400" alt="Light Priority Widget" />
 
 *   **Quick Priority Shortcuts:** You can now adjust priorities instantly without opening any menus!
