@@ -12,15 +12,15 @@ This release brings a significant refactoring of how priorities are handled, foc
 
 *   **Minimum-Lag Main Priority Widget (Opt+P):** We've optimized the main priority widget to eliminate lag, making interactions fast even in large Knowledge Bases. You should use this widget whenever you want to make analytics about your priority distribution.
 *   **New Zero-Lag "Light Priority Widget" (Opt+Shift+P):** Implemented a streamlined version of the priority controls for even faster day-to-day adjustments.
-![Light Priority Widget](./assets/light-priority-widget.png)
+<img src="./assets/light-priority-widget.png" width="400" alt="Light Priority Widget" />
 *   **Quick Priority Shortcuts:** You can now adjust priorities instantly without opening any menus!
     *   **Ctrl+Shift+Up:** Increase absolute priority (make less important) (e.g., 10 → 20)
     *   **Ctrl+Shift+Down:** Decrease absolute priority (make more important) (e.g., 25 → 15)
     *   *(Note: Lower numbers = Higher priority)*
     *   *(Note: you can adjust the desired step size in the settings)*
 
-![Quick Priority in the Editor](./assets/quick-priority-editor.png)
-![Quick Priority in the Queue](./assets/quick-priority-queue.png)
+![Quick Priority in the Editor](./assets/quick-priority-editor.gif)
+![Quick Priority in the Queue](./assets/quick-priority-queue.gif)
 
 ## v0.2.65 - January 21st, 2026
 
