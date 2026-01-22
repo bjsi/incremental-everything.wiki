@@ -84,8 +84,6 @@ It displays detailed context, including:
 4.  **Ancestor Context:** Shows the priority of the closest parent prioritized Rem, helping you check inheritance.
 5.  **Scope Analysis:** Lets you see how this item ranks within specific documents vs. the entire knowledge base.
 
-<img width="500" alt="Main priority dialog" src="https://github.com/user-attachments/assets/457026b6-0e93-44c4-be9c-84c230ee8b4a" />
-
 **When to use:** When you need full context or want to analyze your priority distribution.
 
 #### What the Priority dialog displays:
