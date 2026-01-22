@@ -160,20 +160,25 @@ A powerful table view for managing **Incremental Rem** priorities across an enti
 
 **Note:** This tool only affects **Incremental Rems**, not Flashcards.
 
-<img width="800" alt="main view for incremental rem" src="https://github.com/user-attachments/assets/0899cfc0-8f01-4567-866a-e298a757349b" /> *(Image representative of batch list view)*
+<img width="800" alt="batch priority change widget" src="./assets/batch-priority-change-widget.png" />
 
 ---
 
 ### Batch Card Priority (Flashcards)
 **Access:** Focus on a Tag Rem → Document Menu → "Batch Assign Card Priority for tagged Rems"
 
-Designed specifically for **Flashcards**. If you organize your cards using tags (e.g., `#Important`, `#Exam1`), you can use this tool to prioritize all cards with that tag at once.
+Designed specifically for **Flashcards**. You can now assign `CardPriority` to hundreds of rems at once, based on a tag.
 
-*   **Range:** Set a minimum and maximum priority.
-*   **Randomization:** Assigns priorities randomly within that range to all tagged cards (distributing them so they don't all appear at once).
-*   **Overwrite:** Option to overwrite existing manual priorities or only fill in creating/inherited ones.
+**Use Cases:**
+*   **Topic Prioritization:** When you have a specific topic or exam tag (e.g., `#Exam1`) and want to ensure all related flashcards are prioritized highly.
+*   **System Migration:** If you used to use tags to prioritize your cards (like `#important!`, `#P1`, `#P2`), you can convert your old manual system to the new one in bulk.
 
-**When to use:** When you have a specific topic or exam tag and want to ensure all related flashcards are prioritized highly.
+**Features:**
+*   **Smart Randomization:** Assigns random priorities within a specific range (e.g., 20-40). This distributes the load so important cards don't all pile up on the same day.
+*   **Intelligent Handling:** Capable of checking if the item is also an Incremental Rem, allowing you to use its existing IncRem priority as the Card Priority.
+*   **Safety:** Safely updates rems that already have `manual` priorities by requiring explicit "Overwrite" confirmation.
+
+<img width="500" alt="batch card priority widget" src="https://github.com/user-attachments/assets/b4fed324-d03d-4fb6-871f-2c643ed63467" />
 
 ---
 
