@@ -4,9 +4,23 @@ This page documents the major changes and improvements for each version of the I
 
 ---
 
-Let me search for more specific information about the swipe gesture feature:I don't see the swipe/slide gesture feature in the current codebase search results. This appears to be a new feature that was described by the developer but may not be fully implemented in the project knowledge yet. Based on the developer's description, here's the changelog entry:
+## v0.2.69 - January 22nd, 2026
 
----
+### 🚀 Priority System Overhaul
+
+This release brings a significant refactoring of how priorities are handled, focusing on speed and usability:
+
+*   **Minimum-Lag Main Priority Widget (Opt+P):** We've optimized the main priority widget to eliminate lag, making interactions fast even in large Knowledge Bases. You should use this widget whenever you want to make analytics about your priority distribution.
+*   **New Zero-Lag "Light Priority Widget" (Opt+Shift+P):** Implemented a streamlined version of the priority controls for even faster day-to-day adjustments.
+![Light Priority Widget](./assets/light-priority-widget.png)
+*   **Quick Priority Shortcuts:** You can now adjust priorities instantly without opening any menus!
+    *   **Ctrl+Shift+Up:** Increase absolute priority (make less important) (e.g., 10 → 20)
+    *   **Ctrl+Shift+Down:** Decrease absolute priority (make more important) (e.g., 25 → 15)
+    *   *(Note: Lower numbers = Higher priority)*
+    *   *(Note: you can adjust the desired step size in the settings)*
+
+![Quick Priority in the Editor](./assets/quick-priority-editor.png)
+![Quick Priority in the Queue](./assets/quick-priority-queue.png)
 
 ## v0.2.65 - January 21st, 2026
 
