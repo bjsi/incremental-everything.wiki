@@ -36,6 +36,8 @@ The full 0-100 range is included for maximum flexibility and to align with the w
   * A percentile rank from 0% to 100%.
   * Positions the current Rem relative to all other incremental items OR Card Rems in your entire knowledge base. Setting it to 10% means this item is more important than 90% of your other items.
 
+---
+
 ## Priority Inheritance System
 
 To streamline workflow and make priority management more intuitive, new incremental rems automatically inherit their priority from their closest parent or ancestor that is also an incremental rem.
@@ -57,6 +59,7 @@ Imagine you have a PDF of a crucial research paper with a priority of 10. As you
 
 If you have a parent rem for a broad topic like "Quantum Mechanics" with a set priority, any new child rems you create under it (e.g., "Wave-Particle Duality," "Superposition") will inherit that priority. This keeps your knowledge hierarchy organized and ensures that foundational topics and their sub-topics are treated with the same level of importance in your reviews.
 
+---
 ## Setting Priorities
 
 There are several ways to set priorities in Incremental Everything, each designed for a different context.
@@ -126,6 +129,8 @@ The step in which priorities will increase or decrease can be configured in the 
 
 **When to use:** During review sessions when you want to adjust an item's priority up or down in a predefined step without stopping.
 
+<img src="./assets/quick-priority-editor.gif" width="600" alt="Quick Priority in the Editor" />
+
 <img src="./assets/quick-priority-queue.gif" width="600" alt="Quick Priority in the Queue" />
 
 ---
@@ -179,6 +184,7 @@ Designed specifically for **Flashcards**. If you organize your cards using tags 
 *   **Reschedule Command (`Ctrl+J`):** The reschedule popup also includes a priority slider, allowing you to change both the due date and the priority in one go.
 *   **Extract with Priority (`Opt+Shift+X`):** When creating a new extract, you can hold `Shift` to immediately open the priority popup for the new item.
 
+---
 
 ## Sorting Criteria
 
@@ -226,6 +232,7 @@ Use the Flashcard Ratio slider to tailor each study session to your goals.
 
 *  **To focus on new content:** If your flashcard queue is manageable, set the slider to a lower ratio, like **4-6 cards** per incremental rem. This prioritizes your incremental reading and learning, allowing you to make faster progress through your articles, books, and videos, while ensures your review material will not be forgotten.
 
+---
 
 ## Priority Shield
 
@@ -267,6 +274,7 @@ You can track your performance over time by accessing the **"Priority Shield His
 <img width="900" alt="priority-shield-history" src="https://github.com/user-attachments/assets/1a1591e2-7aaf-4304-be75-48f4e1260fc9" />
 
 
+---
 
 ## How the Plugin Prioritizes Due Items
 
