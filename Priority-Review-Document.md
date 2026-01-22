@@ -78,15 +78,18 @@ The plugin uses a sophisticated selection process to ensure you see the right ma
 
 ### Priority Review Document Graph View
 
-To help users visualize how the items are selected, at the end of the Priority Review Document you will see the **Priority Distribution Graph** in a rem with the **Priority Review Graph** _powerup_, exhibiting a visual distribution of IncRems and Flashcards by priority ranges. 
+To help users visualize how the items are selected, a **Priority Distribution Graph** is automatically generated at the **top** of the Priority Review Document (in a rem with the **Priority Review Graph** _powerup_).
 
-This feature appends a bar chart to the end of newly created review documents, visualizing the priority distribution of the included Incremental Rems and Flashcards. This helps users verify the effect of the requested randomness parameters in his [Sorting Criteria](https://github.com/bjsi/incremental-everything/wiki/Prioritization-%26-Sorting#sorting-criteria), and that the "Priority Shield" logic is correctly prioritizing high-value items.
+<img width="850" alt="Priority Review Graph" src="https://github.com/user-attachments/assets/aa809587-3b29-4cb9-9e0c-eefe962d87a0" />
+
+This visualization helps you verify:
+*   **The effect of Randomness:** See how "shuffled" your review session is compared to a strict priority order.
+*   **Priority Shield Logic:** Confirm that the system is correctly prioritizing your high-value items as expected.
+*   **Scope Distribution:** Visualize the balance of absolute priorities and relative percentiles within your included Incremental Rems and Flashcards.
 
 <img width="400" alt="Sorting Criteria randomness" src="https://github.com/user-attachments/assets/544ec922-131d-4017-95dd-df6a6798b8c1" />
 
 <img width="500" alt="Create Priority Review Doc dialog" src="https://github.com/user-attachments/assets/6f8f9a49-16e9-469f-b204-420e90814f40" />
-
-<img width="800" alt="Priority Review Graph" src="https://github.com/user-attachments/assets/aa809587-3b29-4cb9-9e0c-eefe962d87a0" />
 
 ## Smart Scope & Priority Shield Integration
 

@@ -138,6 +138,9 @@ The minimum cost comes from intelligent prioritization—you spend your limited 
 4. Enter queue and start reviewing
 5. Use Priority Review Documents when overwhelmed
 
+### 📱 Mobile Users (iOS/Android)
+The plugin now features **Automatic Light Mode**. When you open RemNote on a mobile device, the plugin detects this and switches to "Light Mode" (disabling some background calculations like pre-tagging to prevent crashes). This ensures a smooth experience on your phone while keeping the full power on your desktop.
+
 The workflow is designed to grow with you—start simple, add complexity as needed.
 
 ## 🙏 Feedback Welcome
@@ -214,6 +217,7 @@ Happy learning! 📚✨
     * **Content:**
         * [[Does the plugin prioritize items that are due today over older items?]]
         * [[How to hide card priorities?]]
+        * **[[Troubleshooting]]**: Guides for using "Jump to Rem by ID" and investigating Pre-computation errors.
         * Answers to frequently asked questions.
         * Details on the "Known Issues" listed in the README (e.g., PDF scroll position, keyboard conflicts).
         * A place to direct users for further help (e.g., the Discord channel).

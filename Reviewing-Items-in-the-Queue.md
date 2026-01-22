@@ -24,6 +24,12 @@ Here is a breakdown of each button and its function, from left to right.
 * **[Next](#Next):**
 This is your primary action. Clicking "Next" marks the item as reviewed, calculates the next time you should see it based on the scheduling algorithm, and advances to the next card in your queue. The subtitle (e.g., "in 3 days") shows you the new interval that was just calculated.
 
+  * **Swipe-to-Reschedule:** (New!) A new gesture for faster scheduling when reviewing Incremental Rems:
+      * **Click and slide UP:** Automatically schedules for **tomorrow**.
+      * **Click and slide DOWN:** Schedules for **today** (later in the same day).
+
+  * **Pro-Tip:** This is particularly useful for content you're actively working through (like a book chapter). It keeps your momentum without opening the full Reschedule popup.
+
 * **[Reschedule](#Reschedule):**
 This button opens a popup that gives you manual control over the item's schedule and priority. You can set a custom interval in days and adjust the priority value at the same time.
 
@@ -44,6 +50,7 @@ This is perfect for when an item inspires you to do more detailed work, like ext
 
 * **Scroll to Highlight:**
 This button appears **only for PDF or web highlights**. If you've scrolled away from a highlight while reading the document, clicking this will instantly snap your view back to the highlight's position.
+* See also: **[[Create Incremental Rem from PDF Highlights]]** for how to turn these highlights into active learning material.
 
 
 * **[Open Editor in New Tab](#Open-Editor-in-New-Tab)**:
