@@ -4,6 +4,20 @@ This page documents the major changes and improvements for each version of the I
 
 ---
 
+## v0.2.79 - January 23rd, 2026
+
+### New Feature: Incremental Rem History
+
+Implemented the Incremental Rem History feature, which records Incremental Rems viewed in the queue and displays them in a searchable list in the **right sidebar**.
+
+* Filters by the current Knowledge Base (KB aware).
+* Includes a search bar to filter by text content.
+* Shows "seen X time ago".
+* Limits history to 200 items.
+
+<img src="./assets/incremental-history.png" width="400" alt="Incremental Rem History Widget" /> 
+
+
 ## v0.2.70 - January 22nd, 2026
 
 * Improved **Reschedule** widget appearance and behavior.
