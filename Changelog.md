@@ -8,7 +8,7 @@ This page documents the major changes and improvements for each version of the I
 
 ### New Feature: Incremental Rem History
 
-Implemented the Incremental Rem History feature, which records Incremental Rems viewed in the queue and displays them in a searchable list in the **right sidebar**. Good companion to the **[Final Drill and History](https://www.remnote.com/plugins/final_drill_and_history)** plugin.
+Implemented the Incremental Rem History feature, which records Incremental Rems viewed in the queue and displays them in a searchable list in the **right sidebar**. Good companion to the **[History and Final Drill](https://www.remnote.com/plugins/final_drill_and_history)** plugin.
 
 * Filters by the current Knowledge Base (KB aware).
 * Includes a search bar to filter by text content.
