@@ -108,6 +108,8 @@ Designed for speed. This popup opens instantly and provides just the essentials:
 
 It works exactly like the main popup but skips the heavy calculations (like checking ancestor trees or calculating precise universe percentiles) to ensure zero lag.
 
+***Note:** If you are on **Windows** instead of Mac, you may need to disable the default keybindings for "Add All Properties" in the settings to avoid conflicts with this plugin. Go to Settings > Keyboard Shortcuts, search for "Add All Properties" and disable it.*
+
 **When to use:** For routine day-to-day adjustments when speed is paramount.
 
 <img src="./assets/light-priority-widget.png" width="400" alt="Light Priority Widget" />
@@ -116,8 +118,8 @@ It works exactly like the main popup but skips the heavy calculations (like chec
 
 ### Quick Priority Shortcuts
 **Shortcuts:** 
-*   `Ctrl+Shift+Up Arrow`: **Increase** priority number (make **less** important). E.g., 10 → 20.
-*   `Ctrl+Shift+Down Arrow`: **Decrease** priority number (make **more** important). E.g., 20 → 10.
+*   `Ctrl+Opt+Up Arrow`: **Increase** priority number (make **less** important). E.g., 10 → 20.
+*   `Ctrl+Opt+Down Arrow`: **Decrease** priority number (make **more** important). E.g., 20 → 10.
 
 *Note: In this system, lower numbers mean higher importance (1 is top priority, 100 is low).*
 
