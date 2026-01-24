@@ -4,6 +4,10 @@ This page documents the major changes and improvements for each version of the I
 
 ---
 
+## v0.2.81 - January 24th, 2026
+
+* Remapped **Quick Priority shortcuts**. See [[Prioritization-&-Sorting#quick-priority-shortcuts]] for details.
+
 ## v0.2.79 - January 23rd, 2026
 
 ### New Feature: Incremental Rem History
