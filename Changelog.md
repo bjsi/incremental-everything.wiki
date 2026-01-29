@@ -4,6 +4,30 @@ This page documents the major changes and improvements for each version of the I
 
 ---
 
+## v0.2.84 - January 29th, 2026
+
+### New Feature: Repetition History Popup
+
+Added a new **Repetition History** popup that provides detailed insights into your review history for any Incremental Rem.
+
+**How to access:**
+- In the **Queue**: Click the 📊 icon in the Answer Buttons info bar
+- **Keyboard shortcut**: `Ctrl+Shift+H` (works in both Queue and Editor)
+
+**What it shows:**
+- **Rem name** in the header for context
+- **Summary stats**: Total reps, total time spent, and age since first review
+- **Next scheduled date** with days late/early indicator
+- **Full history table**: Date, time spent, scheduled interval, and status for each repetition
+
+**Answer Buttons improvements:**
+- Info bar now displays **"X Reps, Y min"** stats inline before the history icon
+- Centralized layout with `|` separators between Priority, Shield, and History sections
+
+<img src="./assets/reps-info-bar.png" width="600" alt="Repetition History Popup" />
+
+<img src="./assets/repetition-history-popup.png" width="400" alt="Repetition History Popup" />
+
 ## v0.2.81 - January 24th, 2026
 
 * Remapped **Quick Priority shortcuts**. See [[Prioritization-&-Sorting#quick-priority-shortcuts]] for details.
