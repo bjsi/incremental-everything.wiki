@@ -4,6 +4,31 @@ This page documents the major changes and improvements for each version of the I
 
 ---
 
+## v0.2.85 - January 30th, 2026
+
+### 🐛 Bug Fix: Interval Calculation Now Counts Current Repetition
+
+Fixed an issue where the spaced repetition interval was calculated using only **past** repetitions, excluding the current one being recorded. This caused the next interval to be shorter than expected.
+
+**What changed:**
+- Previously: After completing your 2nd rep, the interval was `1.5^1 = 2 days` (supposing your multiplier is the default 1.5)
+- Now: After completing your 2nd rep, the interval is `1.5^2 = 3 days`
+
+**What to expect:**
+
+| After completing... | Old interval | New interval |
+|---------------------|--------------|--------------|
+| 1st repetition | 2 days | 2 days |
+| 2nd repetition | 2 days | 3 days |
+| 3rd repetition | 3 days | 4 days |
+| 4th repetition | 4 days | 6 days |
+
+This aligns the scheduling behavior with the expected exponential growth from the first review onwards.
+
+**Note:** Be aware that **early repetitions** are not computed to determine the New Interval.
+
+---
+
 ## v0.2.84 - January 29th, 2026
 
 ### New Feature: Repetition History Popup
