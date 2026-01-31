@@ -117,13 +117,17 @@ The plugin differentiates how repetition/reschedule events are tracked based on 
 
 | Event Type | Source | Counts for Interval? | UI Display |
 |------------|--------|---------------------|------------|
-| `rep` (default) | Next button in queue | ✅ Yes | Normal row |
+| `rep` (default) | [Next](#Next) button in queue | ✅ Yes | Normal row |
 | `rescheduledInQueue` | Ctrl+J / Reschedule button in queue | ✅ Yes | Row with "📅" indicator |
 | `rescheduledInEditor` | Ctrl+J in editor | ❌ No | Event marker (purple) |
 | `manualDateReset` | User manually edits Next Rep Date slot | ❌ No | Event marker (gray) |
-| `executeRepetition` | Execute Repetition command (editor) | ✅ Yes | Row with "⌨️" indicator |
+| `executeRepetition` | [Execute Repetition command](#execute-repetition-command-editor-review) (editor) | ✅ Yes | Row with "⌨️" indicator |
 | `madeIncremental` | Making rem incremental | ❌ No (boundary only) | Event marker (green) |
-| `dismissed` | Done button / tag removal | ❌ No | Event marker (orange) |
+| `dismissed` | [Done](#Done) button / tag removal | ❌ No | Event marker (orange) |
+
+**Key distinction:**
+- **Review actions** (`rep`, `rescheduledInQueue`, `executeRepetition`) count for interval calculation because you engaged with and reviewed the content before scheduling the next review
+- **Administrative adjustments** (`rescheduledInEditor`, `manualDateReset`) only change the schedule without confirming a review—useful for planning but don't advance the SRS algorithm
 
 ### Done
 
@@ -222,3 +226,40 @@ The **Incremental Rem History** widget automatically records and displays the In
 This widget helps you keep track of your reading session and backtrack if needed, complementing the queue's linear flow. It's also a good companion to the **[History and Final Drill](https://www.remnote.com/plugins/final_drill_and_history)** plugin.
 
 <img src="./assets/incremental-history.png" width="400" alt="Incremental Rem History Widget" />
+
+
+---
+
+## Execute Repetition Command (Editor Review)
+
+The **Execute Repetition** command (`Ctrl+Shift+J`) lets you register a review of an Incremental Rem directly from the editor, without entering the queue. This is useful when you're working in the editor and want to mark an item as reviewed.
+
+### When to Use It
+
+- **Reading in the editor**: You opened an Incremental Rem in the editor (via "-> Go to Rem" or navigation) and finished reviewing it there
+- **Extended work sessions**: You spent significant time on an item and want to log both the review and the time spent
+- **Avoiding queue context switches**: You want to continue working in the editor without returning to the queue
+
+### How It Works
+
+1. Focus on an Incremental Rem in the editor
+2. Press `Ctrl+Shift+J` (or use the slash command "Execute Incremental Rem Repetition")
+3. A popup appears with two options:
+   - **Manual time entry**: Enter the time you spent (in seconds) and click Submit
+   - **Timer mode**: Start a timer, review the content, then stop and submit
+
+### Key Behavior
+
+- **Counts for interval calculation**: Unlike editor reschedules (`Ctrl+J` in editor), the Execute Repetition command **does count** as a real review because you're confirming that you engaged with the content
+- **Records review time**: The time you enter is saved in the repetition history
+- **Schedules next review**: Uses the same exponential algorithm as the queue's "Next" button
+- **Indicator in history**: Shows with a ⌨️ indicator in the Repetition History widget
+
+### Execute Repetition vs. Reschedule in Editor
+
+| Action | Shortcut | Counts for Interval? | Purpose |
+|--------|----------|---------------------|---------|
+| Execute Repetition | `Ctrl+Shift+J` | ✅ Yes | Register a completed review with time tracking |
+| Reschedule in Editor | `Ctrl+J` | ❌ No | Administratively adjust schedule without reviewing |
+
+Use **Execute Repetition** when you've actually reviewed the content. Use **Reschedule** when you just want to move the due date without counting it as a review.

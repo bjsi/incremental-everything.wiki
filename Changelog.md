@@ -35,7 +35,26 @@ The Repetition History widget now records and displays the **priority value at t
 
 <img src="./assets/repetition-history-popup.png" width="400" alt="Repetition History with Priority" />
 
+### 📋 Reschedule Event Type Tracking
 
+The plugin now **differentiates reschedule and repetition events** based on their source, allowing for more accurate interval calculations and better history visibility.
+
+**Event Types:**
+
+| Event Type | Source | Counts for Interval? |
+|------------|--------|---------------------|
+| `rep` | Next button in queue | ✅ Yes |
+| `rescheduledInQueue` | Ctrl+J in queue | ✅ Yes |
+| `rescheduledInEditor` | Ctrl+J in editor | ❌ No |
+| `manualDateReset` | Manual edit of Next Rep Date | ❌ No |
+| `executeRepetition` | [Execute Repetition command](Reviewing-Items-in-the-Queue#execute-repetition-command-editor-review) | ✅ Yes |
+
+**Why this matters:**
+- **Review actions** ([Next](Reviewing-Items-in-the-Queue#next), [Reschedule in queue](Reviewing-Items-in-the-Queue#reschedule), [Execute Repetition command](Reviewing-Items-in-the-Queue#execute-repetition-command-editor-review) in editor) count for interval calculation because you engaged with and reviewed the content
+- **Administrative adjustments** (Ctrl+J in editor, manual date edits) don't count — they change the schedule without confirming a review took place
+- The **[Repetition History widget](Getting-Started#repetition-history-widget)** displays visual indicators for each event type (📅 for queue reschedules, ⌨️ for editor command reviews, colored markers for administrative events)
+
+See [[Reviewing Items in the Queue#reschedule-event-types]] for the complete event type reference.
 
 ---
 
