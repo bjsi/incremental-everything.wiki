@@ -95,6 +95,8 @@ When you've fully processed an item and extracted all valuable knowledge:
 3. A **yellow left border** appears in the editor to indicate the Rem has preserved history
 4. The item no longer appears in your queue
 
+<img src="./assets/visual-feedback-editor.png" width="600" alt="Yellow left border visual indicator for dismissed Rems" />
+
 **Visual Settings:**
 - **Show Yellow Left Border for Dismissed Rems** — Toggle the visual indicator (default: on)
 - **Hide Dismissed Tag in Editor** — Reduce clutter by hiding the tag (default: on)

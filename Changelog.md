@@ -18,6 +18,8 @@ When you're done reviewing an Incremental Rem, you can now **preserve its comple
 
 3. **Visual Indicator**: Dismissed Rems show a **yellow left border** in the editor (can be toggled off in settings).
 
+<img src="./assets/visual-feedback-editor.png" width="600" alt="Yellow left border visual indicator for dismissed Rems" />
+
 4. **Re-activating**: If you make a previously-dismissed Rem incremental again, the old history is **restored and merged** with the new session. A "Made Incremental" marker is added to distinguish learning sessions.
 
 **Settings:**
