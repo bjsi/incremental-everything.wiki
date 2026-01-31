@@ -48,29 +48,29 @@ I'm excited to share that **Incremental Everything (Plus)** has reached a major 
 
 **2. Active Processing → Understanding (Mixed Review)**
 - Alternate between passive reading (IncRems) and active recall (flashcards) in a single session
-- **Priority Review Documents** let you create custom study sessions mixing both types
+- **[Priority Review Documents](Priority-Review-Document)** let you create custom study sessions mixing both types
 - Study your top 50-100 priority items when facing thousands of due cards
 - Everything sorted by priority, not just chronologically
 
 **3. Long-term → Mastery (Spaced Repetition)**
 - Flashcards inherit priorities from their parent notes
-- High-priority cards get preferential review scheduling (through the Priority Review Document)
-- **Priority Shields** track whether you're keeping up with critical material
+- High-priority cards get preferential review scheduling (through the [Priority Review Document](Priority-Review-Document))
+- **[Priority Shields](Prioritization-&-Sorting#priority-shield)** track whether you're keeping up with critical material
 - Manual priority override for any card or note
 
 ### The Prioritization Solution
 
 Here's the reality of serious learning: **you will always have more to learn than time available**. Traditional SRS systems ignore this, treating all due cards equally. Incremental Everything embraces it:
 
-- **Dual Priority Systems**: Separate priorities for reading material (IncRems) and flashcards
-- **Inheritance by Default**: Child cards inherit priorities from parent notes automatically
-- **Priority Shields**: Visual feedback showing your capacity to keep up with high-priority reviews (both absolute priority and relative percentile)
+- **Dual Priority Systems**: Separate priorities for reading material (IncRems) and [flashcards](Priorities-for-Flashcards)
+- **[Inheritance by Default](Prioritization-&-Sorting#priority-inheritance-system)**: Child cards inherit priorities from parent notes automatically
+- **[Priority Shields](Prioritization-&-Sorting#priority-shield)**: Visual feedback showing your capacity to keep up with high-priority reviews (both absolute priority and relative percentile)
 - **Comprehensive Scope**: Priorities work across documents, portals, backlinks, and folder queues
-- **Priority Review Documents**: Generate focused review sessions of your top N items when overwhelmed
+- **[Priority Review Documents](Priority-Review-Document)**: Generate focused review sessions of your top N items when overwhelmed
 
 ### Managing the Overflow
 
-The breakthrough feature is **Priority Review Documents**. When you have 5,000 due cards:
+The breakthrough feature is **[Priority Review Documents](Priority-Review-Document)**. When you have 5,000 due cards:
 
 1. Press `Opt+Shift+R` (Mac) / `Alt+Shift+R` (Windows/Linux)
 2. Select your scope (document/folder or full KB)
@@ -88,7 +88,7 @@ The priority shield graphs show you exactly how well you're keeping up with impo
 - Desktop still gets full feature set
 - Seamless experience across all devices
 
-## 🎨 Performance Modes
+## 🎨 [Performance Modes](Full-Mode-x-Light-Mode)
 
 **Light Mode** (default, recommended for web/mobile):
 - Manual priority tools for flashcards
@@ -113,8 +113,8 @@ If you're familiar with Anki or any SRS system (except SuperMemo), you know the 
 Incremental Everything solves this by:
 - ✅ **Guaranteeing** high-priority items get reviewed
 - ✅ **Mixing** acquisition and retention in one flow
-- ✅ **Tracking** your capacity with priority shields
-- ✅ **Providing** escape hatches (Priority Review Documents) when overwhelmed
+- ✅ **Tracking** your capacity with [priority shields](Prioritization-&-Sorting#priority-shield)
+- ✅ **Providing** escape hatches ([Priority Review Documents](Priority-Review-Document)) when overwhelmed
 
 The minimum cost comes from intelligent prioritization—you spend your limited study time on what matters most, not on whatever happens to be due today.
 
@@ -138,13 +138,13 @@ The minimum cost comes from intelligent prioritization—you spend your limited 
 ## 🚀 Getting Started
 
 1. Install **Incremental Everything (Plus)** from RemNote plugin library
-2. Tag any rem with `#Incremental` (using Alt+X or Alt+Shift+X) to add it to your reading queue
-3. Set priorities (Alt+P) on important material
-4. Enter queue and start reviewing
-5. Use Priority Review Documents when overwhelmed
+2. Tag any rem with `#Incremental` (using [Alt+X or Alt+Shift+X](Keyboard-Shortcuts#core-commands)) to add it to your reading queue
+3. [Set priorities](Prioritization-&-Sorting#set-priority-popup) ([Alt+P](Keyboard-Shortcuts#priority-commands)) on important material
+4. Enter queue and [start reviewing](Reviewing-Items-in-the-Queue)
+5. Use [Priority Review Documents](Priority-Review-Document) when overwhelmed
 
 ### 📱 Mobile Users (iOS/Android)
-The plugin now features **Automatic Light Mode**. When you open RemNote on a mobile device, the plugin detects this and switches to "Light Mode" (disabling some background calculations like pre-tagging to prevent crashes). This ensures a smooth experience on your phone while keeping the full power on your desktop.
+The plugin now features **[Automatic Light Mode](Full-Mode-x-Light-Mode)**. When you open RemNote on a mobile device, the plugin detects this and switches to "Light Mode" (disabling some background calculations like pre-tagging to prevent crashes). This ensures a smooth experience on your phone while keeping the full power on your desktop.
 
 The workflow is designed to grow with you—start simple, add complexity as needed.
 
@@ -174,7 +174,7 @@ Happy learning! 📚✨
         * Making a Rem incremental (slash command, shortcuts, menu).
         * Reviewing Incremental Rems in the queue (answer buttons overview).
         * Dismissing and re-activating Rems (with history preservation).
-        * Using the Repetition History widget.
+        * Using the [Repetition History widget](Getting-Started#repetition-history-widget).
         * Setting priorities basics.
 
 * **2. The Philosophy: [[What is Incrementalism?]]**
@@ -186,13 +186,14 @@ Happy learning! 📚✨
 * **3. The Core Loop: [[Reviewing Items in the Queue]]**
     * **Purpose:** This is the main "how-to" guide for daily use. Button functions explained.
     * **Content:** A guide to the Answer Buttons bar.
-        * **Next:** How it works and what the interval text means.
-        * **Reschedule:** How to manually set a new interval.
-        * **Done:** How to finish an item and remove it from the queue.
-        * **Change Priority:** Its basic function of opening the priority menu.
-        * **Review & Open:** The workflow for moving from the queue to the editor.
-        * **Scroll to Highlight:** Its function for PDF extracts.
+        * **[Next](Reviewing-Items-in-the-Queue#next):** How it works and what the interval text means.
+        * **[Reschedule](Reviewing-Items-in-the-Queue#reschedule):** How to manually set a new interval.
+        * **[Done](Reviewing-Items-in-the-Queue#done):** How to finish an item and remove it from the queue.
+        * **[Change Priority](Reviewing-Items-in-the-Queue#change-priority):** Its basic function of opening the priority menu.
+        * **[Review & Open](Reviewing-Items-in-the-Queue#review--open):** The workflow for moving from the queue to the editor.
+        * **[Scroll to Highlight](Reviewing-Items-in-the-Queue#scroll-to-highlight):** Its function for PDF extracts.
         * **[Strategic Guide to the Answer Buttons](Reviewing-Items-in-the-Queue#a-strategic-guide-to-the-answer-buttons):** In-depth explanation of when to use each action.
+        * **[Execute Repetition Command](Reviewing-Items-in-the-Queue#execute-repetition-command-editor-review):** Register reviews directly in the editor without using the queue.
 
 * **4. Mastering the Queue: [[Prioritization & Sorting|Prioritization-&-Sorting]]**
     * **Purpose:** Explain the priority and sorting menus in a comprehensive guide for advanced queue management.

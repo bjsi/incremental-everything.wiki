@@ -34,7 +34,7 @@ You can create a review document from anywhere in RemNote:
 <img width="700" alt="queue menu create priority review doc" src="https://github.com/user-attachments/assets/70378912-9b7a-4bd1-b13c-2de2aec75b9f" />
 
 
-* **Keyboard Shortcut:** Press `Opt+Shift+R` (Mac) or `Alt+Shift+R` (Windows).
+* **Keyboard Shortcut:** Press [`Opt+Shift+R`](Keyboard-Shortcuts#batch-operations) (Mac) or [`Alt+Shift+R`](Keyboard-Shortcuts#batch-operations) (Windows).
 
 ### 2. Configure Your Session
 A popup will appear allowing you to tailor the session:
@@ -84,7 +84,7 @@ To help users visualize how the items are selected, a **Priority Distribution Gr
 
 This visualization helps you verify:
 *   **The effect of Randomness:** See how "shuffled" your review session is compared to a strict priority order.
-*   **Priority Shield Logic:** Confirm that the system is correctly prioritizing your high-value items as expected.
+*   **[Priority Shield](Prioritization-&-Sorting#priority-shield) Logic:** Confirm that the system is correctly prioritizing your high-value items as expected.
 *   **Scope Distribution:** Visualize the balance of absolute priorities and relative percentiles within your included Incremental Rems and Flashcards.
 
 <img width="400" alt="Sorting Criteria randomness" src="https://github.com/user-attachments/assets/544ec922-131d-4017-95dd-df6a6798b8c1" />
@@ -96,7 +96,7 @@ This visualization helps you verify:
 Even though you are reviewing a generated list, the plugin is smart enough to know where the items came from.
 
 * **Original Scope Awareness:** While reviewing a Priority Review Document, the plugin "pretends" you are reviewing the original source.
-* **Priority Shield:** The Priority Shield (the stats below the answer buttons) will calculate your protection based on the **Original Scope**.
+* **[Priority Shield](Prioritization-&-Sorting#priority-shield):** The Priority Shield (the stats below the answer buttons) will calculate your protection based on the **Original Scope**.
     * *Example:* If you generate a review doc for "Biology 101", the shield will show you how well you are protecting priorities within the "Biology 101" folder, not just the temporary review document.
 * **Stats Tracking:** The history graph will record your progress against the original document or Full KB, keeping your long-term stats accurate.
 

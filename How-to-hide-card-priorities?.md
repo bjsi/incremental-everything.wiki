@@ -15,7 +15,7 @@ If you want also to hide the slots (properties) - priority and source: You can h
 
 If you want to remove these tags (carPriority) and slots altogether of all your database, follow these steps:
 
-- In your plugin settings, turn to the "Light Mode"
+- In your plugin settings, turn to the "[Light Mode](Full-Mode-x-Light-Mode)"
 <img width="700" alt="image" src="https://github.com/user-attachments/assets/110d7e2f-4f78-41f2-8171-c7ae070aa4e4" />
 
 - AFTER you change your settings to the "Light Mode", use the Omnibar to run the command "Remove All CardPriority Tags". The cardPriority tags and properties will be completely removed. 

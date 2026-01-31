@@ -30,9 +30,9 @@ This is the "magic" that makes the system manageable. You don't need to prioriti
 
 ## Setting & Managing Priorities
 
-### 1. The Unified Priority Widget (`Alt+P`)
+### 1. The Unified Priority Widget ([`Alt+P`](Keyboard-Shortcuts#priority-commands))
 
-Press `Alt+P` (or `Opt+P`) on any Rem to open the Priority Widget. This widget is context-aware and changes based on what you are selecting:
+Press [`Alt+P`](Keyboard-Shortcuts#priority-commands) (or `Opt+P`) on any Rem to open the Priority Widget. This widget is context-aware and changes based on what you are selecting:
 
 * **Inc Rem Section:** Appears if the item is an Incremental Rem.
 * **Flashcard Section:** Appears if the item has flashcards.
@@ -83,7 +83,7 @@ This effectively bypasses the native scheduler's "all cards are equal" logic and
 
 ## Monitoring Your Load: Card Shield
 
-Just like for reading material, the queue displays a **Priority Shield** for flashcards (toggleable in settings).
+Just like for reading material, the queue displays a **[Priority Shield](Prioritization-&-Sorting#priority-shield)** for flashcards (toggleable in settings).
 
 <img width="800" alt="Priority Shield for Cards" src="https://github.com/user-attachments/assets/32a25755-03dd-4fee-8257-21639c4b8ef6" />
 

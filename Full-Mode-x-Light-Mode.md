@@ -21,8 +21,8 @@ Best For:    🔬 Overloaded Students, Power Users
 
 **Key Features:**
 - KB-scoped and Document-scoped relative priority percentiles
-- Priority Shield (KB and Document scope)
-- Priority Shield stats are stored for historical comparison used the Priority Shield Graph
+- [Priority Shield](Prioritization-&-Sorting#priority-shield) (KB and Document scope)
+- [Priority Shield](Prioritization-&-Sorting#priority-shield) stats are stored for historical comparison used the Priority Shield Graph
 - Complex hierarchy support
 
 ### Light Mode ⚡
@@ -71,7 +71,7 @@ Unless you want document-level analytics
 
 ### "I have 20K+ cards, a large backlog, a huge inflow of information, and a use desktop app"
 → **Full Mode** ! ⚡  
-You need the full power of relative priorities and priority shield.
+You need the full power of relative priorities and [priority shield](Prioritization-&-Sorting#priority-shield).
 
 ### "I switch between web and desktop daily"
 → **Hybrid**: Full on Desktop, Light on Web  
@@ -133,7 +133,7 @@ The plugin auto-detects your platform (if you chose Full Mode):
 | Document Relative Priorities Percentiles | ✅ | ❌ |
 | KB Priority Shield (IncRems and Cards) | ✅ | ❌ |
 | Doc Priority Shield (IncRems and Cards) | ✅ | ❌ |
-| Priority Review Docs | ✅ | ✅ |
+| [Priority Review Docs](Priority-Review-Document) | ✅ | ✅ |
 | Card Priority Tagging | ✅ Deep | ✅ Instant |
 | Fast Startup | ❌ | ✅ |
 | Mobile Stability | ❌ | ✅ |

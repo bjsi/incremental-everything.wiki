@@ -13,14 +13,14 @@ This table lists all the custom keyboard shortcuts that are unique to the Increm
 | :--- | :--- | :--- | :--- |
 | `Alt` + `X` | Incremental Everything | Tags the currently focused Rem as "Incremental", with inherited or default priority. | Editor Only |
 | `Alt` + `Shift` + `X` | Extract with Priority | Tags the Rem as "Incremental" and immediately opens the Light Priority popup. | Editor Only |
-| `Ctrl` + `J` | Reschedule Incremental Rem | Opens the Reschedule popup to set a custom next review date and priority. *(On macOS: also `Ctrl+J`, not `Cmd+J`)* | Editor and Queue |
-| `Ctrl` + `Shift` + `J` | Execute Incremental Rem Repetition | Opens a popup to register a review directly in the Editor (with manual time entry or timer mode). | Editor Only |
+| `Ctrl` + `J` | [Reschedule Incremental Rem](Reviewing-Items-in-the-Queue#reschedule) | Opens the Reschedule popup to set a custom next review date and priority. *(On macOS: also `Ctrl+J`, not `Cmd+J`)* | Editor and Queue |
+| `Ctrl` + `Shift` + `J` | [Execute Incremental Rem Repetition](Reviewing-Items-in-the-Queue#execute-repetition-command-editor-review) | Opens a popup to register a review directly in the Editor (with manual time entry or timer mode). | Editor Only |
 
 ### Priority Commands
 
 | Shortcut | Command Name | Function | Context |
 | :--- | :--- | :--- | :--- |
-| `Alt` + `P` | Set Priority | Opens the full Priority popup with analytics, inheritance info, and scope navigation. | Editor and Queue |
+| `Alt` + `P` | [Set Priority](Prioritization-&-Sorting#set-priority-popup) | Opens the full Priority popup with analytics, inheritance info, and scope navigation. | Editor and Queue |
 | `Ctrl` + `Opt` + `P` | Quick Set Priority | Opens the Light Priority popup for fast priority adjustments without heavy stats. | Editor and Queue |
 | `Ctrl` + `Opt` + `↑` | Quick Increase Priority Number | Increases priority number by step size (default 10), making item **less important**. | Editor and Queue |
 | `Ctrl` + `Opt` + `↓` | Quick Decrease Priority Number | Decreases priority number by step size (default 10), making item **more important**. | Editor and Queue |
@@ -29,7 +29,7 @@ This table lists all the custom keyboard shortcuts that are unique to the Increm
 
 | Shortcut | Command Name | Function | Context |
 | :--- | :--- | :--- | :--- |
-| `Alt` + `Shift` + `R` | Create Priority Review Document | Creates a review document with IncRems and cards sorted by priority. | Editor Only |
+| `Alt` + `Shift` + `R` | [Create Priority Review Document](Priority-Review-Document) | Creates a review document with IncRems and cards sorted by priority. | Editor Only |
 | `Alt` + `Shift` + `P` | Batch Priority Change for IncRems | Opens popup to change priorities of Incremental Rems in bulk (Increase, Decrease, Spread evenly, Adjust proportionally). | Editor Only |
 | `Alt` + `Shift` + `C` | Batch Assign Card Priority | Opens popup to assign card priorities in bulk for all flashcards tagged with the focused Rem. | Editor Only |
 
@@ -38,7 +38,7 @@ This table lists all the custom keyboard shortcuts that are unique to the Increm
 | Shortcut | Command Name | Function | Context |
 | :--- | :--- | :--- | :--- |
 | `Alt` + `Shift` + `I` | Open Incremental Rems Main View | Opens the main view popup showing all Incremental Rems with filtering and sorting. | Global |
-| `Ctrl` + `Shift` + `H` | Open IncRem Repetition History | Opens the Repetition History popup for the focused Incremental Rem, showing all past reviews, time spent, and priority changes. | Editor and Queue |
+| `Ctrl` + `Shift` + `H` | [Open IncRem Repetition History](Getting-Started#repetition-history-widget) | Opens the Repetition History popup for the focused Incremental Rem, showing all past reviews, time spent, and priority changes. | Editor and Queue |
 
 ---
 ## Important Native RemNote Shortcuts
@@ -48,7 +48,7 @@ While not part of the plugin itself, these native RemNote shortcuts are crucial 
 | Shortcut | Name | Function | Context |
 | :--- | :--- | :--- | :--- |
 | `P` | Open in Previewer | Opens the current incremental Rem in a popup editor for quick edits. | Queue Only |
-| `G` | Go to Rem | Exits the queue and navigates to the current Rem in the main editor. **Note:** This does *not* register your review of the card. For that, use the "Review & Open" button. | Queue Only |
+| `G` | Go to Rem | Exits the queue and navigates to the current Rem in the main editor. **Note:** This does *not* register your review of the card. For that, use the "[Review & Open](Reviewing-Items-in-the-Queue#review--open)" button. | Queue Only |
 
 ---
 ## macOS Notes

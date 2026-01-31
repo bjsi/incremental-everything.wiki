@@ -260,7 +260,7 @@ Future startups will be much faster!
 1. Check the detailed error log in console
 2. Look for the specific error message
 3. Try to open the Rem manually in RemNote
-4. If the Rem is accessible, you can manually set priority using Alt+P
+4. If the Rem is accessible, you can manually set priority using [`Alt+P`](Keyboard-Shortcuts#priority-commands)
 5. Report the error details if it seems like a plugin bug
 
 ### How to Investigate Errors

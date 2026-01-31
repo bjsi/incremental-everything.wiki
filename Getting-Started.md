@@ -37,8 +37,8 @@ The first step is to convert a Rem, PDF, or website into an "Incremental Rem" so
 
 ### Method 2: Keyboard Shortcut
 
-- **Alt+X** (or **Opt+X** on Mac) — Makes the focused Rem incremental with inherited or default priority
-- **Alt+Shift+X** — Makes the Rem incremental AND opens the priority popup
+- **[Alt+X](Keyboard-Shortcuts#core-commands)** (or **Opt+X** on Mac) — Makes the focused Rem incremental with inherited or default priority
+- **[Alt+Shift+X](Keyboard-Shortcuts#core-commands)** — Makes the Rem incremental AND opens the priority popup
 
 ### Method 3: Document Menu
 
@@ -61,11 +61,11 @@ When you enter the queue, your Incremental Rems appear alongside your flashcards
 
 | Button | Shortcut | What it does |
 |--------|----------|--------------|
-| **Next** | — | Marks item as reviewed, schedules next repetition |
-| **Reschedule** | Ctrl+J | Manually set the next review date |
-| **Done** | — | Finishes the item, removes Incremental tag |
-| **Change Priority** | Alt+P | Opens priority popup |
-| **Review & Open** | — | Reviews the item AND opens it in the editor |
+| **[Next](Reviewing-Items-in-the-Queue#next)** | — | Marks item as reviewed, schedules next repetition |
+| **[Reschedule](Reviewing-Items-in-the-Queue#reschedule)** | [Ctrl+J](Keyboard-Shortcuts#core-commands) | Manually set the next review date |
+| **[Done](Reviewing-Items-in-the-Queue#done)** | — | Finishes the item, removes Incremental tag |
+| **[Change Priority](Reviewing-Items-in-the-Queue#change-priority)** | [Alt+P](Keyboard-Shortcuts#priority-commands) | Opens priority popup |
+| **[Review & Open](Reviewing-Items-in-the-Queue#review--open)** | — | Reviews the item AND opens it in the editor |
 
 ### The "One Memory, One Action" Principle
 
@@ -105,7 +105,7 @@ When you've fully processed an item and extracted all valuable knowledge:
 
 If you want to review a dismissed item again:
 
-1. Make the Rem incremental again using **Alt+X** or the slash command
+1. Make the Rem incremental again using **[Alt+X](Keyboard-Shortcuts#core-commands)** or the slash command
 2. The old history is **automatically restored and merged**
 3. A **"Made Incremental"** marker is added to distinguish the new learning session
 
@@ -123,7 +123,7 @@ The **Repetition History** popup gives you detailed insights into your review hi
 ### How to Access
 
 - **In the Queue:** Click the 📊 icon in the Answer Buttons info bar
-- **Keyboard Shortcut:** `Ctrl+Shift+H` (works in both Queue and Editor)
+- **Keyboard Shortcut:** [`Ctrl+Shift+H`](Keyboard-Shortcuts#view--navigation) (works in both Queue and Editor)
 
 ### What It Shows
 
@@ -161,9 +161,9 @@ Priority is crucial for managing information overload. Lower numbers = higher pr
 
 ### Quick Methods
 
-- **Alt+P** — Full priority popup with analytics
-- **Ctrl+Opt+P** — Light priority popup (faster)
-- **Ctrl+Opt+Up/Down** — Adjust priority instantly without opening any popup
+- **[Alt+P](Keyboard-Shortcuts#priority-commands)** — [Full priority popup](Prioritization-&-Sorting#set-priority-popup) with analytics
+- **[Ctrl+Opt+P](Keyboard-Shortcuts#priority-commands)** — [Light priority popup](Prioritization-&-Sorting#light-priority-popup) (faster)
+- **[Ctrl+Opt+Up/Down](Keyboard-Shortcuts#priority-commands)** — [Quick Priority Change](Prioritization-&-Sorting#quick-priority-change): Adjust priority instantly without opening any popup
 
 For comprehensive details, see [[Prioritization & Sorting]].
 
