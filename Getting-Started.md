@@ -144,7 +144,7 @@ The history includes special event markers:
 
 These markers help you understand your learning timeline and distinguish between different review sessions.
 
-<img src="./assets/repetition-history-popup.png" width="400" alt="Repetition History Popup" />
+<img src="./assets/repetition-history-priority.png" width="400" alt="Repetition History Popup" />
 
 ---
 

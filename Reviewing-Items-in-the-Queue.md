@@ -111,6 +111,20 @@ Using "Reschedule" is a **one-time override**. The custom interval you set appli
 
 <img src="./assets/reschedule.png" width="400" alt="Reschedule Widget" />
 
+#### Technical Note: Reschedule Event Types
+
+The plugin differentiates how repetition/reschedule events are tracked based on their source, with different interval calculation behavior:
+
+| Event Type | Source | Counts for Interval? | UI Display |
+|------------|--------|---------------------|------------|
+| `rep` (default) | Next button in queue | ✅ Yes | Normal row |
+| `rescheduledInQueue` | Ctrl+J / Reschedule button in queue | ✅ Yes | Row with "📅" indicator |
+| `rescheduledInEditor` | Ctrl+J in editor | ❌ No | Event marker (purple) |
+| `manualDateReset` | User manually edits Next Rep Date slot | ❌ No | Event marker (gray) |
+| `executeRepetition` | Execute Repetition command (editor) | ✅ Yes | Row with "⌨️" indicator |
+| `madeIncremental` | Making rem incremental | ❌ No (boundary only) | Event marker (green) |
+| `dismissed` | Done button / tag removal | ❌ No | Event marker (orange) |
+
 ### Done
 
 This button signifies the end of a passive item's life cycle in your incremental reading queue.
