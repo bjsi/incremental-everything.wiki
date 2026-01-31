@@ -4,6 +4,18 @@ This page documents the major changes and improvements for each version of the I
 
 ---
 
+## v0.2.87 - January 31st, 2026
+
+### 🐛 Bug Fix: Priority Display in Reschedule Events
+
+Fixed an issue where the **Repetition History widget** was not displaying the priority value for "Rescheduled in Editor" events.
+
+**What was fixed:**
+- **Recording the correct priority**: The reschedule function now records the **new priority** set by the user during the reschedule action, instead of the old priority value.
+- **Displaying priority in event markers**: Both "Rescheduled in Editor" (📅) and "Manual Date Reset" (✏️) event markers now display the priority value (e.g., `— Pri: 5`).
+
+---
+
 ## v0.2.86 - January 31st, 2026
 
 ### ✨ New Feature: Dismissed State & History Preservation
