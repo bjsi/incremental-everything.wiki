@@ -167,11 +167,15 @@ Happy learning! 📚✨
 *We will make these contents available incrementally!* 
 
 
-* **1. Getting Started**
+* **1. [[Getting Started]]**
     * **Purpose:** The first stop for any new user.
     * **Content:**
         * How to install the plugin.
-        * A simple, step-by-step guide to creating your very first Incremental Rem (e.g., from a regular Rem and from a PDF highlight).
+        * Making a Rem incremental (slash command, shortcuts, menu).
+        * Reviewing Incremental Rems in the queue (answer buttons overview).
+        * Dismissing and re-activating Rems (with history preservation).
+        * Using the Repetition History widget.
+        * Setting priorities basics.
 
 * **2. The Philosophy: [[What is Incrementalism?]]**
     * **Purpose:** To explain the "why" behind the plugin. "Flow of incremental reading" explained.

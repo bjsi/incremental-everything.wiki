@@ -4,6 +4,41 @@ This page documents the major changes and improvements for each version of the I
 
 ---
 
+## v0.2.86 - January 31st, 2026
+
+### ✨ New Feature: Dismissed State & History Preservation
+
+When you're done reviewing an Incremental Rem, you can now **preserve its complete learning history** even after removing the Incremental tag. This enables future recovery and analytics.
+
+**How it works:**
+
+1. **Done Button**: When you click "Done (Untag)" in the queue, the Rem's full repetition history is transferred to a new `Dismissed` powerup before removing the `Incremental` tag.
+
+2. **Manual Tag Removal**: If you manually remove the `Incremental` tag in the editor, the history is also automatically transferred to the `Dismissed` powerup.
+
+3. **Visual Indicator**: Dismissed Rems show a **yellow left border** in the editor (can be toggled off in settings).
+
+4. **Re-activating**: If you make a previously-dismissed Rem incremental again, the old history is **restored and merged** with the new session. A "Made Incremental" marker is added to distinguish learning sessions.
+
+**Settings:**
+- **Show Yellow Left Border for Dismissed Rems**: Toggle the visual indicator (default: on)
+- **Hide Dismissed Tag in Editor**: Hide the Dismissed tag to reduce clutter (default: on)
+
+### 📊 Repetition History: Priority Tracking
+
+The Repetition History widget now records and displays the **priority value at the time of each repetition**.
+
+**What's new:**
+- Each repetition entry now includes a **"Pri." column** showing the priority when reviewed
+- The **"Made Incremental"** event marker shows the initial priority set
+- All history entries (Next button, Reschedule, Editor Review) now record priority
+
+<img src="./assets/repetition-history-priority.png" width="400" alt="Repetition History with Priority" />
+
+
+
+---
+
 ## v0.2.85 - January 30th, 2026
 
 ### 🐛 Bug Fix: Interval Calculation Now Counts Current Repetition
