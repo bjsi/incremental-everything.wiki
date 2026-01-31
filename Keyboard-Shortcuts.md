@@ -7,15 +7,38 @@ Using keyboard shortcuts is the fastest way to interact with the Incremental Eve
 
 This table lists all the custom keyboard shortcuts that are unique to the Incremental Everything plugin.
 
+### Core Commands
+
 | Shortcut | Command Name | Function | Context |
 | :--- | :--- | :--- | :--- |
-| `Alt` + `X` | Incremental Everything | Tags the currently focused or selected Rem as "Incremental", attributing the user's defined default priority. | Editor Only |
-| `Alt` + `Shift` + `X` | Extract with Priority | Tags the currently focused or selected Rem as "Incremental" and immediately opens the "Set Priority" popup. | Editor Only |
-| `Alt` + `P` | Set Priority | Opens the "Set Priority" popup for the currently focused Rem. (If the rem is not an Incremental Rem, it will work exactly like `Alt` + `Shift` + `X`) | Editor and Queue |
-| `Ctrl` + `J` | Reschedule | Opens the "Reschedule" popup for the currently focused Incremental Rem. (If the rem is not an Incremental Rem, a toast will inform the user that the rem is not incremental) (In **MacOS** the shortcut is also `⌃+J`, not ~~⌘+J~~!) | Editor and Queue |
-| `Alt` + `Shift` + `R` | Create Priority Review Document | Creates a Priority Review Document with IncRems and cards selected by their priorities. | Editor Only |
-| `Alt` + `Shift` + `P` | Batch Priority Change for IncRems | Opens the popup to change priorities of Incremental Rems in bulk of the current selected rem (Increase, Decrease, Spread evenly or Adjust proportionally). | Editor Only |
-| `Alt` + `Shift` + `C` | Batch Assign Card Priority for tagged rems | Opens the popup to attribute card priorities in bulk for all flashcard tagged with the currently focused rem. | Editor Only |
+| `Alt` + `X` | Incremental Everything | Tags the currently focused Rem as "Incremental", with inherited or default priority. | Editor Only |
+| `Alt` + `Shift` + `X` | Extract with Priority | Tags the Rem as "Incremental" and immediately opens the Light Priority popup. | Editor Only |
+| `Ctrl` + `J` | Reschedule Incremental Rem | Opens the Reschedule popup to set a custom next review date and priority. *(On macOS: also `Ctrl+J`, not `Cmd+J`)* | Editor and Queue |
+| `Ctrl` + `Shift` + `J` | Execute Incremental Rem Repetition | Opens a popup to register a review directly in the Editor (with manual time entry or timer mode). | Editor Only |
+
+### Priority Commands
+
+| Shortcut | Command Name | Function | Context |
+| :--- | :--- | :--- | :--- |
+| `Alt` + `P` | Set Priority | Opens the full Priority popup with analytics, inheritance info, and scope navigation. | Editor and Queue |
+| `Ctrl` + `Opt` + `P` | Quick Set Priority | Opens the Light Priority popup for fast priority adjustments without heavy stats. | Editor and Queue |
+| `Ctrl` + `Opt` + `↑` | Quick Increase Priority Number | Increases priority number by step size (default 10), making item **less important**. | Editor and Queue |
+| `Ctrl` + `Opt` + `↓` | Quick Decrease Priority Number | Decreases priority number by step size (default 10), making item **more important**. | Editor and Queue |
+
+### Batch Operations
+
+| Shortcut | Command Name | Function | Context |
+| :--- | :--- | :--- | :--- |
+| `Alt` + `Shift` + `R` | Create Priority Review Document | Creates a review document with IncRems and cards sorted by priority. | Editor Only |
+| `Alt` + `Shift` + `P` | Batch Priority Change for IncRems | Opens popup to change priorities of Incremental Rems in bulk (Increase, Decrease, Spread evenly, Adjust proportionally). | Editor Only |
+| `Alt` + `Shift` + `C` | Batch Assign Card Priority | Opens popup to assign card priorities in bulk for all flashcards tagged with the focused Rem. | Editor Only |
+
+### View & Navigation
+
+| Shortcut | Command Name | Function | Context |
+| :--- | :--- | :--- | :--- |
+| `Alt` + `Shift` + `I` | Open Incremental Rems Main View | Opens the main view popup showing all Incremental Rems with filtering and sorting. | Global |
+| `Ctrl` + `Shift` + `H` | Open IncRem Repetition History | Opens the Repetition History popup for the focused Incremental Rem, showing all past reviews, time spent, and priority changes. | Editor and Queue |
 
 ---
 ## Important Native RemNote Shortcuts
@@ -26,3 +49,10 @@ While not part of the plugin itself, these native RemNote shortcuts are crucial 
 | :--- | :--- | :--- | :--- |
 | `P` | Open in Previewer | Opens the current incremental Rem in a popup editor for quick edits. | Queue Only |
 | `G` | Go to Rem | Exits the queue and navigates to the current Rem in the main editor. **Note:** This does *not* register your review of the card. For that, use the "Review & Open" button. | Queue Only |
+
+---
+## macOS Notes
+
+- Shortcuts using `Alt` on Windows/Linux correspond to `Opt` (Option) on macOS.
+- Shortcuts using `Ctrl` remain `Ctrl` on macOS (not `Cmd`/`⌘`).
+- Example: `Ctrl+J` on macOS is `⌃+J`, not `⌘+J`.

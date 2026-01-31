@@ -37,7 +37,7 @@ The first step is to convert a Rem, PDF, or website into an "Incremental Rem" so
 
 ### Method 2: Keyboard Shortcut
 
-- **Alt+X** (or **Opt+X** on Mac) — Makes the focused Rem incremental with default priority
+- **Alt+X** (or **Opt+X** on Mac) — Makes the focused Rem incremental with inherited or default priority
 - **Alt+Shift+X** — Makes the Rem incremental AND opens the priority popup
 
 ### Method 3: Document Menu
