@@ -33,7 +33,7 @@ The Repetition History widget now records and displays the **priority value at t
 - The **"Made Incremental"** event marker shows the initial priority set
 - All history entries (Next button, Reschedule, Editor Review) now record priority
 
-<img src="./assets/repetition-history-priority.png" width="400" alt="Repetition History with Priority" />
+<img src="./assets/repetition-history-popup.png" width="400" alt="Repetition History with Priority" />
 
 
 
