@@ -4,6 +4,19 @@ This page documents the major changes and improvements for each version of the I
 
 ---
 
+## v0.2.90 - February 3rd, 2026
+
+### 🔄 Synced Card Priority for Incremental Rems
+
+We've improved how priority is handled when an Incremental Rem (which also has flashcards) is completed in the queue.
+
+**What's new:**
+*   **Intelligent Syncing:** When you finish reviewing an Incremental Rem (by clicking **"Done"**), its priority is now automatically synced to the `Card Priority` powerup.
+*   **"Sticky" Priority Source:** This synced priority is marked with a new source type: **`incremental`**. This acts like a "manual" priority, meaning it sticks! It won't be overwritten by default or inherited values from parent Rems, ensuring your specific prioritization is preserved.
+*   **Consistent Visibility:** The **Card Priority Widget** (displayed under flashcards) now correctly appears for these items when they come up as regular flashcards, showing you the priority you set during your incremental review.
+
+This ensures a seamless transition of priority data from your incremental reading workflow to your flashcard reviews.
+
 ## v0.2.89 - February 2nd, 2026
 
 ### 🛡️ Priority Shield Improvements
