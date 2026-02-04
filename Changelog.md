@@ -3,6 +3,24 @@
 This page documents the major changes and improvements for each version of the Incremental Everything (Plus) plugin.
 
 ---
+## v0.2.93 - February 4th, 2026
+
+### ✨ Aggregated Repetition History
+
+A powerful new view that gives you a high-level overview of your retention stats for entire trees of content.
+
+**What's new:**
+*   **Tree-View Hierarchy**: Displays a hierarchical tree of your Incremental Rems and their stats, sorted exactly as they appear in your document.
+*   **Aggregated Metrics**: Shows total repetitions, time spent, and item counts for both your current selection AND all its descendants.
+*   **Smart Routing**: The `Ctrl+Shift+H` command now intelligently opens the **Single History** view for individual items or the **Aggregated View** for folders with incremental descendants.
+*   **Toggle Views**: Easily switch between "Single" and "Aggregated" views with a new toggle button in the window header.
+
+<img src="./assets/aggregated-repetition-history.gif" width="600" alt="Aggregated Repetition History" />
+
+### 📝 Other Improvements
+
+*   **Batch Priority Sorting**: The "Hierarchy" sort in the Batch Priority widget now respects the exact order of elements in your document/editor.
+
 ## v0.2.92 - February 4th, 2026
 
 ### 🛡️ KB-Aware Priority Shield History

@@ -38,7 +38,7 @@ This table lists all the custom keyboard shortcuts that are unique to the Increm
 | Shortcut | Command Name | Function | Context |
 | :--- | :--- | :--- | :--- |
 | `Alt` + `Shift` + `I` | Open Incremental Rems Main View | Opens the main view popup showing all Incremental Rems with filtering and sorting. | Global |
-| `Ctrl` + `Shift` + `H` | [Open IncRem Repetition History](Getting-Started#repetition-history-widget) | Opens the Repetition History popup for the focused Incremental Rem, showing all past reviews, time spent, and priority changes. | Editor and Queue |
+| `Ctrl` + `Shift` + `H` | [Open IncRem Repetition History](Getting-Started#repetition-history-widget) | Opens the **Single History** view for individual items or **Aggregated History** view for folders with incremental descendants. | Editor and Queue |
 
 ---
 ## Important Native RemNote Shortcuts

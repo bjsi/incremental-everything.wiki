@@ -118,22 +118,47 @@ This allows you to:
 
 ---
 
-## Repetition History Widget
+## Repetition History & Statistics
 
-The **Repetition History** popup gives you detailed insights into your review history for any Incremental Rem.
+The plugin offers two powerful views to analyze your learning progress: the **Single History View** for individual items and the **Aggregated History View** for entire folders and knowledge trees.
 
-### How to Access
+### 1. Single History View
 
-- **In the Queue:** Click the 📊 icon in the Answer Buttons info bar
-- **Keyboard Shortcut:** [`Ctrl+Shift+H`](Keyboard-Shortcuts#view--navigation) (works in both Queue and Editor)
+Gives you detailed insights into your review history for any specific Incremental Rem.
 
-### What It Shows
+**What it shows:**
+*   **Stats Row:** Total reps, total time spent, age since first review
+*   **Next Review:** Scheduled date with days late/early indicator
+*   **History Table:** Date, time spent, interval, priority, and status for each repetition
 
-| Section | Information |
-|---------|-------------|
-| **Stats Row** | Total reps, total time spent, age since first review |
-| **Next Review** | Scheduled date with days late/early indicator |
-| **History Table** | Date, time spent, interval, priority, and status for each repetition |
+<img src="./assets/repetition-history-popup.png" width="400" alt="Repetition History Popup" />
+
+### 2. Aggregated History View
+
+Gives you a high-level overview of retention stats for a Rem and **all its descendants**. Perfect for checking your progress on a specific book, course, or topic.
+
+**What it shows:**
+*   **Tree-View Hierarchy:** Displays a hierarchical tree of your Incremental Rems, sorted exactly as they appear in your document.
+*   **Aggregated Metrics:** Shows total repetitions, time spent, and item counts for the current selection **plus** all its descendants.
+
+<img src="./assets/aggregated-repetition-history.gif" width="600" alt="Aggregated Repetition History" />
+
+### How to Access (Smart Routing)
+
+There is a single unified command: **Open IncRem Repetition History**.
+
+*   **Keyboard Shortcut:** [`Ctrl+Shift+H`](Keyboard-Shortcuts#view--navigation) (works in both Queue and Editor)
+*   **In the Queue:** Click the 📊 icon in the Answer Buttons info bar
+
+**Smart Behavior:**
+*   If you select an **Incremental Rem** (or one with history), it opens the **Single History View**.
+*   If you select a **Folder** (that has Incremental descendants), it automatically opens the **Aggregated History View**.
+
+### Switching Views
+
+You can easily toggle between views using the button in the window header:
+*   Click **"Show Aggregated"** from the Single View to see the tree stats.
+*   Click **"Show Single"** from the Aggregated View to focus on the specific item.
 
 ### Event Markers
 
@@ -145,8 +170,6 @@ The history includes special event markers:
 | ⏸ **Dismissed** | When the Rem was dismissed via the Done button |
 
 These markers help you understand your learning timeline and distinguish between different review sessions.
-
-<img src="./assets/repetition-history-popup.png" width="400" alt="Repetition History Popup" />
 
 ---
 
