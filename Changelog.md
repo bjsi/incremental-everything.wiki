@@ -4,6 +4,17 @@ This page documents the major changes and improvements for each version of the I
 
 ---
 
+## v0.2.91 - February 4th, 2026
+
+### 🐛 Bug Fix: "Done" Button History & Dismissal
+
+Fixed an issue where completing an Incremental Rem (using the "Done" button) failed to record the final session's history and, in some cases, failed to add the Dismissed powerup entirely.
+
+**What was fixed:**
+*   **Recording Final Repetition:** The plugin now correctly calculates the review time and records a standard **Repetition** event for the session you just completed.
+*   **Guaranteeing Dismissal:** By ensuring history is never empty (thanks to the recorded repetition), the transfer to the **Dismissed** state now works reliably for all items, even those with no prior history.
+*   **History Sequence:** This results in a clean history log: `... -> [Last Repetition] -> [Dismissed Marker]`.
+
 ## v0.2.90 - February 3rd, 2026
 
 ### 🔄 Synced Card Priority for Incremental Rems
