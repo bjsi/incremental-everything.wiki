@@ -135,7 +135,7 @@ Gives you detailed insights into your review history for any specific Incrementa
 
 ### 2. Aggregated History View
 
-Gives you a high-level overview of retention stats for a Rem and **all its descendants**. Perfect for checking your progress on a specific book, course, or topic.
+Gives you a high-level overview of progress stats for a Rem and **all its descendants**. Perfect for checking your progress on a specific book, course, or topic.
 
 **What it shows:**
 *   **Tree-View Hierarchy:** Displays a hierarchical tree of your Incremental Rems, sorted exactly as they appear in your document.

@@ -7,7 +7,7 @@ This page documents the major changes and improvements for each version of the I
 
 ### ✨ Aggregated Repetition History
 
-A powerful new view that gives you a high-level overview of your retention stats for entire trees of content.
+A powerful new view that gives you a high-level overview of your progress stats for entire trees of content.
 
 **What's new:**
 *   **Tree-View Hierarchy**: Displays a hierarchical tree of your Incremental Rems and their stats, sorted exactly as they appear in your document.
