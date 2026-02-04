@@ -3,6 +3,16 @@
 This page documents the major changes and improvements for each version of the Incremental Everything (Plus) plugin.
 
 ---
+## v0.2.92 - February 4th, 2026
+
+### 🛡️ KB-Aware Priority Shield History
+
+We've improved how **Priority Shield** history is stored and displayed to support multiple Knowledge Bases (KBs).
+
+**What's new:**
+*   **Data Isolation:** History data is now strictly separated by Knowledge Base. Your Main KB stats won't mix with your test or secondary KBs.
+*   **Smart Migration:** Existing history data is intelligently migrated to your Primary KB partition to preserve your long-term progress.
+*   **Isolated Graphs:** The Priority Shield Graph now only displays data relevant to the specific Knowledge Base you are currently viewing.
 
 ## v0.2.91 - February 4th, 2026
 
