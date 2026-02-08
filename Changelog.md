@@ -3,6 +3,21 @@
 This page documents the major changes and improvements for each version of the Incremental Everything (Plus) plugin.
 
 ---
+## v0.2.95 - February 8th, 2026
+
+### 🧹 UI Cleanup: Hidden Internal Slots in Queue
+
+We've decluttered the flashcard queue by hiding several internal metadata slots that were previously visible.
+
+**What's new:**
+*   **Hidden Slots:** The following slots are now hidden from the queue view:
+    *   **Last Updated** (from Card Priority)
+    *   **Created** (Original Incremental Date)
+    *   **Dismissed Date**
+    *   **History** (from Dismissed powerup)
+
+This ensures a cleaner review experience without distraction from technical metadata.
+
 ## v0.2.94 - February 8th, 2026
 
 ### 🐛 Bug Fix: Priority Badge Color in Light Mode
