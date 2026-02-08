@@ -3,6 +3,15 @@
 This page documents the major changes and improvements for each version of the Incremental Everything (Plus) plugin.
 
 ---
+## v0.2.94 - February 8th, 2026
+
+### 🐛 Bug Fix: Priority Badge Color in Light Mode
+
+Fixed an issue where the priority badge in the **Flashcard Priority Display** widget would appear gray instead of color-coded when using the plugin in a web browser (Light Mode).
+
+**What was fixed:**
+*   **Forced Absolute Coloring:** In environments where full relative percentile data isn't available (like the web browser), the badge now correctly uses the absolute priority score (0-100) to determine its color (Red-Yellow-Green-Blue), restoring visual feedback.
+
 ## v0.2.93 - February 4th, 2026
 
 ### ✨ Aggregated Repetition History
