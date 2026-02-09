@@ -3,6 +3,21 @@
 This page documents the major changes and improvements for each version of the Incremental Everything (Plus) plugin.
 
 ---
+## v0.2.96 - February 9th, 2026
+
+### 🎮 Improved Accessibility for Power Tools
+
+We've made the advanced "Sorting Criteria" and "Priority Shield" features much easier to access, whether you're in the queue or the editor.
+
+**What's new:**
+*   **New Commands:**
+    *   **"Open Sorting Criteria":** Quickly open the sorting settings widget from anywhere via the Command Palette.
+    *   **"Open Priority Shield Graph":** access your priority stats instantly.
+*   **Context-Aware Priority Shield:**
+    *   **In the Queue:** Shows the history for your current queue (Flashcards or Document).
+    *   **In the Editor:** Shows the history for the focused Rem or Document.
+    *   **Document Menu Item:** Added "Priority Shield History" to the 3-dot menu of documents for easy access.
+
 ## v0.2.95 - February 8th, 2026
 
 ### 🧹 UI Cleanup: Hidden Internal Slots in Queue
