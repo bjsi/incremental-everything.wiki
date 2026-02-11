@@ -33,6 +33,17 @@ We've added powerful new visualizations to help you understand and manage the pr
     
     <img src="./assets/priority-graph-KB.gif" width="600" alt="KB Priority Graph" />
 
+### 📋 IncRem List Widget Improvements
+
+The IncRem List (both scoped and KB-wide) now has better sorting, filtering, and usability.
+
+**What's new:**
+
+*   **Sorting by Last Review Date:** A new "Last Review Date" sort option lets you find items you haven't reviewed in a while. The previous "Date" option has been renamed to "Due Date" for clarity.
+*   **Rem Type Filter:** A new dropdown lets you filter the list by type (PDF, PDF Highlight, PDF Note, HTML, YouTube, Video, Rem, etc.).
+*   **Breadcrumb Tooltips:** Hovering over any row now shows its ancestor chain (e.g., "Grandparent > Parent > Rem") so you can quickly identify where a Rem lives in your hierarchy.
+*   **Last Review Date Display:** Each row now shows "Last reviewed: X ago" inline with other metadata.
+*   **PDF Note Click Fix:** Clicking a "PDF Note" now opens the note as a page in the editor, instead of opening the PDF viewer.
 
 
 ## v0.2.96 - February 9th, 2026
