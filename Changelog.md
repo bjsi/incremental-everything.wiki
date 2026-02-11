@@ -3,6 +3,38 @@
 This page documents the major changes and improvements for each version of the Incremental Everything (Plus) plugin.
 
 ---
+## v0.2.97 - February 11th, 2026
+
+### 📊 New Feature: Priority Distribution Graphs 
+
+We've added powerful new visualizations to help you understand and manage the priority distribution of your reading list and flashcards.
+
+**What's new:**
+
+*   **Document-Level Graph:**
+    *   Located in the **IncRem Counter** widget (click the 📊 button to toggle).
+    *   Shows the priority distribution for the *current document*.
+    *   **Absolute Priority View**: See how your items are distributed across the 0-100 priority scale.
+    *   **KB Percentile View**: See how your document's items rank compared to the *entire Knowledge Base*.
+
+    <img src="./assets/priority-graph-icon.png" width="600" alt="Priority Distribution Graph icon" />
+
+    <img src="./assets/priority-graph-doc.png" width="600" alt="Document Priority Graph" />
+    
+    <img src="./assets/priority-graph-doc.gif" width="600" alt="Document Priority Graph" />
+
+
+*   **KB-Wide Graph:**
+    *   Located in the **IncRem Main View** (click "View All", then toggle the graph).
+    *   Shows the priority distribution for your *entire Knowledge Base*.
+    *   Helps you spot imbalances (e.g., too many low-priority items) and adjust your strategy.
+
+    <img src="./assets/priority-graph-KB.png" width="600" alt="KB Priority Graph" />
+    
+    <img src="./assets/priority-graph-KB.gif" width="600" alt="KB Priority Graph" />
+
+
+
 ## v0.2.96 - February 9th, 2026
 
 ### 🎮 Improved Accessibility for Power Tools
