@@ -15,9 +15,7 @@ Fixed several issues where Incremental Rem priorities were not correctly inherit
 
 *   **Explicit cardPriority overridden by IncRem ancestor priority:** When an ancestor Rem had both a `cardPriority` powerup (with `incremental` source) and an Incremental Rem powerup with a different priority value, descendants would incorrectly inherit the IncRem priority instead of the explicit cardPriority. The inheritance logic now treats `incremental` source the same as `manual` — both take precedence over the IncRem powerup value.
 
-*   **Batch update skipping card-less IncRems:** The "Update all inherited Card Priorities" command only processed Rems that had flashcards. Rems with a `cardPriority` powerup set for inheritance purposes (but no cards of their own, such as IncRems) were completely skipped. The command now also processes rems tagged with the `cardPriority` powerup.
-
-*   **Batch update not protecting `incremental` source:** The batch update would not skip rems with `incremental` source priorities, potentially overwriting them. It now treats `incremental` the same as `manual` as a protected/sticky source.
+*   **Batch update skipping card-less Rems:** The "Update all inherited Card Priorities" command only processed Rems that had flashcards. Rems with a `cardPriority` powerup set for inheritance purposes (but no cards of their own, such as IncRems) were completely skipped. The command now also processes rems tagged with the `cardPriority` powerup.
 
 ### 🎨 Batch Card Priority Assignment for Tagged Rems Widget Improvements
 
