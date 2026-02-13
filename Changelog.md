@@ -3,6 +3,28 @@
 This page documents the major changes and improvements for each version of the Incremental Everything (Plus) plugin.
 
 ---
+## v0.2.98 - February 12th, 2026
+
+### 🐛 Bug Fixes: Card Priority Inheritance for Incremental Rems
+
+Fixed several issues where Incremental Rem priorities were not correctly inherited or respected by the Card Priority system.
+
+**What was fixed:**
+
+*   **New flashcards on IncRems not inheriting priority:** Fixed a bug where newly created flashcards on Incremental Rems would not get their IncRem's priority assigned. The `GlobalRemChanged` listener's guard was too restrictive and never triggered `autoAssignCardPriority` for rems with `default` or `inherited` source priorities.
+
+*   **Explicit cardPriority overridden by IncRem ancestor priority:** When an ancestor Rem had both a `cardPriority` powerup (with `incremental` source) and an Incremental Rem powerup with a different priority value, descendants would incorrectly inherit the IncRem priority instead of the explicit cardPriority. The inheritance logic now treats `incremental` source the same as `manual` — both take precedence over the IncRem powerup value.
+
+*   **Batch update skipping card-less IncRems:** The "Update all inherited Card Priorities" command only processed Rems that had flashcards. Rems with a `cardPriority` powerup set for inheritance purposes (but no cards of their own, such as IncRems) were completely skipped. The command now also processes rems tagged with the `cardPriority` powerup.
+
+*   **Batch update not protecting `incremental` source:** The batch update would not skip rems with `incremental` source priorities, potentially overwriting them. It now treats `incremental` the same as `manual` as a protected/sticky source.
+
+### 🎨 Batch Card Priority Assignment for Tagged Rems Widget Improvements
+
+*   **`incremental` source treated as protected:** Rems with cardPriority source `incremental` are now treated separately to avoid undesired overwrites, just like `manual` source was before. Previously, only `manual` source was protected — `incremental` source rems were grouped with unset rems and could be silently overwritten.
+*   **Distinct badges for priority sources:** The "Overwrite existing" section now shows color-coded badges distinguishing **Manual CP** (amber) from **Incremental CP** (green), making it clear where each priority came from.
+
+---
 ## v0.2.97 - February 11th, 2026
 
 ### 📊 New Feature: Priority Distribution Graphs 
