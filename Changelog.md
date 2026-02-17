@@ -3,6 +3,36 @@
 This page documents the major changes and improvements for each version of the Incremental Everything (Plus) plugin.
 
 ---
+## v0.2.99 - February 17th, 2026
+
+### 🐛 Bug Fix: "Done" Button Not Fully Dismissing Incremental Rems
+
+Fixed a critical bug where Incremental Rems would reappear in the queue after pressing "Done," because the `removePowerup` call was never actually executing.
+
+**Root Cause:**
+
+The `onClick` handler for the "Done" button performed its operations in this order:
+
+1. `removeCurrentCardFromQueue(true)` — advance the queue
+2. `rem.removePowerup(powerupCode)` — remove the Incremental tag
+
+However, `removeCurrentCardFromQueue` caused the widget to **unmount immediately**, killing the async chain. As a result, `removePowerup` **never executed** — the Incremental powerup stayed on the Rem, and it would reappear in the next queue session.
+
+**Fix:**
+
+Reordered the operations so `removePowerup` executes **before** `removeCurrentCardFromQueue`:
+
+1. `handleCardPriorityInheritance` — sync priority to Card Priority
+2. `transferToDismissed` — save history to the Dismissed powerup
+3. `removeIncrementalRemCache` — remove from session cache
+4. **`rem.removePowerup(powerupCode)`** — remove the Incremental tag (**must happen before queue advance**)
+5. `removeCurrentCardFromQueue(true)` — advance the queue (best-effort, widget may already be unmounting)
+
+### 🧹 Console Log Cleanup
+
+Commented out verbose debug logging across multiple files to reduce console noise during normal operation. Key logs for Priority Review Documents, Queue Enter/Exit, and GlobalRemChanged events are preserved for diagnostics.
+
+---
 ## v0.2.98 - February 12th, 2026
 
 ### 🐛 Bug Fixes: Card Priority Inheritance for Incremental Rems
