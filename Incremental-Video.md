@@ -21,16 +21,45 @@ In [SuperMemo's terminology](https://help.supermemo.org/wiki/Incremental_video),
 
 ## How It Works
 
-### Importing a Video
+### Two Ways to Watch: Native Mode vs. Extract Mode
 
-Any YouTube URL added as an Incremental Rem will automatically display the **Video Component** when it appears in your queue. There is no special setup — just make a Rem incremental and paste a YouTube link as its source.
+There are two ways a YouTube video Incremental Rem can be displayed in the queue, each with different capabilities:
 
-### The Video Component
+#### Native Mode (Default)
 
-When reviewing an Incremental Rem with a YouTube URL, the plugin displays an embedded video player with:
+When you paste a YouTube URL directly into RemNote and make the Rem incremental, the plugin uses RemNote's **built-in video player** (NativeVideoViewer). This happens because RemNote processes the YouTube URL internally in a way that prevents the plugin from retrieving it.
+
+**Benefits:**
+- All of RemNote's native YouTube features: **highlight moments**, **AI Summary**, **AI Tutor**
+- Familiar RemNote experience
+
+**Limitations:**
+- ❌ **No Video Extracts** — the Extract button is not available
+- ❌ **No session-level position tracking** — RemNote saves your last playback position, but if you open the video outside an Incremental Session (e.g., in the editor), its position resets. Your next Incremental Session will start from that point, not from where the last session left off.
+- ❌ **No automatic transcription**
+
+#### Extract Mode (via RemNote Clipper)
+
+To enable **Video Extracts and automatic transcription**, import the video using the [RemNote Clipper browser extension](https://chromewebstore.google.com/detail/remnote-clipper/lpnnhhkdbmobjiheokoonjlmaffljcng) for Chrome. The Clipper stores the YouTube URL as a normal link that the plugin can capture and use with its own custom video player.
+
+**Benefits:**
+- ✅ **Video Extracts** — mark specific passages with start/end times
+- ✅ **Session-level position tracking** — resume where you left off in each Incremental Session
+- ✅ **Automatic transcription** (macOS, with local proxy)
+- ✅ Adjustable playback speed
+- ✅ Side-by-side notes panel
+
+**Limitations:**
+- Does not have RemNote's built-in YouTube features (highlight moments, AI Summary, AI Tutor)
+
+> **Which should I use?** If you plan to create extracts from the video (recommended for lectures and long content), use the **RemNote Clipper**. If you just want to watch and take notes with RemNote's AI tools, paste the URL directly.
+
+### The Video Component (Extract Mode)
+
+When reviewing a video imported via the Clipper, the plugin displays its custom embedded video player with:
 
 - **Playback controls**: Play/pause, seek, and playback speed adjustment
-- **Position tracking**: Your playback position is saved automatically between sessions, so you resume where you left off
+- **Position tracking**: Your playback position is saved automatically between Incremental Sessions, so you resume where you left off
 - **A notes panel** (📝 button): Toggle the editor side-by-side with the video to take notes while watching
 - **Extract controls**: Create Video Extracts from specific passages (see below)
 
