@@ -90,7 +90,8 @@ The extract becomes a new Incremental Rem in your queue. When you review it late
 
 > **Tip:** You can create multiple extracts from the same video. Each one keeps its own start/end time, priority, and schedule. This is perfect for lectures where only certain sections are relevant.
 
-![Youtube Video in Extract Mode](./assets/making-video-extracts.mp4)
+<video src="./assets/making-video-extracts.mp4" controls width="600"></video>
+
 
 ---
 
