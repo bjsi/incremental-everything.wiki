@@ -214,7 +214,7 @@ Happy learning! 📚✨
           * [[PDF Incremental Reading Workflow]]
           * [[Create Incremental Rem from PDF Highlights]]
         * **Incremental Reading** with web pages.
-        * A walkthrough of **Incremental Video**.
+        * **[[Incremental Video]]**: Watch YouTube videos incrementally, create timed extracts, and auto-transcribe segments.
         * Tips for **Incremental Writing**.
         * How to use document/folder-specific queues for **Subset Review**.
 
