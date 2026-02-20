@@ -38,16 +38,23 @@ When you paste a YouTube URL directly into RemNote and make the Rem incremental,
 - ❌ **No session-level position tracking** — RemNote saves your last playback position, but if you open the video outside an Incremental Session (e.g., in the editor), its position resets. Your next Incremental Session will start from that point, not from where the last session left off.
 - ❌ **No automatic transcription**
 
+![Youtube Video in the Native Mode](./assets/YT-native-mode.png)
+
 #### Extract Mode (via RemNote Clipper)
 
 To enable **Video Extracts and automatic transcription**, import the video using the [RemNote Clipper browser extension](https://chromewebstore.google.com/detail/remnote-clipper/lpnnhhkdbmobjiheokoonjlmaffljcng) for Chrome. The Clipper stores the YouTube URL as a normal link that the plugin can capture and use with its own custom video player.
 
+![Making a Video Incremental for Extract Mode](./assets/YT-make-incremental-Extract-Mode.png)
+
 **Benefits:**
-- ✅ **Video Extracts** — mark specific passages with start/end times
+- ✅ **Video Extracts** (1) — mark specific passages with start/end times
 - ✅ **Session-level position tracking** — resume where you left off in each Incremental Session
 - ✅ **Automatic transcription** (macOS, with local proxy)
-- ✅ Adjustable playback speed
-- ✅ Side-by-side notes panel
+- ✅ Adjustable playback speed (4)
+- ✅ Side-by-side notes panel (2)(3)
+
+![Youtube Video in Extract Mode](./assets/YT-extract-mode.png)
+
 
 **Limitations:**
 - Does not have RemNote's built-in YouTube features (highlight moments, AI Summary, AI Tutor)
@@ -83,11 +90,13 @@ The extract becomes a new Incremental Rem in your queue. When you review it late
 
 > **Tip:** You can create multiple extracts from the same video. Each one keeps its own start/end time, priority, and schedule. This is perfect for lectures where only certain sections are relevant.
 
+![Youtube Video in Extract Mode](./assets/making-video-extracts.mp4)
+
 ---
 
 ## Automatic Transcription (macOS)
 
-When creating a Video Extract, the plugin can automatically fetch the YouTube transcript for that segment and save it as a child Rem under the extract. This makes the spoken content searchable and reviewable as text.
+When creating a Video Extract, the plugin can automatically fetch the YouTube transcript for that segment and save it as a child Rem under the extract. This makes the spoken content searchable and reviewable as text, and makes it much easier to process the content (create flashcards, summarize, etc).
 
 ### How It Works
 
@@ -114,9 +123,9 @@ This installs the proxy as a macOS LaunchAgent — it starts automatically when 
    cp ~/incremental-everything/com.incrementaleverything.yt-transcript-proxy.plist ~/Library/LaunchAgents/
    ```
 
-2. Load the agent:
+2. Load the agent (replace `501` with your user ID — run `id -u` to check):
    ```bash
-   launchctl load ~/Library/LaunchAgents/com.incrementaleverything.yt-transcript-proxy.plist
+   launchctl bootstrap gui/501 ~/Library/LaunchAgents/com.incrementaleverything.yt-transcript-proxy.plist
    ```
 
 3. Verify it's running:
@@ -127,7 +136,7 @@ This installs the proxy as a macOS LaunchAgent — it starts automatically when 
 
 **To stop the proxy:**
 ```bash
-launchctl unload ~/Library/LaunchAgents/com.incrementaleverything.yt-transcript-proxy.plist
+launchctl bootout gui/501/com.incrementaleverything.yt-transcript-proxy
 ```
 
 #### Option B: Manual Start
