@@ -3,6 +3,24 @@
 This page documents the major changes and improvements for each version of the Incremental Everything (Plus) plugin.
 
 ---
+## v0.2.100 🎉 — February 20th, 2026
+
+### 🎬 New Feature: Video Extracts & Incremental Video
+
+The **100th improvement** to Incremental Everything Plus brings a major new capability: **Video Extracts** — letting you apply incremental learning to YouTube videos just like you do with PDFs and articles.
+
+**What's new:**
+
+*   **Video Extracts:** Mark specific passages of a YouTube video with precise start/end timestamps. Each extract becomes its own Incremental Rem with its own schedule and priority — when you review it later, it opens the video **directly at that passage**.
+*   **Auto-Pause on Extract:** When you click "Set End" to finalize an extract, the video **pauses automatically** so you can set a priority without distraction.
+*   **Automatic Transcription (macOS):** When creating a Video Extract, the plugin automatically fetches the YouTube transcript for that time range and saves it as text under the extract Rem. This makes spoken content searchable, editable, and ready for flashcard creation.
+*   **Two Viewing Modes:** 
+    *   **Native Mode** (paste URL directly) — uses RemNote's built-in player with AI features (highlight moments, AI Summary, AI Tutor) 
+    *   **Extract Mode** (import via RemNote Clipper) — enables Video Extracts, session-level position tracking, and transcription
+
+📖 **Full documentation:** [[Incremental Video]] wiki page — includes philosophy, step-by-step instructions, and transcription setup guide.
+
+---
 ## v0.2.99 - February 17th, 2026
 
 ### 🐛 Bug Fix: "Done" Button Not Fully Dismissing Incremental Rems
