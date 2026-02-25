@@ -3,6 +3,17 @@
 This page documents the major changes and improvements for each version of the Incremental Everything (Plus) plugin.
 
 ---
+## v0.2.101 - February 25th, 2026
+
+### 🐛 Bug Fix: Infinite Heavy Recalc Loop
+
+Fixed a performance bug where the card priority cache would continuously trigger heavy recalculations (~1/second) even when RemNote was completely idle, causing sluggishness.
+
+**Root Cause:** `autoAssignCardPriority` always called `setCardPriority` — even when the priority value and source hadn't changed. Since `setCardPriority` writes `lastUpdated` with `Date.now()`, this modified the Rem, which fired `GlobalRemChanged`, which called `autoAssignCardPriority` again — creating an infinite loop for any Rem with `inherited` or `default` priority source.
+
+**Fix:** Added early-exit guards in `autoAssignCardPriority` to skip the write when the existing priority already matches (same value and source), breaking the feedback loop.
+
+---
 ## v0.2.100 🎉 — February 20th, 2026
 
 ### 🎬 New Feature: Video Extracts & Incremental Video
