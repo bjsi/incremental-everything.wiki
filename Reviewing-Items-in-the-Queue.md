@@ -42,10 +42,10 @@ This opens the advanced priority popup. The label on the button itself provides 
   * **The Percentiles:** The Rem's rank within your entire Knowledge Base (`% of KB`) and within the current document (`% of Doc`).
   * **The Color:** The background color shifts from red (high priority) to blue (low priority) for an instant visual cue of its importance.
 
-* **[Review & Open](#Review-&-Open):**
-This is a powerful workflow tool. It performs two actions at once:
-  1. It first **reviews** the item, just like the "Next" button.
-  2. It then immediately **opens** the Rem in the main RemNote editor, exiting the queue.
+* **[Review & Open](#Review-&-Open):** (Shortcut: `Ctrl+Shift+J`)
+This is a powerful workflow tool. It performs a sequence of actions:
+  1. It first **reviews** the item (rescheduling it) and **opens** the Rem in the editor, exiting the queue.
+  2. It immediately starts an **Editor Review Timer**. When finished, clicking **"End Review"** stops the timer and routes you back to your queue document.
 This is perfect for when an item inspires you to do more detailed work, like extensive note-taking or using other features like the AI assistant.
 
 * **Scroll to Highlight:**
@@ -121,7 +121,7 @@ The plugin differentiates how repetition/reschedule events are tracked based on 
 | `rescheduledInQueue` | Ctrl+J / Reschedule button in queue | ✅ Yes | Row with "📅" indicator |
 | `rescheduledInEditor` | Ctrl+J in editor | ❌ No | Event marker (purple) |
 | `manualDateReset` | User manually edits Next Rep Date slot | ❌ No | Event marker (gray) |
-| `executeRepetition` | [Execute Repetition command](#execute-repetition-command-editor-review) (editor) | ✅ Yes | Row with "⌨️" indicator |
+| `executeRepetition` | [Execute Repetition command](#execute-repetition-command-editor-review) | ✅ Yes | Row with "⌨️" indicator |
 | `madeIncremental` | Making rem incremental | ❌ No (boundary only) | Event marker (green) |
 | `dismissed` | [Done](#Done) button / tag removal | ❌ No | Event marker (orange) |
 
@@ -149,9 +149,20 @@ For a deep dive into how the priority system works, please see the [Prioritizati
 
 ### Review & Open
 
-This button provides a seamless bridge between the focused queue environment and the full-power RemNote editor.
+This button (shortcut `Ctrl+Shift+J`) provides a seamless bridge between the focused queue environment and the full-power RemNote editor.
 
-It performs two actions at once: it first **registers your review** (rescheduling the item for the future, just like the "Next" button) and then instantly **navigates you to the editor** for that Rem, exiting the queue.
+It performs a powerful sequence of actions:
+1. It registers the item as conceptually "reviewed" (rescheduling it for the future, just like the "Next" button).
+2. It instantly **navigates you to the editor** for that Rem, exiting the queue.
+3. It **automatically starts the Editor Review Timer** for that session.
+  * *Note for PDF Notes*: If the item is a `pdf-note`, this button carefully opens the Rem as a full page in the editor rather than triggering the PDF viewer, maintaining your note-taking context.
+
+#### The Workflow Loop
+Once you are in the editor with the timer running, you can perform heavy editing, restructuring, or use AI tools. 
+When you are completely finished processing the item:
+1. Click **"End Review"** on the Timer Widget. 
+2. The timer will conclude, record your repetition (along with the time spent), and **navigate you back to the original queue document**.
+3. You must then press `Cmd+Shift+P` (or your Practice shortcut / the Practice button) to instantly dive back into the queue and continue.
 
 ####  When to use it
 
@@ -163,11 +174,9 @@ Use "Review & Open" whenever the queue interface feels too limited for the task 
 
 #### Why use this instead of the native "Go to Rem" (Shortcut: G)?
 
-If you use RemNote's native "Go to Rem" command while in the queue, you will be taken to the editor, but your review of the card will **not be logged**. This means the same card will likely reappear later in your session, which is inefficient.
+If you use RemNote's native "Go to Rem" command while in the queue, you will be taken to the editor, but your review of the card will **not be logged**, and the time-tracking timer will **not start**. This means the same card will likely reappear later in your session, which is inefficient.
 
-The **"Review & Open"** button solves this problem. By clicking it, you ensure the repetition is registered *before* you leave the queue, so the card is properly scheduled and won't reappear until it's due again.
-
-*After finishing your work in the editor, you will need to manually restart your queue session to continue.*
+The **"Review & Open"** button solves this problem by cleanly coupling the review, the navigation, and the time-tracking timer into one seamless action.
 
 
 ### Open Editor in New Tab

@@ -3,6 +3,26 @@
 This page documents the major changes and improvements for each version of the Incremental Everything (Plus) plugin.
 
 ---
+## v0.2.103 - February 26th, 2026
+
+### 🔄 Workflow: "Review & Open" & Timer Integration
+
+The **"Review & Open"** button has been significantly upgraded to form a seamless loop with the **Editor Review Timer**:
+*   Clicking **"Review & Open"** now not only opens the Rem in the editor, but immediately **starts the Editor Review Timer**.
+*   Clicking **"End Review"** on the Timer properly stops tracking, records your repetition, and **automatically routes you back to the queue document** you originated from.
+*   *Note*: To resume the queue, you must manually press `Cmd+Shift+P` (or click Practice) once back at the document.
+
+### 🎨 Queue Layout Improvements 
+*   **Maximized Viewer Height**: Adjusted robust CSS targeting to ensure the Incremental Rem Queue utilizes all available vertical space. Hidden components (like the Flashcard Repetition History) no longer invisibly consume empty space during your Incremental Queue sessions.
+
+### 🐛 Bug Fixes & UX Polishes
+
+*   **PDF Note "Review & Open" Behavior**: Fixed an issue where using the "Review & Open" button on a PDF Note would incorrectly open the PDF viewer instead of the note itself. It now correctly opens the Rem as a page in the editor.
+*   **"End Review" Double Click Issue (PDF Notes)**: Fixed a bug where ending a review for a PDF Note required clicking the "End Review" button twice to fully dismiss the timer. Handled by reordering execution logic before navigation unmounts the widget.
+*   **False "Manual Date Reset" Repetitions**: Resolved an issue where ending a review in the editor (via the timer widget) would erroneously log a "Manual Date Reset" event in the Repetition History. The system now perfectly distinguishes between plugin-driven interval updates and genuine user-initiated manual changes.
+*   **TypeScript Cleanups**: Resolved inner compilation type mismatches between the `RNPlugin` and `ReactRNPlugin` interfaces within the standard widget SDK tracker hooks.
+
+---
 ## v0.2.101 - February 25th, 2026
 
 ### 🐛 Bug Fix: Infinite Heavy Recalc Loop
