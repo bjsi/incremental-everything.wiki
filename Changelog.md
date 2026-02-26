@@ -18,7 +18,6 @@ The **"Review & Open"** button has been significantly upgraded to form a seamles
 ### 🐛 Bug Fixes & UX Polishes
 
 *   **PDF Note "Review & Open" Behavior**: Fixed an issue where using the "Review & Open" button on a PDF Note would incorrectly open the PDF viewer instead of the note itself. It now correctly opens the Rem as a page in the editor.
-*   **"End Review" Double Click Issue (PDF Notes)**: Fixed a bug where ending a review for a PDF Note required clicking the "End Review" button twice to fully dismiss the timer. Handled by reordering execution logic before navigation unmounts the widget.
 *   **False "Manual Date Reset" Repetitions**: Resolved an issue where ending a review in the editor (via the timer widget) would erroneously log a "Manual Date Reset" event in the Repetition History. The system now perfectly distinguishes between plugin-driven interval updates and genuine user-initiated manual changes.
 *   **TypeScript Cleanups**: Resolved inner compilation type mismatches between the `RNPlugin` and `ReactRNPlugin` interfaces within the standard widget SDK tracker hooks.
 

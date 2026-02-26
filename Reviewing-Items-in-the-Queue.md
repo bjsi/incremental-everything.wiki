@@ -30,13 +30,13 @@ This is your primary action. Clicking "Next" marks the item as reviewed, calcula
 
   * **Pro-Tip:** This is particularly useful for content you're actively working through (like a book chapter). It keeps your momentum without opening the full Reschedule popup.
 
-* **[Reschedule](#Reschedule):**
+* **[Reschedule](#Reschedule):** (Shortcut: `Ctrl+J`)
 This button opens a popup that gives you manual control over the item's schedule and priority. You can set a custom interval in days and adjust the priority value at the same time.
 
 * **[Done](#Done):**
 When you have finished processing an item and no longer wish to see it in your queue, click "Done." This permanently finishes the item by removing its `Incremental` power-up.
 
-* **[Change Priority](#Change-Priority):**
+* **[Change Priority](#Change-Priority):** (Shortcut: `Ctrl+P` for full widget and `Ctrl+Alt+P` for light widget)
 This opens the advanced priority popup. The label on the button itself provides rich, at-a-glance information:
   * **The Number:** The Rem's absolute priority value (0-100, lower is more important).
   * **The Percentiles:** The Rem's rank within your entire Knowledge Base (`% of KB`) and within the current document (`% of Doc`).
@@ -46,7 +46,7 @@ This opens the advanced priority popup. The label on the button itself provides 
 This is a powerful workflow tool. It performs a sequence of actions:
   1. It first **reviews** the item (rescheduling it) and **opens** the Rem in the editor, exiting the queue.
   2. It immediately starts an **Editor Review Timer**. When finished, clicking **"End Review"** stops the timer and routes you back to your queue document.
-This is perfect for when an item inspires you to do more detailed work, like extensive note-taking or using other features like the AI assistant.
+This is perfect to avoid friction with the queue interface, and when an item inspires you to do more detailed work, like extensive note-taking or using other features like the AI assistant.
 
 * **Scroll to Highlight:**
 This button appears **only for PDF or web highlights**. If you've scrolled away from a highlight while reading the document, clicking this will instantly snap your view back to the highlight's position.
@@ -99,7 +99,7 @@ Conversely, **avoid "item perfectionism"**—doing too much work on a single ite
 
 ### Reschedule
 
-This button is your tool for strategic postponement.
+This button (shortcut `Ctrl+J`) is your tool for strategic postponement.
 
 **When to use it:**
 Use "Reschedule" when you encounter a complex topic that you're not mentally prepared for yet. For example, you might be reviewing an advanced physics paper but realize you need to brush up on a foundational concept first.
