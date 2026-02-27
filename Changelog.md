@@ -15,11 +15,17 @@ The **"Review & Open"** button has been significantly upgraded to form a seamles
 ### 🎨 Queue Layout Improvements 
 *   **Maximized Viewer Height**: Adjusted robust CSS targeting to ensure the Incremental Rem Queue utilizes all available vertical space. Hidden components (like the Flashcard Repetition History) no longer invisibly consume empty space during your Incremental Queue sessions.
 
+### 📚 Page Controls Integration
+
+*   **Editor Review PDF Synchronization**: Fully abstracted the PDF reading location state hook. When using the **Execute Repetition** command inside an editor view on a PDF Note, you no longer fly completely blind! The `Execute Repetition` modal and the `Editor Review Timer` will now seamlessly display the standard **PDF Page Controls** bar. 
+*   **Direct History Sync**: Modifying your reading range, tracking pages, or tracking reading time via the Editor Review Timer now perfectly writes back to your PDF Reading History analytics, exactly as if you were studying back inside the standard queue.
+
 ### 🐛 Bug Fixes & UX Polishes
 
 *   **PDF Note "Review & Open" Behavior**: Fixed an issue where using the "Review & Open" button on a PDF Note would incorrectly open the PDF viewer instead of the note itself. It now correctly opens the Rem as a page in the editor.
 *   **False "Manual Date Reset" Repetitions**: Resolved an issue where ending a review in the editor (via the timer widget) would erroneously log a "Manual Date Reset" event in the Repetition History. The system now perfectly distinguishes between plugin-driven interval updates and genuine user-initiated manual changes.
 *   **TypeScript Cleanups**: Resolved inner compilation type mismatches between the `RNPlugin` and `ReactRNPlugin` interfaces within the standard widget SDK tracker hooks.
+
 
 ---
 ## v0.2.101 - February 25th, 2026

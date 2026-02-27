@@ -260,6 +260,7 @@ The **Execute Repetition** command (`Ctrl+Shift+J`) lets you register a review o
 ### Key Behavior
 
 - **Counts for interval calculation**: Unlike editor reschedules (`Ctrl+J` in editor), the Execute Repetition command **does count** as a real review because you're confirming that you engaged with the content
+- **PDF Reading History Sync**: If the Incremental Rem is a PDF or has a PDF source, the modal will automatically render the tracking **PDF Page Controls**. You can manipulate your current reading page directly from the popup and any time tracked by the Timer mode will perfectly log into your PDF Reading Analytics!
 - **Records review time**: The time you enter is saved in the repetition history
 - **Schedules next review**: Uses the same exponential algorithm as the queue's "Next" button
 - **Indicator in history**: Shows with a ⌨️ indicator in the Repetition History widget
