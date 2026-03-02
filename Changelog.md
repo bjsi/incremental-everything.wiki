@@ -3,18 +3,19 @@
 This page documents the major changes and improvements for each version of the Incremental Everything (Plus) plugin.
 
 ---
-## v0.2.107 - March 2nd, 2026
+## v0.2.108 - March 2nd, 2026
 
 ### 🐛 Bug Fix: Card Priority Display Not Updating Immediately
 
-Fixed an issue where the Card Priority metric shown below flashcards was occasionally freezing or failing to update after you manually adjusted it using the Priority Popup (Opt+P / Alt+P).
+Fixed a stubborn issue where the Card Priority metric shown below flashcards was occasionally freezing or failing to update after you manually adjusted it using the Priority Popup (Opt+P / Alt+P).
 
 **What was fixed:**
-When changing an item's priority, the widget would quickly enqueue your manual edits into a buffer to apply them optimistically. However, RemNote frequently syncs and processes properties in the background. If *any* other background sync triggered `GlobalRemChanged` at the exact same moment your priority edits were buffering, the cache would accidentally drop your manual changes while regenerating its lists.
+When changing an item's priority in the popup widget, the cache system would optimistically update the priority buffer in the background. However, due to RemNote's internal plugin architecture, popup widgets execute inside completely isolated compartments (Iframes). The exact millisecond the popup successfully closed, the browser would forcefully terminate the widget's isolated JavaScript engine—frequently severing the background cache processing mid-flight and dropping the update before it reached your visual queue.
 
 **The Solution:**
-* **Intelligent Property Diffing:** Background sync events now actively compare their data payload against your exact Cache footprint before queueing heavy recalculations. The plugin will actively ignore background noise unless the specific `cardPriority` powerup property has genuinely drifted.
-* **Aggressive Buffer Merging:** Fixed the array sorting sequence so that any manual UI inputs are aggressively injected into the base visual array *before* any background-triggered sort algorithms run, guaranteeing that your inputs always survive heavy UI regenerations.
+* **Cross-Iframe Optimistic Bridge:** Completely re-architected the memory transfer logic so that the priority slider now forcibly injects your cache updates explicitly into the global Shared Session Storage *before* permitting the popup to close.
+* **Array-Based Concurrency Tracking:** Updated the background persistent worker (which survives popup closures) to track concurrent manual updates using specific IDs instead of generic toggle switches, flawlessly guaranteeing that no background sync noise can swallow your manual adjustments.
+* **Light Mode Stability:** Solidified the distinction between heavy database re-sorts and purely aesthetic updates, ensuring the UI remains instantaneous and responsive even on mobile devices.
 
 ---
 ## v0.2.105 - March 2nd, 2026
