@@ -3,7 +3,7 @@
 This page documents the major changes and improvements for each version of the Incremental Everything (Plus) plugin.
 
 ---
-## v0.2.108 - March 2nd, 2026
+## v0.2.109 - March 2nd, 2026
 
 ### 🐛 Bug Fix: Card Priority Display Not Updating Immediately
 
@@ -16,6 +16,16 @@ When changing an item's priority in the popup widget, the cache system would opt
 * **Cross-Iframe Optimistic Bridge:** Completely re-architected the memory transfer logic so that the priority slider now forcibly injects your cache updates explicitly into the global Shared Session Storage *before* permitting the popup to close.
 * **Array-Based Concurrency Tracking:** Updated the background persistent worker (which survives popup closures) to track concurrent manual updates using specific IDs instead of generic toggle switches, flawlessly guaranteeing that no background sync noise can swallow your manual adjustments.
 * **Light Mode Stability:** Solidified the distinction between heavy database re-sorts and purely aesthetic updates, ensuring the UI remains instantaneous and responsive even on mobile devices.
+
+### 🛠️ Developer Experience: TypeScript Strict Mode Fixes
+
+Resolved all remaining React IDE compilation errors and type warnings across the priority components.
+
+**The Fixes:**
+* **Ambiguous Imports:** Deleted duplicate, broken import scopes for `IncrementalRem` that caused the TS compiler to reject perfectly valid objects as "incompatible interfaces".
+* **Zod Type Inference Bleed:** Explicitly type-casted generic Map and Filter arrays (like `applySortingCriteria`) to prevent the TS compiler from defaulting to loose `any` or `Partial` schemas that eagerly forgot `remId` and `priority` properties existed on their items.
+* **Dictionary Keys:** Pushed the newly-created `incremental` key into the `PrioritySource` reducer dictionaries to clear out invalid `NaN` additions.
+* **Never Catch:** Replaced unreachable ternary branches attempting to index properties on `undefined` variables with safe fallback objects so standard builds complete successfully.
 
 ---
 ## v0.2.105 - March 2nd, 2026
