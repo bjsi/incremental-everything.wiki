@@ -3,6 +3,20 @@
 This page documents the major changes and improvements for each version of the Incremental Everything (Plus) plugin.
 
 ---
+## v0.2.107 - March 2nd, 2026
+
+### 🐛 Bug Fix: Card Priority Display Not Updating Immediately
+
+Fixed an issue where the Card Priority metric shown below flashcards was occasionally freezing or failing to update after you manually adjusted it using the Priority Popup (Opt+P / Alt+P).
+
+**What was fixed:**
+When changing an item's priority, the widget would quickly enqueue your manual edits into a buffer to apply them optimistically. However, RemNote frequently syncs and processes properties in the background. If *any* other background sync triggered `GlobalRemChanged` at the exact same moment your priority edits were buffering, the cache would accidentally drop your manual changes while regenerating its lists.
+
+**The Solution:**
+* **Intelligent Property Diffing:** Background sync events now actively compare their data payload against your exact Cache footprint before queueing heavy recalculations. The plugin will actively ignore background noise unless the specific `cardPriority` powerup property has genuinely drifted.
+* **Aggressive Buffer Merging:** Fixed the array sorting sequence so that any manual UI inputs are aggressively injected into the base visual array *before* any background-triggered sort algorithms run, guaranteeing that your inputs always survive heavy UI regenerations.
+
+---
 ## v0.2.105 - March 2nd, 2026
 
 ### 🐛 Bug Fix: "Done" Button Blank Screen Issue (Take 2)
