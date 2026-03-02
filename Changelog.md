@@ -3,6 +3,19 @@
 This page documents the major changes and improvements for each version of the Incremental Everything (Plus) plugin.
 
 ---
+## v0.2.105 - March 2nd, 2026
+
+### 🐛 Bug Fix: "Done" Button Blank Screen Issue (Take 2)
+
+Significantly improved the reliability of advancing the queue when an Incremental Rem is marked as "Done". 
+
+**What was fixed:**
+Previously, the plugin relied on a background tracker to advance to the next card after removing the `incremental` powerup. In some cases, rapid UI state changes would reset this background tracker's timer, causing it to stall and leaving the user stuck on a blank "ghost" flashcard screen. 
+
+**The Solution:**
+The Queue Viewer component now proactively monitors its own powerup status. The exact moment it detects the `incremental` powerup has been removed (e.g., when you press "Done"), it immediately orchestrates the queue advancement itself, ensuring a snappy, guaranteed transition to your next item.
+
+---
 ## v0.2.103 - February 26th, 2026
 
 ### 🔄 Workflow: "Review & Open" & Timer Integration
