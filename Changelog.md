@@ -24,6 +24,20 @@ await Promise.allSettled([
 
 Additionally, `tracker.ts`'s polling loop no longer calls `removeCurrentCardFromQueue` (it just logs and stops), eliminating the previous double-advance race condition.
 
+### 🐛 Bug Fix: IncRem Injection Blocked When Entering Queue Early
+
+Fixed an issue where no Incremental Rems were injected into the queue (and the `+ N` counter was missing) when entering the queue before the flashcard cache had finished loading.
+
+**Root Cause:**
+The `getNextCard` callback tried to compute the document scope on-the-fly by calling `buildDocumentScope()` when the `QueueEnter` handler hadn't finished setting it up yet. This function performs hundreds of sequential SDK calls (scanning every IncRem for PDF highlights), which **hangs** under RemNote's startup load. Since `getNextCard` has an internal timeout, RemNote would give up and show a regular flashcard instead — every single time.
+
+Additionally, the `isInScope` filter treated a null scope as "nothing in scope" rather than "everything in scope," and the queue counter CSS was only registered when the scope cache was present (which it never was during the race window).
+
+**The Fix:**
+* **Removed on-the-fly scope building** from `getNextCard`. When the scope cache isn't ready, IncRems are now injected from the full Knowledge Base. Once `QueueEnter` finishes in the background, subsequent calls use the proper document scope.
+* **Fixed scope filter logic** so that a null scope means "all IncRems are in scope" instead of "no IncRems are in scope."
+* **Queue counter now always registers**, regardless of whether the scope cache has been set.
+
 ---
 ## v0.2.115 - March 3rd, 2026
 
