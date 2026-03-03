@@ -40,6 +40,18 @@ Additionally, the `isInScope` filter treated a null scope as "nothing in scope" 
 * **Fixed scope filter logic** so that a null scope means "all IncRems are in scope" instead of "no IncRems are in scope."
 * **Queue counter now always registers**, regardless of whether the scope cache has been set.
 
+### 🐛 Bug Fix: Card Priority Display Permanently Disappearing
+
+Fixed an issue where the Card Priority Display widget would permanently stop showing on ALL flashcards for the rest of the queue session after answering a single Incremental Rem.
+
+**Root Cause:**
+The widget hides itself whenever an Incremental Rem is active by checking the `incremental-queue-active` session flag. This flag was set to `true` when the IncRem widget mounted and back to `false` when it unmounted using React's `useEffect` cleanup. However, RemNote frequently destroys plugin widget iframes abruptly during queue transitions, which means the cleanup callback never fired and the flag got permanently stuck at `true`, blanking the widget for the entire session.
+
+**The Fix:**
+Added multiple safety nets to proactively reset the `incremental-queue-active` flag outside of the fragile React lifecycle:
+* **Mid-session reset:** The `getNextCard` callback now explicitly forces the flag to `false` every time it decides to serve a regular flashcard. 
+* **Session boundaries:** The flag is also forcibly cleared in the `QueueEnter` event handler, `QueueExit` event handler, and the general `resetQueueSession` function.
+
 ---
 ## v0.2.115 - March 3rd, 2026
 
