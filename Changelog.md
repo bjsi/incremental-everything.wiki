@@ -24,6 +24,8 @@ await Promise.allSettled([
 
 Additionally, `tracker.ts`'s polling loop no longer calls `removeCurrentCardFromQueue` (it just logs and stops), eliminating the previous double-advance race condition.
 
+The same fix was also applied to the **"Dismiss Incremental Rem" command** (`Ctrl+D`), which replicates the Done button logic when used in the queue.
+
 ### 🐛 Bug Fix: IncRem Injection Blocked When Entering Queue Early
 
 Fixed an issue where no Incremental Rems were injected into the queue (and the `+ N` counter was missing) when entering the queue before the flashcard cache had finished loading.
