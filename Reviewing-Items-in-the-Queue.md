@@ -245,7 +245,7 @@ The info bar includes (from left to right):
 **Understanding D, S, and R:**
 
 *   **Difficulty (D):** How hard this card is to remember, on a scale from 1 (easy) to 10 (hard). Difficulty increases when you forget (rate "Again") and decreases when you recall easily.
-*   **Stability (S):** The expected interval (in days) at which your recall probability equals the target retention. A stability of 30d means you'd need to review approximately every 30 days to maintain your target retention rate.
+*   **Stability (S):** The expected interval (in days) at which your recall probability equals 90%. It is the **storage strength** of memory. A stability of 30d means you'd need to review the card in approximately 30 days to have a 90% chance of recalling it.
 *   **Retrievability (R):** Your estimated probability of recalling this card *right now*. Shown as a percentage with color coding: 🟢 green (≥90%), 🟡 yellow (≥70%), 🔴 red (<70%).
 
 ### Flashcard Repetition History
@@ -267,24 +267,24 @@ Each row contains:
 
 ### FSRS Configuration
 
-The plugin includes a built-in implementation of the [FSRS v6.1.1 algorithm](https://github.com/open-spaced-repetition/fsrs4anki/wiki/Algorithm-Overview) that replays each card's repetition history to compute D, S, and R. This is necessary because RemNote does not expose FSRS state through its plugin SDK.
+The plugin includes a built-in implementation of the [FSRS v6.1.1 algorithm](https://github.com/open-spaced-repetition/fsrs4anki/wiki/The-Algorithm) that replays each card's repetition history to compute D, S, and R. This is necessary because RemNote does not expose FSRS state through its plugin SDK.
 
 #### Required Setup: FSRS Weights
 
 To get accurate D/S/R values that match RemNote's internal calculations, you need to provide your FSRS weights in the plugin settings:
 
-1.  Go to **RemNote Settings → Spaced Repetition → your scheduler** (e.g., "Global Default").
+1.  Go to **RemNote Settings → Schedulers → Global Default Scheduler**.
 2.  Copy the weights array (19 or 21 comma-separated numbers).
 3.  Go to **Plugin Settings → Incremental Everything → FSRS Global Weights**.
-4.  Paste the weights string (e.g., `1, 3, 10, 45, 7.011, 0.46, ...`).
+4.  Paste the weights string (e.g., `[1, 3, 10, 45, 7.011, 0.46, ...]`).
 
 If left empty, the official FSRS v6.1.1 default weights are used, which will produce approximate but likely inaccurate values for your specific study patterns.
 
 #### Limitation: Global Weights Only
 
-> ⚠️ **Important:** RemNote allows assigning different custom schedulers (with different FSRS weights) to different decks or tags. However, the plugin SDK does not expose which scheduler is assigned to a specific card. As a result, the plugin can only use a single set of **global weights** for all cards.
+> ⚠️ **Important:** RemNote allows assigning different custom schedulers (with different FSRS weights) to different documents or folders. However, the plugin SDK does not expose which scheduler is assigned to a specific card. As a result, the plugin can only use a single set of **global weights** for all cards.
 
-If you use multiple custom schedulers with different weights, the computed D/S/R values will only be accurate for cards using the scheduler whose weights you configured. Cards assigned to other schedulers may show slightly different values than what RemNote computes internally.
+If you use multiple custom schedulers with different weights (or with Anki_SM2 scheduler), the computed D/S/R values will only be accurate for cards using the scheduler whose weights you configured. Cards assigned to other schedulers may show slightly different values than what RemNote computes internally.
 
 For most users who use a single global scheduler, this is not an issue — just paste your global scheduler's weights and the values will match.
 
