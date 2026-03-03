@@ -61,6 +61,8 @@ Clicking this button instantly opens the full source document in a new browser t
 * **Press 'P' to Edit:**
 This is a non-clickable hint that appears **only for certain card types** (like regular Rem or PDFs). It reminds you that you can press the "P" key to open the Rem in the pop-up "previewer" for quick edits. This is the recommended way to edit, as typing directly in the queue can sometimes cause keyboard shortcut conflicts.
 
+<img src="./assets/queue-shortcuts.png" width="900" alt="Queue Shortcuts" />
+
 
 <img width="900" alt="answer buttons bar" src="https://github.com/user-attachments/assets/94b5bfab-4860-46f3-8997-bea085d8f595" />
 

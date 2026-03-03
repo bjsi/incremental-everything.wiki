@@ -18,6 +18,8 @@ Added two new keyboard commands for faster navigation when reviewing Incremental
 
 **Dismiss command also works in the Editor:** When focused on an Incremental Rem outside the queue, `Ctrl+D` will dismiss it directly (transfer history to Dismissed powerup and remove the Incremental tag).
 
+<img src="./assets/queue-shortcuts.png" width="900" alt="Queue Shortcuts" />
+
 **Technical details:**
 *   Both commands replicate the exact behavior of the corresponding answer buttons, including card priority inheritance, review time tracking, PDF page history, and SRS interval calculations.
 *   `handleCardPriorityInheritance` was extracted into a shared module (`src/lib/card_priority/card_priority_inheritance.ts`) for reuse by both the Done button and the Dismiss command.
