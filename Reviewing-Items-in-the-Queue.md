@@ -237,8 +237,10 @@ The info bar includes (from left to right):
 | **Priority** | Absolute priority value with KB and Document percentiles |
 | **Card Shield** | Shield status (if enabled) |
 | **Reps & Time** | Total number of reviews and cumulative review time for this card |
-| **D · S · R** | FSRS Difficulty, Stability, and Retrievability (if enabled) |
+| **D · S · R · SInc** | FSRS Difficulty, Stability, Retrievability, and Stability Increase (if enabled) |
 | **🔬** | Opens the Flashcard Repetition History popup |
+
+<img src="./assets/DSR-stats-zoom.png" width="900" alt="Card Stats with FSRS DSR" />
 
 <img src="./assets/DSR-stats.png" width="900" alt="Card Stats with FSRS DSR" />
 
@@ -247,6 +249,7 @@ The info bar includes (from left to right):
 *   **Difficulty (D):** How hard it is to maintain a memory of something. The higher the difficulty, the harder it is to increase its Stability and maintain it in the long term. The larger the number, the greater the difficulty. Its value ranges from 1 (easiest) to 10 (hardest). Difficulty increases when you forget (rate "Again") and decreases when you recall easily.
 *   **Stability (S):** The expected interval (in days) at which your recall probability equals 90%. It is the **storage strength** of memory. A stability of 30d means you'd need to review the card in approximately 30 days to have a 90% chance of recalling it.
 *   **Retrievability (R):** Your estimated probability of recalling this card *right now* (memory's **retrieval strength**).The lower it is, the higher the probability that the memory will be forgotten. Shown as a percentage with color coding: 🟢 green (≥90%), 🟡 yellow (≥70%), 🔴 red (<70%).
+*   **Stability Increase (SInc):** How much your memory stability will grow after answering. Shown as a multiplier (e.g., `1.42×`) for the **Good** grade. Hover over it to see the SInc for all three recall grades (Hard / Good / Easy) along with the projected new stability after each. A value of `1.0×` means no growth; higher values mean faster learning. SInc is influenced by the card's current Difficulty, Stability, and Retrievability — reviewing at lower retrievability (closer to forgetting) produces a larger stability increase, reflecting the [desirable difficulty](https://en.wikipedia.org/wiki/Desirable_difficulty) principle.
 
 ### Flashcard Repetition History
 
@@ -263,7 +266,10 @@ Each row contains:
 *   **Delay:** How early or late you reviewed relative to the target ("On Target Day", "2 days late", "3 months late", etc.).
 *   **Next Interval:** The interval that was assigned after this review ("9 hours", "6 days", "1.3 months", etc.).
 *   **D & S:** The FSRS Difficulty and Stability values *after* each review step, showing how memory state evolved over time.
+*   **SInc:** The actual Stability Increase ratio applied at that step (`×1.35` = stability grew by 35%). Null (`—`) for the first review since there's no previous stability to compare against.
 *   **pluginData:** Any data recorded by plugins during that review (historical; only present for reviews performed via the plugin's custom scheduler).
+
+The heading summary also shows the current **SInc** for all three recall grades, color-coded: 🟠 Hard / 🟢 Good / 🔵 Easy. Hover for a tooltip with projected stability values.
 
 ### FSRS Configuration
 

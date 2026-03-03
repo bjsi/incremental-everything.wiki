@@ -3,6 +3,31 @@
 This page documents the major changes and improvements for each version of the Incremental Everything (Plus) plugin.
 
 ---
+## v0.2.115 - March 3rd, 2026
+
+### 📈 New Feature: FSRS Stability Increase (SInc) & Display Improvements
+
+**Stability Increase (SInc)** — a new metric that shows how much your memory stability will grow after your next answer. This helps you understand the learning dynamics of each card at a glance.
+
+**What's new in the Card Priority Display:**
+
+*   **SInc metric:** After the Retrievability (R), the info bar now shows `SInc: 1.42×` — the stability multiplier if you press **Good**. Hover to see the SInc for all three recall grades (Hard / Good / Easy) with projected stability values.
+*   **Friendly stability format:** Stability is now shown in human-readable units: days (`5.0d`), months (`3.5m`), or years (`2.0y`) instead of raw day counts.
+
+<img src="./assets/DRS-stats-zoom.png" width="900" alt="Card Stats with SInc" />
+
+**What's new in the Flashcard Repetition History popup:**
+
+*   **SInc in the heading:** Shows all three SInc values color-coded: 🟠 Hard / 🟢 Good / 🔵 Easy (e.g., `SInc: ×1.12 / ×1.42 / ×2.66`). Hover for projected stability after each grade.
+*   **SInc column per review:** A new column shows the actual stability increase ratio applied at each historical review step (e.g., `×1.35`), so you can see how your memory grew over time.
+*   **Friendly stability in S column:** The S column now shows both raw days and the friendly format (e.g., `35.2d (1.2m)`).
+*   **Wider pluginData column:** Increased width and character limit for better visibility of plugin metadata.
+
+<img src="./assets/flashcard-rep-history.png" width="900" alt="Flashcard Repetition History with SInc" />
+
+📖 **Full documentation:** [[Reviewing Items in the Queue#card-stats--fsrs-integration]]
+
+---
 ## v0.2.112 - March 3rd, 2026
 
 ### 📊 New Feature: FSRS Card Stats & Flashcard Repetition History
