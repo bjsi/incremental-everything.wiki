@@ -3,6 +3,28 @@
 This page documents the major changes and improvements for each version of the Incremental Everything (Plus) plugin.
 
 ---
+## v0.2.116 - March 3rd, 2026
+
+### 🐛 Bug Fix: "Done" Button Blank Screen Issue (Take 3)
+
+Definitively fixed the blank screen after pressing "Done" on an Incremental Rem.
+
+**Root Cause (refined):**
+After `removePowerup` resolves, RemNote destroys the widget sandbox on the very next microtask tick. Any subsequent `await` (like `removeCurrentCardFromQueue`) never completes — the queue never advances, and the now-empty `QueueComponent` overlay covers the next flashcard.
+
+**The Solution:**
+Both `removePowerup` and `removeCurrentCardFromQueue` are now fired **simultaneously** using `Promise.allSettled`. This ensures both IPC messages reach RemNote in the same synchronous tick, before either can trigger sandbox destruction:
+
+```typescript
+await Promise.allSettled([
+  rem.removePowerup(powerupCode),
+  plugin.queue.removeCurrentCardFromQueue(true),
+]);
+```
+
+Additionally, `tracker.ts`'s polling loop no longer calls `removeCurrentCardFromQueue` (it just logs and stops), eliminating the previous double-advance race condition.
+
+---
 ## v0.2.115 - March 3rd, 2026
 
 ### 📈 New Feature: FSRS Stability Increase (SInc) & Display Improvements
