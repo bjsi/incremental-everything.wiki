@@ -14,7 +14,7 @@ This page documents the major changes and improvements for each version of the I
 *   **SInc metric:** After the Retrievability (R), the info bar now shows `SInc: 1.42×` — the stability multiplier if you press **Good**. Hover to see the SInc for all three recall grades (Hard / Good / Easy) with projected stability values.
 *   **Friendly stability format:** Stability is now shown in human-readable units: days (`5.0d`), months (`3.5m`), or years (`2.0y`) instead of raw day counts.
 
-<img src="./assets/DRS-stats-zoom.png" width="900" alt="Card Stats with SInc" />
+<img src="./assets/DSR-stats-zoom.png" width="900" alt="Card Stats with SInc" />
 
 **What's new in the Flashcard Repetition History popup:**
 
