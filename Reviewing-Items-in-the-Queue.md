@@ -286,6 +286,8 @@ To get accurate D/S/R values that match RemNote's internal calculations, you nee
 
 If left empty, the official FSRS v6.1.1 default weights are used, which will produce approximate but likely inaccurate values for your specific study patterns.
 
+<img src="./assets/DSR-settings.png" width="800" alt="DSR Settings" />
+
 #### Limitation: Global Weights Only
 
 > ⚠️ **Important:** RemNote allows assigning different custom schedulers (with different FSRS weights) to different documents or folders. However, the plugin SDK does not expose which scheduler is assigned to a specific card. As a result, the plugin can only use a single set of **global weights** for all cards.
