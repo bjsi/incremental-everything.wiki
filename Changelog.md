@@ -3,6 +3,45 @@
 This page documents the major changes and improvements for each version of the Incremental Everything (Plus) plugin.
 
 ---
+## v0.2.112 - March 3rd, 2026
+
+### 📊 New Feature: FSRS Card Stats & Flashcard Repetition History
+
+The **Card Priority Display** widget (shown above flashcards in the queue) now shows **review statistics** and **FSRS memory state** alongside the existing priority and shield information.
+
+**Card Stats at a Glance:**
+
+The info bar now displays:
+*   **Reps & Time:** Total number of reviews and cumulative time spent on the card.
+*   **FSRS DSR:** Difficulty (D), Stability (S), and Retrievability (R) — the three core metrics of the [FSRS algorithm](https://github.com/open-spaced-repetition/fsrs4anki/wiki/Algorithm-Overview) — computed in real time from the card's full repetition history.
+
+<img src="./assets/DSR-stats.png" width="900" alt="Card Stats with FSRS DSR" />
+
+**Flashcard Repetition History Popup:**
+
+Clicking the 🔬 button opens a detailed **Repetition History** popup, modeled after RemNote's built-in Practice History. It shows every review with:
+*   **Rating** (color-coded: Again, Hard, Good, Easy)
+*   **Target Date** vs. **Practice Date** — when it was *scheduled* vs. when you actually reviewed
+*   **Delay** — how early or late you reviewed ("On Target Day", "2 days late", "3 months late", etc.)
+*   **Next Interval** — the interval assigned after each review
+*   **D & S per review** — how Difficulty and Stability evolved over time
+*   **pluginData** — raw data from plugin-driven reviews (historical)
+
+<img src="./assets/flashcard-rep-history.png" width="900" alt="Flashcard Repetition History Popup" />
+
+**FSRS Integration Details:**
+
+The plugin includes a pure TypeScript implementation of the **FSRS v6.1.1** algorithm that replays the card's repetition history to derive D, S, and R. This is necessary because RemNote's SDK does not expose FSRS state directly.
+
+> ⚠️ **Limitation:** The plugin cannot detect which custom scheduler is assigned to a specific card. Only the **global FSRS weights** configured in the plugin settings will be used for all cards. If you use different custom schedulers for different decks, the computed values may not exactly match RemNote's internal calculations for cards using non-global schedulers.
+
+**New Plugin Settings:**
+*   **Display FSRS DSR Stats** (boolean): Toggle the DSR line on/off.
+*   **FSRS Global Weights** (string): Paste your FSRS weights here (comma-separated, 19 or 21 values). To find your weights: go to RemNote Settings → Spaced Repetition → your scheduler → copy the weights array. If left empty, the official FSRS v6.1.1 default weights are used.
+
+📖 **Full documentation:** [[Reviewing Items in the Queue#card-stats--fsrs-integration]]
+
+---
 ## v0.2.111 - March 3rd, 2026
 
 ### ⌨️ New Feature: Queue Keyboard Navigation

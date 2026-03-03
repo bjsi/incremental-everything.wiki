@@ -224,6 +224,80 @@ See also: [Using the RemNote Clipper](https://help.remnote.com/en/articles/60308
 
 ---
 
+## Card Stats & FSRS Integration
+
+When reviewing flashcards in the queue, the **Card Priority Display** widget shows additional card statistics and FSRS memory state information alongside the priority and shield data.
+
+### What's Displayed
+
+The info bar includes (from left to right):
+
+| Section | Description |
+|---------|-------------|
+| **Priority** | Absolute priority value with KB and Document percentiles |
+| **Card Shield** | Shield status (if enabled) |
+| **Reps & Time** | Total number of reviews and cumulative review time for this card |
+| **D · S · R** | FSRS Difficulty, Stability, and Retrievability (if enabled) |
+| **🔬** | Opens the Flashcard Repetition History popup |
+
+<img src="./assets/DSR-stats.png" width="900" alt="Card Stats with FSRS DSR" />
+
+**Understanding D, S, and R:**
+
+*   **Difficulty (D):** How hard this card is to remember, on a scale from 1 (easy) to 10 (hard). Difficulty increases when you forget (rate "Again") and decreases when you recall easily.
+*   **Stability (S):** The expected interval (in days) at which your recall probability equals the target retention. A stability of 30d means you'd need to review approximately every 30 days to maintain your target retention rate.
+*   **Retrievability (R):** Your estimated probability of recalling this card *right now*. Shown as a percentage with color coding: 🟢 green (≥90%), 🟡 yellow (≥70%), 🔴 red (<70%).
+
+### Flashcard Repetition History
+
+Clicking the 🔬 button opens a detailed popup showing the card's full review history — similar to RemNote's built-in Practice History.
+
+<img src="./assets/flashcard-rep-history.png" width="900" alt="Flashcard Repetition History" />
+
+Each row contains:
+
+*   **Rating:** The score given (Again, Hard, Good, Easy), color-coded.
+*   **Response Time:** How long you spent answering.
+*   **Target Date:** When the review was originally scheduled.
+*   **Practice Date:** When you actually reviewed it.
+*   **Delay:** How early or late you reviewed relative to the target ("On Target Day", "2 days late", "3 months late", etc.).
+*   **Next Interval:** The interval that was assigned after this review ("9 hours", "6 days", "1.3 months", etc.).
+*   **D & S:** The FSRS Difficulty and Stability values *after* each review step, showing how memory state evolved over time.
+*   **pluginData:** Any data recorded by plugins during that review (historical; only present for reviews performed via the plugin's custom scheduler).
+
+### FSRS Configuration
+
+The plugin includes a built-in implementation of the [FSRS v6.1.1 algorithm](https://github.com/open-spaced-repetition/fsrs4anki/wiki/Algorithm-Overview) that replays each card's repetition history to compute D, S, and R. This is necessary because RemNote does not expose FSRS state through its plugin SDK.
+
+#### Required Setup: FSRS Weights
+
+To get accurate D/S/R values that match RemNote's internal calculations, you need to provide your FSRS weights in the plugin settings:
+
+1.  Go to **RemNote Settings → Spaced Repetition → your scheduler** (e.g., "Global Default").
+2.  Copy the weights array (19 or 21 comma-separated numbers).
+3.  Go to **Plugin Settings → Incremental Everything → FSRS Global Weights**.
+4.  Paste the weights string (e.g., `1, 3, 10, 45, 7.011, 0.46, ...`).
+
+If left empty, the official FSRS v6.1.1 default weights are used, which will produce approximate but likely inaccurate values for your specific study patterns.
+
+#### Limitation: Global Weights Only
+
+> ⚠️ **Important:** RemNote allows assigning different custom schedulers (with different FSRS weights) to different decks or tags. However, the plugin SDK does not expose which scheduler is assigned to a specific card. As a result, the plugin can only use a single set of **global weights** for all cards.
+
+If you use multiple custom schedulers with different weights, the computed D/S/R values will only be accurate for cards using the scheduler whose weights you configured. Cards assigned to other schedulers may show slightly different values than what RemNote computes internally.
+
+For most users who use a single global scheduler, this is not an issue — just paste your global scheduler's weights and the values will match.
+
+#### Plugin Settings Reference
+
+| Setting | Type | Description |
+|---------|------|-------------|
+| **Display FSRS DSR Stats** | Boolean | Toggle D/S/R display on or off (default: on) |
+| **FSRS Global Weights** | String | Your FSRS weights, comma-separated (accepts 19 or 21 values, with or without brackets) |
+
+
+---
+
 ## Incremental Rem History
 
 The **Incremental Rem History** widget automatically records and displays the Incremental Rems you have viewed in your queue.
