@@ -244,9 +244,9 @@ The info bar includes (from left to right):
 
 **Understanding D, S, and R:**
 
-*   **Difficulty (D):** How hard this card is to remember, on a scale from 1 (easy) to 10 (hard). Difficulty increases when you forget (rate "Again") and decreases when you recall easily.
+*   **Difficulty (D):** How hard it is to maintain a memory of something. The higher the difficulty, the harder it is to increase its Stability and maintain it in the long term. The larger the number, the greater the difficulty. Its value ranges from 1 (easiest) to 10 (hardest). Difficulty increases when you forget (rate "Again") and decreases when you recall easily.
 *   **Stability (S):** The expected interval (in days) at which your recall probability equals 90%. It is the **storage strength** of memory. A stability of 30d means you'd need to review the card in approximately 30 days to have a 90% chance of recalling it.
-*   **Retrievability (R):** Your estimated probability of recalling this card *right now*. Shown as a percentage with color coding: 🟢 green (≥90%), 🟡 yellow (≥70%), 🔴 red (<70%).
+*   **Retrievability (R):** Your estimated probability of recalling this card *right now* (memory's **retrieval strength**).The lower it is, the higher the probability that the memory will be forgotten. Shown as a percentage with color coding: 🟢 green (≥90%), 🟡 yellow (≥70%), 🔴 red (<70%).
 
 ### Flashcard Repetition History
 
