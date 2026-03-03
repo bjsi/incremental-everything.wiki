@@ -21,8 +21,8 @@ Each button is designed for a specific action to manage your learning flow effic
 
 Here is a breakdown of each button and its function, from left to right.
 
-* **[Next](#Next):**
-This is your primary action. Clicking "Next" marks the item as reviewed, calculates the next time you should see it based on the scheduling algorithm, and advances to the next card in your queue. The subtitle (e.g., "in 3 days") shows you the new interval that was just calculated.
+* **[Next](#Next):** (Shortcut: `Cmd+Right` on Mac, `Ctrl+Right` on Windows/Linux)
+This is your primary action. Clicking "Next" marks the item as reviewed, calculates the next time you should see it based on the scheduling algorithm, and advances to the next item in your queue. The subtitle (e.g., "in 3 days") shows you the new interval that was just calculated.
 
   * **Swipe-to-Reschedule:** (New!) A new gesture for faster scheduling when reviewing Incremental Rems:
       * **Click and slide UP:** Automatically schedules for **tomorrow**.
@@ -33,8 +33,8 @@ This is your primary action. Clicking "Next" marks the item as reviewed, calcula
 * **[Reschedule](#Reschedule):** (Shortcut: `Ctrl+J`)
 This button opens a popup that gives you manual control over the item's schedule and priority. You can set a custom interval in days and adjust the priority value at the same time.
 
-* **[Done](#Done):**
-When you have finished processing an item and no longer wish to see it in your queue, click "Done." This permanently finishes the item by removing its `Incremental` power-up.
+* **[Done](#Done):** (Shortcut: `Ctrl+D`)
+When you have finished processing an item and no longer wish to see it in your queue, click "Done" (or press `Ctrl+D`). This permanently finishes the item by removing its `Incremental` power-up. This shortcut also works in the Editor to dismiss the focused Incremental Rem.
 
 * **[Change Priority](#Change-Priority):** (Shortcut: `Ctrl+P` for full widget and `Ctrl+Alt+P` for light widget)
 This opens the advanced priority popup. The label on the button itself provides rich, at-a-glance information:
@@ -74,7 +74,7 @@ Understanding the specific function of each button is key to a fluid and efficie
 
 ### Next
 
-This is your most-used button. You click it after you have engaged with an item and are ready to schedule its next review.
+This is your most-used button (shortcut: `Cmd+Right` on Mac, `Ctrl+Right` on Windows/Linux). You click it after you have engaged with an item and are ready to schedule its next review.
 
 #### The Scheduling Algorithm
 
@@ -131,7 +131,7 @@ The plugin differentiates how repetition/reschedule events are tracked based on 
 
 ### Done
 
-This button signifies the end of a passive item's life cycle in your incremental reading queue.
+This button (shortcut: `Ctrl+D`) signifies the end of a passive item's life cycle in your incremental reading queue. The `Ctrl+D` shortcut also works in the Editor context — when focused on an Incremental Rem, it will dismiss it directly (transferring its history to the Dismissed powerup and removing the Incremental tag).
 
 **When to use it:**
 The primary goal of incremental reading is to process source materials (like articles, book chapters or paragraphs) and extract the most valuable, "golden nugget" pieces of information. You do this by turning them into active recall prompts (flashcards and clozes).

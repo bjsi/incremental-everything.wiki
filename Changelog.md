@@ -3,6 +3,26 @@
 This page documents the major changes and improvements for each version of the Incremental Everything (Plus) plugin.
 
 ---
+## v0.2.111 - March 3rd, 2026
+
+### ⌨️ New Feature: Queue Keyboard Navigation
+
+Added two new keyboard commands for faster navigation when reviewing Incremental Rems in the queue.
+
+**New Commands:**
+
+| Command | Shortcut | Description |
+|---------|----------|-------------|
+| **Next Item in Queue** | `Cmd+Right` (Mac) / `Ctrl+Right` (Win/Linux) | Mark the current Incremental Rem as reviewed, calculate the next interval, and advance to the next item. Same as clicking the "Next" button. |
+| **Dismiss Incremental Rem** | `Ctrl+D` | Permanently finish the current Incremental Rem by removing its Incremental power-up and transferring its repetition history to the Dismissed state. Same as clicking the "Done" button. |
+
+**Dismiss command also works in the Editor:** When focused on an Incremental Rem outside the queue, `Ctrl+D` will dismiss it directly (transfer history to Dismissed powerup and remove the Incremental tag).
+
+**Technical details:**
+*   Both commands replicate the exact behavior of the corresponding answer buttons, including card priority inheritance, review time tracking, PDF page history, and SRS interval calculations.
+*   `handleCardPriorityInheritance` was extracted into a shared module (`src/lib/card_priority/card_priority_inheritance.ts`) for reuse by both the Done button and the Dismiss command.
+
+---
 ## v0.2.109 - March 2nd, 2026
 
 ### 🐛 Bug Fix: Card Priority Display Not Updating Immediately
