@@ -64,6 +64,8 @@ Click the **Priority Badge** on any row to open an inline editor directly below 
 
 The change is saved immediately and the badge updates in place.
 
+<img src="./assets/increm-list-priority-and-review.gif" width="800" alt="IncRem List Inline Priority and Review in Editor workflow" />
+
 ---
 
 ## Review in Editor Flow

@@ -12,6 +12,8 @@ The IncRem List and All Inc Rems widgets now support powerful new workflows that
 *   **Review in Editor (🔗)**: A new icon on each row lets you launch a timed review session directly from the list. This opens the Rem in the editor, starts the Editor Review Timer, and defers the actual SRS rescheduling until you click "End Review" — matching the true behavior of the [Execute Repetition Command](Reviewing-Items-in-the-Queue#execute-repetition-command-editor-review). When you finish, the list automatically reopens and restores your exact same document filter and sorting state.
 *   **Inline Priority Editing**: Clicking the Priority badge on any row now opens a fully-featured inline editor. You can rapidly adjust priorities using ↑/↓ arrow keys with acceleration (tap faster for bigger jumps), exactly like the priority widgets in the queue.
 
+<img src="./assets/increm-list-priority-and-review.gif" width="800" alt="IncRem List Inline Priority and Review in Editor workflow" />
+
 ### 🐛 Bug Fix: False "Manual Date Reset" Events
 
 Fixed a race condition where programmatic SRS updates (via `updateSRSDataForRem`) were falsely detected as manual date changes, creating spurious "Manual Date Reset" entries in the Repetition History.
