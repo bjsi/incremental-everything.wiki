@@ -118,7 +118,12 @@ Controls three aspects of your queue algorithm: **IncRem Randomness** (how stric
 ## Analysis & Visualization
 
 ### Priority Distribution Graphs
-Understand the shape of your Knowledge Base prioritization. These graphs clarify exactly where you've clumped tasks using percentile distributions.
+**Access:** 📊 button on the [IncRem Counter widget](#) (document-level) or the [All Inc Rems main view](IncRem-List-and-Main-View) (KB-wide)
+
+Visualize how your items are distributed across the priority scale. Two views are available:
+
+- **Absolute Priority View**: Shows item counts per priority bucket (0–100).
+- **KB Percentile View**: Shows how items in the current scope rank relative to the entire Knowledge Base.
 
 **Document Level:**
 <img src="./assets/priority-graph-doc.png" width="600" alt="Document Priority Graph" />
@@ -126,33 +131,61 @@ Understand the shape of your Knowledge Base prioritization. These graphs clarify
 **Knowledge Base Wide:**
 <img src="./assets/priority-graph-KB.png" width="600" alt="Knowledge Base Priority Graph" />
 
-These can also be output directly at the top of generated subsets:
+These graphs are also embedded at the top of generated [Priority Review Documents](Priority-Review-Document), so you can verify the effect of your randomness settings.
+
 <img src="./assets/priority-review-doc-graphattop.png" width="800" alt="Priority Review Doc Graph" />
 
+📖 **Full documentation:** [IncRem List & Main View — Priority Distribution Graphs](IncRem-List-and-Main-View#priority-distribution-graphs)
+
 ### Priority Shield Graph
-Monitors what percentage of priority material you're pushing through consistently.
+**Access:** Three-dot menu in the queue → "Priority Shield History", or the `Open Priority Shield Graph` command
+
+Plots your daily [Priority Shield](Prioritization-&-Sorting#priority-shield) values over time, helping you identify trends in your capacity to process high-priority material. Separate series for Incremental Rems and Flashcards, scoped to the current Knowledge Base.
 
 <img src="./assets/Priority-Shield-for-Cards.png" width="700" alt="Priority Shield Graph" />
+
+📖 **Full documentation:** [Priority Shield History](Prioritization-&-Sorting#priority-shield-history)
 
 ---
 
 ## List & Overview Views
 
 ### IncRem List & Main View
-A comprehensive table representation. Provides filtering by Rem Type (PDF Extract, Web Highlght, etc), Due Dates, and priority modification *directly within* the rows.
+**Access:** IncRem Counter widget → list icon (document-scoped) or `View All` button (KB-wide)
+
+A feature-rich table of all your Incremental Rems with two entry points:
+
+- **IncRem List** — scoped to the current document and its descendants.
+- **All Inc Rems (Main View)** — shows every IncRem across your entire Knowledge Base.
+
+**Features:**
+- Filter by Rem type (PDF, PDF Highlight, HTML, YouTube, Video, Rem), due date range, and text search.
+- Sort by priority, due date, last review date, or hierarchy order.
+- **Inline priority editing**: Click any priority badge to adjust it with ↑/↓ arrow key acceleration.
+- **Review in Editor** (🔗): Launch a timed review session directly from a row — the list reopens with your exact filter/sort state after you finish.
 
 <img src="./assets/increm-list-priority-and-review.gif" width="800" alt="IncRem List Workflow" />
+
+📖 **Full documentation:** [IncRem List & Main View](IncRem-List-and-Main-View)
 
 ---
 
 ## Utility Popups
 
 ### Reschedule Widget
-Brings keyboard-driven rescheduling natively to Incremental items. Access it via the standard interval override shortcuts and use `Up` / `Down` arrows to accelerate interval days.
+**Shortcut:** `Ctrl+J` (works in both queue and editor)
+
+Lets you manually override the next review date and adjust priority in one popup. Use `↑`/`↓` arrows with acceleration to adjust days and priority, `Tab` to cycle between fields, and `Esc` to cancel.
 
 <img src="./assets/reschedule.png" width="400" alt="Reschedule Widget" />
 
+📖 **Full documentation:** [Reschedule](Reviewing-Items-in-the-Queue#reschedule)
+
 ### Parent Selector
-Used when triggering an extraction from PDF and Web Highlights, offering a hierarchical selection tree to place specific highlights as children beneath structured header records.
+**Access:** Highlight text in a PDF or web page → click the puzzle piece icon → "Create Incremental Rem"
+
+A hierarchical tree selector that lets you choose where to place a new extract. Supports keyboard navigation (arrow keys, Enter to select), inline child creation via the `+` button, and automatic priority inheritance from the chosen parent.
 
 <img src="./assets/Parent-Selection.png" width="600" alt="Parent Selector Hierarchy" />
+
+📖 **Full documentation:** [Create Incremental Rem from PDF Highlights](Create-Incremental-Rem-from-PDF-Highlights)
