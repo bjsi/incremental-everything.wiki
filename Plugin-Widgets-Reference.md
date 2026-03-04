@@ -2,9 +2,9 @@
 This page serves as a comprehensive visual and functional guide to every widget in the **Incremental Everything (Plus)** plugin.
 
 ## Table of Contents
-- [In-Queue Flashcard Statistics](#in-queue-flashcard-statistics)
+- [In-Queue Widgets](#in-queue-widgets)
   - [Card Priority Display](#card-priority-display)
-  - [Answer Buttons Action Bar](#answer-buttons-action-bar)
+  - [Answer Buttons Info Bar](#answer-buttons-info-bar)
 - [History & Progress Tracking](#history--progress-tracking)
   - [Flashcard Repetition History](#flashcard-repetition-history)
   - [Aggregated Repetition History](#aggregated-repetition-history)
@@ -24,25 +24,26 @@ This page serves as a comprehensive visual and functional guide to every widget 
 
 ---
 
-## In-Queue Flashcard Statistics
+## In-Queue Widgets
 
-### Card Priority Display
-Displayed immediately below flashcards in your queue, this widget offers real-time insights into your review analytics and card importance.
+### Card Priority Display *(Flashcards only)*
+Displayed immediately below flashcards in the queue, this widget shows the card's priority, review statistics, and FSRS memory state.
 
 <img src="./assets/DSR-stats.png" width="900" alt="Card Stats with FSRS DSR" />
 
 **Features:**
-- **Reps & Time**: See exactly how many times you've reviewed the card and your cumulative effort in minutes.
-- **FSRS DSR Analytics**: Displays the current Difficulty (D), Stability (S), and Retrievability (R) percentages calculated natively by the plugin's embedded FSRS logic.
-- **SInc (Stability Increase)**: Displays the multiplier for how much your stability will increase upon a successful review.
-- **Priority Indicator**: Shows the explicit, inherited, or default priority value given to the card.
+- **Priority Indicator**: Shows the card's priority value (explicit, inherited, or default) with a color-coded badge.
+- **Card Priority Shield**: A real-time counter showing how many of your highest-priority cards are still due. See [Priority Shield](Prioritization-&-Sorting#priority-shield) for details.
+- **Reps & Time**: Total number of reviews and cumulative time spent on this card.
+- **FSRS DSR Analytics**: Difficulty (D), Stability (S), and Retrievability (R) computed by the plugin's embedded FSRS v6 engine.
+- **SInc (Stability Increase)**: The multiplier showing how much stability will grow after a successful review. Hover to see projections for Hard / Good / Easy.
 
 <img src="./assets/DSR-stats-zoom.png" width="900" alt="Card Stats with SInc Zoomed" />
 
-### Answer Buttons Action Bar
-A sleek, unobtrusive toolbar that handles queue progression and houses the Priority Shield and Repetition History trackers. Click the **📊** button to open the detailed History view.
+### Answer Buttons Info Bar *(Incremental Rems only)*
+An info bar shown below the answer buttons when reviewing an Incremental Rem in the queue. It displays review stats, the [Priority Shield](Prioritization-&-Sorting#priority-shield) counter, and a **📊** button to open the [IncRem Repetition History](Getting-Started#repetition-history-widget).
 
-<img src="./assets/reps-info-bar.png" width="600" alt="Repetition History Info Bar" />
+<img src="./assets/reps-info-bar.png" width="600" alt="Answer Buttons Info Bar" />
 
 ---
 
