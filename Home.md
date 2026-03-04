@@ -215,6 +215,7 @@ Happy learning! 📚✨
           * [[Create Incremental Rem from PDF Highlights]]
         * **Incremental Reading** with web pages.
         * **[[Incremental Video]]**: Watch YouTube videos incrementally, create timed extracts, and auto-transcribe segments.
+        * **[[IncRem List & Main View|IncRem-List-and-Main-View]]**: Browse, filter, and manage your Incremental Rems outside the queue. Includes the Review in Editor flow and the KB Priority Distribution Graph.
         * Tips for **Incremental Writing**.
         * How to use document/folder-specific queues for **Subset Review**.
 

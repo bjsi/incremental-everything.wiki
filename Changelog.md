@@ -3,6 +3,33 @@
 This page documents the major changes and improvements for each version of the Incremental Everything (Plus) plugin.
 
 ---
+## v0.2.118 - March 4th, 2026
+
+### ✨ New Features: IncRem List Workflows
+
+The IncRem List and All Inc Rems widgets now support powerful new workflows that bring queue-like features directly into your overview lists:
+
+*   **Review in Editor (🔗)**: A new icon on each row lets you launch a timed review session directly from the list. This opens the Rem in the editor, starts the Editor Review Timer, and defers the actual SRS rescheduling until you click "End Review" — matching the true behavior of the [Execute Repetition Command](Reviewing-Items-in-the-Queue#execute-repetition-command-editor-review). When you finish, the list automatically reopens and restores your exact same document filter and sorting state.
+*   **Inline Priority Editing**: Clicking the Priority badge on any row now opens a fully-featured inline editor. You can rapidly adjust priorities using ↑/↓ arrow keys with acceleration (tap faster for bigger jumps), exactly like the priority widgets in the queue.
+
+### 🐛 Bug Fix: False "Manual Date Reset" Events
+
+Fixed a race condition where programmatic SRS updates (via `updateSRSDataForRem`) were falsely detected as manual date changes, creating spurious "Manual Date Reset" entries in the Repetition History.
+
+**Root Cause:** The `plugin_updating_srs_data` guard flag was cleared after 500ms, but the `GlobalRemChanged` handler had a 1000ms debounce — so the flag was already cleared by the time the handler checked it.
+
+**Fix:** Increased the flag clear timeout to 3000ms, safely outlasting the debounce window.
+
+### 📖 New Wiki Page: [[IncRem List & Main View|IncRem-List-and-Main-View]]
+
+Added comprehensive documentation for the IncRem List and All Inc Rems widgets, covering:
+*   Two entry points (scoped list vs. KB-wide main view)
+*   Table features, filtering, sorting, inline priority editing
+*   Review in Editor flow with state preservation
+*   Document and KB Priority Distribution Graphs
+
+
+---
 ## v0.2.116 - March 3rd, 2026
 
 ### 🐛 Bug Fix: "Done" Button Blank Screen Issue (Take 3)
