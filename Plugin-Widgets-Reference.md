@@ -50,17 +50,20 @@ An info bar shown below the answer buttons when reviewing an Incremental Rem in 
 ## History & Progress Tracking
 
 ### Flashcard Repetition History *(Flashcards only)*
-A detailed popup for regular flashcards, enriched with FSRS analytics. Open it via the 🔬 button on the [Card Priority Display](#card-priority-display), or press `Ctrl+Shift+H` while a flashcard is showing.
+A detailed popup for regular flashcards, enriched with FSRS analytics. Open it via the 🔬 button on the [Card Priority Display](#card-priority-display), or press `Ctrl+Shift+H` while a flashcard is showing. Press `Esc` to close.
 
 <img src="./assets/flashcard-rep-history.png" width="900" alt="Flashcard Repetition History Popup" />
 
 **Features:**
-- **Rem Name Header**: Identifies the parent Rem holding the flashcard.
-- **Date Summaries**: Next repetition, optimum next repetition (based on FSRS stability), date at which the card becomes stale, and current interval.
-- **Total Review Time**: Aggregate time spent across all sessions.
-- **SInc per grade**: Color-coded Stability Increase projections for Hard / Good / Easy.
-- **History Table**: Every review with rating (color-coded), target vs. practice date, delay, interval, and per-step D, S, and SInc values.
-- **Color-Coded Markers**: Visual markers distinguish standard reviews from reschedules, editor command reviews, and manual date resets.
+- **Rem Name Header**: Identifies the parent Rem holding the flashcard, plus Card ID and Rem ID.
+- **Total Reviews & Time**: Aggregate review count and cumulative time spent.
+- **Date Summaries**: Next repetition scheduled, optimum next repetition (Last practice + Stability), date the card becomes stale (Last practice + 2× Interval), and current interval with stability ratio.
+- **Retrievability Gradient**: R is displayed with a dynamic color gradient — red (≤ 70%) through green (100%).
+- **SInc per grade**: Color-coded Stability Increase projections for 🟠 Hard / 🟢 Good / 🔵 Easy with hover tooltips showing projected stability.
+- **History Table**: Every review with rating (color-coded), response time, target vs. practice date, delay, next interval, per-step D & S (in friendly units), SInc ratio, and pluginData.
+- **Color-Coded Markers**: Visual markers distinguish standard reviews, queue reschedules (📅), editor command reviews (⌨️), and manual date resets.
+
+📖 **Full documentation:** [Card Stats & FSRS Integration](Reviewing-Items-in-the-Queue#card-stats--fsrs-integration)
 
 ### IncRem Repetition History & Aggregated View *(Incremental Rems only)*
 Two interconnected popups for Incremental Rems, both accessed via `Ctrl+Shift+H`:
@@ -88,19 +91,27 @@ A distinct widget that serves as a **chronological log** of IncRems you have rec
 ## Prioritization & Sorting Widgets
 
 ### Full Priority Widget
-The heavy-lifter. Opened via `/Priority` or standard keyboard shortcuts, this widget tracks Relative Percentile across your Knowledge Base. It features deep background syncing with your Card Priority queues and supports Absolute/Percentile sliders. 
+**Shortcut:** `Opt+P` (or `/Prioritize`, or the Change Priority button in the queue)
+
+The comprehensive priority interface. Displays the item's absolute priority (0–100), its relative percentile rank within the Knowledge Base or a specific document, the closest ancestor's priority for inheritance context, and a color-coded slider. Best for deep analysis and scope comparison.
 
 <img src="./assets/priority-dialog.png" width="500" alt="Priority Dialog" />
 
 ### Light Priority Widget
-The zero-lag alternative. Used heavily on Web and Mobile, this streamlined priority view strips out expensive KB tracking to allow rapid priority adjustment using keyboard arrows up and down to change integers in quick jumps.
+**Shortcut:** `Ctrl+Opt+P`
+
+A zero-lag alternative that opens instantly by skipping expensive KB-wide calculations. Provides absolute-priority sliders for both Incremental Rem and Flashcard priorities, with keyboard arrows and acceleration for rapid adjustment. Ideal for routine adjustments on mobile, web, or during fast review sessions.
 
 <img src="./assets/light-priority-widget.png" width="400" alt="Light Priority Widget" />
 
 ### Sorting Criteria Menu
-Central command for shaping your queue algorithm and shuffling randomness intervals.
+**Access:** Three-dot menu in the top-right corner of the queue (or using the `Sorting Criteria` command)
+
+Controls three aspects of your queue algorithm: **IncRem Randomness** (how strictly the queue follows priority order), **Flashcard Randomness** (used for [Priority Review Documents](Priority-Review-Document)), and **Flashcard Ratio** (the balance between flashcards and IncRems per session).
 
 <img src="./assets/Sorting-Criteria-randomness.png" width="500" alt="Sorting Criteria" />
+
+📖 **Full documentation:** [Prioritization & Sorting](Prioritization-&-Sorting) — covers the priority system, inheritance, all priority tools, sorting criteria, and the Priority Shield.
 
 ---
 
