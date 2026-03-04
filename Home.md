@@ -225,6 +225,7 @@ Happy learning! 📚✨
 * **7. FAQ & Troubleshooting**
     * **Purpose:** A crucial section to help users solve common problems.
     * **Content:**
+        * [[How the Incremental Queue takes priority and due date in consideration]]
         * [[Does the plugin prioritize items that are due today over older items?]]
         * [[How to hide card priorities?]]
         * **[[Troubleshooting]]**: Guides for using "Jump to Rem by ID" and investigating Pre-computation errors.
