@@ -7,7 +7,7 @@ This page serves as a comprehensive visual and functional guide to every widget 
   - [Answer Buttons Info Bar](#answer-buttons-info-bar)
 - [History & Progress Tracking](#history--progress-tracking)
   - [Flashcard Repetition History](#flashcard-repetition-history)
-  - [Aggregated Repetition History](#aggregated-repetition-history)
+  - [IncRem Repetition History & Aggregated View](#increm-repetition-history--aggregated-view)
   - [Incremental Rem History](#incremental-rem-history)
 - [Prioritization & Sorting Widgets](#prioritization--sorting-widgets)
   - [Full Priority Widget](#full-priority-widget)
@@ -49,30 +49,37 @@ An info bar shown below the answer buttons when reviewing an Incremental Rem in 
 
 ## History & Progress Tracking
 
-### Flashcard Repetition History
-A detailed popup modeled after RemNote's Practice History but specifically focused on Incremental Rems and FSRS alignment. Press `Esc` or click away to close it.
+### Flashcard Repetition History *(Flashcards only)*
+A detailed popup for regular flashcards, enriched with FSRS analytics. Open it via the 🔬 button on the [Card Priority Display](#card-priority-display), or press `Ctrl+Shift+H` while a flashcard is showing.
 
 <img src="./assets/flashcard-rep-history.png" width="900" alt="Flashcard Repetition History Popup" />
 
 **Features:**
-- **Rem Name Header**: Quickly identifying the parent concept holding this flashcard.
-- **Total Review Time**: An aggregate summing total session minutes.
-- **Optimum Next Repetition Date**: Provides an analytically ideal date your FSRS settings project you should practice to achieve a 90% recall capability.
-- **Color-Coded Feedback**: Differentiates Manual Ease adjustments from Reschedule events and standard queue answers.
-- **Detailed FSRS Rollup**: View Difficulty and Stability progression *per review step*.
+- **Rem Name Header**: Identifies the parent Rem holding the flashcard.
+- **Date Summaries**: Next repetition, optimum next repetition (based on FSRS stability), date at which the card becomes stale, and current interval.
+- **Total Review Time**: Aggregate time spent across all sessions.
+- **SInc per grade**: Color-coded Stability Increase projections for Hard / Good / Easy.
+- **History Table**: Every review with rating (color-coded), target vs. practice date, delay, interval, and per-step D, S, and SInc values.
+- **Color-Coded Markers**: Visual markers distinguish standard reviews from reschedules, editor command reviews, and manual date resets.
 
-<img src="./assets/repetition-history-popup.png" width="400" alt="Repetition History Small Popup" />
+### IncRem Repetition History & Aggregated View *(Incremental Rems only)*
+Two interconnected popups for Incremental Rems, both accessed via `Ctrl+Shift+H`:
 
-### Aggregated Repetition History
-When triggered from a high-level Document or Folder, this widget maps the entire tree of progress metrics across all descendants. 
+- **Single History** — triggered on an individual IncRem (in the queue via the 📊 button, or in the editor via `Ctrl+Shift+H`). Shows the Rem's full repetition log: date, time spent, scheduled interval, priority at the time of review, and event type markers (📅 reschedule, ⌨️ editor review, etc.).
+
+<img src="./assets/repetition-history-popup.png" width="400" alt="IncRem Repetition History Popup" />
+
+- **Aggregated History** — triggered on a Document or Folder that contains incremental descendants. Displays a hierarchical tree of all child IncRems with aggregated metrics (total reps, total time, item count) for each node and its subtree. A toggle button in the header lets you switch between Single and Aggregated views.
 
 <img src="./assets/aggregated-repetition-history.gif" width="600" alt="Aggregated Repetition History" />
 
-### Incremental Rem History
-Located reliably in your Right Sidebar, this widget functions as a chronological log of all your recently seen Incremental Rems.
-- Tracks up to 200 items.
-- Sortable and searchable by text.
-- Perfect companion to standard Flashcard History implementations.
+The `Ctrl+Shift+H` command **intelligently routes** to the right view: Single for individual items, Aggregated for folders. If triggered on a flashcard, it opens the [Flashcard Repetition History](#flashcard-repetition-history) instead.
+
+### Incremental Rem History *(Right Sidebar)*
+A distinct widget that serves as a **chronological log** of IncRems you have recently viewed in the queue — unlike the popups above which show *per-item review details*, this widget tracks *what you saw and when*.
+- Tracks up to 200 items, filtered by the current Knowledge Base.
+- Searchable by text content; shows "seen X time ago" for each entry.
+- Useful companion to the [History and Final Drill](https://www.remnote.com/plugins/final_drill_and_history) plugin.
 
 <img src="./assets/incremental-history.png" width="400" alt="Incremental Rem History Widget" />
 
