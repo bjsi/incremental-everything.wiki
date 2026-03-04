@@ -9,17 +9,10 @@ This page documents all configurable settings available in the **Incremental Eve
 | Setting | Type | Default | Description |
 |---------|------|---------|-------------|
 | **Initial Interval** | Number | `1` | Number of days until the first repetition of a new Incremental Rem. |
-| **Multiplier** | Number | `1.5` | Multiplier for interval growth: `Multiplier × previous interval = next interval`. |
-
----
-
-## Queue Display
-
-| Setting | Type | Default | Description |
-|---------|------|---------|-------------|
-| **Collapse Queue Top Bar** | Boolean | `true` | Gain extra vertical space by collapsing the top bar in the queue. Hover over the collapsed area to reveal it. |
-| **Show regular Rems in isolated view (Queue)** | Boolean | `false` | When enabled, plain Rems use the isolated card view in the queue instead of the full document context. A button in the queue lets you switch back. |
-| **Display Priority Shield in Queue** | Boolean | `true` | Shows a real-time count of your highest-priority due items in the queue. Appears below the Answer Buttons for IncRems and in the card priority widget for flashcards. |
+| **Multiplier** | Number | `1.5` | Base of the exponential spacing formula: after your Nth review, the next interval is `⌈Multiplier ^ N⌉` days. The interval depends only on how many reviews you have done, not on the previous interval. With the default `1.5`: 1st review → 2 days, 2nd → 3, 3rd → 4, 5th → 8, 6th → 12. Ignored when the Beta Scheduler is enabled. See [[IncRem Scheduler]]. |
+| **Use Beta Scheduler (Saturating Curve)** | Boolean | `false` | Enable the beta saturating scheduler. Intervals start at the First Review Interval and gradually approach the Max Interval, instead of growing exponentially. See [[IncRem Scheduler]] for full details. |
+| **First Review Interval (Beta)** | Number | `5` | Interval in days assigned after completing the first review. Different from *Initial Interval* above, which controls when a new IncRem first appears in the queue. Only used when the Beta Scheduler is enabled. |
+| **Max Interval (Beta)** | Number | `30` | Upper bound in days the interval gradually approaches. The interval will never exceed this value. Only used when the Beta Scheduler is enabled. |
 
 ---
 
@@ -34,13 +27,23 @@ This page documents all configurable settings available in the **Incremental Eve
 
 ---
 
-## Visual Indicators
+## Queue Display
+
+| Setting | Type | Default | Description |
+|---------|------|---------|-------------|
+| **Show regular Rems in isolated view (Queue)** | Boolean | `false` | When enabled, plain Rems use the isolated card view in the queue instead of the full document context. A button in the queue lets you switch back. |
+| **Display Priority Shield in Queue** | Boolean | `true` | Shows a real-time count of your highest-priority due items in the queue. Appears below the Answer Buttons for IncRems and in the card priority widget for flashcards. |
+
+
+---
+
+## Visual Indicators in Editor
 
 | Setting | Type | Default | Description |
 |---------|------|---------|-------------|
 | **Hide CardPriority Tag in Editor** | Boolean | `true` | Hides the `CardPriority` powerup tag in the editor to reduce visual clutter. Requires reload after changing. |
 | **Show a green left Border for IncRems in Editor** | Boolean | `true` | Adds a green left border to IncRems in the editor, making your "extracts" easy to spot. |
-| **Show Yellow Left Border for Dismissed Rems** | Boolean | `true` | Rems dismissed from Incremental learning (via the Done button) display a yellow left border to indicate they have preserved history. |
+| **Show Yellow Left Border for Dismissed Rems** | Boolean | `true` | Rems dismissed from Incremental learning (via the Done button or Dismiss command) display a yellow left border to indicate they have been already processed (and preserved history). |
 | **Hide Dismissed Tag in Editor** | Boolean | `true` | Hides the `Dismissed` powerup tag in the editor to reduce clutter. Requires reload after changing. |
 
 ---
@@ -49,7 +52,7 @@ This page documents all configurable settings available in the **Incremental Eve
 
 | Setting | Type | Default | Description |
 |---------|------|---------|-------------|
-| **[Performance Mode](Full-Mode-x-Light-Mode)** | Dropdown | `Light` | Choose between *Full* (all features, high resource use — best on Desktop App) and *Light* (faster, no relative priority/shield). Full mode starts a background pretagging process that may temporarily slow RemNote. |
+| **[Performance Mode](Full-Mode-x-Light-Mode)** | Dropdown | `Light` | Choose between *Full* (all features, high resource use — best on Desktop App) and *Light* (faster, no relative priority/shield). Full mode starts a background pretagging and caching process that may temporarily slow RemNote. |
 | **Always use Light Mode on Mobile** | Boolean | `true` | Auto-switches to Light mode on iOS/Android to prevent crashes and improve performance. |
 | **Always use Light Mode on Web Browser** | Boolean | `true` | Auto-switches to Light mode on web browsers where Full mode can be slow or unstable. |
 

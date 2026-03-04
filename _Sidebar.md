@@ -14,6 +14,7 @@
   * [Plugin Widgets Reference](Plugin-Widgets-Reference)
   * [Plugin Commands Reference](Plugin-Commands-Reference)
   * [Plugin Settings Reference](Plugin-Settings-Reference)
+  * [IncRem Scheduler](IncRem-Scheduler)
   * [Keyboard Shortcuts](Keyboard-Shortcuts)
 * **7. FAQ & Troubleshooting**
   * [Does the plugin prioritize items that are due today over older items?](Does-the-plugin-prioritize-items-that-are-due-today-over-older-items?)

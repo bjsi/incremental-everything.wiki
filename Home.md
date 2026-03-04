@@ -225,6 +225,7 @@ Happy learning! 📚✨
         * **[[Plugin Widgets Reference]]**: Comprehensive visual manual of all widgets (History, Graphs, Trackers, etc).
         * **[[Plugin Commands Reference]]**: Complete list of all keyboard and palette commands registered in RemNote by the plugin.
         * **[[Plugin Settings Reference]]**: Every configurable option explained, with defaults and context.
+        * **[[IncRem Scheduler]]**: How the plugin calculates review intervals — default exponential and beta saturating schedulers explained.
         * **[[Keyboard Shortcuts]]**: Quick cheatsheet mapping essential actions to default keys.
 
 * **7. FAQ & Troubleshooting**

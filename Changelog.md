@@ -3,6 +3,46 @@
 This page documents the major changes and improvements for each version of the Incremental Everything (Plus) plugin.
 
 ---
+## v0.2.122 - March 4th, 2026
+
+### ✨ New Feature: Beta Scheduler — Saturating Curve
+
+Introduced an opt-in **beta scheduler** that replaces the default exponential formula with a **saturating curve**, designed to handle items of all sizes — from entire books to single sentences.
+
+**The problem with exponential growth:** The default scheduler (`⌈Multiplier ^ N⌉`) increases intervals so quickly that after ~8 reviews the gap already exceeds a month. This makes it nearly impossible to finish processing large items that need many reviews (books, chapters). Conversely, single sentences get intervals that start too short (2 → 3 → 4 days) when you've already extracted the key idea.
+
+**The saturating curve solution:**
+
+```
+interval = ⌈ firstReviewInterval + (maxInterval − firstReviewInterval) × (N−1) / (N−1 + 4) ⌉
+```
+
+Intervals start at your chosen **First Review Interval** (default 5 days) and gradually approach a configurable **Max Interval** (default 30 days), slowing down the closer they get. The same global settings naturally adapt to all item types:
+
+| Review | Default Scheduler (1.5×) | Beta Scheduler (5 / 30) |
+|--------|--------------------------|-------------------------|
+| 1st | 2 d | 5 d |
+| 3rd | 4 d | 14 d |
+| 5th | 8 d | 18 d |
+| 8th | 26 d | 21 d |
+| 10th | 58 d | 23 d |
+| 20th | 3325 d | 26 d |
+
+**New Settings** (under Scheduling, after Multiplier):
+
+| Setting | Default | Description |
+|---------|---------|-------------|
+| **Use Beta Scheduler (Saturating Curve)** | `false` | Toggle between exponential and saturating curve. |
+| **First Review Interval (Beta)** | `5` | Days after the first review (not to be confused with *Initial Interval*, which is days before first queue appearance). |
+| **Max Interval (Beta)** | `30` | Ceiling the interval approaches but never exceeds. |
+
+📖 **Full documentation:** [[IncRem Scheduler]] — covers both schedulers with formulas, progression tables, and guidance on choosing settings.
+
+### 🗑️ Disabled: Collapse Queue Top Bar
+
+The **Collapse Queue Top Bar** setting has been temporarily disabled as it was not functioning correctly. The setting has been removed from the UI; the feature will be re-enabled once the underlying issue is resolved.
+
+
 ## v0.2.120 - March 4th, 2026
 
 ### 🐛 Bug Fix: Global Listener Not Transferring History on Manual Powerup Removal
