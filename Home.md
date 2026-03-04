@@ -219,9 +219,13 @@ Happy learning! 📚✨
         * Tips for **Incremental Writing**.
         * How to use document/folder-specific queues for **Subset Review**.
 
-* **6. [[Keyboard Shortcuts]]**
-    * **Purpose:** A quick reference "cheatsheet" for power users.
-    * **Content:** A simple table listing all the plugin-related shortcuts (e.g., creating incremental Rem, opening the priority menu).
+* **6. Essential References**
+    * **Purpose:** A complete index of the plugin's visual and functional capabilities.
+    * **Content:**
+        * **[[Plugin Widgets Reference]]**: Comprehensive visual manual of all widgets (History, Graphs, Trackers, etc).
+        * **[[Plugin Commands Reference]]**: Complete list of all keyboard and palette commands registered in RemNote by the plugin.
+        * **[[Plugin Settings Reference]]**: Every configurable option explained, with defaults and context.
+        * **[[Keyboard Shortcuts]]**: Quick cheatsheet mapping essential actions to default keys.
 
 * **7. FAQ & Troubleshooting**
     * **Purpose:** A crucial section to help users solve common problems.

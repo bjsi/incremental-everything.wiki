@@ -1,0 +1,71 @@
+# Plugin Settings Reference
+
+This page documents all configurable settings available in the **Incremental Everything (Plus)** plugin. Access them via **RemNote Settings → Plugins → Incremental Everything**.
+
+---
+
+## Scheduling
+
+| Setting | Type | Default | Description |
+|---------|------|---------|-------------|
+| **Initial Interval** | Number | `1` | Number of days until the first repetition of a new Incremental Rem. |
+| **Multiplier** | Number | `1.5` | Multiplier for interval growth: `Multiplier × previous interval = next interval`. |
+
+---
+
+## Queue Display
+
+| Setting | Type | Default | Description |
+|---------|------|---------|-------------|
+| **Collapse Queue Top Bar** | Boolean | `true` | Gain extra vertical space by collapsing the top bar in the queue. Hover over the collapsed area to reveal it. |
+| **Show regular Rems in isolated view (Queue)** | Boolean | `false` | When enabled, plain Rems use the isolated card view in the queue instead of the full document context. A button in the queue lets you switch back. |
+| **Display Priority Shield in Queue** | Boolean | `true` | Shows a real-time count of your highest-priority due items in the queue. Appears below the Answer Buttons for IncRems and in the card priority widget for flashcards. |
+
+---
+
+## Priority
+
+| Setting | Type | Default | Range | Description |
+|---------|------|---------|-------|-------------|
+| **Default Priority** | Number | `10` | 0–100 | Priority assigned to new Incremental Rems. Lower = more important. |
+| **Default Card Priority** | Number | `50` | 0–100 | Priority assigned to flashcards without inherited priority. Lower = more important. |
+| **Priority Step Size** | Number | `10` | 1–50 | Amount the priority number changes when using the [Quick Increase/Decrease Priority](Plugin-Commands-Reference#prioritization-commands) shortcuts (`Ctrl+Opt+Up/Down`). |
+| **Priority Editor in Editor** | Dropdown | `Show for IncRem and Cards` | — | Controls when the priority widget appears in the right-hand margin of the editor. Options: *Show for IncRem and Cards*, *Show only for IncRem*, or *Disable*. |
+
+---
+
+## Visual Indicators
+
+| Setting | Type | Default | Description |
+|---------|------|---------|-------------|
+| **Hide CardPriority Tag in Editor** | Boolean | `true` | Hides the `CardPriority` powerup tag in the editor to reduce visual clutter. Requires reload after changing. |
+| **Show a green left Border for IncRems in Editor** | Boolean | `true` | Adds a green left border to IncRems in the editor, making your "extracts" easy to spot. |
+| **Show Yellow Left Border for Dismissed Rems** | Boolean | `true` | Rems dismissed from Incremental learning (via the Done button) display a yellow left border to indicate they have preserved history. |
+| **Hide Dismissed Tag in Editor** | Boolean | `true` | Hides the `Dismissed` powerup tag in the editor to reduce clutter. Requires reload after changing. |
+
+---
+
+## Performance Mode
+
+| Setting | Type | Default | Description |
+|---------|------|---------|-------------|
+| **[Performance Mode](Full-Mode-x-Light-Mode)** | Dropdown | `Light` | Choose between *Full* (all features, high resource use — best on Desktop App) and *Light* (faster, no relative priority/shield). Full mode starts a background pretagging process that may temporarily slow RemNote. |
+| **Always use Light Mode on Mobile** | Boolean | `true` | Auto-switches to Light mode on iOS/Android to prevent crashes and improve performance. |
+| **Always use Light Mode on Web Browser** | Boolean | `true` | Auto-switches to Light mode on web browsers where Full mode can be slow or unstable. |
+
+---
+
+## FSRS Integration
+
+| Setting | Type | Default | Description |
+|---------|------|---------|-------------|
+| **Display FSRS DSR Stats (Flashcards)** | Boolean | `true` | Shows calculated FSRS Difficulty (D), Stability (S), and Retrievability (R) for flashcards in the [Card Priority Display](Plugin-Widgets-Reference#card-priority-display) widget. Requires FSRS v6 scheduler. |
+| **FSRS Global Weights** | String | *(empty)* | Comma-separated list of 21 FSRS v6 weights (w0–w20). Paste from your RemNote scheduler settings. If left blank, the official FSRS v6.1.1 defaults are used. See [FSRS Configuration](Reviewing-Items-in-the-Queue#fsrs-configuration) for details. |
+
+---
+
+## Environment
+
+| Setting | Type | Default | Description |
+|---------|------|---------|-------------|
+| **RemNote Environment** | Dropdown | `Regular` | Choose which RemNote environment documents open in when using the "Open Editor in New Tab" button. Options: *Regular (www.remnote.com)* or *Beta (beta.remnote.com)*. |

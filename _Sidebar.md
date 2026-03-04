@@ -1,0 +1,23 @@
+## User's Manual
+* **1. [Getting Started](Getting-Started)**
+* **2. The Philosophy: [What is Incrementalism?](What-is-Incrementalism?)**
+* **3. The Core Loop: [Reviewing Items in the Queue](Reviewing-Items-in-the-Queue)**
+* **4. Mastering the Queue: [Prioritization & Sorting](Prioritization-&-Sorting)**
+  * [Priorities for Flashcards](Priorities-for-Flashcards)
+  * [Priority Review Document](Priority-Review-Document)
+* **5. Advanced Workflows & Use Cases**
+  * [PDF Incremental Reading Workflow](PDF-Incremental-Reading-Workflow)
+  * [Create Incremental Rem from PDF Highlights](Create-Incremental-Rem-from-PDF-Highlights)
+  * [Incremental Video](Incremental-Video)
+  * [IncRem List & Main View](IncRem-List-and-Main-View)
+* **6. Essential References**
+  * [Plugin Widgets Reference](Plugin-Widgets-Reference)
+  * [Plugin Commands Reference](Plugin-Commands-Reference)
+  * [Plugin Settings Reference](Plugin-Settings-Reference)
+  * [Keyboard Shortcuts](Keyboard-Shortcuts)
+* **7. FAQ & Troubleshooting**
+  * [Does the plugin prioritize items that are due today over older items?](Does-the-plugin-prioritize-items-that-are-due-today-over-older-items?)
+  * [How the Incremental Queue takes priority and due date in consideration](How-the-Incremental-Queue-takes-priority-and-due-date-in-consideration)
+  * [How to hide card priorities?](How-to-hide-card-priorities?)
+  * [Troubleshooting](Troubleshooting)
+* **8. [Changelog](Changelog)**

@@ -253,12 +253,19 @@ The info bar includes (from left to right):
 
 ### Flashcard Repetition History
 
-Clicking the 🔬 button opens a detailed popup showing the card's full review history — similar to RemNote's built-in Practice History.
+Clicking the 🔬 button (or pressing `Ctrl+Shift+H`) opens a detailed popup showing the card's full review history — similar to RemNote's built-in Practice History. You can close this popup anytime by pressing `Esc`.
 
 <img src="./assets/flashcard-rep-history.png" width="900" alt="Flashcard Repetition History" />
 
-Each row contains:
+**Header & Summary Information:**
+*   **Rem Name:** The document's parent name is displayed bolded at the very top.
+*   **Total Reviews & Time:** An aggregate sum of your historical effort.
+*   **Optimum Next Repetition Date:** Calculates the optimal review date you *should* practice based directly on FSRS stability formulas (`Last practice date + Stability`). Hover for a tooltip explaining discrepancies with the scheduled date.
+*   **Date Stale:** When the card becomes overdue (Last practice + 2x Interval).
+*   **Current Interval Ratio:** Shows what percentage of the predicted Stability the current interval occupies.
+*   **Retrievability Gradient:** The *R* metric is color-coded using a dynamic gradient transitioning from pure red (≤ 70%) to green (100%).
 
+**Each row contains:**
 *   **Rating:** The score given (Again, Hard, Good, Easy), color-coded.
 *   **Response Time:** How long you spent answering.
 *   **Target Date:** When the review was originally scheduled.
