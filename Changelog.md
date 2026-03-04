@@ -3,6 +3,30 @@
 This page documents the major changes and improvements for each version of the Incremental Everything (Plus) plugin.
 
 ---
+## v0.2.120 - March 4th, 2026
+
+### 🐛 Bug Fix: Global Listener Not Transferring History on Manual Powerup Removal
+
+*   **Root cause:** Commit `9ac4036` changed the `GlobalRemChanged` listener to read history directly from the Rem's powerup slots instead of the session cache. However, when `removePowerup()` is called, the `GlobalRemChanged` event fires *after* the powerup and all its slots are already deleted — so `getIncrementalRemFromRem()` returned `null` and history was never captured.
+*   **Fix:** Restored the session cache (`allIncrementalRemKey`) as the primary source for history capture, with a fallback to the direct Rem read for edge cases (Light Mode, before first queue entry). Manual date reset detection remains unaffected.
+
+### ✨ Dismiss Command Enhancements
+
+*   **Multi-select support:** The "Dismiss Incremental Rem (Untag)" command (`Ctrl+D`) now supports dismissing multiple selected Rems at once in the editor, with a contextual toast showing the count (e.g., "3 Incremental Rems dismissed.").
+*   **Supersedes Untag command:** The old "Untag Incremental Everything" command was redundant — the Dismiss command now does everything it did and more (explicit history transfer, cache cleanup, multi-select). The Untag command can be safely removed in a future cleanup.
+
+### 🗑️ Removed: "Next Repetition" Command
+
+*   The legacy "Next Repetition" command (no shortcut, contained a leftover `debugger;` statement) has been removed. The newer "Next Item in Queue" command (`Cmd+Right`) fully supersedes it — same core action plus PDF page history saving, robust validation, and proper error messages.
+
+### 📚 Documentation
+
+*   **New:** [[Plugin Settings Reference]] — comprehensive page documenting all 18 configurable settings, organized by category.
+*   **New:** [[Plugin Widgets Reference]] — visual manual covering every widget in the plugin with descriptions, features, and screenshots.
+*   **New:** [[Plugin Commands Reference]] — complete reference with default keybindings on every command, expanded descriptions with use cases, features, and images from the changelog.
+*   **Sidebar:** Now there is a [[_Sidebar]] to easily navigate the user's manual page.
+
+---
 ## v0.2.119 - March 4th, 2026
 
 ### 📊 Flashcard Repetition History Enhancements
