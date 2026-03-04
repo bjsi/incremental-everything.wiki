@@ -3,6 +3,27 @@
 This page documents the major changes and improvements for each version of the Incremental Everything (Plus) plugin.
 
 ---
+## v0.2.119 - March 4th, 2026
+
+### 📊 Flashcard Repetition History Enhancements
+
+We've packed several new insights and usability improvements into the Flashcard Repetition History popup:
+
+*   **Total Review Time:** The header now displays the total time spent reviewing the card alongside the review count.
+*   **Rich Date Summaries:** A new summary section elegantly displays:
+    *   **Next repetition scheduled date**
+    *   **Optimum Next repetition date:** Calculates the optimal review date based on FSRS memory models (Last practice + Stability), complete with a helpful tooltip.
+    *   **Date at which becomes stale:** Shows when the card becomes overdue (Last practice + 2x Interval).
+    *   **Current interval:** Includes the ratio of the current interval to the predicted FSRS stability.
+*   **Retrievability Gradient:** The Retrievability (R) metric now uses a dynamic color gradient. It smoothly transitions from pure red (≤ 70%) to green (100%), replacing the old static color tiers.
+*   **Rem Name Display:** The parent Rem's name is now conveniently displayed at the top of the history window, right before the Card ID and Rem ID.
+*   **Esc to Close:** You can now dismiss the history popup simply by pressing the `Esc` key.
+
+### ⌨️ Esc & Shortcut Improvements
+
+*   **Universal `Ctrl+Shift+H`:** The "Open Repetition History" command has been upgraded. If you trigger it while reviewing a *regular flashcard* in the queue, it will now seamlessly open the Flashcard Repetition History widget instead of showing an error toast.
+
+---
 ## v0.2.118 - March 4th, 2026
 
 ### ✨ New Features: IncRem List Workflows
