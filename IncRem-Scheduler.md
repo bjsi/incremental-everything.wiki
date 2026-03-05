@@ -103,3 +103,46 @@ Because the curve **saturates**, the same settings naturally adapt to different 
 | **Use Beta Scheduler** | Boolean | `false` | — | Toggle between the default exponential and the beta saturating curve. |
 | **First Review Interval** | Number | `5` | Beta | Interval in days after the **first** review. |
 | **Max Interval** | Number | `30` | Beta | Ceiling the interval gradually approaches but never exceeds. |
+
+---
+
+## Why we do not adopt A-Factors
+
+SuperMemo brings in its [documentation](https://help.supermemo.org/wiki/Incremental_learning):
+
+>The algorithm for determining inter-review intervals for **topics** is much simpler and is entirely under your control. Each article receives a specific priority. The priority determines which articles are reviewed first and which can be postponed in case you run out of time. Each article is also assigned a number called the **A-Factor** that *determines how much intervals increase between subsequent reviews*. For example, if A-Factor is 2, review intervals will double with each review. Priority and A-Factors are set automatically, but you can change them manually at any time. Priorities and A-Factors are determined and modified heuristically on the basis of the length of the text, the way it is processed, the way it is postponed or advanced, and by many other factors.
+
+As we understand it, SuperMemo uses A-factor for topics (passive material, analogous to our IncRems) only because, when they implemented Topics and Incremental Reading, they decided to use the same frame already existing for items (flashcards), that, at that time, had this so called Absolute Difficult Factor governing the scheduling. But there is no theoretical ground to support an element-based (or IncRem based) multiplier. Science proved that spacing reviews of a given study subject improves learning and memory retention compared to massed practice. But the optimum interval theory is applicable only to active recall items (flashcards). Theoretically speaking, there is no such a thing as an "optimum interval" for passive reading. So, the aim to be achieved is a scheduler convenient enough to cope with the diverse learning situations and needs in a satisfactory way.
+
+We evaluated that implementing an IncRem level set multiplier would be too complex and bring few value, as we already have the [Reschedule](Reviewing-Items-in-the-Queue#Reschedule) feature, where the user can set an arbitrary interval length, and as we have implemented the Beta Scheduler aiming to achieve larger initial intervals and also cap intervals when they get too long (this way catering with the most commom and general needs).
+
+---
+
+## Scheduling and the Queue
+
+The scheduler described above determines **when** an Incremental Rem becomes due again. But once an item is due, how does the queue decide which item to show you first?
+
+### Due Date is a Yes/No Gate
+
+The due date is **not** a ranking factor. The queue does not care about *how overdue* an item is — whether it was due 1 hour ago or 3 months ago makes no difference. The due date serves purely as a **binary filter**:
+
+- **Due** (`Date.now() >= nextRepDate`) → the item enters the pool of candidates.
+- **Not due** → the item is excluded entirely.
+
+An item that has been overdue for months receives no special treatment over an item that became due just now. This is by design: in the context of passive reading material, there is no meaningful "urgency" metric tied to overdue time the way there is for flashcards.
+
+### Priority is the Sole Sorting Criterion
+
+Among all items that pass the due-date filter, the queue sorts them strictly by **Priority** (lower number = higher priority). A Priority 5 item will always appear before a Priority 30 item, regardless of how long either has been waiting.
+
+### Controlled Randomness
+
+After sorting by priority, the [Sorting Randomness](Prioritization-&-Sorting#sorting-criteria) setting introduces a configurable degree of shuffling:
+
+- **0% randomness** (default): The queue is fully deterministic — always the highest-priority due item first.
+- **>0% randomness**: Random swaps are applied to the sorted list, giving lower-priority items a chance to surface. This prevents the queue from becoming too rigid over time.
+
+### See Also
+
+- [[How the Incremental Queue takes priority and due date in consideration]]
+- [[Does the plugin prioritize items that are due today over older items?]]

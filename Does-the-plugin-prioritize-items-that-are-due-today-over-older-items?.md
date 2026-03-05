@@ -25,3 +25,8 @@ Here is a complete breakdown of how the plugin decides which incremental item to
 ### Summary
 
 To address your concern directly: by default, older items will **not** get buried. The system is built to surface your highest-priority due material first, regardless of how long it has been overdue. The **[Sorting Randomness](Prioritization-&-Sorting#sorting-criteria)** setting is a tool that allows you to introduce variability, preventing the queue from becoming too rigid and ensuring that even lower-priority items get a chance to surface over time.
+
+---
+### See Also
+* [[How the Incremental Queue takes priority and due date in consideration]]
+* [[IncRem Scheduler|IncRem-Scheduler#scheduling-and-the-queue]]

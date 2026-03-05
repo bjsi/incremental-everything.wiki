@@ -13,3 +13,4 @@ It does **not** care about "what is due the most" (i.e., how overdue an item is)
 ---
 ### See also
 * [[Does the plugin prioritize items that are due today over older items?]]
+* [[IncRem Scheduler|IncRem-Scheduler#scheduling-and-the-queue]]
