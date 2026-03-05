@@ -16,6 +16,9 @@ We've improved the **Priority Shield History** widget with better categorization
 *   **Visual Separator:** A clean horizontal divider now separates Document-level data from KB-wide data, making the widget easier to scan.
 *   **Stability & Performance:** The zooming engine was built from the ground up to be stable, prevent accidental text selection during drags, and eliminate browser freezing in large datasets.
 
+<img src="./assets/priority-shield-graph-zoom.gif" width="800" alt="Priority Shield Graph Zoom" />
+
+
 ---
 ## v0.2.124 - March 5th, 2026
 

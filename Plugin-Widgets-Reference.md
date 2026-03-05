@@ -150,6 +150,8 @@ Plots your daily [Priority Shield](Prioritization-&-Sorting#priority-shield) val
 
 <img src="./assets/Priority-Shield-for-Cards.png" width="700" alt="Priority Shield Graph" />
 
+<img src="./assets/priority-shield-graph-zoom.gif" width="800" alt="Priority Shield Graph Zoom" />
+
 📖 **Full documentation:** [Priority Shield History](Prioritization-&-Sorting#priority-shield-history)
 
 ---

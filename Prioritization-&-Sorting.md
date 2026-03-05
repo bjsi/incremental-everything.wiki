@@ -286,6 +286,8 @@ You can track your performance over time by accessing the **"Priority Shield His
 
 <img width="900" alt="priority-shield-history" src="https://github.com/user-attachments/assets/1a1591e2-7aaf-4304-be75-48f4e1260fc9" />
 
+<img src="./assets/priority-shield-graph-zoom.gif" width="800" alt="Priority Shield Graph Zoom" />
+
 
 ---
 
