@@ -16,6 +16,8 @@ We've introduced a powerful new way to process your Incremental Rems outside of 
 *   **"Next" Button in Timer:** The Editor Review Timer now features a **"Next (N) →"** button when you are in a sequential review flow. Clicking "Next" securely logs your repetition interval and reading time, and instantly teleports you to the next item in the sorted list. This allows you to fluidly churn through your reading backlog without ever leaving the full-power editor! 
 *   **History Integration:** All repetitions made via the Editor Review Timer are now fully logged in the **Incremental History** widget.
 
+<img src="./assets/sequential-review-increm-list.gif" width="800" alt="Sequential Review flow using IncRem List" />
+
 📖 **Full documentation:** See the new [[Reviewing Items in the Editor]] wiki page for a complete guide to Editor workflows.
 
 ---

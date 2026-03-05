@@ -69,4 +69,6 @@ Once you click the button, you are transported to the editor for the first item 
    * *What happens under the hood*: The plugin instantly records your repetition (logging the time spent and pushing the Next Rep Date forward), saves this reading history to the Incremental Tracker, and instantly teleports you to the editor of the *next* item in your sorted list.
 3. **Finish the session**: If you want to stop reviewing before the list is empty, simply click **"End Review and Back to IncRem List"** (to save and return to the table) or **"Cancel Timer"** (to discard the current item's timer and stay in the editor).
 
-This flow provides the best of both worlds: the structured, prioritized serendipity of the Spaced Repetition queue, combined with the unrestricted creative workspace of the full editor!
+This flow provides the best of both worlds: the queue sorting, combined with the unrestricted creative workspace of the full editor!
+
+<img src="./assets/sequential-review-increm-list.gif" width="800" alt="Sequential Review flow using IncRem List" />
