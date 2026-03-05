@@ -3,7 +3,7 @@
 This page documents the major changes and improvements for each version of the Incremental Everything (Plus) plugin.
 
 ---
-## v0.2.122 - March 4th, 2026
+## v0.2.122 - March 5th, 2026
 
 ### ✨ New Feature: Beta Scheduler — Saturating Curve
 
