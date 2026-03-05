@@ -140,7 +140,13 @@ These graphs are also embedded at the top of generated [Priority Review Document
 ### Priority Shield Graph
 **Access:** Three-dot menu in the queue → "Priority Shield History", or the `Open Priority Shield Graph` command
 
-Plots your daily [Priority Shield](Prioritization-&-Sorting#priority-shield) values over time, helping you identify trends in your capacity to process high-priority material. Separate series for Incremental Rems and Flashcards, scoped to the current Knowledge Base.
+Plots your daily [Priority Shield](Prioritization-&-Sorting#priority-shield) values over time, helping you identify trends in your capacity to process high-priority material.
+
+**Features:**
+- **Interactive Drag-to-Zoom**: Click and drag horizontally on any graph to zoom into a specific date range. A **Reset Zoom** button appears in the top-right corner to return to the full view.
+- **Logical Organization**: Graphs are now grouped into **Document-level** (IncRem & Card) and **Knowledge Base-wide** scopes.
+- **Visual Separator**: A horizontal divider clearly distinguishes between Document and KB-wide data for better scanability.
+- **Scoped Scaling**: The Y-axis (Universe Size) for each chart automatically scales based on the visible data range, ensuring a clear view of your progress even in the Knowledge Base charts.
 
 <img src="./assets/Priority-Shield-for-Cards.png" width="700" alt="Priority Shield Graph" />
 

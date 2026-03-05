@@ -3,6 +3,20 @@
 This page documents the major changes and improvements for each version of the Incremental Everything (Plus) plugin.
 
 ---
+## v0.2.125 - March 5th, 2026
+
+### 📈 Priority Shield Graph: Zoom & Organization
+
+We've improved the **Priority Shield History** widget with better categorization and new interactive controls.
+
+**What's new:**
+
+*   **Drag-to-Zoom:** You can now click and drag on any graph to zoom into a specific date range. This is especially useful for high-volume users with months of history. A "Reset Zoom" button appears to return to the full view.
+*   **Logical Grouping:** Graphs are now grouped by scope: **Document** charts (IncRem & Card) are shown first, followed by a separator and then the **Knowledge Base** charts.
+*   **Visual Separator:** A clean horizontal divider now separates Document-level data from KB-wide data, making the widget easier to scan.
+*   **Stability & Performance:** The zooming engine was built from the ground up to be stable, prevent accidental text selection during drags, and eliminate browser freezing in large datasets.
+
+---
 ## v0.2.124 - March 5th, 2026
 
 ### 🔄 New Workflow: Sequential Review in the Editor
