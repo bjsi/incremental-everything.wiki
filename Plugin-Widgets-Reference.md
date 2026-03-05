@@ -143,7 +143,8 @@ These graphs are also embedded at the top of generated [Priority Review Document
 Plots your daily [Priority Shield](Prioritization-&-Sorting#priority-shield) values over time, helping you identify trends in your capacity to process high-priority material.
 
 **Features:**
-- **Interactive Drag-to-Zoom**: Click and drag horizontally on any graph to zoom into a specific date range. A **Reset Zoom** button appears in the top-right corner to return to the full view.
+- **Interactive Drag-to-Zoom**: Click and drag horizontally on any graph to zoom into a specific date range. A **Reset Data Range** button appears in the top-right corner to return to the full view.
+- **Optimize Priorities Zoom**: A new button automatically scales the absolute and relative priority Y-Axes to perfectly frame the visible data in your current zoom window. Highly beneficial for viewing subtle metric changes over time!
 - **Logical Organization**: Graphs are now grouped into **Document-level** (IncRem & Card) and **Knowledge Base-wide** scopes.
 - **Visual Separator**: A horizontal divider clearly distinguishes between Document and KB-wide data for better scanability.
 - **Scoped Scaling**: The Y-axis (Universe Size) for each chart automatically scales based on the visible data range, ensuring a clear view of your progress even in the Knowledge Base charts.
