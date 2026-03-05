@@ -1,7 +1,9 @@
 ## User's Manual
 * **1. [Getting Started](Getting-Started)**
 * **2. The Philosophy: [What is Incrementalism?](What-is-Incrementalism?)**
-* **3. The Core Loop: [Reviewing Items in the Queue](Reviewing-Items-in-the-Queue)**
+* **3. The Core Loop**
+  * [Reviewing Items in the Queue](Reviewing-Items-in-the-Queue)
+  * [Reviewing Items in the Editor](Reviewing-Items-in-the-Editor)
 * **4. Mastering the Queue: [Prioritization & Sorting](Prioritization-&-Sorting)**
   * [Priorities for Flashcards](Priorities-for-Flashcards)
   * [Priority Review Document](Priority-Review-Document)

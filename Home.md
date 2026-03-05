@@ -183,7 +183,7 @@ Happy learning! 📚✨
         * A brief introduction to the concepts of Incremental Reading, Writing, and Video.
         * Explain the benefits: avoiding burnout, fostering creativity, and tackling large volumes of material in parallel.
 
-* **3. The Core Loop: [[Reviewing Items in the Queue]]**
+* **3.1 The Core Loop: [Reviewing Items in the Queue](Reviewing-Items-in-the-Queue)**
     * **Purpose:** This is the main "how-to" guide for daily use. Button functions explained.
     * **Content:** A guide to the Answer Buttons bar.
         * **[Next](Reviewing-Items-in-the-Queue#next):** How it works and what the interval text means.
@@ -193,7 +193,12 @@ Happy learning! 📚✨
         * **[Review & Open](Reviewing-Items-in-the-Queue#review--open):** The workflow for moving from the queue to the editor.
         * **[Scroll to Highlight](Reviewing-Items-in-the-Queue#scroll-to-highlight):** Its function for PDF extracts.
         * **[Strategic Guide to the Answer Buttons](Reviewing-Items-in-the-Queue#a-strategic-guide-to-the-answer-buttons):** In-depth explanation of when to use each action.
-        * **[Execute Repetition Command](Reviewing-Items-in-the-Queue#execute-repetition-command-editor-review):** Register reviews directly in the editor without using the queue.
+
+* **3.2 The Alternative Loop: [Reviewing Items in the Editor](Reviewing-Items-in-the-Editor)**
+    * **Purpose:** Process complex items outside of the queue with maximum flexibility.
+    * **Content:**
+        * **Execute Repetition Command:** Register reviews directly in the editor without using the queue.
+        * **Sequential Review via IncRem List:** Learn how to "Sort for Review" in a table view and sequentially process items using the Editor Review Timer's "Next" button.
 
 * **4. Mastering the Queue: [[Prioritization & Sorting|Prioritization-&-Sorting]]**
     * **Purpose:** Explain the priority and sorting menus in a comprehensive guide for advanced queue management.

@@ -3,6 +3,22 @@
 This page documents the major changes and improvements for each version of the Incremental Everything (Plus) plugin.
 
 ---
+## v0.2.124 - March 5th, 2026
+
+### 🔄 New Workflow: Sequential Review in the Editor
+
+We've introduced a powerful new way to process your Incremental Rems outside of the standard queue, bridging the gap between queue sorting and deep-work editing.
+
+**What's new:**
+
+*   **"Sort for Review" mode:** The [[IncRem List and Main View|IncRem-List-and-Main-View]] now features a "Sort for Review (Queue Order)" sorting option. This accurately mirrors the exact priority distribution, date filtering, and random shuffling of the main flashcard queue, giving you a reliable "queue view" in a standard table.
+*   **Editor Sequence Teleportation:** Clicking the new top-level blue **"Review in Editor"** button launches a batched review session. It opens the first item in the editor along with the Timer widget.
+*   **"Next" Button in Timer:** The Editor Review Timer now features a **"Next (N) →"** button when you are in a sequential review flow. Clicking "Next" securely logs your repetition interval and reading time, and instantly teleports you to the next item in the sorted list. This allows you to fluidly churn through your reading backlog without ever leaving the full-power editor! 
+*   **History Integration:** All repetitions made via the Editor Review Timer are now fully logged in the **Incremental History** widget.
+
+📖 **Full documentation:** See the new [[Reviewing Items in the Editor]] wiki page for a complete guide to Editor workflows.
+
+---
 ## v0.2.123 - March 5th, 2026
 
 ### 🎨 Review Document Creator: Style & UX Improvements
