@@ -28,7 +28,7 @@ Intervals start at your chosen **First Review Interval** (default 5 days) and gr
 | 10th | 58 d | 23 d |
 | 20th | 3325 d | 26 d |
 
-**New Settings** (under Scheduling, after Multiplier):
+**New Settings** (after Multiplier):
 
 | Setting | Default | Description |
 |---------|---------|-------------|
