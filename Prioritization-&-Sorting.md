@@ -279,11 +279,38 @@ The core purpose of the Priority Shield is to move beyond guessing and provide y
 You can track your performance over time by accessing the **"Priority Shield History"** graph from the queue menu (the three-dot icon). This graph plots your daily shield values, helping you identify trends and adjust your workload or priorities accordingly.
 
 **Interactivity & Features:**
+*   **Dismissed Rems Tracking:** The IncRem shield graph track your process progression with a stacked area chart: 
+    *   The **green line** plots your active Incremental Rems universe.
+    *   The **black dashed line** on top plots your *Total Universe* (IncRems + those marked with the `dismissed` powerup).
+    *   The **yellow shaded area** visually represents your volume of dismissed material.
+*   **Detailed Tooltips**: Hover over any IncRem graph to see a breakdown of your Incremental Rems, Dismissed Rems, Total Universe, and an calculated **Processing Percentage** metric showing exactly how much of your total universe has been successfully dismissed.
 *   **Drag-to-Zoom:** Click and drag your mouse horizontally over any chart to zoom into a specific time period. This is helpful for examining detailed progress over short durations.
 *   **Optimize Priorities Zoom:** A button automatically scales the absolute and relative priority Y-Axes to perfectly frame the visible data in your current zoom window. Highly beneficial for viewing subtle metric changes over time!
 *   **Reset Data Range:** A button appears when zoomed in, allowing you to quickly return to the full historical view.
 *   **Scope Organization:** Charts are organized into **Document-level** progress (for your current study context) and **Knowledge Base-wide** progress, separated by a visual divider.
 *   **Automatic Y-Scaling:** As you zoom or pan, the Universe Size axis adapts to the peak values in your visible range, providing maximum visual resolution.
+
+**Understanding the Metrics:**
+*   **Priority Shield:** This metric represents your processing capacity for high-priority items. A higher shield value (closer to 100) means you are successfully reviewing your most important material on time.
+*   **Document Shield:** Shows your priority protection within the current document/folder scope (or original scope for Priority Review Documents). This helps you track how well you're keeping up with the most important items in specific contexts.
+*   **Universe Size:** This metric is represented differently depending on the graph type:
+    *   **For Incremental Rems:** This chart tracks your *entire processing lifecycle* using three layered components:
+        *   **Total Universe (Black dashed line):** Represents the absolute maximum volume of material you have interacted with in this scope (Active IncRems + Dismissed Rems). It illustrates your global learning footprint.
+        *   **Active Universe (Green line):** Represents the actual volume of IncRems currently sitting in your queue to be processed. 
+        *   **Dismissed Area (Yellow shading):** Represents the physical volume of material you have permanently processed and marked with the `dismissed` powerup. The wider this area gets, the more material you have successfully cleared out of your queue.
+    *   **For Cards:** It simply shows the **Universe Size (Dashed line)** representing the total number of active Rems with Cards. Note that the Universe shown in the Card Shield is the number of *Rems* with Cards, which is different from the total number of *flashcards* shown in other RemNote UI (since a single Rem can generate several flashcards). The `cardPriority` powerup is assigned per rem, not per flashcard.
+*   **Absolute Priority:** Refers to the hard number set in the Incremental Rem or Flashcard priority property.
+*   **Relative Priority (%)** is the Rem's relative percentile rank within the scope (% of the scope or KB). This gives you a clearer metric for managing your learning load.
+    *   The higher the percentile of your Relative Priority shield, the more your top priority material is safeguarded and processed.
+    *   If your graph oscillates around a priority of 4%, you know that only the top 4% of your learning material is guaranteed a timely repetition.
+    *   You can increase that number by doing more work, reducing the inflow of new material, deprioritizing less important items, or reducing the randomization degree in your **Sorting Criteria**.
+
+**Understanding Universe Size Changes:**
+*   For **Incremental Rems**, observing your layers change over time paints a clear picture of your workflow:
+    *   If your **Active Universe (Green)** drops but your **Total Universe (Black)** remains steady and your **Dismissed Area (Yellow)** expands, you are successfully processing and dismissing items faster than you are adding them! You are burning through your backlog!
+    *   If your **Active Universe (Green)** increases while the **Dismissed Area (Yellow)** stays flat, you are actively adding new IncRems to your queue without clearing out old ones. This influx expands your active workload, and will likely drop your priority percentiles because each remaining item becomes a smaller percentage of the larger expanding whole.
+    *   If your **Total Universe (Black)** drops, it means you have physically deleted IncRems from your Knowledge Base entirely, or completely stripped their `Incremental` tag rather than using the `Dismissed` powerup.
+*   For **Flashcards**, this number will usually only increase (unless you delete cards). The evolution will show you the total size of your knowledge base over time.
 
 <img width="900" alt="priority-shield-history" src="https://github.com/user-attachments/assets/1a1591e2-7aaf-4304-be75-48f4e1260fc9" />
 

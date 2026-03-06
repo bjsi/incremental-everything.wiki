@@ -143,11 +143,16 @@ These graphs are also embedded at the top of generated [Priority Review Document
 Plots your daily [Priority Shield](Prioritization-&-Sorting#priority-shield) values over time, helping you identify trends in your capacity to process high-priority material.
 
 **Features:**
-- **Interactive Drag-to-Zoom**: Click and drag horizontally on any graph to zoom into a specific date range. A **Reset Data Range** button appears in the top-right corner to return to the full view.
-- **Optimize Priorities Zoom**: A new button automatically scales the absolute and relative priority Y-Axes to perfectly frame the visible data in your current zoom window. Highly beneficial for viewing subtle metric changes over time!
-- **Logical Organization**: Graphs are now grouped into **Document-level** (IncRem & Card) and **Knowledge Base-wide** scopes.
+- **Logical Organization**: Graphs are grouped into **Document-level** (IncRem & Card) and **Knowledge Base-wide** scopes.
 - **Visual Separator**: A horizontal divider clearly distinguishes between Document and KB-wide data for better scanability.
+- **Interactive Drag-to-Zoom**: Click and drag horizontally on any graph to zoom into a specific date range. A **Reset Data Range** button appears in the top-right corner to return to the full view.
+- **Optimize Priorities Zoom**: A dedicated button automatically scales the absolute and relative priority Y-Axes to perfectly frame the visible data in your current zoom window. Highly beneficial for viewing subtle metric changes over time!
 - **Scoped Scaling**: The Y-axis (Universe Size) for each chart automatically scales based on the visible data range, ensuring a clear view of your progress even in the Knowledge Base charts.
+- **Dismissed Rems Tracking (IncRem Graphs):** The IncRem shield graphs track your process progression with a stacked area chart:
+    - **Green Line**: Your active Incremental Rems universe.
+    - **Black Dashed Line**: Your *Total Universe* (IncRems + items marked with the `dismissed` powerup).
+    - **Yellow Area**: The visual volume of your dismissed material.
+- **Detailed Tooltips**: Hover over any IncRem graph to see a breakdown of your Incremental Rems, Dismissed Rems, Total Universe, and an calculated **Processing Percentage** metric showing exactly how much of your total universe has been successfully dismissed.
 
 <img src="./assets/Priority-Shield-for-Cards.png" width="700" alt="Priority Shield Graph" />
 

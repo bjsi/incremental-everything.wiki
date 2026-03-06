@@ -5,17 +5,22 @@ This page documents the major changes and improvements for each version of the I
 ---
 ## v0.2.126 - March 5th, 2026
 
-### 📈 Priority Shield Graph: Zoom & Organization
+### 📈 Priority Shield Graph: Dismissed Rems Tracking & Interactive Zoom
 
-We've improved the **Priority Shield History** widget with better categorization and new interactive controls.
+We've fundamentally improved the **Priority Shield History** widget with better categorization, interactivity, and brand-new processing metrics.
 
 **What's new:**
 
-*   **Drag-to-Zoom:** You can now click and drag on any graph to zoom into a specific date range. This is especially useful for high-volume users with months of history. A "Reset Zoom" button appears to return to the full view.
+*   **Dismissed Rems Tracking:** The backend now accurately calculates the volume of "Dismissed" rems that you have processed every time you exit a queue, saving this into your daily Priority Shield snapshot (for both Document-level and KB-level).
+*   **Processing Visibility:** The graph for Incremental Rems has been overhauled into a stacked Area chart. You will now see:
+    *   A **Green Line** representing your true Incremental Rems universe.
+    *   A **Black Dashed Line** representing your *Total Universe* (IncRems + Dismissed).
+    *   A **Yellow Filled Area** between these lines visually illustrating the physical volume of your Dismissed material.
+*   **Detailed Tooltips:** Hovering over the IncRem graph now displays a detailed breakdown of your Universe, including a calculated **"Processing Percentage"** metric showing exactly how much of your total universe has been successfully dismissed.
+*   **Drag-to-Zoom:** You can now click and drag on any graph to zoom into a specific date range. This is especially useful for high-volume users with months of history. A "Reset Data Range" button appears to return to the full view.
+*   **Optimize Priorities Zoom:** A new button automatically scales the absolute and relative priority Y-Axes to perfectly frame the visible data in your current zoom window. Highly beneficial for viewing subtle metric changes over time!
 *   **Logical Grouping:** Graphs are now grouped by scope: **Document** charts (IncRem & Card) are shown first, followed by a separator and then the **Knowledge Base** charts.
 *   **Visual Separator:** A clean horizontal divider now separates Document-level data from KB-wide data, making the widget easier to scan.
-*   **Optimize Priorities Zoom:** A new button automatically scales the absolute and relative priority Y-Axes to perfectly frame the visible data in your current zoom window. Highly beneficial for viewing subtle metric changes over time!
-*   **Stability & Performance:** The zooming engine was built from the ground up to be stable, prevent accidental text selection during drags, and eliminate browser freezing in large datasets.
 
 ### 🐛 Bug Fix: Priority Shield Title
 *   Fixed a bug where the actual document name in the chart titles would display as `[object Object]` instead of the plain title name.
