@@ -3,6 +3,18 @@
 This page documents the major changes and improvements for each version of the Incremental Everything (Plus) plugin.
 
 ---
+## v0.2.127 - March 6th, 2026
+
+### ⚡ Aggregated Repetition History: Massive Performance & UX Boost
+
+*   **Massive Speed Improvement:** The Aggregated history widget now loads almost instantly even for massive documents with thousands of descendants. We achieved this by:
+    *   **Lazy Loading Names:** The widget now securely calculates all stats upfront but defers loading the actual text names of descendants until you expand their branches.
+    *   **Parallelized Data Fetching:** Descendant data is now aggressively fetched concurrently in background chunks rather than one-by-one.
+*   **Open Rem Navigation:** Added a subtle `↗` link icon to the far right of every row in the hierarchy tree. While clicking anywhere on the row safely expands/collapses the branch, clicking this icon instantly teleports you to that specific Rem in the editor and closes the widget out of your way.
+
+📖 **Full documentation:** See the [[Getting-Started#2-aggregated-history-view|Aggregated Repetition History]] section in the Getting Started guide.
+
+---
 ## v0.2.126 - March 5th, 2026
 
 ### 📈 Priority Shield Graph: Dismissed Rems Tracking & Interactive Zoom
@@ -26,6 +38,8 @@ We've fundamentally improved the **Priority Shield History** widget with better 
 *   Fixed a bug where the actual document name in the chart titles would display as `[object Object]` instead of the plain title name.
 
 <img src="./assets/priority-shield-graph-zoom.gif" width="800" alt="Priority Shield Graph Zoom" />
+
+📖 **Full documentation:** See the [[Priority Shield History|Prioritization-&-Sorting#priority-shield-history]] and [[Plugin Widgets Reference#priority-shield-history|Plugin Widgets Reference]] pages.
 
 
 ---
