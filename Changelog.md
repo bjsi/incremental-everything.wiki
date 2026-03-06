@@ -12,7 +12,7 @@ This page documents the major changes and improvements for each version of the I
     *   **Parallelized Data Fetching:** Descendant data is now aggressively fetched concurrently in background chunks rather than one-by-one.
 *   **Open Rem Navigation:** Added a subtle `↗` link icon to the far right of every row in the hierarchy tree. While clicking anywhere on the row safely expands/collapses the branch, clicking this icon instantly teleports you to that specific Rem in the editor and closes the widget out of your way.
 
-📖 **Full documentation:** See the [[Aggregated Repetition History|Getting-Started#aggregated-repetition-history]] section in the Getting Started guide.
+📖 **Full documentation:** See the [[Aggregated Repetition History|Getting-Started#2-aggregated-history-view]] section in the Getting Started guide.
 
 ---
 ## v0.2.126 - March 5th, 2026
