@@ -39,7 +39,7 @@ We've fundamentally improved the **Priority Shield History** widget with better 
 
 <img src="./assets/priority-shield-graph-zoom.gif" width="800" alt="Priority Shield Graph Zoom" />
 
-📖 **Full documentation:** See the [[Priority Shield History|Prioritization-&-Sorting#priority-shield-history]] and [[Plugin Widgets Reference|Plugin-Widgets-Reference#priority-shield-history]] pages.
+📖 **Full documentation:** See the [[Priority Shield History|Prioritization-&-Sorting#priority-shield-history]] and [[Plugin Widgets Reference|Plugin-Widgets-Reference#priority-shield-graph]] pages.
 
 
 ---
