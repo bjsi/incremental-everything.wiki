@@ -3,6 +3,12 @@
 This page documents the major changes and improvements for each version of the Incremental Everything (Plus) plugin.
 
 ---
+## v0.2.128 - March 7th, 2026
+
+### 🐛 Bug Fix: Card Shield Metrics
+*   Fixed a visual bug where the newly added **Dismissed Rems Tracking** metrics and **Total Universe** tooltips for Incremental Rems were incorrectly rendering over the **Flashcard** Priority Shield charts as well.
+
+---
 ## v0.2.127 - March 6th, 2026
 
 ### ⚡ Aggregated Repetition History: Massive Performance & UX Boost
