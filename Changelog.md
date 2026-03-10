@@ -4,6 +4,15 @@ This page documents the major changes and improvements for each version of the I
 
 ---
 
+## v0.2.133 - March 10th, 2026
+
+### 📈 FSRS Analytics Enhancements
+
+*   **Time Passed Indicator**: The Card Priority Display now shows the exact time elapsed since your last review directly next to the Stability (S) metric (e.g., `S: 4.3 m (6.2 m passed)`).
+*   **Next Difficulty Projections**: Hovering over the FSRS DSR statistics now displays the projected Next Difficulty for all four grading options (Again, Hard, Good, Easy), helping you understand how your rating will impact the card's future burden.
+
+---
+
 ## v0.2.132 - March 10th, 2026
 
 ### 🎨 UI Polish: Priority Badges

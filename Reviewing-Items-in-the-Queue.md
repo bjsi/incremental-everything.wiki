@@ -239,7 +239,7 @@ The info bar includes (from left to right):
 | **Priority** | Absolute priority value with KB and Document percentiles |
 | **Card Shield** | Shield status (if enabled) |
 | **Reps & Time** | Total number of reviews (with **lapses** in red parentheses) and cumulative review time for this card. Hover over it for an explanatory tooltip. |
-| **D · S · R · SInc** | FSRS Difficulty, Stability, Retrievability, and Stability Increase (if enabled) |
+| **D · S · R · SInc** | FSRS Difficulty, Stability (and time passed since last review), Retrievability, and Stability Increase (if enabled) |
 | **🔬** | Opens the Flashcard Repetition History popup |
 
 <img src="./assets/DSR-stats-zoom.png" width="900" alt="Card Stats with FSRS DSR" />
@@ -248,8 +248,8 @@ The info bar includes (from left to right):
 
 **Understanding D, S, and R:**
 
-*   **Difficulty (D):** How hard it is to maintain a memory of something. The higher the difficulty, the harder it is to increase its Stability and maintain it in the long term. The larger the number, the greater the difficulty. Its value ranges from 1 (easiest) to 10 (hardest). Difficulty increases when you forget (rate "Again") and decreases when you recall easily.
-*   **Stability (S):** The expected interval (in days) at which your recall probability equals 90%. It is the **storage strength** of memory. A stability of 30d means you'd need to review the card in approximately 30 days to have a 90% chance of recalling it.
+*   **Difficulty (D):** How hard it is to maintain a memory of something. The higher the difficulty, the harder it is to increase its Stability and maintain it in the long term. The larger the number, the greater the difficulty. Its value ranges from 1 (easiest) to 10 (hardest). Difficulty increases when you forget (rate "Again") and decreases when you recall easily. Hover over the DSR stats to see the projected **Next Difficulty** for each of the four grading options (Again, Hard, Good, Easy).
+*   **Stability (S):** The expected interval (in days) at which your recall probability equals 90%. It is the **storage strength** of memory. A stability of 30d means you'd need to review the card in approximately 30 days to have a 90% chance of recalling it. The exact time passed since your last review of this card is shown in parentheses next to it (e.g., `(6.2 m passed)`).
 *   **Retrievability (R):** Your estimated probability of recalling this card *right now* (memory's **retrieval strength**).The lower it is, the higher the probability that the memory will be forgotten. Shown as a percentage with color coding: 🟢 green (≥90%), 🟡 yellow (≥70%), 🔴 red (<70%).
 *   **Stability Increase (SInc):** How much your memory stability will grow after answering. Shown as a multiplier (e.g., `1.42×`) for the **Good** grade. Hover over it to see the SInc for all three recall grades (Hard / Good / Easy) along with the projected new stability after each. A value of `1.0×` means no growth; higher values mean faster learning. SInc is influenced by the card's current Difficulty, Stability, and Retrievability — reviewing at lower retrievability (closer to forgetting) produces a larger stability increase, reflecting the [desirable difficulty](https://en.wikipedia.org/wiki/Desirable_difficulty) principle.
 

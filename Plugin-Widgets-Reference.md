@@ -35,7 +35,7 @@ Displayed immediately below flashcards in the queue, this widget shows the card'
 - **Priority Indicator**: Shows the card's priority value (explicit, inherited, or default) with a color-coded badge.
 - **Card Priority Shield**: A real-time counter showing how many of your highest-priority cards are still due. See [Priority Shield](Prioritization-&-Sorting#priority-shield) for details.
 - **Reps & Time**: Total number of reviews (with **lapses** in red parentheses) and cumulative time spent on this card. Hover over it for an explanatory tooltip.
-- **FSRS DSR Analytics**: Difficulty (D), Stability (S), and Retrievability (R) computed by the plugin's embedded FSRS v6 engine.
+- **FSRS DSR Analytics**: Difficulty (D), Stability (S), and Retrievability (R) computed by the plugin's embedded FSRS v6 engine. The exact time passed since the last review is shown next to Stability. Hovering over this section reveals the projected **Next Difficulty** for all four grading options (Again, Hard, Good, Easy).
 - **SInc (Stability Increase)**: The multiplier showing how much stability will grow after a successful review. Hover to see projections for Hard / Good / Easy.
 
 <img src="./assets/DSR-stats-zoom.png" width="900" alt="Card Stats with SInc Zoomed" />
