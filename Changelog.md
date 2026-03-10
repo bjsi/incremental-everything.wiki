@@ -3,6 +3,11 @@
 This page documents the major changes and improvements for each version of the Incremental Everything (Plus) plugin.
 
 ---
+
+## v0.2.129 - March 10th, 2026
+
+- Applied fix to the webpack.config.js to bundle snippet.css and App.css into their distributions, which should prevent the 403 (Forbidden) error.
+
 ## v0.2.128 - March 7th, 2026
 
 ### 🐛 Bug Fix: Card Shield Metrics
