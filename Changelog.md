@@ -4,6 +4,20 @@ This page documents the major changes and improvements for each version of the I
 
 ---
 
+## v0.2.131 - March 10th, 2026
+
+### ⌨️ Selection-Aware Commands & Queue Improvements
+
+*   **Selection-Aware Logic:** Core commands now intelligently prioritize your active editor selection over the current queue card. If you are previewing a document from the queue and focus on a different Rem, the following commands will now act on your **focused Rem** rather than the main flashcard:
+    *   **Set Priority** / **Quick Set Priority** (`Opt+P` / `Ctrl+Opt+P`)
+    *   **Open Repetition History** (`Ctrl+Shift+H`)
+    *   **Quick Increase/Decrease Priority** (`Ctrl+Opt+Up/Down`)
+    *   **Reschedule Incremental Rem** (`Ctrl+J`)
+    *   **Dismiss Incremental Rem** (`Ctrl+D`)
+*   **Queue Navigation Stability:** Fixed a bug where using **Reschedule** or **Dismiss** on a different Rem in "Preview Document" mode would cause the main flashcard queue to advance unexpectedly. The queue now only advances if the command is actually targeting the current queue card.
+
+---
+
 ## v0.2.130 - March 10th, 2026
 
 ### 📈 Card Stats & FSRS Enhancements

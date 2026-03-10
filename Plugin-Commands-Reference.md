@@ -4,6 +4,9 @@ This is a complete list of commands registered in RemNote by the **Incremental E
 
 See the [[Keyboard Shortcuts]] page for default bindings.
 
+> [!NOTE]
+> **Selection-Aware Behavior:** Most commands are now context-aware. If you are in the Flashcard Queue but have explicitly focused a different Rem in the **Preview Document** pane, the command will prioritize your active editor selection over the current flashcard. This allows you to adjust priorities or view history for surrounding material without losing your place in the queue.
+
 ## Core Incremental Commands
 
 - **[Incremental Everything](Getting-Started#making-a-rem-incremental)** (`Opt+X` / `Alt+X`)
