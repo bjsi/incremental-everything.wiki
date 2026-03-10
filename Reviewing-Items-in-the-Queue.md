@@ -238,7 +238,7 @@ The info bar includes (from left to right):
 |---------|-------------|
 | **Priority** | Absolute priority value with KB and Document percentiles |
 | **Card Shield** | Shield status (if enabled) |
-| **Reps & Time** | Total number of reviews and cumulative review time for this card |
+| **Reps & Time** | Total number of reviews (with **lapses** in red parentheses) and cumulative review time for this card. Hover over it for an explanatory tooltip. |
 | **D · S · R · SInc** | FSRS Difficulty, Stability, Retrievability, and Stability Increase (if enabled) |
 | **🔬** | Opens the Flashcard Repetition History popup |
 
@@ -261,7 +261,7 @@ Clicking the 🔬 button (or pressing `Ctrl+Shift+H`) opens a detailed popup sho
 
 **Header & Summary Information:**
 *   **Rem Name:** The document's parent name is displayed bolded at the very top.
-*   **Total Reviews & Time:** An aggregate sum of your historical effort.
+*   **Total Reviews & Time:** An aggregate sum of your historical effort (ignoring any reviews that occurred before a manual Date Reset).
 *   **Optimum Next Repetition Date:** Calculates the optimal review date you *should* practice based directly on FSRS stability formulas (`Last practice date + Stability`). Hover for a tooltip explaining discrepancies with the scheduled date.
 *   **Date Stale:** When the card becomes overdue (Last practice + 2x Interval).
 *   **Current Interval Ratio:** Shows what percentage of the predicted Stability the current interval occupies.
@@ -274,7 +274,7 @@ Clicking the 🔬 button (or pressing `Ctrl+Shift+H`) opens a detailed popup sho
 *   **Practice Date:** When you actually reviewed it.
 *   **Delay:** How early or late you reviewed relative to the target ("On Target Day", "2 days late", "3 months late", etc.).
 *   **Next Interval:** The interval that was assigned after this review ("9 hours", "6 days", "1.3 months", etc.).
-*   **D & S:** The FSRS Difficulty and Stability values *after* each review step, showing how memory state evolved over time.
+*   **D & S:** The FSRS Difficulty and Stability values *after* each review step, showing how memory state evolved over time. (Note: `RESET` events restart the learning state from scratch).
 *   **SInc:** The actual Stability Increase ratio applied at that step (`×1.35` = stability grew by 35%). Null (`—`) for the first review since there's no previous stability to compare against.
 *   **pluginData:** Any data recorded by plugins during that review (historical; only present for reviews performed via the plugin's custom scheduler).
 

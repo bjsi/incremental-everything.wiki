@@ -4,6 +4,16 @@ This page documents the major changes and improvements for each version of the I
 
 ---
 
+## v0.2.130 - March 10th, 2026
+
+### 📈 Card Stats & FSRS Enhancements
+
+*   **Lapses Tracking:** The Card Priority Display info bar now explicitly shows the number of **lapses** (times you rated the card "Again") in red parentheses immediately following the total Reps count (e.g., `10 Reps (3), 4.5 min`).
+*   **Informative Tooltip:** Hovering over the "Reps / min" text section now reveals a helpful tooltip explaining what each number represents.
+*   **Intelligent History Reset:** The FSRS memory state calculator and review statistics (like total time and reps) now intelligently **ignore any repetition history prior to a "Reset" event**. If you manually reset a card's schedule, all FSRS metrics (Difficulty, Stability, Retrievability) and displayed review counts will correctly start fresh, matching RemNote's native resetting behavior.
+
+---
+
 ## v0.2.129 - March 10th, 2026
 
 - Applied fix to the webpack.config.js to bundle snippet.css and App.css into their distributions, which should prevent the 403 (Forbidden) error.

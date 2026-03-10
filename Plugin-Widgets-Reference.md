@@ -34,7 +34,7 @@ Displayed immediately below flashcards in the queue, this widget shows the card'
 **Features:**
 - **Priority Indicator**: Shows the card's priority value (explicit, inherited, or default) with a color-coded badge.
 - **Card Priority Shield**: A real-time counter showing how many of your highest-priority cards are still due. See [Priority Shield](Prioritization-&-Sorting#priority-shield) for details.
-- **Reps & Time**: Total number of reviews and cumulative time spent on this card.
+- **Reps & Time**: Total number of reviews (with **lapses** in red parentheses) and cumulative time spent on this card. Hover over it for an explanatory tooltip.
 - **FSRS DSR Analytics**: Difficulty (D), Stability (S), and Retrievability (R) computed by the plugin's embedded FSRS v6 engine.
 - **SInc (Stability Increase)**: The multiplier showing how much stability will grow after a successful review. Hover to see projections for Hard / Good / Easy.
 
@@ -56,7 +56,7 @@ A detailed popup for regular flashcards, enriched with FSRS analytics. Open it v
 
 **Features:**
 - **Rem Name Header**: Identifies the parent Rem holding the flashcard, plus Card ID and Rem ID.
-- **Total Reviews & Time**: Aggregate review count and cumulative time spent.
+- **Total Reviews & Time**: Aggregate review count and cumulative time spent (ignoring any reviews that occurred before a manual Date Reset).
 - **Date Summaries**: Next repetition scheduled, optimum next repetition (Last practice + Stability), date the card becomes stale (Last practice + 2× Interval), and current interval with stability ratio.
 - **Retrievability Gradient**: R is displayed with a dynamic color gradient — red (≤ 70%) through green (100%).
 - **SInc per grade**: Color-coded Stability Increase projections for 🟠 Hard / 🟢 Good / 🔵 Easy with hover tooltips showing projected stability.
