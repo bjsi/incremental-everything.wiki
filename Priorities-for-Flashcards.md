@@ -10,14 +10,15 @@ Unlike Incremental Rems, where the plugin completely controls the scheduler, Fla
 
 ### Priority Sources
 
-Every flashcard in your knowledge base is assigned a priority from **0-100** (Lower = Higher Priority) based on one of three sources:
+Every flashcard in your knowledge base is assigned a priority from **0-100** (Lower = Higher Priority) based on one of four sources:
 
 1.  **Manual (Highest Strength):** You explicitly set a priority for this specific Rem. This overrides everything else.
-    * *Visual Cue:* In the Priority Editor widget, manual priorities appear in **bold**.
-2.  **Inherited (Medium Strength):** If a Rem has no manual priority, it looks up its ancestry tree. It inherits the priority of the nearest ancestor that has:
-    * A Manual Flashcard Priority set.
+2.  **Incremental (Highest Strength):** When you finish reviewing an Incremental Rem (e.g. by clicking "Done"), its priority is automatically synced to its flashcards with this source type. Like a "manual" priority, it is "sticky" and won't be overwritten by inherited or default values, ensuring your specific prioritization from your reading workflow is preserved.
+    * *Visual Cue:* In the Priority widgets, both `manual` and `incremental` priorities appear in **bold** (e.g., **P10**), making it clear they are explicitly assigned values. Inherited and default priorities appear in normal weight.
+3.  **Inherited (Medium Strength):** If a Rem has no manual or incremental priority, it looks up its ancestry tree. It inherits the priority of the nearest ancestor that has:
+    * A Manual or Incremental Flashcard Priority set.
     * **OR** An Incremental Rem Priority set (this creates a seamless bridge between your reading list and your flashcards).
-3.  **Default (Lowest Strength):** If no ancestor has a priority, the card defaults to **50** (or whatever value you set in Settings).
+4.  **Default (Lowest Strength):** If no ancestor has a priority, the card defaults to **50** (or whatever value you set in Settings).
 
 ### The Inheritance Logic
 

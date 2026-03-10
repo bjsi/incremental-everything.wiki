@@ -4,6 +4,14 @@ This page documents the major changes and improvements for each version of the I
 
 ---
 
+## v0.2.132 - March 10th, 2026
+
+### 🎨 UI Polish: Priority Badges
+
+*   **Bold Priority Indicators:** We've reintroduced a visual cue to help you quickly identify the source of a specific priority. When a flashcard priority is explicitly set by you (`manual` source) or synced from a completed Incremental Rem (`incremental` source), the priority number inside the badge (e.g., **P10**) will now render in **heavy bold**. Inherited and default priorities will remain in the standard font weight.
+
+---
+
 ## v0.2.131 - March 10th, 2026
 
 ### ⌨️ Selection-Aware Commands & Queue Improvements
