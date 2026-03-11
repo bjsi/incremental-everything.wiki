@@ -4,6 +4,14 @@ This page documents the major changes and improvements for each version of the I
 
 ---
 
+## v0.2.134 - March 11th, 2026
+
+### 📈 UI Polish: Card Age in Review Stats
+
+*   **Card Age & Cost metrics:** The Card Priority Display (info bar below flashcards) and the Flashcard Repetition History popup now display the **card age** (the interval in days from the very first review until now) and the **cost** (average time spent reviewing this card per year) next to your total Reps and total Review Time. This helps you quickly contextualize the review count against the physical calendar lifespan of your flashcard.
+
+---
+
 ## v0.2.133 - March 10th, 2026
 
 ### 📈 FSRS Analytics Enhancements

@@ -238,7 +238,7 @@ The info bar includes (from left to right):
 |---------|-------------|
 | **Priority** | Absolute priority value with KB and Document percentiles |
 | **Card Shield** | Shield status (if enabled) |
-| **Reps & Time** | Total number of reviews (with **lapses** in red parentheses) and cumulative review time for this card. Hover over it for an explanatory tooltip. |
+| **Reps & Time** | Total number of reviews (with **lapses** in red parentheses), cumulative review time, **card age**, and **cost** for this card. Hover over it for an explanatory tooltip. |
 | **D · S · R · SInc** | FSRS Difficulty, Stability (and time passed since last review), Retrievability, and Stability Increase (if enabled) |
 | **🔬** | Opens the Flashcard Repetition History popup |
 
@@ -261,7 +261,7 @@ Clicking the 🔬 button (or pressing `Ctrl+Shift+H`) opens a detailed popup sho
 
 **Header & Summary Information:**
 *   **Rem Name:** The document's parent name is displayed bolded at the very top.
-*   **Total Reviews & Time:** An aggregate sum of your historical effort (ignoring any reviews that occurred before a manual Date Reset).
+*   **Total Reviews & Time:** An aggregate sum of your historical effort, the **card age**, and the **cost** (ignoring any reviews that occurred before a manual Date Reset).
 *   **Optimum Next Repetition Date:** Calculates the optimal review date you *should* practice based directly on FSRS stability formulas (`Last practice date + Stability`). Hover for a tooltip explaining discrepancies with the scheduled date.
 *   **Date Stale:** When the card becomes overdue (Last practice + 2x Interval).
 *   **Current Interval Ratio:** Shows what percentage of the predicted Stability the current interval occupies.
