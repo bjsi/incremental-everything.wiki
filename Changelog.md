@@ -8,7 +8,7 @@ This page documents the major changes and improvements for each version of the I
 
 ### 📈 UI Polish: Card Age in Review Stats
 
-*   **Card Age & Cost metrics:** The Card Priority Display (info bar below flashcards) and the Flashcard Repetition History popup now display the **card age** (the interval in days from the very first review until now) and the **cost** (average time spent reviewing this card per year) next to your total Reps and total Review Time. This helps you quickly contextualize the review count against the physical calendar lifespan of your flashcard.
+*   **Card Age, Coverage & Cost metrics:** The Card Priority Display (info bar below flashcards) and the Flashcard Repetition History popup now display the **card age** (the interval in days from the very first review until now) and the **cost** (average time spent reviewing this card per year of age or coverage) next to your total Reps and total Review Time. The Flashcard Repetition History widget also displays the **coverage** (time from the first review to the next scheduled review). This helps you quickly contextualize the review count against the physical calendar lifespan of your flashcard.
 
 ---
 
