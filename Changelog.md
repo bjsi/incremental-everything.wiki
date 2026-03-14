@@ -4,6 +4,13 @@ This page documents the major changes and improvements for each version of the I
 
 ---
 
+## v0.2.136 - March 13th, 2026
+
+### 🛡️ UI Polish & Gamification: Priority Shield Feedback
+
+* **Active Shield Animation:** When the absolute priority of the card/IncRem you are currently reviewing perfectly matches the active Priority Shield of your Knowledge Base or Document, the "🛡️" indicator and text will now subtly pulse and glow in RemNote blue. This provides a rewarding visual confirmation that you are directly attacking the most important material in your queue!
+* **Consistent Priority Colors:** Added the priority-associated left-border color to standard flashcards in the queue (matching the Incremental Rem infobar), making it easier to instantly recognize the priority level of the current card at a glance.
+
 ## v0.2.134 - March 11th, 2026
 
 ### 📈 UI Polish: Card Age in Review Stats
