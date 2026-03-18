@@ -4,6 +4,19 @@ This page documents the major changes and improvements for each version of the I
 
 ---
 
+## v0.2.138 - March 18th, 2026
+
+### 🎯 Batch Priority Change: Filter-Aware Controls
+
+*   **Filter-Aware Bulk Actions:** The **Check All**, **Preview Changes**, and **Apply** buttons in the Batch Priority Change widget now respect active filters (search text, type filter, or priority range).
+    *   When filters are active, **Check All Filtered** / **Uncheck All Filtered** will only toggle items matching the current filter criteria, leaving out-of-scope items untouched.
+    *   **Preview Filtered** calculates new priorities only for filtered items, preserving any previously calculated values for items outside the filter scope.
+    *   **Apply to Filtered** applies changes exclusively to the filtered subset.
+*   **Dynamic Button Labels:** Button labels automatically update to indicate filter awareness (e.g., "Check All" → "Check All Filtered"), providing clear visual feedback on the scope of the action.
+*   When no filters are active, all buttons behave exactly as before.
+
+---
+
 ## v0.2.136 - March 13th, 2026
 
 ### 🛡️ UI Polish & Gamification: Priority Shield Feedback

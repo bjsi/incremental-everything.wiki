@@ -158,7 +158,12 @@ A powerful table view for managing **Incremental Rem** priorities across an enti
     *   **Increase/Decrease:** Adjust all selected priorities by a percentage.
     *   **Spread:** Distribute priorities evenly across a range (e.g., set selected items from 10 to 50).
     *   **Set Fixed:** Set all selected items to a specific value.
-*   **Sorting/Filtering:** Sort by name, priority, next repetition date, etc.
+*   **Sorting/Filtering:** Sort by name, priority, next repetition date, etc. Filter by search text, type, or priority range.
+*   **Filter-Aware Bulk Actions:** When any filter is active (search, type, or priority range), bulk action buttons automatically adapt:
+    *   **Check All Filtered / Uncheck All Filtered** — only toggles items matching the current filters; out-of-scope items remain unchanged.
+    *   **Preview Filtered** — calculates new priorities only for the filtered subset, preserving existing calculations for items outside the filter.
+    *   **Apply to Filtered** — applies changes exclusively to the filtered items.
+    *   When no filters are active, buttons revert to their standard labels and affect all items as before.
 
 **Note:** This tool only affects **Incremental Rems**, not Flashcards.
 
