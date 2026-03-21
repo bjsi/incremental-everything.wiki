@@ -140,7 +140,7 @@ Among all items that pass the due-date filter, the queue sorts them strictly by 
 After sorting by priority, the [Sorting Randomness](Prioritization-&-Sorting#sorting-criteria) setting introduces a configurable degree of shuffling:
 
 - **0% randomness** (default): The queue is fully deterministic — always the highest-priority due item first.
-- **>0% randomness**: Random swaps are applied to the sorted list, giving lower-priority items a chance to surface. This prevents the queue from becoming too rigid over time.
+- **>0% randomness**: Random swaps are applied to the sorted list, giving lower-priority items a chance to surface. This prevents the queue from becoming too rigid over time. *(Note: The randomness slider uses an exponential curve, giving you 50% of the slider dial to finely tune low-to-moderate randomness without chaos.)*
 
 ### See Also
 

@@ -204,15 +204,15 @@ Designed specifically for **Flashcards**. You can now assign `CardPriority` to h
 Accessed via the *three-dot menu in the top-right of the queue*, the **"Sorting Criteria"** popup lets you control the mix and order of cards in your review session.
 
 
-<img width="350" alt="Screenshot of the 'Sorting Criteria' menu" src="https://github.com/user-attachments/assets/3f2d965a-c4f8-4e35-9a56-1f81431d2ce0" />
+<img width="350" alt="Screenshot of the 'Sorting Criteria' menu" src="./assets/sorting-criteria.png" />
 
 
 
 ###  1) Incremental Rem Randomness
 
   *  This slider adjusts how strictly the queue follows your priority settings.
-  *  **`0.00` (Default):** The queue is sorted strictly by priority. Your highest-priority (lowest number) items will always appear first.
-  *  **`1.00` (Max):** Priority is completely ignored, and all due incremental items are presented in a random order.
+  *  **`0%` (Default):** The queue is sorted strictly by priority. Your highest-priority (lowest number) items will always appear first.
+  *  **`100%` (Max):** Priority is completely ignored, and all due incremental items are presented in a random order.
   *  Increasing randomness can be useful for discovering older, lower-priority items you might otherwise not see.
 
 **💡 Pro-Tip for an Efficient Learning:**
@@ -338,7 +338,7 @@ Here is a complete breakdown of how the plugin decides which incremental item to
 3.  **Applies Controlled Randomness (The "Shuffle")**
     This is where the "Sorting Randomness" setting comes into play. After creating the perfectly sorted list of due items, the plugin applies a degree of "shuffling".
     * **At 0% randomness (the default):** No shuffling occurs. The list remains perfectly sorted by priority, and the plugin will deterministically show you the highest-priority due item.
-    * **At >0% randomness:** The plugin performs a series of random swaps on the items in the sorted list. A higher randomness setting results in more shuffling. This introduces a controlled chance for a lower-priority (but still due) item to appear before a higher-priority one.
+    * **At >0% randomness:** The plugin performs a series of random swaps on the items in the sorted list. A higher randomness setting results in more shuffling. This introduces a controlled chance for a lower-priority (but still due) item to appear before a higher-priority one, achieving the aim of preservation of strict priorities with a tiny bit of serendipity. *Note: The randomness slider is built on an exponential curve—reserving the first 50% of the slider dial specifically for safely fine-tuning low amounts of randomness.*
 
     Finally, the plugin picks the item at the very top of this final, potentially shuffled list and presents it to you in the queue.
 

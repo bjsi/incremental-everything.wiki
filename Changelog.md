@@ -4,6 +4,24 @@ This page documents the major changes and improvements for each version of the I
 
 ---
 
+## v0.2.140 - March 20th, 2026
+
+### 🔀 Exponential Randomness Curve
+
+We have overhauled the Randomness sliders in the **Sorting Criteria** widget to operate on a **cubic exponential curve**, modeled closely after the behavior seen in *SuperMemo*. 
+
+**What changed:**
+*   **The Problem:** Previously, the slider was linear. 50% on the slider meant exactly 50% of the maximum allowable randomness. This made fine-tuning very low amounts of randomness (the desired state for most users who want the preservation of strict priorities with a tiny bit of serendipity) difficult, as it was cramped into the far left edge.
+*   **The Solution:** The slider now uses an exponential scale under the hood. 
+    *   **0% to 50%** of the slider is dedicated specifically to fine-tuning **Low-to-Moderate randomness** (up to ~12.5% items swapped). 
+    *   **50% to 100%** rapidly accelerates to introduce total chaos (up to 100% items swapped).
+*   **Visual Feedback:** The widget now displays the **Actual % of Items Swapped** underneath the slider instead of the generic text, and features 21 visual tick markers to help you gauge your setting exactly.
+*   **Backward Compatible:** Your old randomness values have been perfectly preserved in the database. When you open the settings, the slider thumb will simply appear shifted to perfectly match your target randomness on the new scale!
+
+<img width="350" alt="Screenshot of the 'Sorting Criteria' menu" src="./assets/sorting-criteria.png" />
+
+---
+
 ## v0.2.138 - March 18th, 2026
 
 ### 🎯 Batch Priority Change: Filter-Aware Controls

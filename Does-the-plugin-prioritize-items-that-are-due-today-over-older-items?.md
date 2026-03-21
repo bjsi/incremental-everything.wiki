@@ -16,7 +16,7 @@ Here is a complete breakdown of how the plugin decides which incremental item to
 3.  **Applies Controlled Randomness (The "Shuffle")**
     This is where the "[Sorting Randomness](Prioritization-&-Sorting#sorting-criteria)" setting comes into play. After creating the perfectly sorted list of due items, the plugin applies a degree of "shuffling".
     * **At 0% randomness (the default):** No shuffling occurs. The list remains perfectly sorted by priority, and the plugin will deterministically show you the highest-priority due item.
-    * **At >0% randomness:** The plugin performs a series of random swaps on the items in the sorted list. A higher randomness setting results in more shuffling. This introduces a controlled chance for a lower-priority (but still due) item to appear before a higher-priority one.
+    * **At >0% randomness:** The plugin performs a series of random swaps on the items in the sorted list. A higher randomness setting results in more shuffling. This introduces a controlled chance for a lower-priority (but still due) item to appear before a higher-priority one, achieving the aim of preservation of strict priorities with a tiny bit of serendipity. *Note: The randomness slider is built on an exponential curve—reserving the first 50% of the slider dial specifically for safely fine-tuning low amounts of randomness.*
 
 4.  **Selects the Top Card**
     Finally, the plugin picks the item at the very top of this final, potentially shuffled list and presents it to you in the queue.
