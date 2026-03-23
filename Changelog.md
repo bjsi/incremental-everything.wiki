@@ -4,6 +4,14 @@ This page documents the major changes and improvements for each version of the I
 
 ---
 
+## v0.2.142 - March 23rd, 2026
+
+### 🧠 Smart Category Matching for Priority Inheritance
+
+*   **Improved Inheritance Matching:** When a new Incremental Rem or flashcard inherits a priority from an ancestor, proximity correctly remains the strongest factor (the child inherits from the closest prioritized parent). However, if the closest prioritized ancestor possesses *both* an Incremental Rem priority and a Card priority, the system will now intelligently inherit from the precisely matching category space. (e.g. A new Incremental Rem will inherit the ancestor's Incremental priority rather than its Card priority). For full details on how "True Priorities" are resolved, see the updated [Priority Inheritance System](Prioritization-&-Sorting#priority-inheritance-system) documentation.
+
+---
+
 ## v0.2.141 - March 23rd, 2026
 
 ### 🐛 Bug Fix: Incremental Queue Iframe Height
