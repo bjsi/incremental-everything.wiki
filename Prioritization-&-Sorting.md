@@ -149,26 +149,25 @@ This widget provides a persistent visual indicator of the item's priority.
 
 ---
 
-### Batch Priority Change (Incremental Rems)
+### Batch Priority Change (IncRems & Flashcards)
 **Access:** Document Menu (top right 3 dots) → "Batch Priority Change"
 
-A powerful table view for managing **Incremental Rem** priorities across an entire document tree.
+A powerful table view for unified priority management across an entire document tree.
 
-*   **View:** Displays a hierarchical list of all Incremental Rems in the document.
+*   **View:** Displays a hierarchical list of all Prioritized items (both Incremental Rems and Flashcards) in the document.
 *   **Bulk Operations:**
     *   **Increase/Decrease:** Adjust all selected priorities by a percentage.
     *   **Spread:** Distribute priorities evenly across a range (e.g., set selected items from 10 to 50).
     *   **Set Fixed:** Set all selected items to a specific value.
 *   **Sorting/Filtering:** Sort by name, priority, next repetition date, etc. Filter by search text, type, or priority range.
+*   **Multi-Select Type Filter:** Hold `Cmd/Ctrl` while clicking in the "All Types" dropdown to instantly filter by multiple categories at once (e.g. showing only "Extracts" and items that "Has Cards").
 *   **Filter-Aware Bulk Actions:** When any filter is active (search, type, or priority range), bulk action buttons automatically adapt:
     *   **Check All Filtered / Uncheck All Filtered** — only toggles items matching the current filters; out-of-scope items remain unchanged.
     *   **Preview Filtered** — calculates new priorities only for the filtered subset, preserving existing calculations for items outside the filter.
     *   **Apply to Filtered** — applies changes exclusively to the filtered items.
     *   When no filters are active, buttons revert to their standard labels and affect all items as before.
 
-**Note:** This tool only affects **Incremental Rems**, not Flashcards.
-
-<img width="800" alt="batch priority change widget" src="./assets/batch-priority-change-widget.png" />
+<img width="900" alt="batch priority change widget" src="./assets/batch-priority-change-widget-new.png" />
 
 ---
 

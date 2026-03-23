@@ -4,11 +4,23 @@ This page documents the major changes and improvements for each version of the I
 
 ---
 
+## v0.2.143 - March 23th, 2026
+
+### 🎯 Batch Priority Change: Unified Flashcard Support
+
+*   **Unified Prioritization:** The Batch Priority Change widget has been completely overhauled to support **Flashcard Priorities** (Card Priorities) directly alongside Incremental Rems! You can now manage all your learning priorities from a single, unified interface.
+*   **Dual-Type Visibility:** The table now intelligently displays both Incremental Rem percentiles and Card Priority percentiles side-by-side for each item. If a node possesses both types of priorities simultaneously, the widget clearly distinguishes them.
+*   **Card Status Tracking:** The "Type" column has been upgraded to track specific flashcard states, showing whether an item actually "Has Cards" or is simply carrying a priority tag for "Inheritance only".
+*   **Advanced Type Filtering:** The dropdown type filter now supports **multi-selection** (hold Cmd/Ctrl while clicking) and dynamically populates to only show the exact property types mapped to your current document hierarchy. You can instantly filter to see only Extract rems along with rems that have active flashcards.
+
+<img width="900" alt="batch priority change widget" src="./assets/batch-priority-change-widget-new.png" />
+
 ## v0.2.142 - March 23rd, 2026
 
 ### 🧠 Smart Category Matching for Priority Inheritance
 
 *   **Improved Inheritance Matching:** When a new Incremental Rem or flashcard inherits a priority from an ancestor, proximity correctly remains the strongest factor (the child inherits from the closest prioritized parent). However, if the closest prioritized ancestor possesses *both* an Incremental Rem priority and a Card priority, the system will now intelligently inherit from the precisely matching category space. (e.g. A new Incremental Rem will inherit the ancestor's Incremental priority rather than its Card priority). For full details on how "True Priorities" are resolved, see the updated [Priority Inheritance System](Prioritization-&-Sorting#priority-inheritance-system) documentation.
+
 
 ---
 
