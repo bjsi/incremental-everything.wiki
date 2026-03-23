@@ -6,7 +6,7 @@ This page documents the major changes and improvements for each version of the I
 
 ## v0.2.143 - March 23th, 2026
 
-### 🎯 Batch Priority Change: Unified Flashcard Support
+### 🎯 Batch Priority Change: Unified IncRem and Flashcard Support
 
 *   **Unified Prioritization:** The Batch Priority Change widget has been completely overhauled to support **Flashcard Priorities** (Card Priorities) directly alongside Incremental Rems! You can now manage all your learning priorities from a single, unified interface.
 *   **Dual-Type Visibility:** The table now intelligently displays both Incremental Rem percentiles and Card Priority percentiles side-by-side for each item. If a node possesses both types of priorities simultaneously, the widget clearly distinguishes them.
