@@ -4,6 +4,14 @@ This page documents the major changes and improvements for each version of the I
 
 ---
 
+## v0.2.141 - March 23rd, 2026
+
+### 🐛 Bug Fix: Incremental Queue Iframe Height
+
+*   **Fixed Iframe Collapse:** Resolved a visual issue where the Incremental Everything iframe would occasionally shrink or fail to expand to its full height while reviewing in the queue. This was caused by a race condition with RemNote's background pre-fetching engine incorrectly scrubbing our layout CSS mid-review. The necessary CSS is now safely registered globally, ensuring perfect height expansion during every review session.
+
+---
+
 ## v0.2.140 - March 20th, 2026
 
 ### 🔀 Exponential Randomness Curve
