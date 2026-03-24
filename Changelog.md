@@ -4,6 +4,17 @@ This page documents the major changes and improvements for each version of the I
 
 ---
 
+## v0.2.144 - March 24th, 2026
+
+### ⚡ Batch Operations Performance Optimization
+
+*   **Suppressed Redundant Listener Firing:** All bulk-write operations — **Batch Priority Change**, **Update All Inherited Card Priorities**, **Remove All CardPriority Tags**, and **Batch Assign Card Priority** — now set a `batch_priority_active` flag that suppresses the `GlobalRemChanged` listener. Previously, every single `setPowerupProperty` call during these operations would trigger full listener processing (cache reads, powerup checks, history capture, card auto-assignment), causing massive redundant work and lag.
+*   **Background Inheritance Cascade:** The Batch Priority Change widget now delegates the expensive `recalculateTreeInheritance` operation to a persistent background tracker instead of blocking the UI. The widget closes in ~5 seconds (down from ~2 minutes for large documents), and the cascade runs silently in the background.
+*   **Optimized Cache Sync:** The post-apply IncRem cache sync now patches priority values in-memory instead of re-querying each rem from the database, eliminating dozens of redundant SDK calls.
+*   **Dead Code Removal:** Removed unused `updateInheritedPriorities` and `batchUpdateInheritedPriorities` functions, superseded by `recalculateTreeInheritance`.
+
+---
+
 ## v0.2.143 - March 23th, 2026
 
 ### 🎯 Batch Priority Change: Unified IncRem and Flashcard Support
