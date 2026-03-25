@@ -1,3 +1,7 @@
+## What is Incremental Reading?
+
+Incremental Reading is a strategy for learning pioneered by **Piotr Wozniak** and implemented in the software **SuperMemo**. It’s a superset of _Spaced Repetition_. Whereas spaced repetition focuses on effectively lodging existing information into long-term memory, incremental reading broadens the scope to also include the preliminary steps of acquiring and distilling the information. ([Giorgi Gvalia](https://gvalia.xyz/en/wiki/ir/))
+
 ## Incremental Reading can Leverage your Learning in RemNote
 
 Before the advent of incremental reading, you had two extreme alternatives:
