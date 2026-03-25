@@ -1,6 +1,6 @@
 ## User's Manual
 * **1. [Getting Started](Getting-Started)**
-* **2. The Philosophy: [What is Incrementalism?](What-is-Incrementalism?)**
+* **2. The Philosophy: [What is Incrementalism?](What-is-Incrementalism%3F)**
 * **3. The Core Loop**
   * [Reviewing Items in the Queue](Reviewing-Items-in-the-Queue)
   * [Reviewing Items in the Editor](Reviewing-Items-in-the-Editor)
