@@ -98,14 +98,38 @@ You can view the history of your Card Shield in the "Priority Shield History" gr
 <img width="800" alt="Card Priority Shield history" src="https://github.com/user-attachments/assets/d082cc01-a089-41c0-a6c0-24ece4662400" />
 
 
-## Maintenance: The "Update all inherited Card Priorities" Command
+## Maintenance: Keeping Inherited Priorities in Sync
 
-Because priorities rely heavily on inheritance, changes to a parent (e.g., changing a Folder's priority) need to propagate to thousands of children. To keep RemNote fast, this doesn't always happen instantly for every single card in the background.
+Because priorities rely heavily on inheritance, changes to a parent (e.g., changing a Folder's priority) need to propagate to potentially many children.
 
-**Best Practice:** Run the command **"Update all inherited Card Priorities"** regularly (e.g., once a week).
+### Automatic Propagation (Full Mode)
 
-* **What it does:** It traverses your entire database, recalculates inheritance for every card, and ensures the cache is 100% accurate.
-* **Why run it:** To ensure the few priorities you have manually set in between will be inherited by many other cards, significantly improving the flashcard prioritization based on a few manual inputs that can be inherited by many other flashcards. E.g.:
+In **Full Mode**, the plugin **automatically cascades inheritance** whenever you change a priority through any of these entry points:
+
+| Entry point | Triggers cascade? |
+|---|---|
+| **Priority widget** (`Alt+P`) — IncRem or Card save | ✅ Yes |
+| **Light Priority widget** (`Ctrl+Alt+P`) — IncRem or Card save | ✅ Yes |
+| **Quick Increase/Decrease Priority** (`Ctrl+Shift+Up/Down`) | ✅ Yes |
+| **Reschedule widget** | ❌ No — only changes date/interval, not priority |
+| **Priority & Interval popup** (new IncRem creation) | ❌ No — newly created rems have no descendants yet |
+
+*   The cascade runs silently in the background — the popup closes immediately with no delay.
+*   Descendants with `inherited` card priority (that haven't been manually overridden) update automatically.
+*   This covers both **Flashcard priority** saves and **Incremental Rem priority** saves (for descendants whose inherited card priority traces back to that IncRem).
+
+> [!NOTE]
+> The auto-cascade only fires in **Full Mode**. If you use Light Mode, inheritance updates are not cascaded automatically.
+
+> [!CAUTION]
+> If you change a Rem's priority through the **Reschedule** widget or the **Priority & Interval** popup, descendants will **not** cascade automatically. Use the **"Update all inherited Card Priorities"** command afterwards if needed.
+
+### Manual Full-KB Sweep: "Update all inherited Card Priorities"
+
+For large-scale reorganizations or after running bulk operations (Batch Priority Change, hierarchy restructuring), run the command **"Update all inherited Card Priorities"** to ensure 100% KB-wide consistency.
+
+* **What it does:** It traverses your entire database, recalculates inheritance for every card, and ensures the cache is accurate.
+* **Why run it:** To ensure the few priorities you have manually set will be inherited by all existing flashcards, not just newly created ones. E.g.:
   * You identify that a chapter of a book / document is very important, and assign to it a priority of 5.
   * This chapter already has many flashcards created, let's say, 80.
   * After this, all NEW cards you create inside that document (as descendants) will have this high priority.

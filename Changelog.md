@@ -4,7 +4,33 @@ This page documents the major changes and improvements for each version of the I
 
 ---
 
+## v0.2.147 - March 25th, 2026
+
+### ⚡ Auto-Cascade Card Priority Inheritance on Priority Widget Save
+
+Previously, when you changed the priority of an ancestor Rem using the Priority widget (`Alt+P`), descendant Rems with inherited card priorities were **not automatically updated** — they would remain stale until you manually ran the "Update all inherited Card Priorities" command.
+
+**What changed:**
+
+*   **Automatic background cascade:** Every time you save a priority using the **Priority widget** (`Alt+P`), the **Light Priority widget** (`Ctrl+Alt+P`), or the **Quick Increase/Decrease Priority** commands (`Ctrl+Shift+Up/Down`), the plugin now fires a **background inheritance cascade** for the entire subtree rooted at that Rem. Descendants with `inherited` card priority (and those whose `source: 'inherited'` traces back to an IncRem ancestor) are recalculated and updated automatically.
+*   **Fire-and-forget — no popup delay:** The cascade is triggered by a single session-storage write. The popup closes immediately as before; the actual propagation runs in the background through the persistent index widget (`tracker.ts`), protected by the same serialization guard already used by the Batch Priority widget.
+*   **Applies to both IncRem and Card priority saves:** Changing an Incremental Rem's priority cascades to any descendant cards that inherit from that IncRem (i.e., `source: 'inherited'` via an IncRem ancestor). Changing a Card priority anchor cascades to all descendant cards under it.
+*   **Light Mode is unaffected:** The cascade is skipped when Light Mode is active, consistent with all other heavy background operations.
+
+> [!NOTE]
+> The **"Update all inherited Card Priorities"** command remains available and is still recommended after large bulk operations (e.g., reorganizing your hierarchy or running the Batch Priority widget). The auto-cascade covers individual widget saves; the command covers KB-wide consistency sweeps.
+
+> [!CAUTION]
+> The cascade does **not** trigger from the **Reschedule** widget or the **Priority & Interval** popup (used during new Incremental Rem creation). These widgets only set the IncRem's own date/interval and are typically used on newly created rems with no descendants yet.
+
+### 🎨 Dark Mode Fix: Review Document Creator Widget
+
+Fixed illegible text in the **Create Priority Review Document** popup when using RemNote in dark mode. Section cards, labels, and the content mix value box were using hardcoded light-mode colors (`#f9fafb`, `white`, `#1f2937`), causing white-on-white text in dark mode. All styles now use `rn-clr-background-secondary`, `rn-clr-content-primary/secondary`, and CSS variables (`var(--rn-clr-border)`) consistent with the rest of the plugin's widgets.
+
+---
+
 ## v0.2.146 - March 25th, 2026
+
 
 ### ✨ New Widget: Priority & Interval Popup
 
