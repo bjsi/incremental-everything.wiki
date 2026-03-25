@@ -4,7 +4,33 @@ This page documents the major changes and improvements for each version of the I
 
 ---
 
+## v0.2.146 - March 25th, 2026
+
+### ✨ New Widget: Priority & Interval Popup
+
+When you create a new Incremental Rem — via **Extract with Priority** (`Opt+Shift+X`), the **Create Incremental Rem** PDF/web highlight button, or **Toggle Incremental Rem** — a new combined popup now opens that lets you set both the **priority** and the **first review interval** in a single step, without needing to open two separate dialogs.
+
+**What's new:**
+
+*   **Rem Name Header**: The name of the newly created rem is shown at the top of the popup for easy confirmation.
+*   **Priority Section (auto-focused):** A full priority slider (identical to the Light Priority widget) is immediately focused on open. Adjust using ↑/↓ arrow keys with acceleration, or drag the slider.
+*   **Interval Section:** A days input field (same orange style as the Reschedule widget) sets when the item will first appear in your queue. Shows a computed "Next review: [date]" preview as you type.
+*   **Tab Cycling:** Tab moves focus from Priority → Interval → Priority (wraps around).
+*   **Preset Buttons:** Two quick-action buttons skip manual input entirely:
+    *   **Next 7 Days** — saves your priority and schedules the first review in 7 days.
+    *   **Next 30 Days** — same, but for a 30-day interval.
+*   **Interval Default:** Defaults to your configured **Initial Interval** plugin setting.
+*   **Enter to Save / Esc to Cancel**: Standard keyboard shortcuts apply across all fields.
+
+> [!NOTE]
+> The **Quick Set Priority** (`Ctrl+Opt+P`) command and the full **Set Priority** (`Opt+P`) command are unchanged and still open their existing widgets. The new popup is only triggered during **new rem creation** flows.
+
+<img src="./assets/priority-interval-widget.png" width="400" alt="Priority & Interval Popup Widget" />
+
+---
+
 ## v0.2.144 - March 24th, 2026
+
 
 ### ⚡ Batch Operations Performance Optimization
 

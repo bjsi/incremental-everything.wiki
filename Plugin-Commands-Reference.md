@@ -13,7 +13,8 @@ See the [[Keyboard Shortcuts]] page for default bindings.
   Tag the focused Rem with the `#Incremental` powerup, adding it to your learning queue.
 
 - **[Extract with Priority](Getting-Started#making-a-rem-incremental)** (`Opt+Shift+X` / `Alt+Shift+X`)
-  Tags the focused Rem (or selected PDF/article highlight) with the `#Incremental` powerup and immediately opens the Quick Set Priority popup, allowing you to create an extract and assign its priority in a single action.
+  Tags the focused Rem (or selected PDF/article highlight) with the `#Incremental` powerup and immediately opens the **Priority & Interval Popup**, allowing you to set the item's priority *and* its first review interval in a single step.
+
 
 - **[Reschedule Incremental Rem](Reviewing-Items-in-the-Queue#reschedule)** (`Ctrl+J`)
   Manually pick a new target date interval, overriding the standard scheduler algorithm.

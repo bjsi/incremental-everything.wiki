@@ -12,6 +12,7 @@ This page serves as a comprehensive visual and functional guide to every widget 
 - [Prioritization & Sorting Widgets](#prioritization--sorting-widgets)
   - [Full Priority Widget](#full-priority-widget)
   - [Light Priority Widget](#light-priority-widget)
+  - [Priority & Interval Popup](#priority--interval-popup)
   - [Sorting Criteria Menu](#sorting-criteria-menu)
 - [Analysis & Visualization](#analysis--visualization)
   - [Priority Distribution Graphs (Document & KB)](#priority-distribution-graphs)
@@ -104,7 +105,25 @@ A zero-lag alternative that opens instantly by skipping expensive KB-wide calcul
 
 <img src="./assets/light-priority-widget.png" width="400" alt="Light Priority Widget" />
 
+### Priority & Interval Popup
+**Triggered by:** Extract with Priority (`Opt+Shift+X`), Create Incremental Rem (PDF/web highlight menu), Toggle Incremental Rem (document menu)
+
+A combined popup that appears automatically when a new Incremental Rem is created, letting you set both its **priority** and its **first review interval** in a single step.
+
+**Features:**
+- **Rem Name Header**: Confirms which rem you just created (truncated, with full tooltip on hover).
+- **Priority Slider** (auto-focused): Same color-coded gradient slider as the Light Priority Widget; supports ↑/↓ arrow acceleration.
+- **Interval Input**: Orange number field (same style as the Reschedule widget) specifying how many days until the first queue appearance. Defaults to your configured **Initial Interval** setting and shows a live "Next review: [date]" preview.
+- **Tab Cycling**: Tab moves focus from priority → interval → priority (wraps).
+- **Preset Buttons**:
+  - **Next 7 Days** — saves priority and schedules in 7 days.
+  - **Next 30 Days** — saves priority and schedules in 30 days.
+- **Enter** saves; **Esc** cancels without saving.
+
+<img src="./assets/priority-interval-widget.png" width="400" alt="Priority & Interval Popup Widget" />
+
 ### Sorting Criteria Menu
+
 **Access:** Three-dot menu in the top-right corner of the queue (or using the `Sorting Criteria` command)
 
 Controls three aspects of your queue algorithm: **IncRem Randomness** (how strictly the queue follows priority order), **Flashcard Randomness** (used for [Priority Review Documents](Priority-Review-Document)), and **Flashcard Ratio** (the balance between flashcards and IncRems per session).
