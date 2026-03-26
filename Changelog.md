@@ -18,10 +18,10 @@ Previously, when you changed the priority of an ancestor Rem using the Priority 
 *   **Light Mode is unaffected:** The cascade is skipped when Light Mode is active, consistent with all other heavy background operations.
 
 > [!NOTE]
-> The **"Update all inherited Card Priorities"** command remains available and is still recommended after large bulk operations (e.g., reorganizing your hierarchy or running the Batch Priority widget). The auto-cascade covers individual widget saves; the command covers KB-wide consistency sweeps.
+> The **"Update all inherited Card Priorities"** command remains available and is still recommended after large bulk operations (e.g., reorganizing your hierarchy or running the Batch Priority widget), as well as regularly to cover the cases where the auto-cascade may not have been triggered.
 
 > [!CAUTION]
-> The cascade does **not** trigger from the **Reschedule** widget or the **Priority & Interval** popup (used during new Incremental Rem creation). These widgets only set the IncRem's own date/interval and are typically used on newly created rems with no descendants yet.
+> The cascade does **not** trigger from the **Reschedule** widget or the **Priority & Interval** popup (used during new Incremental Rem creation). 
 
 ### 🎨 Dark Mode Fix: Review Document Creator Widget
 
