@@ -65,12 +65,31 @@ If you previously used tags like `#HighPriority` or `#P1` to organise your cards
     *   **Tagged Rems** — rems tagged with the anchor rem (classic use-case)
     *   **Rem References** — rems that contain an `[[anchor]]` inline reference
     *   **Both** — union of the above, deduplicated
+
+    | Option | Behaviour |
+    |--------|-----------|
+    | **Tagged Rems** | Rems tagged with the anchor rem (original behaviour) |
+    | **Rem References** | Rems that contain an `[[anchor]]` reference (`remsReferencingThis`) |
+    | **Both** | Union of the above, deduplicated |
+
 *   **Breadcrumb tree** — each rem row shows its KB ancestry path (e.g. `PSCPP › SH › A – Definições`) so you can immediately tell where it lives, without a full tree traversal. Rows are sorted by breadcrumb, so rems from the same location cluster together.
 *   **Priority & Source columns** — see each rem's current card priority at a glance, colour-coded by source (yellow = manual, green = incremental, grey = inherited, blue = IncRem-only).
+    * The **Priority** column shows the current card priority with colour-coded badges:
+        - 🟡 **Yellow** = manually set
+        - 🟢 **Green** = synced from an Incremental Rem
+        - ⬜ **Grey/outlined** = inherited (shown but visually subdued)
+        - 🔵 **Blue** = IncRem priority only (no card priority yet)
+
 *   **Front → Back names** — rems with back text are shown as `Front → Back`, making flashcard-style rems immediately recognisable.
 *   **Filters:**
     *   **Only rems with cards** (on by default) — hides rems whose entire subtree has zero flashcards.
     *   **Priority range** — filter the list by existing priority value.
+
+    | Filter | Description |
+    |--------|-------------|
+    | **Only rems with cards** | Checked by default — excludes rems whose entire subtree has zero flashcards, since assigning a card priority to them would be pointless |
+    | **Priority range** | Filter by current priority value (0–100); rems with no priority are always shown |
+
 *   **Assignment Range** — assign random priorities within a Min–Max range to all selected rems.
 *   **IncRem preference** — optionally use a rem's existing IncRem priority as its card priority instead of a random value.
 *   **Overwrite guard** — rems with existing manual/incremental priorities require an explicit "Overwrite" checkbox before they can be updated.
