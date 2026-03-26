@@ -4,6 +4,22 @@ This page documents the major changes and improvements for each version of the I
 
 ---
 
+## v0.2.148 - March 26th, 2026
+
+### ⚡ Light Priority Widget — Performance Overhaul
+
+The **Quick Set Priority** popup (`Ctrl+Alt+P`) has received a major performance refactor. The key changes:
+
+*   **Instant popup close (no more close lag):** `handleSave` no longer `await`s any database writes before calling `closePopup()`. Instead, it writes a lightweight job descriptor (`pendingPrioritySave`) to session storage and closes immediately (~1–2 ms). The actual DB writes (`setPowerupProperty`, `setCardPriority`, `addPowerup` for first-time assignments) are picked up and executed by `tracker.ts` in the persistent index widget, which survives popup teardown.
+*   **No more GlobalRemChanged storm after save:** `tracker.ts` sets `batch_priority_active = true` before executing the writes, suppressing the `GlobalRemChanged` handler for every property write. This prevents the storm of redundant event processing that previously followed each save.
+*   **Eliminated spurious IncRem cache reloads:** The IncRem cache loader watcher previously read `batch_priority_active` from session storage, making it a reactive dependency. Clearing the flag after every write re-triggered a full reload of all 1,600+ IncRems — even for card-only priority saves that touch no IncRem data. The check is now a module-level boolean (`incRemBatchActive`), invisible to the `plugin.track()` reactive system, so clearing it never re-triggers the loader.
+*   **5-second cascade debounce:** The background inheritance cascade now has a 5-second debounce. All `pendingInheritanceCascade` writes within a 5-second quiet window accumulate in a `Set` (deduplication is free). After 5 seconds of no new saves, cascades run for every collected Rem — serially, with `batch_priority_active` held throughout. This prevents rapid consecutive priority changes from each launching a separate 7-second cascade.
+
+> [!NOTE]
+> The cascade debounce applies to **all** cascade-triggering entry points (Priority widget, Light Priority widget, Quick Increase/Decrease Priority). If you need inheritance to propagate immediately, run **"Update all inherited Card Priorities"** manually.
+
+---
+
 ## v0.2.147 - March 26th, 2026
 
 ### ⚡ Auto-Cascade Card Priority Inheritance on Priority Widget Save

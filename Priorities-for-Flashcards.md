@@ -117,6 +117,7 @@ In **Full Mode**, the plugin **automatically cascades inheritance** whenever you
 *   The cascade runs silently in the background — the popup closes immediately with no delay.
 *   Descendants with `inherited` card priority (that haven't been manually overridden) update automatically.
 *   This covers both **Flashcard priority** saves and **Incremental Rem priority** saves (for descendants whose inherited card priority traces back to that IncRem).
+*   **5-second debounce:** Rapid consecutive saves within a 5-second window are consolidated — all changed Rems accumulate and cascade together after 5 seconds of quiet. Same-Rem duplicate requests are deduplicated automatically.
 
 > [!NOTE]
 > The auto-cascade only fires in **Full Mode**. If you use Light Mode, inheritance updates are not cascaded automatically.
