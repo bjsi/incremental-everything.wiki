@@ -4,7 +4,24 @@ Standard Spaced Repetition Systems (SRS) treat every due card as equally urgent.
 
 This page explains how the plugin allows you to layer a priority system on top of RemNote's standard flashcards.
 
+## Table of Contents
+- [How It Works](#how-it-works)
+  - [Priority Sources](#priority-sources)
+  - [The Inheritance Logic](#the-inheritance-logic)
+- [Setting & Managing Priorities](#setting--managing-priorities)
+  - [1. The Unified Priority Widget](#1-the-unified-priority-widget-altp)
+  - [2. Batch Assignment](#2-batch-assignment-for-tag-or-reference-migration)
+- [The "Queue Problem" & The Solution](#the-queue-problem--the-solution)
+- [Monitoring Your Load: Card Shield](#monitoring-your-load-card-shield)
+- [Maintenance: Keeping Inherited Priorities in Sync](#maintenance-keeping-inherited-priorities-in-sync)
+  - [Automatic Propagation (Full Mode)](#automatic-propagation-full-mode)
+  - [Manual Full-KB Sweep](#manual-full-kb-sweep-update-all-inherited-card-priorities)
+- [See Also](#see-also)
+
+---
+
 ## How It Works
+
 
 Unlike Incremental Rems, where the plugin completely controls the scheduler, Flashcards live inside RemNote's native database. To manage them, the plugin adds a special powerup (`cardPriority`) to your Rems.
 
@@ -82,13 +99,11 @@ If you previously used tags like `#HighPriority` or `#P1` to organise your cards
 
 *   **Front → Back names** — rems with back text are shown as `Front → Back`, making flashcard-style rems immediately recognisable.
 *   **Filters:**
-    *   **Only rems with cards** (on by default) — hides rems whose entire subtree has zero flashcards.
-    *   **Priority range** — filter the list by existing priority value.
 
     | Filter | Description |
     |--------|-------------|
     | **Only rems with cards** | Checked by default — excludes rems whose entire subtree has zero flashcards, since assigning a card priority to them would be pointless |
-    | **Priority range** | Filter by current priority value (0–100); rems with no priority are always shown |
+    | **Priority range** | Filter by existing priority value (0–100); rems with no priority are always shown |
 
 *   **Assignment Range** — assign random priorities within a Min–Max range to all selected rems.
 *   **IncRem preference** — optionally use a rem's existing IncRem priority as its card priority instead of a random value.
