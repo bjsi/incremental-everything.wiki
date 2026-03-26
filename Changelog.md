@@ -59,6 +59,9 @@ Both the anchor rem name and each scoped rem's name now show `Front → Back` wh
 
 <img src="./assets/batch-card-assign-priority-referencingrems.png" width="900" alt="Batch Card Priority widget" />
 
+
+📖 See [[Batch Assignment|Priorities-for-Flashcards#2-batch-assignment-for-tag-or-reference-migration]] in the wiki for step-by-step instructions and full feature details.
+
 ---
 
 ## v0.2.148 - March 26th, 2026
