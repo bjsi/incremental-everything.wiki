@@ -4,7 +4,7 @@ This page documents the major changes and improvements for each version of the I
 
 ---
 
-## v0.2.147 - March 25th, 2026
+## v0.2.147 - March 26th, 2026
 
 ### ⚡ Auto-Cascade Card Priority Inheritance on Priority Widget Save
 
