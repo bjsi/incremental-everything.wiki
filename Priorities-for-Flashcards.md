@@ -42,26 +42,48 @@ Press [`Alt+P`](Keyboard-Shortcuts#priority-commands) (or `Opt+P`) on any Rem to
 **Handling Conflicts:**
 If a Rem is both an Incremental Rem (reading material) AND has Flashcards, you might want different priorities for each. The widget allows this, but warns you if they diverge, offering buttons to sync them with a single click.
 
-### 2. Batch Assignment (For Tag Migration)
+### 2. Batch Assignment (For Tag or Reference Migration)
 
-If you previously used tags like `#HighPriority` or `#P1` to organize your cards, you can migrate to this system in bulk:
-1.  Focus on the Tag Rem (e.g., `#Important`).
-2.  Run the command **"Batch Assign Card Priority for tagged rems"** (or use the Document Menu item).
+If you previously used tags like `#HighPriority` or `#P1` to organise your cards, or if you want to bulk-assign priorities to all rems that reference a given rem, you can do so in bulk:
+
+1. Focus on the **anchor rem** (e.g., `#Important`, or any rem that other rems reference or are tagged with).
+2. Open the **Document Menu** (⋯) and click **"Batch Assign Card Priority for tagged/referencing Rems"** — or run the command **"Batch Assign Card Priority for tagged/referencing rems"** (`Opt+Shift+C`) from the Command Palette.
+
 <img width="800" alt="menu item match assign priority tag" src="https://github.com/user-attachments/assets/5d42bf59-755a-41a7-a3a3-8b71742ab442" />
 
 <img width="400" alt="batch assign priority tag command" src="https://github.com/user-attachments/assets/1156bd8a-ca17-4166-bc1f-c7765f97fa2a" />
 
 
-
 3.  Set a priority range (e.g., 3-12).
-4.  The plugin will apply this `Manual` priority to every Rem tagged with `#Important`.
+4.  The plugin will apply this `Manual` priority to every Rem tagged with `#Important` (or that references the Rem).
 
-<img width="450" alt="image" src="https://github.com/user-attachments/assets/b4fed324-d03d-4fb6-871f-2c643ed63467" />
+<img src="./assets/batch-card-assign-priority-taggedrems.png" width="900" alt="Batch Card Priority widget" />
 
-* **Features of this Dialog:**
-    * Assign random priorities within a specific range (e.g., 3-12).
-    * Intelligently handles IncRems, allowing you to use their existing IncRem priority as their Card Priority.
-    * Safely updates rems with existing `manual` priorities by requiring explicit "Overwrite" confirmation.
+**Widget features:**
+
+*   **Scope selector** — choose which rems to load:
+    *   **Tagged Rems** — rems tagged with the anchor rem (classic use-case)
+    *   **Rem References** — rems that contain an `[[anchor]]` inline reference
+    *   **Both** — union of the above, deduplicated
+*   **Breadcrumb tree** — each rem row shows its KB ancestry path (e.g. `PSCPP › SH › A – Definições`) so you can immediately tell where it lives, without a full tree traversal. Rows are sorted by breadcrumb, so rems from the same location cluster together.
+*   **Priority & Source columns** — see each rem's current card priority at a glance, colour-coded by source (yellow = manual, green = incremental, grey = inherited, blue = IncRem-only).
+*   **Front → Back names** — rems with back text are shown as `Front → Back`, making flashcard-style rems immediately recognisable.
+*   **Filters:**
+    *   **Only rems with cards** (on by default) — hides rems whose entire subtree has zero flashcards.
+    *   **Priority range** — filter the list by existing priority value.
+*   **Assignment Range** — assign random priorities within a Min–Max range to all selected rems.
+*   **IncRem preference** — optionally use a rem's existing IncRem priority as its card priority instead of a random value.
+*   **Overwrite guard** — rems with existing manual/incremental priorities require an explicit "Overwrite" checkbox before they can be updated.
+
+**Sample Use Cases:**
+
+* Migrating from a previous tag prioritization system (e.g. p1, p2, p3 tags) (see image above)
+
+* Decreasing the priority using an Universal Descriptor considered of lower importance (e.g. `~Translation`)
+
+<img src="./assets/batch-card-assign-priority-referencingrems.png" width="900" alt="Batch Card Priority widget" />
+
+
 
 ## The "Queue Problem" & The Solution
 

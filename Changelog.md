@@ -4,7 +4,65 @@ This page documents the major changes and improvements for each version of the I
 
 ---
 
+## v0.2.149 - March 26th, 2026
+
+### ✨ Batch Card Priority Widget — Major UX Overhaul
+
+The **Batch Assign Card Priority** widget (accessible via the Document Menu) has been significantly improved with a richer scope, better navigation, and smarter filtering.
+
+**Scope Selector**
+
+A new 3-way radio toggle controls which rems are loaded:
+
+| Option | Behaviour |
+|--------|-----------|
+| **Tagged Rems** | Rems tagged with the anchor rem (original behaviour) |
+| **Rem References** | Rems that contain an `[[anchor]]` reference (`remsReferencingThis`) |
+| **Both** | Union of the above, deduplicated |
+
+Switching scope re-triggers the load immediately; the stale list is cleared instantly so there is no ghost data on scope change.
+
+**Hierarchical Tree with Ancestor Breadcrumbs**
+
+Each rem row now shows a compact ancestry breadcrumb (up to 5 levels) in small grey text beneath the rem name — e.g. `PSCPP › SH › A – Definições`. The list is sorted by this breadcrumb path so rems from the same KB location cluster together, giving a pseudo-tree view without a costly full-tree traversal.
+
+**Priority & Source Column**
+
+A new **Priority** column shows the current card priority with colour-coded badges:
+- 🟡 **Yellow** = manually set
+- 🟢 **Green** = synced from an Incremental Rem
+- ⬜ **Grey/outlined** = inherited (shown but visually subdued)
+- 🔵 **Blue** = IncRem priority only (no card priority yet)
+
+A **Source** column displays `manual`, `incremental`, `inherited`, or `—`.
+
+**Filters**
+
+Two independent filters (applied before rendering, not before loading):
+
+| Filter | Description |
+|--------|-------------|
+| **Only rems with cards** | Checked by default — excludes rems whose entire subtree has zero flashcards, since assigning a card priority to them would be pointless |
+| **Priority range** | Filter by current priority value (0–100); rems with no priority are always shown |
+
+**Front → Back Text**
+
+Both the anchor rem name and each scoped rem's name now show `Front → Back` when the rem has back text, so flashcard-style rems are immediately identifiable.
+
+**Sample Use Cases:**
+
+* Migrating from a previous tag prioritization system (e.g. p1, p2, p3 tags) 
+
+<img src="./assets/batch-card-assign-priority-taggedrems.png" width="900" alt="Batch Card Priority widget with scope selector, breadcrumb tree, and priority column" />
+
+* Decreasing the priority using an Universal Descriptor considered of lower importance (e.g. `~Translation`)
+
+<img src="./assets/batch-card-assign-priority-referencingrems.png" width="900" alt="Batch Card Priority widget" />
+
+---
+
 ## v0.2.148 - March 26th, 2026
+
 
 ### ⚡ Light Priority Widget — Performance Overhaul
 
