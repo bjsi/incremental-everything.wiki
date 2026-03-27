@@ -4,6 +4,10 @@ This page documents the major changes and improvements for each version of the I
 
 ---
 
+## v0.2.150 - March 27th, 2026
+
+* **Priority Shield Graph Fix:** Resolved an issue where using RemNote on mobile (or Light Mode) recorded flawed shield data (missing absolute priority). The plugin now correctly pauses history recording when operating in Light Mode, and the graph automatically filters out any previously saved incomplete data points.
+
 ## v0.2.149 - March 26th, 2026
 
 ### ✨ Batch Card Priority Widget — Major UX Overhaul
