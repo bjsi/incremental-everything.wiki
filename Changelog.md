@@ -4,6 +4,19 @@ This page documents the major changes and improvements for each version of the I
 
 ---
 
+## v0.2.152 - March 27th, 2026
+
+### ⏸️ Editor Review Timer: Pause / Resume Button
+
+The **Editor Review Timer** widget now has a **⏸ Pause / ▶ Resume** button, allowing you to temporarily freeze the timer without ending or cancelling your review session.
+
+*   **Pause**: Clicking ⏸ Pause freezes the displayed timer. The label changes from `Reviewing: …` to `Paused: …` (in amber) and the icon switches to ⏸️ to make the paused state visually unmistakable.
+*   **Resume**: Clicking ▶ Resume picks up counting exactly where it left off — the paused interval is excluded from the total. No time is lost or double-counted.
+*   **Accurate review time**: The `reviewTimeSeconds` value recorded when you click End Review counts only *active* (non-paused) seconds, so your repetition history remains an accurate reflection of actual reading time.
+*   **Session-persistent**: The pause state is stored in session storage, so it survives widget re-renders and navigation without drifting.
+
+---
+
 ## v0.2.150 - March 27th, 2026
 
 * **Priority Shield Graph Fix:** Resolved an issue where using RemNote on mobile (or Light Mode) recorded flawed shield data (missing absolute priority). The plugin now correctly pauses history recording when operating in Light Mode, and the graph automatically filters out any previously saved incomplete data points.
