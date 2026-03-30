@@ -48,5 +48,12 @@ This allows users to:
 
 The tag name "**extractviewer**" is clear and descriptive. Users can easily understand: "This rem will open in the extract viewer instead of the PDF reader."
 
-
 The ExtractViewer tag implementation is now working correctly! Chapter 3 with both the PDF source and the "extractviewer" tag is properly opening in the ExtractViewer, showing your notes and allowing you to process them incrementally.
+
+## "preferthispdf" tag
+
+**Usage**: If your Incremental Rem has **multiple PDF sources**, the plugin will default to opening it in the ExtractViewer (treating it as a standard Rem), because it doesn't know which PDF you intend to read.
+
+To force the plugin to open one of those specific PDFs in the Reader:
+- Add the tag **`preferthispdf`** (or `prefer this pdf`) to **exactly one** of the PDF sources.
+- The plugin will now correctly identify this as the primary PDF and open the Incremental Rem directly into the Reader view for that document. If multiple sources have the tag, it will safely fall back to the ExtractViewer and show a warning toast.

@@ -6,6 +6,13 @@ This page documents the major changes and improvements for each version of the I
 
 ## v0.2.155 - March 30th, 2026
 
+### 📄 Multiple PDF Sources: `#preferthispdf` Support
+
+You can now use multiple PDF sources on a single Incremental Rem while retaining the ability to open one of them directly in the native Reader view!
+*   **The behavior:** By default, if an Incremental Rem has multiple sources, it opens in the `ExtractViewer` to allow you to review all your context. 
+*   **The solution:** But if you tag **exactly one** of those PDF sources with `#preferthispdf` (or `#prefer this pdf`), the plugin will intelligently identify it as your primary PDF and open the Incremental Rem directly into the Reader view for that specific document.
+*   **Safety fallback:** If you accidentally tag multiple PDF sources with it, the plugin will display a warning toast and safely fall back to the ExtractViewer.
+
 ### ⚡ Unified Background Event Suppression
 
 We've extended the robust background event suppression system across all of the plugin's major mutation workflows, ensuring that your Knowledge Base remains lightning-fast even during large scale updates or high-frequency edits.
@@ -19,6 +26,7 @@ We've extended the robust background event suppression system across all of the 
     *   **Priority & Interval Popup:** Suppresses DB cascades when saving initial configurations.
     *   **Editor Review Timer:** Suppresses DB cascades when ending a review session.
     *   **Reschedule Widget:** Suppresses DB cascades when manually modifying an item's schedule.
+
 
 ---
 
