@@ -167,8 +167,8 @@ In **Full Mode**, the plugin **automatically cascades inheritance** whenever you
 | **Priority widget** (`Alt+P`) — IncRem or Card save | ✅ Yes |
 | **Light Priority widget** (`Ctrl+Alt+P`) — IncRem or Card save | ✅ Yes |
 | **Quick Increase/Decrease Priority** (`Ctrl+Shift+Up/Down`) | ✅ Yes |
-| **Reschedule widget** | ❌ No — only changes date/interval, not priority |
-| **Priority & Interval popup** (new IncRem creation) | ❌ No — newly created rems have no descendants yet |
+| **Reschedule widget** | ✅ Yes |
+| **Priority & Interval popup** (new IncRem creation) | ✅ Yes |
 
 *   The cascade runs silently in the background — the popup closes immediately with no delay.
 *   Descendants with `inherited` card priority (that haven't been manually overridden) update automatically.
@@ -177,9 +177,6 @@ In **Full Mode**, the plugin **automatically cascades inheritance** whenever you
 
 > [!NOTE]
 > The auto-cascade only fires in **Full Mode**. If you use Light Mode, inheritance updates are not cascaded automatically.
-
-> [!CAUTION]
-> If you change a Rem's priority through the **Reschedule** widget or the **Priority & Interval** popup, descendants will **not** cascade automatically. Use the **"Update all inherited Card Priorities"** command afterwards if needed.
 
 ### Manual Full-KB Sweep: "Update all inherited Card Priorities"
 

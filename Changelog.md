@@ -27,6 +27,14 @@ We've extended the robust background event suppression system across all of the 
     *   **Editor Review Timer:** Suppresses DB cascades when ending a review session.
     *   **Reschedule Widget:** Suppresses DB cascades when manually modifying an item's schedule.
 
+### 🌳 Automatic Inheritance Cascade
+
+The automatic background inheritance cascade has been extended to three additional workflows:
+*   Saving a priority in the **Reschedule** widget (`Ctrl+J`)
+*   Saving a priority in the **Priority & Interval** widget (used during advanced IncRem creation)
+*   Standard Incremental Rem creation (e.g., manually toggling a folder or using `Alt+X`)
+
+All of these workflows now drop a silent token when closing or finishing. If you use them on a Rem with an extensive flashcard subtree, the inheritance cascade will execute fully out-of-sight without lagging your active session.
 
 ---
 
@@ -140,8 +148,7 @@ Previously, when you changed the priority of an ancestor Rem using the Priority 
 > [!NOTE]
 > The **"Update all inherited Card Priorities"** command remains available and is still recommended after large bulk operations (e.g., reorganizing your hierarchy or running the Batch Priority widget), as well as regularly to cover the cases where the auto-cascade may not have been triggered.
 
-> [!CAUTION]
-> The cascade does **not** trigger from the **Reschedule** widget or the **Priority & Interval** popup (used during new Incremental Rem creation). 
+ 
 
 ### 🎨 Dark Mode Fix: Review Document Creator Widget
 
