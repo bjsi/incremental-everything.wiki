@@ -4,6 +4,23 @@ This page documents the major changes and improvements for each version of the I
 
 ---
 
+## v0.2.154 - March 30th, 2026
+
+### ⚡ Unified Background Event Suppression
+
+We've extended the robust background event suppression system across all of the plugin's major mutation workflows, ensuring that your Knowledge Base remains lightning-fast even during large scale updates or high-frequency edits.
+
+*   **Universal `plugin_operation_active` Flag:** The previous `batch_priority_active` session flag has been renamed to `plugin_operation_active` and is now the universal standard for suppressing the `GlobalRemChanged` cache-rebuilding listener during heavy plugin operations.
+*   **Priority Widget Refactor (`Alt+P`):** The main **Priority Settings** popup has been fundamentally optimized. Just like the Light Priority Widget, it now features an **Instant Close (0ms)** design! All Database SDK writes (`setPowerupProperty`, `addPowerup`) have been decoupled from the popup and are seamlessly handed off to the persistent background tracker via a `pendingPrioritySaveKey` job. This guarantees the popup closes instantly while the tracker safely wraps the heavy SDK network calls in the new `plugin_operation_active` suppression guard.
+*   **Creation & Widget Zero-Lag Wrapping:** Applied the universal `plugin_operation_active` suppression wrapper to multiple other intensive paths, including:
+    *   **Queue "Next" Repetitions:** Every repetition cycle (clicking "Next", dragging to force Today/Tomorrow, or hitting `Cmd+Right` in the queue) now bypasses the heavy event listener rebuilding, keeping manual cache sync immediate and the queue perfectly fluid.
+    *   **Extract with Priority** (`Alt+Shift+X`): Suppresses the massive event cascade that previously fired while the background initialized the new Incremental Rem's 4 powerup properties slot-by-slot.
+    *   **Priority & Interval Popup:** Suppresses DB cascades when saving initial configurations.
+    *   **Editor Review Timer:** Suppresses DB cascades when ending a review session.
+    *   **Reschedule Widget:** Suppresses DB cascades when manually modifying an item's schedule.
+
+---
+
 ## v0.2.152 - March 27th, 2026
 
 ### ⏸️ Editor Review Timer: Pause / Resume Button
