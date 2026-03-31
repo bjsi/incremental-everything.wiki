@@ -54,7 +54,8 @@ Press [`Alt+P`](Keyboard-Shortcuts#priority-commands) (or `Opt+P`) on any Rem to
 
 * **Inc Rem Section:** Appears if the item is an Incremental Rem.
 * **Flashcard Section:** Appears if the item has flashcards.
-* **Inheritance Section:** Appears if the item has neither, but has descendants that could inherit from it.
+* **Inheritance Section:** Appears if the item has the `cardPriority` powerup but no flashcards of its own — meaning the powerup exists purely as an **inheritance anchor** for descendant cards. This is also shown for IncRems that have no cards but where you want to set a card-priority anchor for their descendants.
+  * **Clear Card Priority button:** When this section is the only one visible and the Rem has **no flashcards of its own**, a **Clear Card Priority** button appears at the bottom of the section. This removes the inheritance anchor in a single click — previously the only way was to manually find and delete the `cardPriority` tag on the Rem in the editor. The button is intentionally absent from any Rem that has its own flashcards, since those must always retain a card priority.
 
 **Handling Conflicts:**
 If a Rem is both an Incremental Rem (reading material) AND has Flashcards, you might want different priorities for each. The widget allows this, but warns you if they diverge, offering buttons to sync them with a single click.

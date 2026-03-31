@@ -50,6 +50,16 @@ Fixed an edge case in `getInitialPriority` where making a Rem incremental via `A
 *   **Root cause:** `getInitialPriority` called `findClosestAncestorWithAnyPriority`, which starts its walk at `rem.parent` — the Rem itself was never checked. A Rem with a `manual` or `incremental` card priority already set would be silently bypassed, and a closer ancestor's priority would win.
 *   **Fix:** `getInitialPriority` now checks the Rem's own `cardPriority` slot first (source `manual` or `incremental`), identical to the guard already present in `getCardPriority` and `handleCardPriorityInheritance`. This unifies the priority resolution contract across all three paths: **own cardPriority → ancestor IncRem → ancestor Card → plugin default**. The fix reuses the shared `CARD_PRIORITY_CODE`, `PRIORITY_SLOT`, and `SOURCE_SLOT` constants — no logic is duplicated.
 
+### ✨ New: "Clear Card Priority" Button in Priority Settings
+
+The **Priority Settings** popup (`Alt+P`) now shows a **Clear Card Priority** button when a Rem holds the `cardPriority` powerup purely as an inheritance anchor (i.e., the Rem has **no flashcards of its own**).
+
+Previously, the only way to remove a stale inheritance anchor was to manually find and delete the `cardPriority` tag on the Rem in the editor. This button provides a direct, one-click path to do it from within the widget.
+
+*   **Instant close:** Following the plugin's fire-and-forget philosophy, clicking the button closes the popup immediately. The actual `removePowerup` call and cache refresh are delegated to the persistent background tracker via a new `pendingCardPriorityRemoval` session-storage key — identical in structure to the existing `pendingPrioritySave` handshake.
+*   **Optimistic cache eviction:** Before closing, the button evicts the Rem from the cross-iframe `allCardPriorityInfoKey` cache, so other widgets (e.g., the card priority display in the queue) see the removal immediately without waiting for the tracker to run.
+*   **Safe guard:** The button is gated on `hasCardPriorityPowerup && hasCards === false` (strict equality). It will never appear if the Rem has its own flashcards — those must always retain a card priority. The strict `=== false` check also prevents a false positive during the loading phase when `hasCards` is still `undefined`.
+
 ---
 
 ## v0.2.152 - March 27th, 2026

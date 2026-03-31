@@ -94,7 +94,21 @@ A distinct widget that serves as a **chronological log** of IncRems you have rec
 ### Full Priority Widget
 **Shortcut:** `Opt+P` (or `/Prioritize`, or the Change Priority button in the queue)
 
-The comprehensive priority interface. Displays the item's absolute priority (0–100), its relative percentile rank within the Knowledge Base or a specific document, the closest ancestor's priority for inheritance context, and a color-coded slider. Best for deep analysis and scope comparison.
+The comprehensive priority interface. Context-aware: the sections it displays adapt to what the focused Rem is.
+
+**Sections (shown based on Rem type):**
+
+| Section | When shown | What it controls |
+|---|---|---|
+| 📖 **Incremental Rem** | Rem has the `incremental` powerup | The IncRem's reading queue priority (0–100) |
+| 🎴 **Flashcard Priority** | Rem has its own flashcards | The `cardPriority` powerup value for those cards |
+| 🌿 **Inheritance Priority** | Rem has neither (or IncRem + no cards) | A `cardPriority` anchor for descendant flashcards to inherit |
+
+Each section includes an absolute slider (0–100), a color-coded relative percentile rank within the current scope (KB-wide or document), and an ancestor context chip showing the nearest ancestor with a priority.
+
+**Conflict handling:** When a Rem is both an IncRem and has flashcards with different priorities, the widget warns you and offers one-click sync options ("Use IncRem priority for both", "Use Card priority for both", or "Save both as-is").
+
+**Clear Card Priority button:** When only the **Inheritance Priority** section is shown and the Rem has **no flashcards of its own**, a **Clear Card Priority** button appears. This removes the `cardPriority` inheritance anchor from the Rem in a single click — the only in-widget path to do so without manually deleting the tag in the editor. The popup closes instantly (fire-and-forget); the actual powerup removal runs in the background tracker.
 
 <img src="./assets/priority-dialog.png" width="500" alt="Priority Dialog" />
 
