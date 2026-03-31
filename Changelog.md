@@ -4,7 +4,7 @@ This page documents the major changes and improvements for each version of the I
 
 ---
 
-## v0.2.155 - March 30th, 2026
+## v0.2.155 - March 31st, 2026
 
 ### 📄 Multiple PDF Sources: `#preferthispdf` Support
 
@@ -35,6 +35,20 @@ The automatic background inheritance cascade has been extended to three addition
 *   Standard Incremental Rem creation (e.g., manually toggling a folder or using `Alt+X`)
 
 All of these workflows now drop a silent token when closing or finishing. If you use them on a Rem with an extensive flashcard subtree, the inheritance cascade will execute fully out-of-sight without lagging your active session.
+
+### 🐛 Bug Fix: Cascade Suppression Gap During Debounce Window
+
+Fixed a subtle but impactful bug where the `GlobalRemChanged` cache-rebuilding listener was **not suppressed during the 5-second debounce window** that precedes the background inheritance cascade.
+
+*   **Root cause:** The `plugin_operation_active` and `incRemBatchActive` flags were only set inside `runCascade()`, which executes *after* the debounce timer fires. For the entire 5-second accumulation window — precisely when the writes that *triggered* the cascade were still propagating — the listener was completely unguarded.
+*   **Fix:** Both suppression flags are now armed **immediately** when the debounce timer is first started (not when it eventually fires), guaranteeing full suppression from the first trigger all the way through the last cascade's completion. Subsequent remIds arriving within the same debounce window correctly skip re-arming (already armed guard). A defensive cleanup path handles the edge case where the accumulated set is empty at fire time.
+
+### 🐛 Bug Fix: `Alt+X` Ignored Existing Card Priority When Initializing IncRem Priority
+
+Fixed an edge case in `getInitialPriority` where making a Rem incremental via `Alt+X` (or any other IncRem creation flow) would **ignore the Rem's own `cardPriority` slot** and inherit from the closest ancestor instead.
+
+*   **Root cause:** `getInitialPriority` called `findClosestAncestorWithAnyPriority`, which starts its walk at `rem.parent` — the Rem itself was never checked. A Rem with a `manual` or `incremental` card priority already set would be silently bypassed, and a closer ancestor's priority would win.
+*   **Fix:** `getInitialPriority` now checks the Rem's own `cardPriority` slot first (source `manual` or `incremental`), identical to the guard already present in `getCardPriority` and `handleCardPriorityInheritance`. This unifies the priority resolution contract across all three paths: **own cardPriority → ancestor IncRem → ancestor Card → plugin default**. The fix reuses the shared `CARD_PRIORITY_CODE`, `PRIORITY_SLOT`, and `SOURCE_SLOT` constants — no logic is duplicated.
 
 ---
 
