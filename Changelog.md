@@ -13,6 +13,14 @@ You can now use multiple PDF sources on a single Incremental Rem while retaining
 *   **The solution:** But if you tag **exactly one** of those PDF sources with `#preferthispdf` (or `#prefer this pdf`), the plugin will intelligently identify it as your primary PDF and open the Incremental Rem directly into the Reader view for that specific document.
 *   **Safety fallback:** If you accidentally tag multiple PDF sources with it, the plugin will display a warning toast and safely fall back to the ExtractViewer.
 
+
+### ⚡ Rapid Quick-Priority Adjustments
+
+We have completely overhauled how the quick increase/decrease priority shortcuts (**`Ctrl` + `Opt` + `Up`** and **`Ctrl` + `Opt` + `Down`**) are handled to support rapid, consecutive keystrokes without dropping inputs or causing database race conditions.
+
+* **Delta Queue System:** Previously, each keypress wrote an absolute priority value to session storage, meaning rapid presses would overwrite each other before the background tracker could read them. Now, each keypress appends a relative delta (e.g., `-10`) to a queue array, allowing the tracker to calculate the net change accurately.
+* **Atomic Keystroke Processing:** Solved a Time-of-Check to Time-of-Use (TOCTOU) race condition where rapidly spamming the shortcuts would cause the tracker to overlap database reads/writes with incoming keystrokes. The tracker now uses a shared mutex lock to safely capture and clear the queue. Rapid key presses (e.g., pressing `Ctrl` + `Opt` + `Down` 3 times quickly) will perfectly and reliably compose into a single, accurate database write (e.g., a net -30 change) with no duplicated events.
+
 ### ⚡ Unified Background Event Suppression
 
 We've extended the robust background event suppression system across all of the plugin's major mutation workflows, ensuring that your Knowledge Base remains lightning-fast even during large scale updates or high-frequency edits.
