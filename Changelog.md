@@ -4,13 +4,21 @@ This page documents the major changes and improvements for each version of the I
 
 ---
 
+## v0.2.157 - April 2nd, 2026
+
+### 🎨 UI Renaming: "Done" → "Dismiss"
+
+* **Universal Terminology Update:** Across the entire plugin—including the **Queue Answer Buttons**, the **Editor Review Timer**, and the **IncRem List**—the "Done" action has been renamed to **"Dismiss"**. This change more accurately describes the behavior of permanently removing an item from the Incremental review loop while preserving its history in the **Dismissed** state.
+* **Command Renaming:** The "Dismiss Incremental Rem (Untag)" command has been simplified to **"Dismiss Incremental Rem"**.
+* **Toast Improvements:** Success messages now consistently use "Dismissed" terminology.
+
 ## v0.2.156 - April 2nd, 2026
 
 ### ⏱️ Editor Review Timer: "Done" Button & Layout Improvements
 
 We've enhanced the **Editor Review Timer** widget with a new primary action and a more robust responsive layout.
 
-*   **"Dismiss" Button:** When launching a review from the IncRem List or Main View, the timer now features a **✓ Done** button (in red). This works exactly like the "Done" button in the queue: it records your final review time, transfers your history to the **Dismissed** state, and removes the Incremental status from the Rem before advancing you to the next item.
+*   **"Done" Button:** When launching a review from the IncRem List or Main View, the timer now features a **✓ Done** button (in red). This works exactly like the "Done" button in the queue: it records your final review time, transfers your history to the **Dismissed** state, and removes the Incremental status from the Rem before advancing you to the next item.
 *   **Responsive Button Wrapping:** The widget's layout has been overhauled with `flex-wrap` and row-gap logic. If you're working in a narrow sidebar or a collapsed editor, the buttons will now gracefully flow into multiple lines instead of shrinking or overlapping the timer text.
 *   **Hierarchical "End Review" Label:** The "End Review and Back to..." buttons have been redesigned with a two-line hierarchical layout. "End Review" is now larger and bold, while the destination sub-label ("and Back to Queue/List") is smaller and slightly transparent, reducing the button's total width and improving readability.
 
