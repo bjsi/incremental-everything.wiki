@@ -87,6 +87,21 @@ The **🔗 Review in Editor** icon (rightmost column) provides a powerful workfl
    - Reschedules the Rem for the next review
    - **Reopens the IncRem List popup** with your previous filters, sorting, and scope restored
 
+### Due-Filter Warning
+
+To help you stay focused on your active learning schedule, the plugin includes a safety guard that checks if your current list is filtered to **Due** items only before launching a review.
+
+If you click "Review in Editor" while viewing your full backlog or a custom filter that includes non-due items, a warning will appear:
+
+*   **Header Level**: If starting from the main top-level button, a yellow warning banner appears at the top of the table. It displays your current filtered count vs. the actual due count.
+*   **Row Level**: If starting from a specific row, an inline warning box appears immediately below that row. It calculates the specific sub-queue from that point onwards and warns you if most of those items are not yet due.
+
+In both cases, you can click **"Filter to Due Only"** to instantly update your view, or click **"Proceed As-Is"** to continue with your current selection.
+
+<img src="./assets/increm-list-warning.png" width="700" alt="Header-level Due warning banner" />
+
+<img src="./assets/increm-list-warning-row.png" width="700" alt="Inline row-level Due warning" />
+
 ### State Preservation
 
 When launching a review from the list, the plugin saves your current filter/sort state in session storage. This means when you return via "End Review and Back to IncRem List", you see the **exact same view** you had before — same filters, same sort order, same priority range. This makes it easy to work through a batch of items without losing your place.

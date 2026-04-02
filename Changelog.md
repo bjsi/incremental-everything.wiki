@@ -4,6 +4,33 @@ This page documents the major changes and improvements for each version of the I
 
 ---
 
+## v0.2.160 - April 2nd, 2026
+
+### ⏱️ Editor Review Timer: "Done" Button & Layout Improvements
+
+We've enhanced the **Editor Review Timer** widget with a new primary action and a more robust responsive layout.
+
+*   **"Done" Button:** When launching a review from the IncRem List or Main View, the timer now features a **✓ Done** button (in red). This works exactly like the "Done" button in the queue: it records your final review time, transfers your history to the **Dismissed** state, and removes the Incremental status from the Rem before advancing you to the next item.
+*   **Responsive Button Wrapping:** The widget's layout has been overhauled with `flex-wrap` and row-gap logic. If you're working in a narrow sidebar or a collapsed editor, the buttons will now gracefully flow into multiple lines instead of shrinking or overlapping the timer text.
+*   **Hierarchical "End Review" Label:** The "End Review and Back to..." buttons have been redesigned with a two-line hierarchical layout. "End Review" is now larger and bold, while the destination sub-label ("and Back to Queue/List") is smaller and slightly transparent, reducing the button's total width and improving readability.
+
+<img src="./assets/review-timer-done-button.png" width="800" alt="Editor Review Timer with new Done button and two-line labels" />
+
+### ⚠️ IncRem Table: Intelligent Due-Filter Warnings
+
+To prevent accidentally reviewing large numbers of items that aren't actually due yet, the **IncRem List** and **All Inc Rems** views now feature context-aware safety warnings.
+
+*   **Universal Due-Filter Guard:** Clicking "Review in Editor" (either the top-level button or a per-row starting point) will now trigger a warning if your list is not currently filtered to **Due** items only.
+*   **Header-Level Warning:** If you click the main "Review in Editor" button while viewing your full backlog, a warning banner appears at the top, showing your total filtered count vs. the actual due count.
+*   **Inline Row Warning:** If you launch a review from a specific row in an unfiltered list, an inline warning box appears immediately below that row, showing how many items are in the resulting sub-queue and how many of those are actually due.
+*   **Smart Actions:** Both warning types let you instantly toggle the **"Filter to Due Only"** state or chose to **"Proceed As-Is"** with your current selection.
+
+<img src="./assets/increm-list-warning.png" width="700" alt="Header-level Due warning banner" />
+
+<img src="./assets/increm-list-warning-row.png" width="700" alt="Inline row-level Due warning" />
+
+---
+
 ## v0.2.155 - March 31st, 2026
 
 ### 📄 Multiple PDF Sources: `#preferthispdf` Support
