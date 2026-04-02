@@ -4,7 +4,7 @@ This page documents the major changes and improvements for each version of the I
 
 ---
 
-## v0.2.160 - April 2nd, 2026
+## v0.2.156 - April 2nd, 2026
 
 ### ⏱️ Editor Review Timer: "Done" Button & Layout Improvements
 
