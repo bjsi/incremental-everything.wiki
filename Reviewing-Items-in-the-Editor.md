@@ -75,16 +75,6 @@ The timer provides a range of powerful controls to manage your session without t
 5.  **Finish the session**: If you want to stop reviewing before the list is empty, simply click **"End Review"** on the green primary button. The destination sub-label ("and Back to IncRem List") confirms where you will land.
 6.  **Cancel Timer**: Discard the current item's timer and stay in the editor.
 
-### Reviewing PDF Items
-
-When reviewing PDF items in the editor, the **Review in Editor Timer** (a widget registered in the **DocumentAboveToolbar** location) does not appear directly inside the PDF viewer interface. 
-
-To access the timer and review controls, you must click the **"Notes"** button within the PDF viewer to open the associated document. The timer will then be visible at the top of the notes pane, above the document title.
-
-<img width="800" alt="PDF Viewer interface" src="https://github.com/user-attachments/assets/9a136bf1-d00c-423c-acb9-6e998640a3a7" />
-
-<img width="900" alt="Notes pane showing the Review in Editor Timer" src="https://github.com/user-attachments/assets/b802926f-a168-463c-8b63-892333bef427" />
-
 ### Layout & Responsiveness
 
 The timer widget is designed to be fully responsive. If used in a narrow sidebar or a collapsed window, the buttons and controls will automatically wrap into multiple lines to prevent overlap and ensure the timer remains legible.
@@ -94,3 +84,13 @@ The timer widget is designed to be fully responsive. If used in a narrow sidebar
 This flow provides the best of both worlds: the queue sorting, combined with the unrestricted creative workspace of the full editor!
 
 <img src="./assets/sequential-review-increm-list.gif" width="800" alt="Sequential Review flow using IncRem List" />
+
+### Reviewing PDF Items
+
+When reviewing PDF items in the editor, the **Review in Editor Timer** (a widget registered in the **DocumentAboveToolbar** location) does not appear directly inside the PDF viewer interface. 
+
+To access the timer and review controls, you must click the **"Notes"** button within the PDF viewer to open the associated document. The timer will then be visible at the top of the notes pane, above the document title.
+
+<img width="800" alt="PDF Viewer interface" src="https://github.com/user-attachments/assets/9a136bf1-d00c-423c-acb9-6e998640a3a7" />
+
+<img width="900" alt="Notes pane showing the Review in Editor Timer" src="https://github.com/user-attachments/assets/b802926f-a168-463c-8b63-892333bef427" />
