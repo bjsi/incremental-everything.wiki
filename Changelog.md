@@ -8,7 +8,7 @@ This page documents the major changes and improvements for each version of the I
 
 ### 🎨 UI Renaming: "Done" → "Dismiss"
 
-* **Universal Terminology Update:** Across the entire plugin—including the **Queue Answer Buttons**, the **Editor Review Timer**, and the **IncRem List**—the "Done" action has been renamed to **"Dismiss"**. This change more accurately describes the behavior of permanently removing an item from the Incremental review loop while preserving its history in the **Dismissed** state.
+* **Universal Terminology Update:** Across the entire plugin—including the **Queue Answer Buttons**, the **Editor Review Timer**, and the **IncRem List**—the "Done" action has been renamed to **"Dismiss"**. This change is to avoid ambiguity (one could think "this review is done" instead of "I'm done processing this item") and more accurately describes the behavior of permanently removing an item from the Incremental review loop while preserving its history in the **Dismissed** state.
 * **Command Renaming:** The "Dismiss Incremental Rem (Untag)" command has been simplified to **"Dismiss Incremental Rem"**.
 * **Toast Improvements:** Success messages now consistently use "Dismissed" terminology.
 
