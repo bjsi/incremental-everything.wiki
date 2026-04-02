@@ -303,7 +303,7 @@ SETTINGS (user preferences)
 ## Real-World Example: answer_buttons.tsx
 
 ```
-User clicks "Done (untag)" button
+User clicks "Dismiss (untag)" button
            │
            ▼
 ┌──────────────────────────────┐

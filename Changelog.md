@@ -10,7 +10,7 @@ This page documents the major changes and improvements for each version of the I
 
 We've enhanced the **Editor Review Timer** widget with a new primary action and a more robust responsive layout.
 
-*   **"Done" Button:** When launching a review from the IncRem List or Main View, the timer now features a **✓ Done** button (in red). This works exactly like the "Done" button in the queue: it records your final review time, transfers your history to the **Dismissed** state, and removes the Incremental status from the Rem before advancing you to the next item.
+*   **"Dismiss" Button:** When launching a review from the IncRem List or Main View, the timer now features a **✓ Done** button (in red). This works exactly like the "Done" button in the queue: it records your final review time, transfers your history to the **Dismissed** state, and removes the Incremental status from the Rem before advancing you to the next item.
 *   **Responsive Button Wrapping:** The widget's layout has been overhauled with `flex-wrap` and row-gap logic. If you're working in a narrow sidebar or a collapsed editor, the buttons will now gracefully flow into multiple lines instead of shrinking or overlapping the timer text.
 *   **Hierarchical "End Review" Label:** The "End Review and Back to..." buttons have been redesigned with a two-line hierarchical layout. "End Review" is now larger and bold, while the destination sub-label ("and Back to Queue/List") is smaller and slightly transparent, reducing the button's total width and improving readability.
 

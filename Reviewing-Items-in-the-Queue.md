@@ -7,7 +7,7 @@ The first important consideration the user has to have is that, from now on, his
 
 Rem Type | Primary Purpose | Typical Form | Repetition Behavior | Role in the Ecosystem
 -- | -- | -- | -- | --
-Incremental Rem | Introduce new information for passive review and processing. | Full articles, book chapters, paragraphs, web pages, notes, images, videos. | Presented in increasing intervals for further reading; tag deleted once fully processed (Done). User-controlled schedule. | **Ingestion/Food:** Raw material imported into the knowledge base to be broken down and learned.
+Incremental Rem | Introduce new information for passive review and processing. | Full articles, book chapters, paragraphs, web pages, notes, images, videos. | Presented in increasing intervals for further reading; tag deleted once fully processed (Dismissed). User-controlled schedule. | **Ingestion/Food:** Raw material imported into the knowledge base to be broken down and learned.
 Flashcard Rem | Test and strengthen memory of atomic knowledge through active recall. | Question-Answer pairs, cloze deletions, multi-line sets/lists, multiple-choice tests. | Presented in algorithmically determined intervals to ensure near-perfect long-term retention. | **Functional Tissue:** The durable, assimilated knowledge that constitutes the organism's long-term memory.
 
 (Table adapted from the [Pleasurable Learning channel](https://www.youtube.com/watch?v=W9gZZ_UOJhg))
@@ -33,8 +33,8 @@ This is your primary action. Clicking "Next" marks the item as reviewed, calcula
 * **[Reschedule](#Reschedule):** (Shortcut: `Ctrl+J`)
 This button opens a popup that gives you manual control over the item's schedule and priority. You can set a custom interval in days and adjust the priority value at the same time.
 
-* **[Done](#Done):** (Shortcut: `Ctrl+D`)
-When you have finished processing an item and no longer wish to see it in your queue, click "Done" (or press `Ctrl+D`). This permanently finishes the item by removing its `Incremental` power-up. This shortcut also works in the Editor to dismiss the focused Incremental Rem.
+* **[Dismiss](#Dismiss):** (Shortcut: `Ctrl+D`)
+When you have finished processing an item and no longer wish to see it in your queue, click "Dismiss" (or press `Ctrl+D`). This permanently finishes the item by removing its `Incremental` power-up. This shortcut also works in the Editor to dismiss the focused Incremental Rem.
 
 * **[Change Priority](#Change-Priority):** (Shortcut: `Ctrl+P` for full widget and `Ctrl+Alt+P` for light widget)
 This opens the advanced priority popup. The label on the button itself provides rich, at-a-glance information:
@@ -125,20 +125,20 @@ The plugin differentiates how repetition/reschedule events are tracked based on 
 | `manualDateReset` | User manually edits Next Rep Date slot | ❌ No | Event marker (gray) |
 | `executeRepetition` | [Execute Repetition command](#execute-repetition-command-editor-review) | ✅ Yes | Row with "⌨️" indicator |
 | `madeIncremental` | Making rem incremental | ❌ No (boundary only) | Event marker (green) |
-| `dismissed` | [Done](#Done) button / tag removal | ❌ No | Event marker (orange) |
+| `dismissed` | [Dismiss](#Dismiss) button / tag removal | ❌ No | Event marker (orange) |
 
 **Key distinction:**
 - **Review actions** (`rep`, `rescheduledInQueue`, `executeRepetition`) count for interval calculation because you engaged with and reviewed the content before scheduling the next review
 - **Administrative adjustments** (`rescheduledInEditor`, `manualDateReset`) only change the schedule without confirming a review—useful for planning but don't advance the SRS algorithm
 
-### Done
+### Dismiss
 
 This button (shortcut: `Ctrl+D`) signifies the end of a passive item's life cycle in your incremental reading queue. The `Ctrl+D` shortcut also works in the Editor context — when focused on an Incremental Rem, it will dismiss it directly (transferring its history to the Dismissed powerup and removing the Incremental tag).
 
 **When to use it:**
 The primary goal of incremental reading is to process source materials (like articles, book chapters or paragraphs) and extract the most valuable, "golden nugget" pieces of information. You do this by turning them into active recall prompts (flashcards and clozes).
 
-Once you have reviewed the entire source and are confident you've extracted all the key knowledge into flashcards, the original passive material has served its purpose. Click "Done" to remove the source text from your queue, leaving only the efficient, active-recall cards you created from it.
+Once you have reviewed the entire source and are confident you've extracted all the key knowledge into flashcards, the original passive material has served its purpose. Click "Dismiss" to remove the source text from your queue, leaving only the efficient, active-recall cards you created from it.
 
 ### Change Priority
 

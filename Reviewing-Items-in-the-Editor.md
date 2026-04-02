@@ -68,8 +68,8 @@ The timer provides a range of powerful controls to manage your session without t
 
 1.  **Review your material**: Read, edit, extract highlights, or create flashcards using the full power of the editor.
 2.  **Pause if needed**: If you need to step away mid-review, click the **⏸ Pause** button to freeze the timer. Click **▶ Resume** to continue. Only active (non-paused) time is recorded when the repetition is saved.
-3.  **✓ Done Button**: If you've completely finished with an item (e.g. you've finished reading the full chapter and extracted all your flashcards), click the **✓ Done** button (red). 
-    * *What happens under the hood*: Just like the "Done" button in the queue, this records your final review time, transfers your history to the **Dismissed** powerup, and **removes the Incremental status** from the Rem, effectively clearing it from your active learning universe.
+3.  **✓ Dismiss Button**: If you've completely finished with an item (e.g. you've finished reading the full chapter and extracted all your flashcards), click the **✓ Dismiss** button (red). 
+    * *What happens under the hood*: Just like the "Dismiss" button in the queue, this records your final review time, transfers your history to the **Dismissed** powerup, and **removes the Incremental status** from the Rem, effectively clearing it from your active learning universe.
 4.  **Move to the next item**: When you are finished with the current review but want the item to remain incremental for future sessions, click the **Next (N) →** button on the timer widget.
     * *What happens under the hood*: The plugin instantly records your repetition (logging the time spent and pushing the Next Rep Date forward), saves this reading history to the Incremental Tracker, and instantly teleports you to the editor of the *next* item in your sorted list.
 5.  **Finish the session**: If you want to stop reviewing before the list is empty, simply click **"End Review"** on the green primary button. The destination sub-label ("and Back to IncRem List") confirms where you will land.
@@ -79,7 +79,7 @@ The timer provides a range of powerful controls to manage your session without t
 
 The timer widget is designed to be fully responsive. If used in a narrow sidebar or a collapsed window, the buttons and controls will automatically wrap into multiple lines to prevent overlap and ensure the timer remains legible.
 
-<img src="./assets/review-timer-done-button.png" width="800" alt="Editor Review Timer with new Done button and two-line labels" />
+<img src="./assets/review-timer-done-button.png" width="800" alt="Editor Review Timer with new Dismiss button and two-line labels" />
 
 This flow provides the best of both worlds: the queue sorting, combined with the unrestricted creative workspace of the full editor!
 

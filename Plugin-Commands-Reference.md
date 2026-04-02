@@ -20,7 +20,7 @@ See the [[Keyboard Shortcuts]] page for default bindings.
   Manually pick a new target date interval, overriding the standard scheduler algorithm.
 
 - **[Dismiss Incremental Rem](Getting-Started#dismissing-and-re-activating-rems)** (`Ctrl+D`)
-  Equivalent to clicking the "[Done](Reviewing-Items-in-the-Queue#done)" button. Removes the Incremental and transfers its history to the Dismissed powerup.
+  Equivalent to clicking the "[Dismiss](Reviewing-Items-in-the-Queue#dismiss)" button. Removes the Incremental and transfers its history to the Dismissed powerup.
 
 - **[Open Repetition History](Getting-Started#repetition-history--statistics)** (`Ctrl+Shift+H`)
   Displays a comprehensive history popup. For Incremental Rems, opens the [IncRem Repetition History](Getting-Started#repetition-history--statistics). For regular flashcards, opens the [Flashcard Repetition History](Reviewing-Items-in-the-Queue#flashcard-repetition-history).

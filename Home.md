@@ -188,7 +188,7 @@ Happy learning! 📚✨
     * **Content:** A guide to the Answer Buttons bar.
         * **[Next](Reviewing-Items-in-the-Queue#next):** How it works and what the interval text means.
         * **[Reschedule](Reviewing-Items-in-the-Queue#reschedule):** How to manually set a new interval.
-        * **[Done](Reviewing-Items-in-the-Queue#done):** How to finish an item and remove it from the queue.
+        * **[Dismiss](Reviewing-Items-in-the-Queue#dismiss):** How to finish an item and remove it from the queue.
         * **[Change Priority](Reviewing-Items-in-the-Queue#change-priority):** Its basic function of opening the priority menu.
         * **[Review & Open](Reviewing-Items-in-the-Queue#review--open):** The workflow for moving from the queue to the editor.
         * **[Scroll to Highlight](Reviewing-Items-in-the-Queue#scroll-to-highlight):** Its function for PDF extracts.

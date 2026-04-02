@@ -43,7 +43,7 @@ This page documents all configurable settings available in the **Incremental Eve
 |---------|------|---------|-------------|
 | **Hide CardPriority Tag in Editor** | Boolean | `true` | Hides the `CardPriority` powerup tag in the editor to reduce visual clutter. Requires reload after changing. |
 | **Show a green left Border for IncRems in Editor** | Boolean | `true` | Adds a green left border to IncRems in the editor, making your "extracts" easy to spot. |
-| **Show Yellow Left Border for Dismissed Rems** | Boolean | `true` | Rems dismissed from Incremental learning (via the Done button or Dismiss command) display a yellow left border to indicate they have been already processed (and preserved history). |
+| **Show Yellow Left Border for Dismissed Rems** | Boolean | `true` | Rems dismissed from Incremental learning (via the Dismiss button/command) display a yellow left border to indicate they have been already processed (and preserved history). |
 | **Hide Dismissed Tag in Editor** | Boolean | `true` | Hides the `Dismissed` powerup tag in the editor to reduce clutter. Requires reload after changing. |
 
 ---

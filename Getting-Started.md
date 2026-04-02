@@ -63,7 +63,7 @@ When you enter the queue, your Incremental Rems appear alongside your flashcards
 |--------|----------|--------------|
 | **[Next](Reviewing-Items-in-the-Queue#next)** | — | Marks item as reviewed, schedules next repetition |
 | **[Reschedule](Reviewing-Items-in-the-Queue#reschedule)** | [Ctrl+J](Keyboard-Shortcuts#core-commands) | Manually set the next review date |
-| **[Done](Reviewing-Items-in-the-Queue#done)** | — | Finishes the item, removes Incremental tag |
+| **[Dismiss](Reviewing-Items-in-the-Queue#dismiss)** | — | Finishes the item, removes Incremental tag |
 | **[Change Priority](Reviewing-Items-in-the-Queue#change-priority)** | [Alt+P](Keyboard-Shortcuts#priority-commands) | Opens priority popup |
 | **[Review & Open](Reviewing-Items-in-the-Queue#review--open)** | — | Reviews the item AND opens it in the editor |
 
@@ -81,11 +81,11 @@ For more details, see [[Reviewing Items in the Queue]].
 
 ---
 
-## Dismissing an Incremental Rem (Done Button)
+## Dismissing an Incremental Rem (Dismiss Button)
 
 When you've fully processed an item and extracted all valuable knowledge:
 
-1. Click the **"Done"** button in the queue, OR
+1. Click the **"Dismiss"** button in the queue, OR
 2. Manually remove the `Incremental` tag in the editor
 
 ### What Happens When You Dismiss?
@@ -167,7 +167,7 @@ The history includes special event markers:
 | Marker | Meaning |
 |--------|---------|
 | ▶ **Made Incremental** | When the Rem was first made (or re-made) incremental |
-| ⏸ **Dismissed** | When the Rem was dismissed via the Done button |
+| ⏸ **Dismissed** | When the Rem was dismissed via the Dismiss button |
 
 These markers help you understand your learning timeline and distinguish between different review sessions.
 
