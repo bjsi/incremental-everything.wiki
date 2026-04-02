@@ -25,11 +25,12 @@ To prevent accidentally reviewing large numbers of items that aren't actually du
 *   **Inline Row Warning:** If you launch a review from a specific row in an unfiltered list, an inline warning box appears immediately below that row, showing how many items are in the resulting sub-queue and how many of those are actually due.
 *   **Smart Actions:** Both warning types let you instantly toggle the **"Filter to Due Only"** state or chose to **"Proceed As-Is"** with your current selection.
 
+📖 **Full documentation:** See the [[Sequential Review|Reviewing-Items-in-the-Editor#2-sequential-review-via-increm-lists]] and [[Due-Filter Warnings|IncRem-List-and-Main-View#due-filter-warning]] sections in the wiki.
+
 <img src="./assets/increm-list-warning.png" width="700" alt="Header-level Due warning banner" />
 
 <img src="./assets/increm-list-warning-row.png" width="700" alt="Inline row-level Due warning" />
 
-📖 **Full documentation:** See the [[Sequential Review|Reviewing-Items-in-the-Editor#2-sequential-review-via-increm-lists]] and [[Due-Filter Warnings|IncRem-List-and-Main-View#due-filter-warning]] sections in the wiki.
 
 ---
 
