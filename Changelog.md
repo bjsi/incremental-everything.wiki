@@ -29,6 +29,8 @@ To prevent accidentally reviewing large numbers of items that aren't actually du
 
 <img src="./assets/increm-list-warning-row.png" width="700" alt="Inline row-level Due warning" />
 
+📖 **Full documentation:** See the [[Sequential Review|Reviewing-Items-in-the-Editor#2-sequential-review-via-increm-lists]] and [[Due-Filter Warnings|IncRem-List-and-Main-View#due-filter-warning]] sections in the wiki.
+
 ---
 
 ## v0.2.155 - March 31st, 2026
