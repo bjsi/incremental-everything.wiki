@@ -21,7 +21,7 @@ This example of the jewish Shema ushers us to the next step: **[Active Recall](h
 Another testimony of how humanity for millennia understood the importance of active recall are the Christian **catechisms**. They are structured question-and-answer summaries of faith used to teach core doctrines. Formal written catechisms emerged in the Late Middle Ages, and the Protestant Reformation triggered a surge in their creation and use. Quoting the 1st question of the renowned **Westminster Shorter Catechism** (1649):
 
 > **Q. What is the chief end of man?**
-> **A.** Man's chief end is to glorify God, and to enjoy him forever.
+**A.** Man's chief end is to glorify God, and to enjoy him forever.
 
 Do you see the pattern? A question triggering a cue that the learner would use to retrieve a specific content on his mind. During the puritan period, children used to learn by heart the 107 Q&As of this catechism. Once more: when did we lose those so foundational understandings?
 
