@@ -105,7 +105,16 @@ See the [[Keyboard Shortcuts]] page for default bindings.
 ## System & Maintenance Commands
 
 - **Update all inherited Card Priorities**
-  Crucial maintenance task. Recursively processes the document and pre-computes flashcard priority tags for immediate load-times when entering the queue.
+  Crucial maintenance task. Recursively processes every flashcard and tagged Rem in your knowledge base, pre-computing and propagating `cardPriority` tags so that the queue loads instantly on startup.
+
+  After the update completes, if any **"Rem not found"** errors were detected, the command automatically offers to **remove orphan cards** — flashcards whose parent Rem has since been deleted. The cleanup flow:
+  - Shows a summary of all orphan cards found (count + affected Rem IDs)
+  - Presents the list in pages of **25 Rems at a time** so the dialog always fits on screen
+  - Double-checks each candidate live before removal (transient errors are skipped)
+  - Removes confirmed orphan cards in batches of 25 with progress toasts
+  - You can cancel at any page without affecting already-confirmed removals
+
+  📖 See [[Troubleshooting#rem-not-found-errors|Troubleshooting]] for more details.
 
 - **Refresh Card Priority Cache**
   Forces a manual recalculation of the queue caching system.

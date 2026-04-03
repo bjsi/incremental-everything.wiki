@@ -4,6 +4,27 @@ This page documents the major changes and improvements for each version of the I
 
 ---
 
+## v0.2.160 - April 3rd, 2026
+
+### 🗑️ Maintenance: Automatic Orphan Card Cleanup
+
+The **"Update all inherited Card Priorities"** command now detects and offers to remove **orphan cards** — flashcards whose parent Rem has been deleted from your knowledge base — directly from within the same workflow.
+
+**How it works:**
+
+After the priority update finishes, if any "Rem not found" errors were logged, the plugin will:
+
+1.  **Scan** all cards in your knowledge base whose `remId` matches one of the missing Rems.
+2.  **Double-check** each candidate with a live `rem.findOne()` call to rule out transient errors. Any card whose Rem now resolves (e.g., it was a momentary loading issue) is skipped with a warning log.
+3.  **Ask for confirmation** using a paged native dialog. The list is shown in pages of **25 Rems at a time**, so the confirm dialog always fits on screen. A summary overview is shown first, followed by detail pages (if needed), each of which you can accept or cancel independently.
+4.  **Remove** the confirmed orphan cards in parallel batches of 25, with progress toasts throughout.
+
+**Why this matters:**
+
+Orphan cards accumulate silently over time when Rems are reorganized or deleted. They consume space in your card database, show up as "Rem not found" noise in every priority update run, and can't be reviewed (since their parent Rem is gone). This feature gives you a direct, safe, one-click path to clean them up immediately after running the maintenance command.
+
+---
+
 ## v0.2.157 - April 2nd, 2026
 
 ### 🎨 UI Renaming: "Done" → "Dismiss"

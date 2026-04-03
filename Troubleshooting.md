@@ -237,10 +237,18 @@ Future startups will be much faster!
 - The card may not appear correctly in the queue
 
 **How to fix:**
-1. Check the console for the RemId
-2. Try to find the card in RemNote, using the plugin "Jump to Rem by ID" command (Ctrl+/)
-3. If found, the card might be orphaned - consider deleting it
-4. If not found, the error should resolve on next run after card cleanup
+
+The plugin now handles this automatically! When you run **"Update all inherited Card Priorities"**, if any "Rem not found" errors are found, it will immediately offer to clean them up:
+
+1. A summary confirms how many orphan cards were found and across how many missing Rems.
+2. The full list is shown in pages of 25 (so the dialog always fits on screen).
+3. Each page asks for your confirmation before proceeding — you can cancel at any point.
+4. Confirmed orphan cards are removed in parallel batches of 25 with live progress toasts.
+
+Each candidate is **double-checked** with a fresh live lookup before removal, so cards belonging to Rems that were only transiently unavailable are never deleted.
+
+> [!TIP]
+> If you prefer to investigate manually first, you can cancel the cleanup dialog and use the **"Jump to Rem by ID"** command (`Ctrl+/`) to inspect individual RemIds from the console log.
 
 #### 2. "Processing exceptions" Errors
 **What it means:** An unexpected error occurred while processing the Rem.
