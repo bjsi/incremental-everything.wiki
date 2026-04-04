@@ -4,6 +4,29 @@ This page documents the major changes and improvements for each version of the I
 
 ---
 
+## v0.2.160 - April 4th, 2026
+
+### 🐛 Bug Fix: `GlobalRemChanged` Firing During Inheritance Cascade After `Alt+Shift+X`
+
+Fixed a systematic suppression gap that caused thousands of spurious `GlobalRemChanged` events — and their associated cache-rebuilding work — whenever a new Incremental Rem was created via **Extract with Priority** (`Alt+Shift+X`), **Reschedule** (`Ctrl+J`), or the **Priority & Interval** popup.
+
+**Root cause:** Every caller that triggers the background inheritance cascade (`pendingInheritanceCascade`) was immediately clearing `plugin_operation_active = false` in its `finally` block. The cascade tracker runs in a separate persistent iframe and takes a non-zero amount of time to detect the session storage change and re-arm the flag. During this gap — precisely when the heaviest DB writes were still propagating through the descendant tree — the `GlobalRemChanged` listener was unguarded and processed every single property change.
+
+**Fix:** All affected callers now track whether a cascade was triggered via a local `triggeredCascade` boolean. If a cascade is pending, the `finally` block **does not clear** `plugin_operation_active`, leaving it up for the cascade tracker to clear when the cascade finishes. This matches the existing correct pattern already used by `batch_priority.tsx`.
+
+Additionally, the `GlobalRemChanged` debounce callback (which fires 1 second after the initial event) now performs a **second flag check** before executing, catching any events that slipped through the pre-debounce guard during a momentary gap window.
+
+**Affected callers fixed:**
+
+| File | Function |
+|------|----------|
+| `src/lib/incremental_rem/index.ts` | `initIncrementalRem` |
+| `src/widgets/priority_interval.tsx` | `handleSave` |
+| `src/widgets/reschedule.tsx` | `handleRescheduleAndPriorityUpdate` |
+| `src/register/commands.ts` | `createExtract` (multi-rem path) |
+
+---
+
 ## v0.2.159 - April 3rd, 2026
 
 ### 🗑️ Maintenance: Automatic Orphan Card Cleanup
