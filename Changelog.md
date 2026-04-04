@@ -4,6 +4,30 @@ This page documents the major changes and improvements for each version of the I
 
 ---
 
+## v0.2.162 - April 4th, 2026
+
+### ⚡ Performance: Priority & Interval Popup Now Closes Instantly
+
+The **Set Priority & Interval** popup (`Alt+Shift+X`) previously blocked the UI until all database writes completed — one sequential round-trip per rem for priority, SRS schedule, IncRem cache, and inheritance cascade. For a batch of N chapters this meant N×3+ awaited DB operations before the popup could close, causing visible lag.
+
+**Root cause:** All heavy work (`setPowerupProperty`, `updateSRSDataForRem`, `updateIncrementalRemCache`, `pendingInheritanceCascade`) was running inline in the popup's iframe. React popup iframes are ephemeral and can be killed at any moment, but they were doing all the work.
+
+**Fix — fire-and-forget job pattern (same as `priority_light.tsx`):**
+
+The popup now does exactly **one** `await setSession(pendingIntervalBatchSaveKey, { remIds, priority, interval })` and then calls `closePopup()` immediately. A new persistent watcher in `tracker.ts` picks up the job and executes all writes safely in the index iframe, which lives for the entire session:
+
+| Step | Before (popup iframe) | After (tracker iframe) |
+|------|-----------------------|------------------------|
+| Priority write | `await` × N | tracker → `await` × N |
+| SRS schedule write | `await` × N | tracker → `await` × N |
+| IncRem cache update | `await` × N (one patch per rem) | tracker → **1 read + 1 write** for all N rems |
+| Cascade signal | fire-and-forget (unsafe) | tracker → `await` (guaranteed) |
+| **Popup close** | **After all of the above** | **After 1 setSession write** |
+
+The new `pendingIntervalBatchSaveKey` watcher in `tracker.ts` mirrors the existing `pendingPrioritySaveKey` pattern and runs under `plugin_operation_active` suppression to prevent spurious `GlobalRemChanged` events during the batch.
+
+---
+
 ## v0.2.161 - April 4th, 2026
 
 Several performance improvements, in our ongoing effort to eliminate lagness in RemNote caused by the plugin.
