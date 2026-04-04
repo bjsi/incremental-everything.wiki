@@ -4,6 +4,62 @@ This page documents the major changes and improvements for each version of the I
 
 ---
 
+## v0.2.161 - April 4th, 2026
+
+### ⚡ Performance: Eliminated Spurious `GlobalRemChanged` Drift Updates
+
+Fixed two compounding bugs that caused the `GlobalRemChanged` listener to fire thousands of false "Detected true property drift" log lines — and their associated `updateCardPriorityCache` calls — every time the user opened or searched a rem.
+
+**Bug 1 — `!cachedEntry` false-positive for non-card rems (main culprit):**
+The drift comparison at the end of the debounced handler unconditionally evaluated `!cachedEntry` as `true` for any rem not already tracked in the card priority cache (opened documents, search results, etc.). Since those rems have no flashcards, `targetPriority` and `targetSource` were both `null` — but the missing cache entry still triggered the log and a full `updateCardPriorityCache` call.
+
+**Fix:** Added an early-exit guard before the cache comparison: if `targetPriority === null && targetSource === null` (rem has no cards), the handler returns immediately. Only rems with actual flashcards proceed to the drift check.
+
+**Bug 2 — Single debounce timer shared across all remIds:**
+`let remChangeDebounceTimer` was a single `NodeJS.Timeout`. Every incoming `GlobalRemChanged` event (for *any* remId) cancelled the timer set by the previous one. During a search that fires dozens of different remIds rapidly, the timer kept resetting — causing non-deterministic behavior across concurrent events for different rems.
+
+**Fix:** Replaced the single timer with a `Map<string, NodeJS.Timeout>` (`remChangeDebounceTimers`). Each remId now debounces independently, so a burst of 50 different rems does not stomp each other's timers.
+
+### 🐛 Bug Fix: `GlobalRemChanged` Suppression Gap During Cascade Handoff
+
+Fixed a class of suppression gaps where `GlobalRemChanged` would slip through **between** when a caller cleared `plugin_operation_active` and when the cascade tracker re-armed it.
+
+**Root cause:** Callers like `priority_interval.tsx`, `reschedule.tsx`, and `initIncrementalRem` were unconditionally clearing `plugin_operation_active = false` in their `finally` block, even when they had just written `pendingInheritanceCascade`. The cascade tracker runs in a separate persistent iframe and takes a non-zero amount of time to detect the session storage change and re-arm the flag. During this gap the `GlobalRemChanged` listener was fully unguarded, processing every propagating property change from the cascade itself.
+
+**Fix — `triggeredCascade` pattern (`priority_interval.tsx`, `reschedule.tsx`):** Both widgets now track whether a cascade was fired via a local `triggeredCascade` boolean. If `true`, the `finally` block skips clearing `plugin_operation_active` — leaving the flag up for the cascade tracker to clear when it finishes.
+
+**Fix — Second flag check inside the debounce callback (`events.ts`):** The debounced callback (1 second after the initial event) now re-checks `plugin_operation_active` before executing its logic. This catches events that were enqueued before the flag was set but fire inside an active batch window.
+
+**Fix — Single outer flag bracket for multi-rem batch (`commands.ts` / `Alt+X`):** When `Alt+X` initializes multiple selected rems, the flag is now set once **before** the loop and each `initIncrementalRem` call runs with `skipFlagManagement: true`. The flag is intentionally left up after the loop — `initIncrementalRem` fires `pendingInheritanceCascade` for each rem, and the cascade tracker clears the flag after the last cascade completes.
+
+**Affected callers:**
+
+| File | Change |
+|------|--------|
+| `src/widgets/priority_interval.tsx` | `triggeredCascade` pattern — flag stays up when cascade is pending |
+| `src/widgets/reschedule.tsx` | `triggeredCascade` pattern — flag stays up when cascade is pending |
+| `src/register/events.ts` | Second `plugin_operation_active` check inside debounce callback |
+| `src/register/commands.ts` | Single outer flag bracket for multi-rem `Alt+X` batch |
+
+### ⚡ Performance: Fixed Spurious IncRem Cache Reloads on Search / Rem Open
+
+Fixed a major performance regression where opening or searching any rem triggered a full IncRem cache reload (~2s, scanning all 1,600+ IncRems).
+
+**Root cause:** The `plugin.track()` callback that drives the IncRem cache loader was being called as `loadIncrementalRemCache(rp)` — passing the **reactive proxy** `rp` into the loader. Inside, the loader called `rp.powerup.getPowerupByCode(code)` and `powerup.taggedRem()` through that proxy, which registered the **entire powerup membership list** as a reactive dependency. RemNote re-evaluates this dependency any time it reads powerup state internally (e.g., when navigating to or searching a rem), causing the tracker — and a 2s full reload — to re-run on every such interaction.
+
+**Fix:** Three coordinated changes:
+
+1. **`consts.ts`** — Added `incRemCacheReloadKey`, a dedicated session key that acts as the sole controlled reactive signal for the IncRem cache tracker.
+2. **`tracker.ts`** — The tracker now does a single lightweight reactive read of `rp.storage.getSession(incRemCacheReloadKey)`, then calls `loadIncrementalRemCache(plugin)` with the **non-reactive** `plugin` reference. This eliminates the broad `taggedRem()` subscription entirely.
+3. **`incremental_rem/index.ts`** — `initIncrementalRem` bumps `incRemCacheReloadKey` with `Date.now()` after adding the incremental powerup, so the tracker still reloads when a new IncRem is genuinely created.
+
+**Behavior after fix:**
+- Searching or opening any rem → `incRemCacheReloadKey` unchanged → **no reload**
+- New IncRem created → key bumped → tracker re-runs → **cache reloads correctly**
+- Plugin startup → tracker runs once (key read for the first time) → **initial load**
+
+---
+
 ## v0.2.160 - April 4th, 2026
 
 ### ✨ Extract with Priority: Multi-Rem Batch Mode
@@ -22,27 +78,6 @@ Previously, `Alt+Shift+X` on a multi-rem selection would silently initialize all
 | `Alt+Shift+X` | Initialize + open popup | Initialize all + open popup → apply to all |
 
 <img src="./assets/extract-multiple-rems-with-priority.gif" width="800" alt="Extract with Priority - Multi-Rem Batch Mode" />
-
-### 🐛 Bug Fix: `GlobalRemChanged` Firing During Inheritance Cascade After `Alt+Shift+X`
-
-Fixed a systematic suppression gap that caused thousands of spurious `GlobalRemChanged` events — and their associated cache-rebuilding work — whenever a new Incremental Rem was created via **Extract with Priority** (`Alt+Shift+X`), **Reschedule** (`Ctrl+J`), or the **Priority & Interval** popup.
-
-**Root cause:** Every caller that triggers the background inheritance cascade (`pendingInheritanceCascade`) was immediately clearing `plugin_operation_active = false` in its `finally` block. The cascade tracker runs in a separate persistent iframe and takes a non-zero amount of time to detect the session storage change and re-arm the flag. During this gap — precisely when the heaviest DB writes were still propagating through the descendant tree — the `GlobalRemChanged` listener was unguarded and processed every single property change.
-
-**Fix:** All affected callers now track whether a cascade was triggered via a local `triggeredCascade` boolean. If a cascade is pending, the `finally` block **does not clear** `plugin_operation_active`, leaving it up for the cascade tracker to clear when the cascade finishes. This matches the existing correct pattern already used by `batch_priority.tsx`.
-
-Additionally, the `GlobalRemChanged` debounce callback (which fires 1 second after the initial event) now performs a **second flag check** before executing, catching any events that slipped through the pre-debounce guard during a momentary gap window.
-
-**Affected callers fixed:**
-
-| File | Function |
-|------|----------|
-| `src/lib/incremental_rem/index.ts` | `initIncrementalRem` |
-| `src/widgets/priority_interval.tsx` | `handleSave` |
-| `src/widgets/reschedule.tsx` | `handleRescheduleAndPriorityUpdate` |
-| `src/register/commands.ts` | `createExtract` (multi-rem path) |
-
-
 
 ---
 
