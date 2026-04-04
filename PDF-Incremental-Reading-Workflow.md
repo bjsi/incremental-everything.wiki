@@ -56,6 +56,8 @@ When you have many chapters, manually adding the PDF source to each one would be
 > [!NOTE]
 > The clipboard is **session-scoped** — copied source IDs are stored in session storage and discarded when you close the tab. There is no cross-session contamination.
 
+<img src="./assets/copy-paste-source.gif" width="900" alt="Copy and Paste source" />
+
 ---
 
 ## 3. PDF Control Panel

@@ -30,6 +30,8 @@ Two new commands designed to speed up the **PDF split workflow** — the techniq
 - **Multi-source support:** all sources from the template rem are copied together, including rems tagged with `#preferthispdf`.
 - **Session-scoped clipboard:** the copied source IDs live in session storage and are cleared when you close the tab — no cross-session contamination.
 
+<img src="./assets/copy-paste-source.gif" width="900" alt="Copy and Paste source" />
+
 📖 See [[PDF Incremental Reading Workflow|PDF-Incremental-Reading-Workflow#copying-and-pasting-sources]] for the full step-by-step guide.
 
 
