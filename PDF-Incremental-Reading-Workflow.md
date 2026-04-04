@@ -90,11 +90,23 @@ Toggle behavior simply by adding or removing the `extractviewer` tag:
 
 ### `#preferthispdf` Tag (Multiple Sources)
 
-If an Incremental Rem has **multiple PDF sources** (unusual but supported), the plugin defaults to the ExtractViewer because it cannot determine which PDF to open. To force a specific PDF to open in the Reader:
+If an Incremental Rem has **multiple PDF sources**, the plugin uses the `#preferthispdf` tag to decide which one to open — both in the **queue/reader** and in the **PDF Control Panel**.
 
-- Add the tag **`#preferthispdf`** (or `#prefer this pdf`) to **exactly one** of the PDF source rems.
-- The plugin will identify it as the primary PDF and open the Rem directly in the Reader for that document.
-- If multiple sources carry the tag, the plugin falls back to the ExtractViewer and shows a warning toast.
+**Resolution logic (applies everywhere):**
+
+| Situation | Result |
+|-----------|--------|
+| Only one PDF source | Opens that PDF directly |
+| Multiple sources, **one** tagged `#preferthispdf` | Opens that specific PDF |
+| Multiple sources, **more than one** tagged | Shows a conflict warning toast; falls back to ExtractViewer / does not open the panel |
+| Multiple sources, **none** tagged | Falls back to the first PDF found (legacy behaviour) |
+
+**To use it:**
+- Add the tag **`#preferthispdf`** (or `#prefer this pdf` — whitespace is ignored) to **exactly one** of the PDF source rems.
+- The plugin will identify it as the primary PDF consistently across the queue, ExtractViewer, and PDF Control Panel.
+
+> [!NOTE]
+> Previously, the **PDF Control Panel** command ignored this tag and always picked the first PDF it found, meaning the control panel and the queue could be operating on different PDFs for the same rem. This is now fixed — both use the same `findPreferredPDFInRem()` logic.
 
 ---
 

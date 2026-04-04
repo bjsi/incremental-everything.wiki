@@ -32,6 +32,18 @@ Two new commands designed to speed up the **PDF split workflow** — the techniq
 
 📖 See [[PDF Incremental Reading Workflow|PDF-Incremental-Reading-Workflow#copying-and-pasting-sources]] for the full step-by-step guide.
 
+### 🐛 Fix: PDF Control Panel Now Respects `#preferthispdf`
+
+When a rem had **multiple PDF sources**, the **PDF Control Panel** command always opened with the *first* PDF it encountered — ignoring the `#preferthispdf` tag that the queue and reader already honoured. This meant the control panel and the queue could be working with different PDFs on the same rem.
+
+**Fix:** A new shared helper `findPreferredPDFInRem()` was extracted into `pdfUtils.ts` and centralises the preference logic:
+- **Single source** → open it directly (no tag scan, fastest path).
+- **Multiple sources, one tagged `#preferthispdf`** → open that one.
+- **Multiple sources, multiple tagged** → show a conflict warning toast; do not open.
+- **Multiple sources, none tagged** → fall back to the first PDF (legacy behaviour).
+
+The PDF Control Panel command now calls this helper, so it is consistent with what the queue opens when you review the same rem.
+
 ### ⚡ Performance: Eliminated Spurious `GlobalRemChanged` Drift Updates
 
 Fixed two compounding bugs that caused the `GlobalRemChanged` listener to fire thousands of false "Detected true property drift" log lines — and their associated `updateCardPriorityCache` calls — every time the user opened or searched a rem.
