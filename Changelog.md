@@ -25,6 +25,34 @@ Orphan cards accumulate silently over time when Rems are reorganized or deleted.
 
 ---
 
+## v0.2.159 - April 3rd, 2026
+
+### 🐛 Bug Fix: Highlighted Rems with PDF Sources Missing from the Hierarchical Parent Selector
+
+Fixed a bug where **Rems that had a generic highlight applied** (colored Rems) were being incorrectly skipped during PDF-related searches, causing them to disappear from the **Hierarchical Parent Selector** (`parent_selector.tsx`) — the widget used by the Create Incremental Rem pdf highlight menu item to find and assign parent to IncRems being created — as well as from related searches in `pdfUtils.ts` and the Aggregated History tree.
+
+**Root cause:** Each search function contained a skip guard intended to exclude **PDF highlight Rems** — these are the raw inline extracts created by the RemNote PDF reader and, while they can themselves be tagged as Incrementals, they are not valid *parent holders* for other IncRems (a PDF highlight is a leaf extraction, not a container). The guard was written as:
+
+```ts
+const isPdfHighlight = await rem.hasPowerup(BuiltInPowerupCodes.Highlight);
+if (isPdfHighlight) continue;
+```
+
+However, `BuiltInPowerupCodes.Highlight` is the code for the **generic editor highlight** powerup — the one applied when a user colors a Rem in the outliner. The correct code for PDF reader highlights is `BuiltInPowerupCodes.PDFHighlight`. Because of this mismatch, any Rem carrying the generic `Highlight` powerup (i.e. a user-colored Rem) was silently discarded as if it were a PDF extract, even when it had a valid PDF source and should have been a selectable parent.
+
+**Affected functions:**
+
+| Function | File | Symptom |
+|---|---|---|
+| `performFullPDFSearch` (×2) | `treeHelpers.ts` | Highlighted Rems missing from the Hierarchical Parent Selector |
+| `getAllIncrementsForPDF` | `pdfUtils.ts` | Highlighted Rems absent from the PDF's Incremental list |
+| `findAllRemsForPDF` (×2) | `pdfUtils.ts` | Highlighted Rems excluded from PDF-associated Rem lookups |
+| Aggregated History tree navigator | `aggregated_repetition_history.tsx` | Highlighted Rems not navigable from the history tree |
+
+**Fix:** All six occurrences replaced with `BuiltInPowerupCodes.PDFHighlight`, so only true PDF reader extracts are excluded from parent searches, while user-highlighted Rems with PDF sources are correctly surfaced.
+
+---
+
 ## v0.2.157 - April 2nd, 2026
 
 ### 🎨 UI Renaming: "Done" → "Dismiss"
