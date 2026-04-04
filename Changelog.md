@@ -8,6 +8,30 @@ This page documents the major changes and improvements for each version of the I
 
 Several performance improvements, in our ongoing effort to eliminate lagness in RemNote caused by the plugin.
 
+### ✨ New: Copy & Paste Rem Sources (PDF Split Workflow)
+
+Two new commands designed to speed up the **PDF split workflow** — the technique of giving multiple Incremental Rems the same PDF source so each can cover a different page range via the **PDF Control Panel**.
+
+| Command | Shortcut | Action |
+|---------|----------|--------|
+| **Copy Rem Sources** | `Ctrl+Shift+F1` | Copies all sources of the focused Rem into session storage |
+| **Paste Rem Sources** | `Opt+Shift+V` / `Alt+Shift+V` | Adds the copied sources to every selected Rem (or focused Rem if nothing is selected) |
+
+**Designed workflow:**
+
+1. Set up your "template" chapter rem, add the PDF as its source, and tag it as Incremental.
+2. Press `Ctrl+Shift+F1` → **Copy Rem Sources** — a toast confirms how many sources were copied.
+3. Select all remaining chapter rems in the outliner (multi-select with `Shift+Click`).
+4. Press `Alt+Shift+V` → **Paste Rem Sources** — each selected rem receives the same PDF source.
+5. Open **PDF Control Panel** on any of them to assign page ranges per chapter.
+
+**Details:**
+- **Idempotent paste:** sources already present on a target rem are silently skipped. Running paste twice is safe.
+- **Multi-source support:** all sources from the template rem are copied together, including rems tagged with `#preferthispdf`.
+- **Session-scoped clipboard:** the copied source IDs live in session storage and are cleared when you close the tab — no cross-session contamination.
+
+📖 See [[PDF Incremental Reading Workflow|PDF-Incremental-Reading-Workflow#copying-and-pasting-sources]] for the full step-by-step guide.
+
 ### ⚡ Performance: Eliminated Spurious `GlobalRemChanged` Drift Updates
 
 Fixed two compounding bugs that caused the `GlobalRemChanged` listener to fire thousands of false "Detected true property drift" log lines — and their associated `updateCardPriorityCache` calls — every time the user opened or searched a rem.

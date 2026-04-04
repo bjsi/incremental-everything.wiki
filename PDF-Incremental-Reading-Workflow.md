@@ -1,59 +1,110 @@
-## Summary of the Complete PDF Workflow:
+# PDF Incremental Reading Workflow
 
-### 1. **PDF Structure Setup**
-- Parent folder (e.g., BTM) contains the PDF rem
-- Create child rems for each chapter
-- Add the PDF as a source to each chapter
-- Tag chapters as incremental
+This page documents how to use the **Incremental Everything** plugin to incrementally read long PDFs by breaking them into chapters or sections, each managed as a separate Incremental Rem.
 
-### 2. **PDF Control Panel**
-- Comprehensive management interface for all rems using the same PDF
-- Set page ranges for each chapter
+---
+
+## Overview: The PDF Split Approach
+
+The core idea is to **link multiple Incremental Rems to the same PDF**, each covering a different page range. This lets you:
+
+- Queue chapters independently with their own priorities and schedules
+- Use the **PDF Control Panel** to manage all chapters from a single interface
+- Switch between reading the PDF and processing your notes per chapter
+
+---
+
+## Step-by-Step Setup
+
+### 1. PDF Structure Setup
+
+```
+📁 Book Title (folder rem, contains the PDF)
+  ├── Chapter 1  ← Incremental Rem, PDF source, pages 1–50
+  ├── Chapter 2  ← Incremental Rem, PDF source, pages 51–120
+  └── Chapter 3  ← Incremental Rem, PDF source, pages 121–200
+```
+
+1. Create a parent folder rem for the book and add the PDF as its source (or as a direct child rem).
+2. Create child rems for each chapter.
+3. Tag the first chapter as Incremental (`Alt+X`) and add the PDF as its source.
+4. Use **Copy & Paste Rem Sources** (below) to efficiently propagate the PDF source to all other chapters.
+5. Open **PDF Control Panel** (`Command Palette → PDF Control Panel`) on any of the rems with that PDF source to assign the page range to all chapters.
+
+---
+
+## 2. Copying and Pasting Sources
+
+When you have many chapters, manually adding the PDF source to each one would be tedious. Two commands automate this:
+
+| Command | Shortcut | Description |
+|---------|----------|-------------|
+| **Copy Rem Sources** | `Ctrl+Shift+F1` | Copies all sources from the **focused Rem** into a session clipboard |
+| **Paste Rem Sources** | `Opt+Shift+V` / `Alt+Shift+V` | Adds the copied sources to **all selected Rems** (or the focused Rem if nothing is selected) |
+
+### Workflow
+
+1. **Focus** your template chapter (the one already linked to the PDF).
+2. Press `Ctrl+Shift+F1` → a toast confirms how many sources were copied (e.g., *"📋 1 source copied"*).
+3. **Select** all remaining chapter rems in the outliner (hold `Shift` and click, or use `Shift+↑/↓`).
+4. Press `Alt+Shift+V` → each selected rem receives the same PDF source. A summary toast reports how many sources were added and how many were already present.
+5. Open **PDF Control Panel** on any chapter to set page ranges.
+
+> [!TIP]
+> The paste operation is **idempotent** — sources already present on a target rem are silently skipped. You can safely run paste multiple times or on a mix of rems that already have the source and rems that don't.
+
+> [!NOTE]
+> The clipboard is **session-scoped** — copied source IDs are stored in session storage and discarded when you close the tab. There is no cross-session contamination.
+
+---
+
+## 3. PDF Control Panel
+
+The **PDF Control Panel** (`Command Palette → PDF Control Panel`) is the central hub for managing all rems that share the same PDF.
+
+**Features:**
+- Set and adjust the page range for each chapter
 - Edit priorities inline with visual feedback
-- View reading histories
-- Make rems incremental without leaving the panel
+- View reading histories and time spent
+- Make rems Incremental without leaving the panel
+- Sort chapters by page range for logical reading progression
 
-### 3. **Flexible Processing**
-- **Default behavior**: Chapters with PDF source open in PDF Reader at configured page range
-- **With "extractviewer" tag**: Opens in ExtractViewer to process notes and children
-- Toggle between modes by adding/removing the tag
+---
 
-### 4. **Key Features Implemented**
-- Page range management with history tracking
-- Priority inheritance from ancestors
-- Color-coded priority visualization
-- Automatic page detection and tracking
-- Sorting by page ranges for logical progression
+## 4. Flexible Processing Modes
 
-This creates a powerful incremental reading system where:
-- Long PDFs are broken into manageable chapters
-- Each chapter maintains its PDF connection for centralized management
-- Users can switch between reading the PDF and processing notes
-- Everything is tracked and organized in the PDF Control Panel
+Each chapter rem can be opened in two modes, controlled by tags:
 
-The workflow handles the complexity of managing large PDFs while maintaining the flexibility needed for effective incremental learning!
+### Default Mode (PDF Reader)
+Without any special tag, selecting a chapter in the queue opens the PDF Reader at the configured page range. This is the standard reading mode.
 
-##  "extractviewer" tag
+### ExtractViewer Mode
+Add the **`extractviewer`** tag to a chapter rem to open it in the ExtractViewer instead. This lets you see your notes and children, process highlights, and work with your extracted material — all without losing the PDF source connection needed for the PDF Control Panel.
 
-**Usage:** For your chapter rems with PDF sources:
+Toggle behavior simply by adding or removing the `extractviewer` tag:
 
-- **Without tag**: Opens PDF Reader (to the reading of the configured page range).
-- **With "extractviewer" tag**: Opens ExtractViewer to see notes and children.
+| State | Opens in |
+|-------|----------|
+| No tag | PDF Reader (configured page range) |
+| `#extractviewer` tag | ExtractViewer (notes and children) |
 
-This allows users to:
+### `#preferthispdf` Tag (Multiple Sources)
 
-- Keep the PDF source for centralized management in the PDF Control Panel
-- Switch to ExtractViewer when they want to process their notes
-- Toggle behavior simply by adding/removing the tag
+If an Incremental Rem has **multiple PDF sources** (unusual but supported), the plugin defaults to the ExtractViewer because it cannot determine which PDF to open. To force a specific PDF to open in the Reader:
 
-The tag name "**extractviewer**" is clear and descriptive. Users can easily understand: "This rem will open in the extract viewer instead of the PDF reader."
+- Add the tag **`#preferthispdf`** (or `#prefer this pdf`) to **exactly one** of the PDF source rems.
+- The plugin will identify it as the primary PDF and open the Rem directly in the Reader for that document.
+- If multiple sources carry the tag, the plugin falls back to the ExtractViewer and shows a warning toast.
 
-The ExtractViewer tag implementation is now working correctly! Chapter 3 with both the PDF source and the "extractviewer" tag is properly opening in the ExtractViewer, showing your notes and allowing you to process them incrementally.
+---
 
-## "preferthispdf" tag
+## Summary
 
-**Usage**: If your Incremental Rem has **multiple PDF sources**, the plugin will default to opening it in the ExtractViewer (treating it as a standard Rem), because it doesn't know which PDF you intend to read.
-
-To force the plugin to open one of those specific PDFs in the Reader:
-- Add the tag **`preferthispdf`** (or `prefer this pdf`) to **exactly one** of the PDF sources.
-- The plugin will now correctly identify this as the primary PDF and open the Incremental Rem directly into the Reader view for that document. If multiple sources have the tag, it will safely fall back to the ExtractViewer and show a warning toast.
+| Feature | How |
+|---------|-----|
+| Link chapters to a PDF | Add PDF as source to each chapter rem |
+| Quickly propagate sources | **Copy Rem Sources** (`Ctrl+Shift+F1`) → select chapters → **Paste Rem Sources** (`Alt+Shift+V`) |
+| Assign page ranges | PDF Control Panel (`Command Palette → PDF Control Panel`) |
+| Read a chapter | Queue the chapter — opens PDF Reader at its configured pages |
+| Process notes | Add `#extractviewer` tag to open in ExtractViewer |
+| Multiple PDF sources | Tag one with `#preferthispdf` to designate the primary |

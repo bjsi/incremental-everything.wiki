@@ -95,10 +95,16 @@ See the [[Keyboard Shortcuts]] page for default bindings.
 - **[Open Incremental Rems Main View](IncRem-List-and-Main-View)** (`Opt+Shift+I` / `Alt+Shift+I`)
   Opens a full-page tracking list of every Incremental Rem in your Knowledge Base.
 
-- **[PDF Control Panel](PDF-Incremental-Reading-Workflow#2-pdf-control-panel)**
+- **[PDF Control Panel](PDF-Incremental-Reading-Workflow#3-pdf-control-panel)**
   Opens the advanced PDF Control Panel popup for the current PDF source. Allows you to set page ranges for chapters, view and manage all other Rems using the same PDF, track reading time per session and total, view reading history, and set priorities — all from a single interface.
 
   <img width="550" alt="PDF Control Panel" src="https://github.com/user-attachments/assets/b4efa027-aed6-4e1e-ac7c-f8d310af2f88" />
+
+- **[Copy Rem Sources](PDF-Incremental-Reading-Workflow#2-copying-and-pasting-sources)** (`Ctrl+Shift+F1`)
+  Copies all sources from the **focused Rem** into a session clipboard. Use this to capture the PDF source rem from a template chapter before pasting it onto other chapters/sections.
+
+- **[Paste Rem Sources](PDF-Incremental-Reading-Workflow#2-copying-and-pasting-sources)** (`Opt+Shift+V` / `Alt+Shift+V`)
+  Adds the previously copied sources to **all selected Rems** (multi-select supported), or to the focused Rem if nothing is selected. Sources already present are silently skipped (idempotent). Together with **Copy Rem Sources**, this automates the [[PDF split workflow|PDF-Incremental-Reading-Workflow#2-copying-and-pasting-sources]].
 
 - **Jump to Rem by ID**
   Utility to navigate quickly based on raw IDs.
