@@ -108,3 +108,45 @@ If an Incremental Rem has **multiple PDF sources** (unusual but supported), the 
 | Read a chapter | Queue the chapter — opens PDF Reader at its configured pages |
 | Process notes | Add `#extractviewer` tag to open in ExtractViewer |
 | Multiple PDF sources | Tag one with `#preferthispdf` to designate the primary |
+
+---
+
+## Troubleshooting: Rem Not Appearing in the PDF Control Panel
+
+### Why this happens — an SDK limitation
+
+The RemNote plugin SDK does not expose a query equivalent to *"find all rems that have this rem as a source"*. There is no `remsHavingThisAsSource()` call the way there is `remsReferencingThis()` or `taggedRem()`. This means the plugin has no direct way to enumerate every rem that shares a given PDF source.
+
+### How the plugin searches
+
+When you open the PDF Control Panel, `getAllIncrementsForPDF` discovers rems through three strategies executed in order:
+
+| Strategy | What it covers | Speed |
+|----------|---------------|-------|
+| **1. Local tree scan** | Parent rem, all siblings, and descendants up to 3 levels deep — the most common case for chapter rems nested under the same book folder | Fast |
+| **2. IncRem cache scan** | All rems currently tagged as Incremental — covers any IncRem anywhere in your KB that already went through the queue | Medium |
+| **3. Persistent index** (`known_pdf_rems_*`) | A synced-storage list of rem IDs explicitly registered as users of this PDF — covers rems discovered in previous sessions or registered via the Copy/Paste commands | Fast |
+
+The persistent index is updated in the following situations:
+- When a rem is **found** by strategies 1 or 2 (it gets added to the index automatically)
+- When you run **Copy Rem Sources** (the template rem is registered immediately for all its PDF sources)
+- When you run **Paste Rem Sources** (each target rem is registered for each PDF source that was added)
+
+### What to do if a rem is still missing
+
+> [!NOTE]
+> If a rem you assigned the PDF source to does not appear in the PDF Control Panel list, it simply means the plugin has not "seen" it yet through any of the three strategies above.
+
+**Try these steps in order:**
+
+1. **Open the PDF Control Panel from the missing rem itself.**
+   Focus the rem, open the Command Palette, and run *PDF Control Panel*. The plugin will discover the rem via widget context detection and add it to the persistent index. The next time you open the panel from any other chapter, this rem will appear.
+
+2. **Use Copy & Paste Rem Sources.**
+   Even if you already assigned the PDF manually, running *Copy Rem Sources* (`Ctrl+Shift+F1`) on the rem and then *Paste Rem Sources* (`Alt+Shift+V`) back onto it (i.e., target = itself) will write it into the index.
+
+3. **Tag the rem as Incremental and queue it once.**
+   The IncRem cache scan (strategy 2) runs every time the panel opens and covers all rems tagged with `#Incremental`. Once the rem passes through the queue at least once, it will always be discoverable.
+
+4. **Wait for the next full panel open from another chapter.**
+   Strategy 1 (local tree scan) searches siblings and cousins up to 3 levels. If all your chapters share the same parent folder, they will all be found the first time any one of them opens the Control Panel.
