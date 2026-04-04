@@ -32,6 +32,47 @@ Two new commands designed to speed up the **PDF split workflow** — the techniq
 
 📖 See [[PDF Incremental Reading Workflow|PDF-Incremental-Reading-Workflow#copying-and-pasting-sources]] for the full step-by-step guide.
 
+
+### ✨ New: Hierarchical Tree View in PDF Control Panel
+
+The **All Rems Using This PDF** section of the PDF Control Panel now displays a **containment tree** instead of a flat sorted list.
+
+**How it works:**
+- Rems are sorted by page range start. If a rem's range is **fully contained** within another rem's range (e.g., a sub-section inside a chapter), it is shown **indented** below the parent, conveying the logical hierarchy.
+- Depth-based indentation (16 px per level) makes nesting immediately visible.
+- Rems without a page range float below the tree at depth 0.
+
+**Overlap detection:** If two sibling rems (same parent, same depth) have page ranges that genuinely overlap, an inline **⚠ overlap** badge appears on both. Adjacent chapters that share exactly one boundary page (e.g., one ending on page 265, the next starting on page 265) are **not** flagged — this is the normal chapter-split pattern.
+
+**Coverage badge on parent rows:** When a rem has children in the tree (sub-rems with finite page ranges), its row shows an inline **X/Ypp** coverage badge with a small fill bar:
+- Blue fill = pages covered by direct children
+- Gray track = uncovered pages still available
+- Tooltip shows the exact count and percentage: e.g. `"25 of 30 pages covered by sub-rems (83%)"`
+
+This makes it easy to see at a glance how much of a chapter has been split into sub-sections and how much still needs to be processed.
+
+### ✨ New: Inline PDF Range Management in the Priority Editor
+
+The **Priority Editor** sidebar widget (visible to the right of every Incremental Rem in the editor) now includes a **📄 PDF Range** section for rems that have a PDF source.
+
+**Collapsed view:**
+- If the rem has a range set, a small `📄 p.X–Y` pill is shown below the priority badges.
+- If the rem is mapped to a PDF but has no range yet, a dim `📄 —` indicator marks it as "needs assignment".
+
+**Expanded view (click to open the panel):**
+- A dedicated **📄 PDF Range** card shows the PDF name, current range badge, and quick action buttons.
+- **📄 Range** — opens an inline Start / End page editor:
+  - `Tab` cycles between Start and End fields; `Enter` saves.
+  - Both inputs auto-select their value on focus so typing immediately replaces the existing number.
+- **📖 Position** — records the current reading position:
+  - Defaults to the last recorded page, or the first page of the range if no history exists.
+  - Validates the input against the rem's assigned range; the border turns red and the Save button is disabled when the value is out of bounds.
+  - `Enter` saves when valid.
+- **Reading stats row** — shows total reading time (⏱️) and the last recorded page below the buttons.
+- **PDF Control Panel ↗** — a button that opens the full PDF Control Panel popup for deeper management (e.g., editing all chapters, viewing full history, etc.).
+
+This lets you set and adjust a rem's page range, record where you left off, and view reading stats — all without opening a popup or leaving the document where the PDF is visible on the right side.
+
 ### 🐛 Fix: PDF Control Panel Now Respects `#preferthispdf`
 
 When a rem had **multiple PDF sources**, the **PDF Control Panel** command always opened with the *first* PDF it encountered — ignoring the `#preferthispdf` tag that the queue and reader already honoured. This meant the control panel and the queue could be working with different PDFs on the same rem.
@@ -95,6 +136,7 @@ Fixed a major performance regression where opening or searching any rem triggere
 - Searching or opening any rem → `incRemCacheReloadKey` unchanged → **no reload**
 - New IncRem created → key bumped → tracker re-runs → **cache reloads correctly**
 - Plugin startup → tracker runs once (key read for the first time) → **initial load**
+
 
 ---
 

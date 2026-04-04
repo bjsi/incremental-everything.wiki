@@ -69,6 +69,20 @@ The **PDF Control Panel** (`Command Palette → PDF Control Panel`) is the centr
 - Make rems Incremental without leaving the panel
 - Sort chapters by page range for logical reading progression
 
+### Hierarchical Tree View
+
+The **All Rems Using This PDF** list builds a **containment tree** based on page ranges:
+
+- If a rem's range is **fully contained** within another's (e.g. a sub-section inside a chapter), it appears **indented** below the parent.
+- Depth-based indentation (16 px/level) makes nesting visible at a glance.
+- Rems without an assigned page range float below the tree at depth 0.
+
+This is useful when you split a chapter into sub-sections during incremental reading — you can see the exact hierarchy without any manual tagging.
+
+**Overlap detection:** If two siblings have genuinely overlapping ranges, an inline **⚠ overlap** badge appears on both. Shared boundary pages (one chapter ends on page 265, the next starts on page 265) are **not** flagged.
+
+**Coverage badge:** Parent rows show an **X/Ypp** badge with a tiny fill bar indicating how many pages are already covered by child rems. Hover to see the percentage (e.g. `"25 of 30 pages covered by sub-rems (83%)"`). This tells you at a glance how much of a chapter still needs to be sub-divided.
+
 ---
 
 ## 4. Flexible Processing Modes
@@ -110,16 +124,47 @@ If an Incremental Rem has **multiple PDF sources**, the plugin uses the `#prefer
 
 ---
 
+## 5. Inline PDF Range Management (Priority Editor)
+
+For a faster workflow when the PDF is open on the right side of the screen, you can manage a rem's page range **directly from the Priority Editor** sidebar widget — without opening any popup.
+
+The Priority Editor (shown to the right of every Incremental Rem in the editor) gains a **📄 PDF Range** section whenever the current rem has a PDF source:
+
+| State | What you see |
+|-------|--------------|
+| No range set yet | Dim `📄 —` indicator in collapsed view; "No range" label in expanded view |
+| Range set | `📄 p.X–Y` pill in collapsed; range badge + action buttons in expanded |
+
+**Available actions in expanded view:**
+
+- **📄 Range — Inline range editor**
+  - Tab cycles between Start → End fields; Enter saves.
+  - Both fields auto-select their value on focus so you can just type the new number.
+- **📖 Position — Record reading position**
+  - Defaults to the last recorded page, or the first page of the range the first time.
+  - Validates the entry: if the page is outside the rem’s assigned range, the border turns red and Save is disabled.
+  - Enter saves when valid.
+- **Reading stats** — Total reading time (⏱️) and last recorded page appear below the buttons.
+- **PDF Control Panel ↗** — Opens the full PDF Control Panel popup for deeper management.
+
+> [!TIP]
+> Open a document, keep the PDF visible on the right side, and expand the Priority Editor on the left. You can then set and adjust page ranges for each chapter rem without ever leaving the document view.
+
+---
+
 ## Summary
 
 | Feature | How |
 |---------|-----|
 | Link chapters to a PDF | Add PDF as source to each chapter rem |
 | Quickly propagate sources | **Copy Rem Sources** (`Ctrl+Shift+F1`) → select chapters → **Paste Rem Sources** (`Alt+Shift+V`) |
-| Assign page ranges | PDF Control Panel (`Command Palette → PDF Control Panel`) |
+| Assign page ranges | PDF Control Panel (`Command Palette → PDF Control Panel`) or inline via the **Priority Editor** |
 | Read a chapter | Queue the chapter — opens PDF Reader at its configured pages |
 | Process notes | Add `#extractviewer` tag to open in ExtractViewer |
 | Multiple PDF sources | Tag one with `#preferthispdf` to designate the primary |
+| See sub-section hierarchy | Containment tree in the PDF Control Panel (depth-based indentation) |
+| See chapter coverage | Coverage badge (X/Ypp + fill bar) on parent rows in the PDF Control Panel |
+| Record reading position | **📖 Position** button in Priority Editor, or History button in PDF Control Panel |
 
 ---
 
