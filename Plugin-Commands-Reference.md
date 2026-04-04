@@ -14,6 +14,7 @@ See the [[Keyboard Shortcuts]] page for default bindings.
 
 - **[Extract with Priority](Getting-Started#making-a-rem-incremental)** (`Opt+Shift+X` / `Alt+Shift+X`)
   Tags the focused Rem (or selected PDF/article highlight) with the `#Incremental` powerup and immediately opens the **Priority & Interval Popup**, allowing you to set the item's priority *and* its first review interval in a single step.
+  **Multi-rem selection:** When multiple Rems are selected in the editor, all are initialized as Incremental and the popup opens in **batch mode** — the chosen priority and interval are applied to every selected Rem on save.
 
 
 - **[Reschedule Incremental Rem](Reviewing-Items-in-the-Queue#reschedule)** (`Ctrl+J`)

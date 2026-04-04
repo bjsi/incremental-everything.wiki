@@ -132,6 +132,7 @@ A combined popup that appears automatically when a new Incremental Rem is create
 - **Preset Buttons**:
   - **Next 7 Days** — saves priority and schedules in 7 days.
   - **Next 30 Days** — saves priority and schedules in 30 days.
+- **Batch Mode**: When triggered via `Alt+Shift+X` with multiple Rems selected, the popup shows a blue "📋 N rems selected" banner instead of a single Rem name. On save, the chosen priority and interval are applied to all selected Rems at once.
 - **Enter** saves; **Esc** cancels without saving.
 
 <img src="./assets/priority-interval-widget.png" width="400" alt="Priority & Interval Popup Widget" />

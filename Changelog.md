@@ -6,6 +6,23 @@ This page documents the major changes and improvements for each version of the I
 
 ## v0.2.160 - April 4th, 2026
 
+### ✨ Extract with Priority: Multi-Rem Batch Mode
+
+**Extract with Priority** (`Alt+Shift+X`) now supports **multi-rem selection**. When you select multiple Rems in the editor and press `Alt+Shift+X`, the plugin will:
+
+1.  Initialize all selected Rems as Incremental (with inherited or default priorities), just like `Alt+X` does in bulk.
+2.  Open the **Priority & Interval Popup** showing a blue batch indicator ("📋 N rems selected — priority & interval will apply to all").
+3.  When you save, the chosen priority and interval are applied to **all** selected Rems at once.
+
+Previously, `Alt+Shift+X` on a multi-rem selection would silently initialize all Rems with default values but never open the popup, making it functionally identical to `Alt+X`. Now the two commands are properly differentiated:
+
+| Command | Single Rem | Multi-Rem Selection |
+|---------|-----------|---------------------|
+| `Alt+X` | Initialize with defaults | Initialize all with defaults |
+| `Alt+Shift+X` | Initialize + open popup | Initialize all + open popup → apply to all |
+
+<img src="./assets/extract-multiple-rems-with-priority.gif" width="800" alt="Extract with Priority - Multi-Rem Batch Mode" />
+
 ### 🐛 Bug Fix: `GlobalRemChanged` Firing During Inheritance Cascade After `Alt+Shift+X`
 
 Fixed a systematic suppression gap that caused thousands of spurious `GlobalRemChanged` events — and their associated cache-rebuilding work — whenever a new Incremental Rem was created via **Extract with Priority** (`Alt+Shift+X`), **Reschedule** (`Ctrl+J`), or the **Priority & Interval** popup.
@@ -24,6 +41,8 @@ Additionally, the `GlobalRemChanged` debounce callback (which fires 1 second aft
 | `src/widgets/priority_interval.tsx` | `handleSave` |
 | `src/widgets/reschedule.tsx` | `handleRescheduleAndPriorityUpdate` |
 | `src/register/commands.ts` | `createExtract` (multi-rem path) |
+
+
 
 ---
 
