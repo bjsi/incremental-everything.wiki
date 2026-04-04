@@ -4,7 +4,7 @@ This page documents the major changes and improvements for each version of the I
 
 ---
 
-## v0.2.160 - April 3rd, 2026
+## v0.2.159 - April 3rd, 2026
 
 ### 🗑️ Maintenance: Automatic Orphan Card Cleanup
 
@@ -23,9 +23,6 @@ After the priority update finishes, if any "Rem not found" errors were logged, t
 
 Orphan cards accumulate silently over time when Rems are reorganized or deleted. They consume space in your card database, show up as "Rem not found" noise in every priority update run, and can't be reviewed (since their parent Rem is gone). This feature gives you a direct, safe, one-click path to clean them up immediately after running the maintenance command.
 
----
-
-## v0.2.159 - April 3rd, 2026
 
 ### 🐛 Bug Fix: Highlighted Rems with PDF Sources Missing from the Hierarchical Parent Selector
 
