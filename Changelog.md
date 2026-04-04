@@ -6,6 +6,8 @@ This page documents the major changes and improvements for each version of the I
 
 ## v0.2.161 - April 4th, 2026
 
+Several performance improvements, in our ongoing effort to eliminate lagness in RemNote caused by the plugin.
+
 ### ⚡ Performance: Eliminated Spurious `GlobalRemChanged` Drift Updates
 
 Fixed two compounding bugs that caused the `GlobalRemChanged` listener to fire thousands of false "Detected true property drift" log lines — and their associated `updateCardPriorityCache` calls — every time the user opened or searched a rem.
