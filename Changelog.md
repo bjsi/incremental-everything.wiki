@@ -79,6 +79,8 @@ This lets you set and adjust a rem's page range, record where you left off, and 
 
 <img src="./assets/pdf-range-inline.png" width="800" alt="Setting PDF range inline in Editor" />
 
+<img src="./assets/page-range-inline-flow.gif" width="900" alt="Setting PDF range inline in Editor" />
+
 ### 🐛 Fix: PDF Control Panel Now Respects `#preferthispdf`
 
 When a rem had **multiple PDF sources**, the **PDF Control Panel** command always opened with the *first* PDF it encountered — ignoring the `#preferthispdf` tag that the queue and reader already honoured. This meant the control panel and the queue could be working with different PDFs on the same rem.

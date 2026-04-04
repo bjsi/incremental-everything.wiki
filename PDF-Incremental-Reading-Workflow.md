@@ -151,11 +151,12 @@ The Priority Editor (shown to the right of every Incremental Rem in the editor) 
 - **Reading stats** — Total reading time (⏱️) and last recorded page appear below the buttons.
 - **PDF Control Panel ↗** — Opens the full PDF Control Panel popup for deeper management.
 
+<img src="./assets/pdf-range-inline.png" width="800" alt="Setting PDF range inline in Editor" />
+
 > [!TIP]
 > Open a document, keep the PDF visible on the right side, and expand the Priority Editor on the left. You can then set and adjust page ranges for each chapter rem without ever leaving the document view.
 
-<img src="./assets/pdf-range-inline.png" width="800" alt="Setting PDF range inline in Editor" />
-
+<img src="./assets/page-range-inline-flow.gif" width="900" alt="Setting PDF range inline in Editor" />
 ---
 
 ## Summary
