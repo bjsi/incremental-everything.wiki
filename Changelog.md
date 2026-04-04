@@ -51,6 +51,8 @@ The **All Rems Using This PDF** section of the PDF Control Panel now displays a 
 
 This makes it easy to see at a glance how much of a chapter has been split into sub-sections and how much still needs to be processed.
 
+<img src="./assets/pdf-control-panel.png" width="650" alt="PDF Control Panel" />
+
 ### ✨ New: Inline PDF Range Management in the Priority Editor
 
 The **Priority Editor** sidebar widget (visible to the right of every Incremental Rem in the editor) now includes a **📄 PDF Range** section for rems that have a PDF source.
@@ -72,6 +74,8 @@ The **Priority Editor** sidebar widget (visible to the right of every Incrementa
 - **PDF Control Panel ↗** — a button that opens the full PDF Control Panel popup for deeper management (e.g., editing all chapters, viewing full history, etc.).
 
 This lets you set and adjust a rem's page range, record where you left off, and view reading stats — all without opening a popup or leaving the document where the PDF is visible on the right side.
+
+<img src="./assets/pdf-range-inline.png" width="800" alt="Setting PDF range inline in Editor" />
 
 ### 🐛 Fix: PDF Control Panel Now Respects `#preferthispdf`
 

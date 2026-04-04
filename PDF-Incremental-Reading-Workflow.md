@@ -83,6 +83,8 @@ This is useful when you split a chapter into sub-sections during incremental rea
 
 **Coverage badge:** Parent rows show an **X/Ypp** badge with a tiny fill bar indicating how many pages are already covered by child rems. Hover to see the percentage (e.g. `"25 of 30 pages covered by sub-rems (83%)"`). This tells you at a glance how much of a chapter still needs to be sub-divided.
 
+<img src="./assets/pdf-control-panel.png" width="650" alt="PDF Control Panel" />
+
 ---
 
 ## 4. Flexible Processing Modes
@@ -149,6 +151,8 @@ The Priority Editor (shown to the right of every Incremental Rem in the editor) 
 
 > [!TIP]
 > Open a document, keep the PDF visible on the right side, and expand the Priority Editor on the left. You can then set and adjust page ranges for each chapter rem without ever leaving the document view.
+
+<img src="./assets/pdf-range-inline.png" width="800" alt="Setting PDF range inline in Editor" />
 
 ---
 
