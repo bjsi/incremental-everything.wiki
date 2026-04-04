@@ -137,6 +137,8 @@ A combined popup that appears automatically when a new Incremental Rem is create
 
 <img src="./assets/priority-interval-widget.png" width="400" alt="Priority & Interval Popup Widget" />
 
+<img src="./assets/extract-multiple-rems-with-priority.gif" width="800" alt="Extract with Priority - Multi-Rem Batch Mode" />
+
 ### Sorting Criteria Menu
 
 **Access:** Three-dot menu in the top-right corner of the queue (or using the `Sorting Criteria` command)
