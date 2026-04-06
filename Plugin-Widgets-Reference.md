@@ -49,6 +49,9 @@ Unlike the *Card Priority Display*, which lives at the bottom of flashcards and 
 - **Supports both types**: Shows absolute priorities for both Incremental Rems (e.g. `P10`) and Flashcards (percentile rank - relative priority - is shown on hover and also indicated by the badge color).
 - **Opt-in setting**: Controlled via the `Display Queue Toolbar Priority` plugin setting (enabled by default).
 
+<img src="./assets/queue-toolbar-priority-widget.png" width="600" alt="Priority shown above Queue" />
+
+
 ### Answer Buttons Info Bar *(Incremental Rems only)*
 An info bar shown below the answer buttons when reviewing an Incremental Rem in the queue. It displays review stats, the [Priority Shield](Prioritization-&-Sorting#priority-shield) counter, and a **📊** button to open the [IncRem Repetition History](Getting-Started#repetition-history-widget).
 

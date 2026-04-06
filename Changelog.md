@@ -16,6 +16,8 @@ Unlike the existing `Card Priority Display` (which lives at the bottom of the fl
 - Reacts instantly to queue navigation and manual priority updates.
 - Controlled via a new opt-in plugin setting: **Display Queue Toolbar Priority** (enabled by default).
 
+<img src="./assets/queue-toolbar-priority-widget.png" width="600" alt="Priority shown above Queue" />
+
 ---
 
 ## v0.2.162 - April 4th, 2026
