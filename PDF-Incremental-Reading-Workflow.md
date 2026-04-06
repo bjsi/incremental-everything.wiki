@@ -137,7 +137,7 @@ The Priority Editor (shown to the right of every Incremental Rem in the editor) 
 | State | What you see |
 |-------|--------------|
 | No range set yet | Dim `📄 —` indicator in collapsed view; "No range" label in expanded view |
-| Range set | `📄 p.X–Y` pill in collapsed; range badge + action buttons in expanded |
+| Range set | `📄 p.X–Y` pill in collapsed (includes the current reading position in green parenthesis, e.g. `(Z)`, if history exists); range badge + action buttons in expanded |
 
 **Available actions in expanded view:**
 

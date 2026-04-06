@@ -4,6 +4,14 @@ This page documents the major changes and improvements for each version of the I
 
 ---
 
+## v0.2.165 - April 6th, 2026
+
+### 🎨 UI Polish: Inline PDF Current Page in Priority Editor
+
+*   **PDF Current Page Display:** The Priority Editor widget now elegantly displays the currently recorded reading position (e.g. `(67)`) alongside the PDF page range (e.g. `p.63–75 (67)`) in both its collapsed and expanded views.
+
+---
+
 ## v0.2.164 - April 6th, 2026
 
 ### ✨ New Widget: Queue Toolbar Priority
