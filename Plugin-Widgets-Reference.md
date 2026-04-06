@@ -41,6 +41,14 @@ Displayed immediately below flashcards in the queue, this widget shows the card'
 
 <img src="./assets/DSR-stats-zoom.png" width="900" alt="Card Stats with SInc Zoomed" />
 
+### Queue Toolbar Priority
+Installed directly into the native RemNote Queue Toolbar, this widget guarantees that the **absolute priority** of the current item (both Flashcards and Incremental Rems) is persistently visible during review.
+
+Unlike the *Card Priority Display*, which lives at the bottom of flashcards and can be easily scrolled out of view on long documents, the Queue Toolbar Priority widget is anchored to the top toolbar, making it accessible instantly. 
+
+- **Supports both types**: Shows absolute priorities for both Incremental Rems (e.g. `P10`) and Flashcards (percentile rank - relative priority - is shown on hover and also indicated by the badge color).
+- **Opt-in setting**: Controlled via the `Display Queue Toolbar Priority` plugin setting (enabled by default).
+
 ### Answer Buttons Info Bar *(Incremental Rems only)*
 An info bar shown below the answer buttons when reviewing an Incremental Rem in the queue. It displays review stats, the [Priority Shield](Prioritization-&-Sorting#priority-shield) counter, and a **📊** button to open the [IncRem Repetition History](Getting-Started#repetition-history-widget).
 

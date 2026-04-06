@@ -4,6 +4,20 @@ This page documents the major changes and improvements for each version of the I
 
 ---
 
+## v0.2.164 - April 6th, 2026
+
+### ✨ New Widget: Queue Toolbar Priority
+
+A new priority display widget has been installed directly into the native RemNote **Queue Toolbar**. 
+
+Unlike the existing `Card Priority Display` (which lives at the bottom of the flashcard area and frequently gets pushed out of view when reviewing long documents or large Incremental Rems), this new widget is anchored to the persistent top toolbar. This guarantees that the **absolute priority** of the item you are currently reviewing is **always visible** at a glance (percentile rank - relative priority - is shown on hover and also indicated by the badge color).
+
+- Supports both Incremental Rems and Flashcards without layout shifting.
+- Reacts instantly to queue navigation and manual priority updates.
+- Controlled via a new opt-in plugin setting: **Display Queue Toolbar Priority** (enabled by default).
+
+---
+
 ## v0.2.162 - April 4th, 2026
 
 ### ⚡ Performance: Priority & Interval Popup Now Closes Instantly
