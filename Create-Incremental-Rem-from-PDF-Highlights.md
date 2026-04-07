@@ -17,6 +17,7 @@ The Parent Selector shows all Rems associated with the current PDF, sorted with 
 - **Navigate the tree** to find the right location
 - **Expand/collapse nodes** to see children
 - **Create new child Rems inline** without leaving the popup
+- **Remember Last Input** and **Smart Auto-scrolling**: The widget automatically remembers and perfectly scrolls to the parent you previously selected for that specific Incremental Rem (or, if your are in the Editor instead of the Queue, the last parent you chose for that PDF).
 
 **Note:** In case you don’t find the desired rem with that PDF as source, make sure you made it incremental, otherwise it will not be cached as necessary. (You can untag it later, and the cache will keep it)
 

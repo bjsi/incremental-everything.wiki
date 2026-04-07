@@ -247,6 +247,6 @@ Lets you manually override the next review date and adjust priority in one popup
 
 A hierarchical tree selector that lets you choose where to place a new extract. Supports keyboard navigation (arrow keys, Enter to select), inline child creation via the `+` button, and automatic priority inheritance from the chosen parent.
 
-<img src="./assets/Parent-Selection.png" width="600" alt="Parent Selector Hierarchy" />
+![Creat Inc Rem parent selection](https://github.com/user-attachments/assets/9cbcdd80-b782-4dcc-b033-cda82fc91be8)
 
 📖 **Full documentation:** [Create Incremental Rem from PDF Highlights](Create-Incremental-Rem-from-PDF-Highlights)
