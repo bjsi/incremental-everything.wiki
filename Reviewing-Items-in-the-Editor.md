@@ -57,7 +57,7 @@ Sequential Review solves this by creating a dedicated, queue-like experience tha
 
 1. Open the [[All Inc Rems view|IncRem-List-and-Main-View]] (or an IncRem List in a document).
 2. Click the `Sort` button and select **Sort for Review (Queue Order)**.
-   * *Note: This locks your filters to "Due" and "Ascending". It authentically recreates the exact random sorting mix and priority distribution you would experience in the standard queue.*
+   * *Note: This locks your filters to "Due" and "Ascending". It authentically recreates the exact sorting mix you would experience in the standard queue: due Incremental Rems will be sorted by priority, incorporating the degree of randomness you have configured in your [[Sorting Criteria|Prioritization-&-Sorting#Sorting-Criteria]]. If you want a completely random order, you can achieve this by setting the Incremental Rem randomness in the Sorting Criteria to 100% (full).*
 3. Click the blue **"Review in Editor"** button at the top of the table.
 
 ### The Workflow
