@@ -10,6 +10,8 @@ This page documents the major changes and improvements for each version of the I
 
 *   **Reliable Auto-Scroll:** The **Parent Selector** widget now reliably and perfectly centers the last selected parent node upon opening, even when dealing with extremely long trees. This eliminates the need to manually scroll down to locate your previous context.
 
+📖 **Learn more:** See the [[Parent Selector|Plugin-Widgets-Reference#parent-selector]] section in the Widgets Reference and the [[Creating IncRems from PDF Highlights|Create-Incremental-Rem-from-PDF-Highlights]] guide for context on how this widget manages your reading hierarchy.
+
 ---
 
 ## v0.2.165 - April 6th, 2026
