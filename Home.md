@@ -246,3 +246,6 @@ Happy learning! 📚✨
 
 * **8. [[Changelog]]**
     * **Purpose:** Detail the history of updates.
+
+* **9. [[Contributing to the Wiki]]**
+    * **Purpose:** Guidelines on how to suggest changes or submit updates to this documentation.

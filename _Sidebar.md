@@ -24,3 +24,4 @@
   * [How to hide card priorities?](How-to-hide-card-priorities?)
   * [Troubleshooting](Troubleshooting)
 * **8. [Changelog](Changelog)**
+* **9. [Contributing to the Wiki](Contributing-to-the-Wiki)**
