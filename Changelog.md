@@ -4,6 +4,14 @@ This page documents the major changes and improvements for each version of the I
 
 ---
 
+## v0.2.166 - April 7th, 2026
+
+### 🐛 Bug Fix: Parent Selector Scroll Behavior
+
+*   **Reliable Auto-Scroll:** The **Parent Selector** widget now reliably and perfectly centers the last selected parent node upon opening, even when dealing with extremely long trees. This eliminates the need to manually scroll down to locate your previous context.
+
+---
+
 ## v0.2.165 - April 6th, 2026
 
 ### 🎨 UI Polish: Inline PDF Current Page in Priority Editor
