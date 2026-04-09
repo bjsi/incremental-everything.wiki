@@ -4,6 +4,23 @@ This page documents the major changes and improvements for each version of the I
 
 ---
 
+## v0.2.167 - April 9th, 2026
+
+### ⚖️ New Feature: Weighted Priority Shield
+
+A brand-new **Weighted Shield** metric has been introduced to give you a macro-level diagnostic of your entire learning workload. While the standard Priority Shield identifies the *single* most important item you've missed, the Weighted Shield measures the fraction of your *total priority-weighted queue* that has been processed.
+
+*   **Exponential Weighting:** Items are weighted exponentially by priority (top-priority items carry ~10× the weight of bottom-priority items). Processing high-priority items gives a much larger boost to your shield percentage.
+*   **Breakdown Popup:** Clicking on the Weighted Shield metric in the queue toolbar opens a detailed breakdown popup that divides your knowledge base into ten percentile buckets (e.g., 0-10%, 10-20%), showing exactly how much volume within each bucket is due versus processed.
+*   **Global Graph Toggle:** The [[Priority Shield History|Prioritization-&-Sorting#priority-shield-history]] widget now features a global checkbox at the top to toggle the Weighted Shield line across all charts simultaneously.
+*   **Settings Integration:** The display of the Weighted Shield in the queue can be toggled on/off in the plugin settings.
+
+📖 **Learn more:** See the [[Weighted Shield|Prioritization-&-Sorting#weighted-shield]] documentation and the updated [[Plugin Settings|Plugin-Settings-Reference#queue-display]] for more details.
+
+<img width="1000" alt="Weighted Shield" src="./assets/shield-weighted-card.png" />
+
+<img width="600" alt="Weighted Shield Breakdown" src="./assets/weighted-shield-breakdown.png" />
+
 ## v0.2.166 - April 7th, 2026
 
 ### 🐛 Bug Fix: Parent Selector Scroll Behavior
