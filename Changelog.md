@@ -21,6 +21,10 @@ A brand-new **Weighted Shield** metric has been introduced to give you a macro-l
 
 <img width="600" alt="Weighted Shield Breakdown" src="./assets/weighted-shield-breakdown.png" />
 
+### 🐛 Bug Fix: Queue Layout CSS No Longer Hides Flashcard Widgets
+
+*   **Scoped `display: none` rules:** The CSS injected globally to fix the Incremental Rem queue layout was inadvertently hiding the **Flashcard Insights**, **Bottom-of-card AI Suggestions**, and **Flashcard Repetition History** plugin widgets during regular flashcard review. The `display: none` selectors now require `[data-queue-rem-tags~="incremental"]` to be present on the queue element, so they only activate when an Incremental Rem is actually being reviewed — leaving all three widgets fully visible for standard flashcards.
+
 ## v0.2.166 - April 7th, 2026
 
 ### 🐛 Bug Fix: Parent Selector Scroll Behavior
