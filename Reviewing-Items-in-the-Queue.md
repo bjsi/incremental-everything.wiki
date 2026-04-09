@@ -16,7 +16,15 @@ During a study session, Incremental Everything presents your Incremental Rems on
 
 Each button is designed for a specific action to manage your learning flow efficiently.
 
+## Table of Contents
+
+- [The Answer Buttons](#the-answer-buttons)
+- [A Strategic Guide to the Answer Buttons](#a-strategic-guide-to-the-answer-buttons)
+- [Card Stats & FSRS Integration](#card-stats--fsrs-integration)
+- [Incremental Rem History](#incremental-rem-history)
+
 ---
+
 ## The Answer Buttons
 
 Here is a breakdown of each button and its function, from left to right.

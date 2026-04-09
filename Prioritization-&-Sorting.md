@@ -3,6 +3,16 @@
 
 To get the most out of Incremental Everything, it's essential to understand how to manage your review queue effectively. This guide breaks down the advanced prioritization and sorting tools at your disposal, allowing you to tailor your learning sessions to your exact needs.
 
+## Table of Contents
+
+- [The Priority System Explained](#the-priority-system-explained)
+- [Priority Inheritance System](#priority-inheritance-system)
+- [Setting Priorities](#setting-priorities)
+- [Sorting Criteria](#sorting-criteria)
+- [Priority Shield](#priority-shield)
+- [How the Plugin Prioritizes Due Items](#how-the-plugin-prioritizes-due-items)
+
+---
 ## The Priority System Explained
 
 With incremental reading, you can quickly accumulate thousands of articles, notes, and videos. Without a system to manage this volume, the learning process can become chaotic. This is where the priority system comes in.
@@ -280,6 +290,26 @@ The core purpose of the Priority Shield is to move beyond guessing and provide y
 -   **Is my "[Sorting Criteria](#sorting-criteria)" [Randomness](#randomness) setting right for me?** The Priority Shield gives you direct feedback on your randomness setting. If your shield value is too low, you might want to decrease the randomness to focus more strictly on high-priority items. Conversely, if you feel your reviews are too rigid, you can increase randomness and watch how it affects your shield value over time.
 -   **Am I at risk of burnout?** The history graph allows you to see trends. If you notice your Priority Shield value steadily declining over days or weeks, it may be a sign that your workload is becoming unmanageable, allowing you to adjust your strategy *before* you feel overwhelmed.
 
+### Weighted Shield
+
+While the standard Priority Shield identifies the *single* most important item you’ve missed, the **Weighted Shield** (represented by the ⚖️ icon) provides a macro-level diagnostic of your entire workload. It measures the fraction of your total priority-weighted queue that has been processed. 
+
+**How it works:**
+* Each item is weighted exponentially by its priority percentile. High-priority items carry significantly more weight than low-priority items (a top-priority item carries approximately 10× the weight of a bottom-priority item).
+* As you process items, your shield percentage increases.
+* Processing high-priority items gives a much larger boost to your shield than processing low-priority items.
+* **100%** means everything due in your queue is successfully processed!
+* **A low percentage** means a significant portion of your highly-weighted material remains unreviewed.
+
+**Weighted Shield Breakdown Popup:**
+Clicking on the Weighted Shield metric in the queue toolbar will open a detailed breakdown popup. This popup divides your knowledge base into ten percentile buckets (e.g., 0-10%, 10-20%, etc.) and shows you exactly how much of the weighted volume within each bucket is currently due versus processed. This allows you to pinpoint exactly *where* in your priority hierarchy your backlog is accumulating.
+
+> **Important Note on Cards vs. Rems:**
+> When viewing the Weighted Shield metrics for Flashcards, you will see a count of **"Rems with Cards"**. It is critical to understand that this metric tracks *Rems*, not individual flashcards! Since a single Rem can generate multiple individual flashcards, the number of "Rems with cards" will always be smaller than the total flashcard count displayed in RemNote's native UI. A "due/unprocessed" Rem in this context means a prioritized Rem that currently possesses at least one active, due flashcard in the queue.
+
+> [!NOTE]
+> Both **Shields** can be toggled on and off the queue toolbar in the plugins [Settings](Plugin-Settings-Reference#queue-display).
+
 ###  Priority Shield History
 
 You can track your performance over time by accessing the **"Priority Shield History"** graph from the queue menu (the three-dot icon). This graph plots your daily shield values, helping you identify trends and adjust your workload or priorities accordingly.
@@ -299,6 +329,7 @@ You can track your performance over time by accessing the **"Priority Shield His
 **Understanding the Metrics:**
 *   **Priority Shield:** This metric represents your processing capacity for high-priority items. A higher shield value (closer to 100) means you are successfully reviewing your most important material on time.
 *   **Document Shield:** Shows your priority protection within the current document/folder scope (or original scope for Priority Review Documents). This helps you track how well you're keeping up with the most important items in specific contexts.
+*   **Weighted Shield (⚖️):** Plots the historical trajectory of your Weighted Shield parameter over time. A rising line indicates you are actively clearing out high-priority debt, while a dropping line means high-priority material is accumulating faster than you can review it. Toggle this line on and off using the global "Show Weighted Shield" checkbox at the top of the history widget.
 *   **Universe Size:** This metric is represented differently depending on the graph type:
     *   **For Incremental Rems:** This chart tracks your *entire processing lifecycle* using three layered components:
         *   **Total Universe (Black dashed line):** Represents the absolute maximum volume of material you have interacted with in this scope (Active IncRems + Dismissed Rems). It illustrates your global learning footprint.

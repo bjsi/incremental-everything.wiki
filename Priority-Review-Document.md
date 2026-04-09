@@ -2,6 +2,16 @@
 
 The **Priority Review Document** is a powerful feature designed to solve the "information overflow" problem inherent to Incremental Reading. It allows you to generate a custom, disposable review queue containing your highest-priority material — both Flashcards and Incremental Rems — sorted exactly how you want them.
 
+## Table of Contents
+
+- [The Problem: Why do I need this?](#the-problem-why-do-i-need-this)
+- [The Solution](#the-solution)
+- [How to Create a Priority Review Document](#how-to-create-a-priority-review-document)
+- [How Items Are Selected](#how-items-are-selected)
+- [Smart Scope & Priority Shield Integration](#smart-scope--priority-shield-integration)
+- [Best Practices](#best-practices)
+
+---
 ## The Problem: Why do I need this?
 
 In the standard RemNote queue, plugins like *Incremental Everything* can control when **Incremental Rems** (articles, videos, notes) appear. However, plugins **cannot control the order of standard Flashcards**. RemNote's native scheduler decides which flashcard comes next, regardless of the priority you set in this plugin.
