@@ -326,6 +326,33 @@ Clicking on the Weighted Shield metric in the queue toolbar will open a detailed
 
 <img width="600" alt="Weighted Shield Breakdown" src="./assets/weighted-shield-breakdown.png" />
 
+The popup table contains two columns that may need explanation:
+
+*   **Avg W (Average Weight):** The mean exponential weight of all items within that percentile bucket. Each individual item's weight is computed using the formula:
+
+    `W = e^(−2.3026 × p / 100)`
+
+    where `p` is the item's relative priority percentile (0–100%). This means an item at the very top (p ≈ 0%) gets a weight near **1.0**, while an item at the very bottom (p = 100%) gets a weight of exactly `e^(−2.3026) ≈ 0.1` — i.e., approximately 10× less influential. The "Avg W" column shows the average of these individual weights across all items in the bucket, giving you a sense of how heavy-weighted that bucket is.
+
+*   **W Share (Weight Share):** The percentage of the *total* priority weight that belongs to this bucket. It is calculated as:
+
+    `W Share = (sum of weights in bucket) / (total weight across all buckets) × 100`
+
+    This tells you what fraction of your overall weighted workload lives in each priority tier. For example, a "W Share" of 22% in the 0–10% bucket means that the top 10% of your items — even if they are few in number — collectively account for 22% of your entire priority-weighted workload. This is the core reason why processing high-priority items moves the Weighted Shield so much more than processing low-priority ones.
+
+**Why "Weight processed" differs from "Processed %":**
+
+The popup header shows two separate figures that often diverge significantly, and understanding the difference is the key to reading this metric correctly:
+
+> *Example: `Processed: 7,706 (22.3%)` — but `Weight processed: 36.6% of total weight`*
+
+*   **Processed (22.3%)** is a plain item count: 22.3% of all your Rems with cards have their cards non-due. Every Rem counts equally, regardless of its priority.
+*   **Weight processed (36.6%)** is the priority-weighted fraction: it sums up the exponential weights of processed items and divides by the total weight of *all* items. Because high-priority items weigh so much more, even a relatively small number of processed high-priority items can push this figure well above the raw count percentage.
+
+In this example, the 22.3% of items you've processed happen to be disproportionately *high-priority* ones — so they contribute 36.6% of the total weight. **This gap is actually good news**: it means your study habits are prioritizing the right material. Conversely, if the weight percentage were *lower* than the raw count percentage, it would signal that you've been processing mostly low-priority items while your most valuable material sits unreviewed.
+
+The **Weighted Shield value** (⚖️ %) shown in the shield header is precisely this "Weight processed" figure — making it a far more meaningful measure of your learning efficiency than a simple count of items reviewed.
+
 > **Important Note on Cards vs. Rems:**
 > When viewing the Weighted Shield metrics for Flashcards, you will see a count of **"Rems with Cards"**. It is critical to understand that this metric tracks *Rems*, not individual flashcards! Since a single Rem can generate multiple individual flashcards, the number of "Rems with cards" will always be smaller than the total flashcard count displayed in RemNote's native UI. A "due/unprocessed" Rem in this context means a prioritized Rem that currently possesses at least one active, due flashcard in the queue.
 
