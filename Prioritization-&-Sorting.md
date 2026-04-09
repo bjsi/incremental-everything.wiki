@@ -324,7 +324,7 @@ While the standard Priority Shield identifies the *single* most important item y
 **Weighted Shield Breakdown Popup:**
 Clicking on the Weighted Shield metric in the queue toolbar will open a detailed breakdown popup. This popup divides your knowledge base into ten percentile buckets (e.g., 0-10%, 10-20%, etc.) and shows you exactly how much of the weighted volume within each bucket is currently due versus processed. This allows you to pinpoint exactly *where* in your priority hierarchy your backlog is accumulating.
 
-<img width="1000" alt="Weighted Shield Breakdown" src="./assets/weighted-shield-breakdown.png" />
+<img width="600" alt="Weighted Shield Breakdown" src="./assets/weighted-shield-breakdown.png" />
 
 > **Important Note on Cards vs. Rems:**
 > When viewing the Weighted Shield metrics for Flashcards, you will see a count of **"Rems with Cards"**. It is critical to understand that this metric tracks *Rems*, not individual flashcards! Since a single Rem can generate multiple individual flashcards, the number of "Rems with cards" will always be smaller than the total flashcard count displayed in RemNote's native UI. A "due/unprocessed" Rem in this context means a prioritized Rem that currently possesses at least one active, due flashcard in the queue.
