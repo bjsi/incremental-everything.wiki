@@ -328,13 +328,7 @@ Clicking on the Weighted Shield metric in the queue toolbar will open a detailed
 
 The popup table contains two columns that may need explanation:
 
-*   **Avg W (Average Weight):** The mean exponential weight of all items within that percentile bucket. Each individual item's weight is computed using the formula:
-
-```math
-W = e^{-2.3026 \cdot \frac{p}{100}}
-```
-
-    where `p` is the item's relative priority percentile (0–100%). This means an item at the very top (p ≈ 0%) gets a weight near **1.0**, while an item at the very bottom (p = 100%) gets a weight of exactly `e^(−2.3026) ≈ 0.1` — i.e., approximately 10× less influential. The "Avg W" column shows the average of these individual weights across all items in the bucket, giving you a sense of how heavy-weighted that bucket is.
+*   **Avg W (Average Weight):** The mean exponential weight of all items within that percentile bucket. Each individual item's weight is computed using the formula $W = e^{-2.3026 \cdot p / 100}$, where `p` is the item's relative priority percentile (0–100%). This means an item at the very top (p ≈ 0%) gets a weight near **1.0**, while an item at the very bottom (p = 100%) gets a weight of exactly $e^{-2.3026} \approx 0.1$ — i.e., approximately 10× less influential. The "Avg W" column shows the average of these individual weights across all items in the bucket, giving you a sense of how heavy-weighted that bucket is.
 
 *   **W Share (Weight Share):** The percentage of the *total* priority weight that belongs to this bucket. It is calculated as:
 
