@@ -6,10 +6,28 @@ To get the most out of Incremental Everything, it's essential to understand how 
 ## Table of Contents
 
 - [The Priority System Explained](#the-priority-system-explained)
+  - [Priority Value (Absolute Priority)](#priority-value-absolute-priority)
+  - [Relative Priority](#relative-priority)
 - [Priority Inheritance System](#priority-inheritance-system)
+  - [Use Cases](#use-cases)
 - [Setting Priorities](#setting-priorities)
+  - [Main Priority Popup](#main-priority-popup)
+    - [What the Priority dialog displays:](#what-the-priority-dialog-displays)
+  - [Light Priority Popup](#light-priority-popup)
+  - [Quick Priority Shortcuts](#quick-priority-shortcuts)
+  - [Priority Editor Widget](#priority-editor-widget)
+  - [Batch Priority Change (IncRems & Flashcards)](#batch-priority-change-increms--flashcards)
+  - [Batch Card Priority (Flashcards)](#batch-card-priority-flashcards)
+  - [Other Methods](#other-methods)
 - [Sorting Criteria](#sorting-criteria)
+  - [1) Incremental Rem Randomness](#1-incremental-rem-randomness)
+  - [2) Flashcard Randomness](#2-flashcard-randomness)
+  - [3) Flashcard Ratio](#3-flashcard-ratio)
 - [Priority Shield](#priority-shield)
+  - [What it Measures](#what-it-measures)
+  - [How to Interpret It](#how-to-interpret-it)
+  - [Weighted Shield](#weighted-shield)
+  - [Priority Shield History](#priority-shield-history)
 - [How the Plugin Prioritizes Due Items](#how-the-plugin-prioritizes-due-items)
 
 ---

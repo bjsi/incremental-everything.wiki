@@ -9,7 +9,16 @@ This page covers the two main alternative workflows for reviewing items outside 
 ## Table of Contents
 
 - [1. Execute Repetition Command](#1-execute-repetition-command)
+  - [When to Use It](#when-to-use-it)
+  - [How It Works](#how-it-works)
+  - [Key Behavior](#key-behavior)
+  - [Execute Repetition vs. Reschedule in Editor](#execute-repetition-vs-reschedule-in-editor)
 - [2. Sequential Review via IncRem Lists](#2-sequential-review-via-increm-lists)
+  - [The Problem This Solves](#the-problem-this-solves)
+  - [How to Start a Sequential Review](#how-to-start-a-sequential-review)
+  - [The Workflow](#the-workflow)
+  - [Layout & Responsiveness](#layout--responsiveness)
+  - [Reviewing PDF Items](#reviewing-pdf-items)
 
 ---
 
