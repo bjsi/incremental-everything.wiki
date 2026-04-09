@@ -22,7 +22,7 @@ This page documents all configurable settings available in the **Incremental Eve
 |---------|------|---------|-------|-------------|
 | **Default Priority** | Number | `10` | 0–100 | Priority assigned to new Incremental Rems. Lower = more important. |
 | **Default Card Priority** | Number | `50` | 0–100 | Priority assigned to flashcards without inherited priority. Lower = more important. |
-| **Priority Step Size** | Number | `10` | 1–50 | Amount the priority number changes when using the [Quick Increase/Decrease Priority](Plugin-Commands-Reference#prioritization-commands) shortcuts (`Ctrl+Opt+Up/Down`). |
+| **Priority Step Size** | Number | `5` | 1–50 | Amount the priority number changes when using the [Quick Increase/Decrease Priority](Plugin-Commands-Reference#prioritization-commands) shortcuts (`Ctrl+Opt+Up/Down`). |
 | **Priority Editor in Editor** | Dropdown | `Show for IncRem and Cards` | — | Controls when the priority widget appears in the right-hand margin of the editor. Options: *Show for IncRem and Cards*, *Show only for IncRem*, or *Disable*. |
 
 ---
