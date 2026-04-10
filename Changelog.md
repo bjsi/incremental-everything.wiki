@@ -4,6 +4,19 @@ This page documents the major changes and improvements for each version of the I
 
 ---
 
+## v0.2.168 - April 10th, 2026
+
+### ⌨️ Improved Keyboard Navigation: Priority & Interval Widget
+
+We've significantly enhanced the keyboard accessibility and focus logic for the **Priority & Interval** popup (triggered during IncRem creation).
+
+*   **Expanded Tab Cycling:** The `Tab` key now cycles through **all** interactive elements in a logical loop: Priority Slider → Interval Input → **Save** → **Next 7 Days** → **Next 30 Days** → (wraps back to Priority).
+*   **Shift+Tab Support:** Full support for reverse cycling using `Shift+Tab`.
+*   **Enhanced Focus Visibility:** When navigating via keyboard, each action button now displays a prominent **colored glow ring** (matching its own background color) to make the active target unmistakable.
+*   **Context-Aware Enter Key:** Fixed a bug where pressing `Enter` always triggered a standard "Save". Now, if the **Next 7 Days** or **Next 30 Days** buttons are focused, `Enter` will correctly execute that specific preset action.
+
+---
+
 ## v0.2.167 - April 9th, 2026
 
 ### ⚖️ New Feature: Weighted Priority Shield
