@@ -4,6 +4,54 @@ This page documents the major changes and improvements for each version of the I
 
 ---
 
+## v0.2.169 - April 10th, 2026
+
+### 🗓️ IncRem List: Date-Based Filtering, New Sort Options & Created At Tracking
+
+A significant upgrade to the **IncRem List** and **All Inc Rems** widgets, adding fine-grained date filtering, new sort options, and a new "Created At" metadata field for every Incremental Rem.
+
+#### Date Filters
+
+A dedicated date filter bar has been added below the existing status/type/priority filters. It contains three independent date fields — **Due**, **Last Review**, and **Created** — each supporting six comparison operators:
+
+| Operator | Meaning |
+|---|---|
+| **is** | Exactly on that date |
+| **is before** | Strictly earlier than the date |
+| **is after** | Strictly later than the date |
+| **is on/before** | On or before the date |
+| **is on/after** | On or after the date |
+| **is between** | Within a date range (shows a second input) |
+
+Each field accepts three input formats:
+- **MM/DD/YYYY** — a specific date
+- **MM/DD** — that month and day in the current year
+- **N** (plain integer) — N days ago from today (e.g. `30` = 30 days ago)
+
+A **calendar button** (📅) next to each input opens the native date picker. Typing directly into the field is also supported; invalid values are highlighted with a **red border** and a red background tint. A shared hint line at the bottom of the filter bar explains all accepted formats.
+
+#### New Sort Options
+
+Two new options have been added to the sort dropdown:
+- **Created At** — sort by the date the Rem was first made Incremental
+- **Last Review Date** — sort by the most recent review session
+
+The "Created At" field is also now visible on each row below the last-reviewed date.
+
+#### Incremental History Widget: Unified Timeline
+
+The **Incremental History** sidebar widget now shows a **unified chronological timeline** of both review sessions and creation events:
+
+- When a new Incremental Rem is created, a **"Created"** event is logged automatically and appears in the history.
+- Each entry now carries a pill badge:
+  - 🟢 **Created** — the Rem was first made Incremental on this date
+  - 🟣 **Reviewed** — a review session on this date
+- All events are sorted together by time (most recent first), giving a single coherent log of all your Incremental activity.
+
+<img src="./assets/increm-list-date-filters.png" width="800" alt="IncRem List Date Filters" />
+
+---
+
 ## v0.2.168 - April 10th, 2026
 
 ### ⌨️ Improved Keyboard Navigation: Priority & Interval Widget

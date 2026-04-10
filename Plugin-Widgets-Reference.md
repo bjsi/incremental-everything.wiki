@@ -91,9 +91,11 @@ Two interconnected popups for Incremental Rems, both accessed via `Ctrl+Shift+H`
 The `Ctrl+Shift+H` command **intelligently routes** to the right view: Single for individual items, Aggregated for folders. If triggered on a flashcard, it opens the [Flashcard Repetition History](#flashcard-repetition-history) instead.
 
 ### Incremental Rem History *(Right Sidebar)*
-A distinct widget that serves as a **chronological log** of IncRems you have recently viewed in the queue — unlike the popups above which show *per-item review details*, this widget tracks *what you saw and when*.
+A distinct widget that serves as a **chronological log** of all your Incremental activity — unlike the popups above which show *per-item review details*, this widget tracks *what you saw and when*, now including creation events.
 - Tracks up to 200 items, filtered by the current Knowledge Base.
-- Searchable by text content; shows "seen X time ago" for each entry.
+- Shows a unified timeline of **review sessions** and **creation events** sorted chronologically (most recent first).
+- Each entry shows a color-coded pill badge: 🟢 **Created** (the Rem was first made Incremental) or 🟣 **Reviewed** (a review session).
+- Searchable by text content; shows "seen X ago" (reviews) or "created X ago" (creation events).
 - Useful companion to the [History and Final Drill](https://www.remnote.com/plugins/final_drill_and_history) plugin.
 
 <img src="./assets/incremental-history.png" width="400" alt="Incremental Rem History Widget" />
@@ -220,12 +222,16 @@ A feature-rich table of all your Incremental Rems with two entry points:
 - **All Inc Rems (Main View)** — shows every IncRem across your entire Knowledge Base.
 
 **Features:**
-- Filter by Rem type (PDF, PDF Highlight, HTML, YouTube, Video, Rem), due date range, and text search.
-- Sort by priority, due date, last review date, or hierarchy order.
+- Filter by Rem type (PDF, PDF Highlight, HTML, YouTube, Video, Rem), status (All / Due / Scheduled), priority range, and text search.
+- **Date filter bar**: Three independent date fields (Due, Last Review, Created) each with six comparison operators (*is*, *is before*, *is after*, *is on/before*, *is on/after*, *is between*). Inputs accept `MM/DD/YYYY`, `MM/DD` (current year), or `N` (days ago). A calendar button (📅) opens the native date picker. Invalid values show a red border.
+- Sort by **Priority**, **Next Rep Date**, **Last Review Date**, **Created At**, **Total Time**, or **Review Count**.
 - **Inline priority editing**: Click any priority badge to adjust it with ↑/↓ arrow key acceleration.
+- **Created At** is shown on each row below the last-reviewed date.
 - **Review in Editor** (🔗): Launch a timed review session directly from a row — the list reopens with your exact filter/sort state after you finish.
 
 <img src="./assets/increm-list-priority-and-review.gif" width="800" alt="IncRem List Workflow" />
+
+<img src="./assets/increm-list-date-filters.png" width="800" alt="IncRem List Date Filters" />
 
 📖 **Full documentation:** [IncRem List & Main View](IncRem-List-and-Main-View)
 

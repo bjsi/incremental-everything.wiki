@@ -37,6 +37,7 @@ Both widgets share the same table interface, displaying each Incremental Rem as 
 | **Type badge** | Color-coded badge indicating the type: PDF, PDF Extract, PDF Note, Web, Rem, etc. |
 | **Title** | The Rem's text content (truncated for display). Hover for breadcrumb tooltip showing the Rem's location in the outline |
 | **Review stats** | Number of reviews, total time spent, and last review date |
+| **Created** | Date the Rem was first made Incremental (shown below the last review date) |
 | **Priority badge** | Clickable priority value (P1–P100) with color gradient. Click to edit inline |
 | **Next rep date** | Time until next scheduled review (e.g., "3 days ago", "in 2 weeks") |
 | **Review in Editor** | 🔗 icon to start a timed review session directly from the list |
@@ -50,8 +51,57 @@ The table header provides several controls:
 - **Type filter dropdown:** Filter by IncRem type (PDF, Web, Rem, etc.)
 - **Priority range:** Star icon + min/max inputs to filter by absolute priority range
 - **Search bar:** Text search across Rem titles
-- **Sort dropdown:** Sort by Priority, Next Rep Date, Total Time, or Review Count
+- **Sort dropdown:** Sort by Priority, Next Rep Date, Last Review Date, Created At, Total Time, or Review Count
 - **Sort direction:** Toggle ascending/descending with the arrow button
+
+### Date Filters
+
+A dedicated **date filter bar** sits below the main filter row. It provides three independent date fields:
+
+| Field | Filters by |
+|-------|------------|
+| **Due** | The next scheduled review date |
+| **Last Review** | The most recent review session date |
+| **Created** | The date the Rem was first made Incremental |
+
+Each field supports six comparison operators via a dropdown:
+
+| Operator | Meaning |
+|----------|----------|
+| **is** | Exactly on that calendar day |
+| **is before** | Strictly earlier than the date |
+| **is after** | Strictly later than the date |
+| **is on/before** | On or before the date |
+| **is on/after** | On or after the date |
+| **is between** | Within a range — a second date input appears for the end date |
+
+#### Accepted Input Formats
+
+Each input field accepts three formats:
+
+| Format | Example | Meaning |
+|--------|---------|----------|
+| `MM/DD/YYYY` | `4/15/2026` | A specific date |
+| `MM/DD` | `4/15` | That month and day in the **current year** |
+| `N` (integer) | `30` | **N days ago** from today (e.g. `0` = today, `7` = one week ago) |
+
+> [!TIP]
+> Use the **calendar button** (📅) next to each input to open the native date picker and select a date visually. The picked date is inserted in `M/D/YYYY` format. The calendar button can also be used even if the field already has a valid date — it will pre-select the current value.
+
+> [!NOTE]
+> If you type a value that is not recognized as a valid date or integer, the input border **turns red** and the background gets a subtle red tint, giving you immediate visual feedback. The filter is not applied for invalid values.
+
+A small hint line appears at the bottom of the date filter bar summarizing the accepted formats:
+> *Date formats: MM/DD/YYYY · MM/DD (current year) · N (days ago). Use the calendar button to pick from a calendar.*
+
+#### Practical Examples
+
+- **Show only items due in the last 7 days:** Set **Due** → *is on/after* → `7`
+- **Show items reviewed before a specific date:** Set **Last Review** → *is before* → `1/1/2026`
+- **Show items created this month:** Set **Created** → *is between* → `4/1` and `4/30`
+- **Show items never reviewed yet:** Leave **Last Review** empty and sort by Last Review (ascending)
+
+<img src="./assets/increm-list-date-filters.png" width="800" alt="IncRem List Date Filters row" />
 
 ### Inline Priority Editing
 
