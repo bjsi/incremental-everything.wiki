@@ -139,7 +139,7 @@ A combined popup that appears automatically when a new Incremental Rem is create
 - **Rem Name Header**: Confirms which rem you just created (truncated, with full tooltip on hover).
 - **Priority Slider** (auto-focused): Same color-coded gradient slider as the Light Priority Widget; supports ↑/↓ arrow acceleration.
 - **Interval Input**: Orange number field (same style as the Reschedule widget) specifying how many days until the first queue appearance. Defaults to your configured **Initial Interval** setting and shows a live "Next review: [date]" preview.
-- **Tab Cycling**: Tab moves focus from priority → interval → priority (wraps).
+- **Tab Cycling**: Tab moves focus through all interactive elements — priority → interval → **Save** → **Next 7 Days** → **Next 30 Days** → priority (wraps). Shift+Tab reverses the direction.
 - **Preset Buttons**:
   - **Next 7 Days** — saves priority and schedules in 7 days.
   - **Next 30 Days** — saves priority and schedules in 30 days.
