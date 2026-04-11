@@ -4,6 +4,40 @@ This page documents the major changes and improvements for each version of the I
 
 ---
 
+## v0.2.169 - April 11th, 2026
+
+### 🐛 Bug Fix: Flashcard Insights & AI Widgets Hidden During Regular Flashcard Review
+
+This release resolves a persistent bug where the **Flashcard Insights**, **Bottom-of-card AI Suggestions**, and **Flashcard Repetition History** widgets were incorrectly hidden while reviewing regular flashcards, when they should only be suppressed during Incremental Rem review turns.
+
+#### Root Cause: Three Compounding Problems
+
+The fix required untangling three separate but interacting issues:
+
+**1. Global CSS with insufficient scoping (v0.2.167)**
+
+The first attempt scoped the `display: none` rules to `.rn-queue:has([data-queue-rem-tags~="incremental"])`. The logic was sound on paper — hide those widgets only when a queue element tagged `"incremental"` is present. However, `:has()` is a *presence* check on the entire subtree. RemNote keeps multiple queue items coexisting in the DOM simultaneously (pre-rendering the next card, caching the previous one), so the `data-queue-rem-tags~="incremental"` attribute from a *cached* Incremental Rem item was visible to `:has()` even when the currently *displayed* item was a regular flashcard. The rule matched the entire queue and hid the widgets across all items.
+
+**2. Direct ancestor scoping was still insufficient**
+
+The second attempt used `[data-queue-rem-tags~="incremental"]` as a **direct ancestor** of the elements to hide, rather than checking it via `:has()` at the queue root. This correctly prevented cached sibling items from triggering the rule. However, it introduced a new edge case: a Rem that is **both an Incremental Rem and a flashcard** carries `data-queue-rem-tags~="incremental"` on its container for *all* its queue appearances — both its Plugin turn and its flashcard turn. The direct ancestor selector had no way to distinguish which turn was currently active, so the widgets were still hidden during flashcard turns for those dual-type rems.
+
+**3. The pre-fetch `GetNextCard` race condition**
+
+The correct architectural solution — dynamically registering the hide CSS only when `GetNextCard` explicitly returns a `QueueItemType.Plugin` item — is exposed to the same class of pre-fetch race that caused the original layout-fix CSS to be reverted (commit `afb496d`, v0.2.141). RemNote fires a background `GetNextCard` call to pre-fetch the *next* card while the current one is still displayed. If that pre-fetch returns `null` (a flashcard), it calls `registerCSS(hideId, '')`, clearing the hide CSS mid-display of the current Incremental Rem — causing a brief flicker where the suppressed widgets reappear.
+
+#### The Final Fix: Dynamic Registration with a DOM-Level Self-Guard
+
+The fix combines a JavaScript layer and a CSS layer, mirroring the pattern used for the static layout-fix CSS:
+
+*   **JS layer (dynamic registration in `GetNextCard`):** The hide CSS is registered only when `GetNextCard` genuinely returns a `QueueItemType.Plugin` item, and explicitly cleared in every path that returns `null` — including the no-timer block, the empty-filtered-list path, the all-items-invalid-after-verification path, and the normal flashcard turn. This correctly handles the dual IncRem+flashcard case: even for a rem that carries `data-queue-rem-tags~="incremental"`, the CSS is simply absent during its flashcard turns.
+
+*   **CSS layer (DOM self-guard):** All four hide selectors are additionally rooted at `.rn-queue:has(iframe[data-plugin-id="incremental-everything"][src*="widgetName=queue"])`. This means the rules only match when the plugin's queue iframe is actually present in the DOM. If a concurrent pre-fetch `GetNextCard` null-return fires `registerCSS('')` a few milliseconds late, the CSS self-deactivates at the DOM level the instant RemNote removes the plugin iframe — the rules stop matching regardless of JS timing.
+
+The two layers are complementary: the JS layer is the primary gate (correct in the common case), and the CSS iframe condition is the safety net for the race-condition edge case.
+
+---
+
 ## v0.2.168 - April 10th, 2026
 
 ### 🗓️ IncRem List: Date-Based Filtering, New Sort Options & Created At Tracking
