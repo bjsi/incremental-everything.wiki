@@ -18,6 +18,8 @@ See the [[Keyboard Shortcuts]] page for default bindings.
   **Text Selection:** Performs a **[[Text Extract|Reviewing-Items-in-the-Editor#extracting-text]]**, creating a new child Rem from the selected text. The source text is highlighted in **blue**, and a **reference pin** to the new extract is inserted immediately after. The **parent Rem** is tagged with `#remove-from-queue`, and the new extract includes a back-reference to the parent.
   **Multi-rem selection:** When multiple Rems are selected, all are initialized as Incremental and the popup opens in **batch mode**.
 
+![Extract Selection Demo](./assets/extract-selected-text.gif)
+
 
 - **[Reschedule Incremental Rem](Reviewing-Items-in-the-Queue#reschedule)** (`Ctrl+J`)
   Manually pick a new target date interval, overriding the standard scheduler algorithm.

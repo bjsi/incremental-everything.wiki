@@ -137,6 +137,8 @@ When reading a long Incremental Rem (like a chapter or an article) in the editor
 
 This allows you to "shred" a document into its most important parts while maintaining perfect traceability.
 
+![Extract Selection Demo](./assets/extract-selected-text.gif)
+
 ### Creating Clozes
 
 To create flashcards during the reading process:

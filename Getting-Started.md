@@ -40,6 +40,8 @@ The first step is to convert a Rem, PDF, or website into an "Incremental Rem" so
 - **[Alt+X](Keyboard-Shortcuts#core-commands)** (or **Opt+X** on Mac) — Makes the focused Rem incremental. **If text is selected**, it creates a new **[[Text Extract|Reviewing-Items-in-the-Editor#extracting-text]]** from that selection.
 - **[Alt+Shift+X](Keyboard-Shortcuts#core-commands)** — Makes the Rem incremental AND opens the priority popup. Supports **[[text extraction|Reviewing-Items-in-the-Editor#extracting-text]]** from selections.
 
+![Extract Selection Demo](./assets/extract-selected-text.gif)
+
 ### Method 3: Document Menu
 
 1. Click the **⋮** (three dots) menu at the top-right of any document

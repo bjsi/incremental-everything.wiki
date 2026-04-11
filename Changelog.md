@@ -19,6 +19,8 @@ You can now extract specific sub-sections of text into new Incremental Rems with
 - **Priority Sync:** For `Opt+Shift+X`, the **Priority & Interval** popup opens instantly for the new extract.
 - **Intelligent Fallback:** If no text is selected, the command safely falls back to making the active Rem itself Incremental.
 
+![Extract Selection Demo](./assets/extract-selected-text.gif)
+
 #### ✂️ Create Cloze Deletion (`Opt+Z`)
 
 A new dedicated command to quickly generate **Cloze Deletions** on any selected text. 
@@ -28,6 +30,12 @@ A new dedicated command to quickly generate **Cloze Deletions** on any selected 
 #### 🛡️ Built-in "Remove From Queue" Styling
 
 The plugin now natively includes the CSS required for the `#remove-from-queue` tag. This ensures that the parent document of an extract doesn't show up in the queue alongside the extract, keeping your queue uncluttered and your focus on the extracted snippet.
+
+### 🔧 Fixes
+
+#### 🔄 Priority Inheritance Cascade
+
+- **Reliable Updates:** Fixed an issue where priority inheritance cascades were not being triggered during "Quick Update" actions in the Priority Editor or during Batch Card Priority assignments. All priority changes now correctly signal the background tracker to recalculate and propagate values to all descendants, ensuring data consistency.
 
 ---
 
