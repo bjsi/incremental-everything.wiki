@@ -100,6 +100,8 @@ A distinct widget that serves as a **chronological log** of all your Incremental
 
 <img src="./assets/incremental-history.png" width="400" alt="Incremental Rem History Widget" />
 
+<img src="./assets/incremental-history-created.png" width="400" alt="Incremental Rem History Widget showing Created and Reviewed badges" />
+
 ---
 
 ## Prioritization & Sorting Widgets

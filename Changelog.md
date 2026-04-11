@@ -38,6 +38,8 @@ Two new options have been added to the sort dropdown:
 
 The "Created At" field is also now visible on each row below the last-reviewed date.
 
+<img src="./assets/increm-list-date-filters.png" width="800" alt="IncRem List Date Filters" />
+
 #### Incremental History Widget: Unified Timeline
 
 The **Incremental History** sidebar widget now shows a **unified chronological timeline** of both review sessions and creation events:
@@ -48,7 +50,8 @@ The **Incremental History** sidebar widget now shows a **unified chronological t
   - 🟣 **Reviewed** — a review session on this date
 - All events are sorted together by time (most recent first), giving a single coherent log of all your Incremental activity.
 
-<img src="./assets/increm-list-date-filters.png" width="800" alt="IncRem List Date Filters" />
+<img src="./assets/incremental-history-created.png" width="400" alt="Incremental History widget showing Created and Reviewed badges" />
+
 
 ---
 
