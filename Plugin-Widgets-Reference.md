@@ -108,8 +108,6 @@ A distinct widget that serves as a **chronological log** of all your Incremental
 - Searchable by text content; shows "seen X ago" (reviews) or "created X ago" (creation events).
 - Useful companion to the [History and Final Drill](https://www.remnote.com/plugins/final_drill_and_history) plugin.
 
-<img src="./assets/incremental-history.png" width="400" alt="Incremental Rem History Widget" />
-
 <img src="./assets/incremental-history-created.png" width="400" alt="Incremental Rem History Widget showing Created and Reviewed badges" />
 
 ---
