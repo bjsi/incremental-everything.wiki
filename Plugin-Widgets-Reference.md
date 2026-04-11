@@ -4,6 +4,7 @@ This page serves as a comprehensive visual and functional guide to every widget 
 ## Table of Contents
 - [In-Queue Widgets](#in-queue-widgets)
   - [Card Priority Display](#card-priority-display)
+  - [Queue Toolbar Priority](#queue-toolbar-priority)
   - [Answer Buttons Info Bar](#answer-buttons-info-bar)
 - [History & Progress Tracking](#history--progress-tracking)
   - [Flashcard Repetition History](#flashcard-repetition-history)
@@ -27,7 +28,9 @@ This page serves as a comprehensive visual and functional guide to every widget 
 
 ## In-Queue Widgets
 
-### Card Priority Display *(Flashcards only)*
+### Card Priority Display
+*(Flashcards only)*
+
 Displayed immediately below flashcards in the queue, this widget shows the card's priority, review statistics, and FSRS memory state.
 
 <img src="./assets/DSR-stats.png" width="900" alt="Card Stats with FSRS DSR" />
@@ -52,7 +55,8 @@ Unlike the *Card Priority Display*, which lives at the bottom of flashcards and 
 <img src="./assets/queue-toolbar-priority-widget.png" width="600" alt="Priority shown above Queue" />
 
 
-### Answer Buttons Info Bar *(Incremental Rems only)*
+### Answer Buttons Info Bar
+*(Incremental Rems only)*
 An info bar shown below the answer buttons when reviewing an Incremental Rem in the queue. It displays review stats, the [Priority Shield](Prioritization-&-Sorting#priority-shield) counter, and a **📊** button to open the [IncRem Repetition History](Getting-Started#repetition-history-widget).
 
 <img src="./assets/reps-info-bar.png" width="600" alt="Answer Buttons Info Bar" />
@@ -61,7 +65,9 @@ An info bar shown below the answer buttons when reviewing an Incremental Rem in 
 
 ## History & Progress Tracking
 
-### Flashcard Repetition History *(Flashcards only)*
+### Flashcard Repetition History
+*(Flashcards only)*
+
 A detailed popup for regular flashcards, enriched with FSRS analytics. Open it via the 🔬 button on the [Card Priority Display](#card-priority-display), or press `Ctrl+Shift+H` while a flashcard is showing. Press `Esc` to close.
 
 <img src="./assets/flashcard-rep-history.png" width="900" alt="Flashcard Repetition History Popup" />
@@ -77,7 +83,9 @@ A detailed popup for regular flashcards, enriched with FSRS analytics. Open it v
 
 📖 **Full documentation:** [Card Stats & FSRS Integration](Reviewing-Items-in-the-Queue#card-stats--fsrs-integration)
 
-### IncRem Repetition History & Aggregated View *(Incremental Rems only)*
+### IncRem Repetition History & Aggregated View
+*(Incremental Rems only)*
+
 Two interconnected popups for Incremental Rems, both accessed via `Ctrl+Shift+H`:
 
 - **Single History** — triggered on an individual IncRem (in the queue via the 📊 button, or in the editor via `Ctrl+Shift+H`). Shows the Rem's full repetition log: date, time spent, scheduled interval, priority at the time of review, and event type markers (📅 reschedule, ⌨️ editor review, etc.).
@@ -90,7 +98,9 @@ Two interconnected popups for Incremental Rems, both accessed via `Ctrl+Shift+H`
 
 The `Ctrl+Shift+H` command **intelligently routes** to the right view: Single for individual items, Aggregated for folders. If triggered on a flashcard, it opens the [Flashcard Repetition History](#flashcard-repetition-history) instead.
 
-### Incremental Rem History *(Right Sidebar)*
+### Incremental Rem History
+*(Right Sidebar)*
+
 A distinct widget that serves as a **chronological log** of all your Incremental activity — unlike the popups above which show *per-item review details*, this widget tracks *what you saw and when*, now including creation events.
 - Tracks up to 200 items, filtered by the current Knowledge Base.
 - Shows a unified timeline of **review sessions** and **creation events** sorted chronologically (most recent first).
