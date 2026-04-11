@@ -4,7 +4,7 @@ This page documents the major changes and improvements for each version of the I
 
 ---
 
-## v0.2.169 - April 10th, 2026
+## v0.2.168 - April 10th, 2026
 
 ### 🗓️ IncRem List: Date-Based Filtering, New Sort Options & Created At Tracking
 
@@ -52,10 +52,6 @@ The **Incremental History** sidebar widget now shows a **unified chronological t
 
 <img src="./assets/incremental-history-created.png" width="400" alt="Incremental History widget showing Created and Reviewed badges" />
 
-
----
-
-## v0.2.168 - April 10th, 2026
 
 ### ⌨️ Improved Keyboard Navigation: Priority & Interval Widget
 
