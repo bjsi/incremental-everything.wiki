@@ -223,7 +223,7 @@ Designed specifically for **Flashcards**. You can now assign `CardPriority` to h
 
 <img src="./assets/reschedule.png" width="400" alt="Reschedule Widget" />
 
-*   **Extract with Priority (`Opt+Shift+X`):** When creating a new extract, you can hold `Shift` to immediately open the priority popup for the new item.
+*   **Extract with Priority (`Opt+Shift+X`):** When focused on a Rem or having a text selection, you can immediately create an extract and open the priority popup for the new item.
 
 ---
 

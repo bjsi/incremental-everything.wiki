@@ -123,9 +123,9 @@ The "[One memory, one action](https://help.supermemo.org/wiki/Incremental_learni
 
 * **Rephrasing** a difficult sentence to make it clearer.
 * **Creating** a highlight on a key passage.
-* **Extracting** a "golden nugget" of information into its own Rem (that is, tagging a new incremental rem).
+* **[[Extracting|Reviewing-Items-in-the-Editor#extracting-text]]** a "golden nugget" of information into its own Rem by selecting text and pressing **`Alt+X`** (this creates a linked child extract).
 * **Importing** to your knowledge base an article or page that will bring foundational knowledge that you will need to fully grasp the current incremental rem (and tagging this new article "Incremental", using `Alt+X` or `Alt+Shift+X`, to bring it into your learning flow).
-* **Creating** a cloze deletion or standard flashcard from a sentence.
+* **[[Creating a cloze deletion|Reviewing-Items-in-the-Editor#creating-clozes]]** or standard flashcard from a sentence using **`Alt+Z`**.
 
 Conversely, **avoid "item perfectionism"**—doing too much work on a single item in one session. It is highly inefficient to spend a long time formatting, adding images, and perfecting a single piece of information. Spread these actions over time. The goal is one meaningful interaction per review.
 

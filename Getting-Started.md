@@ -37,8 +37,8 @@ The first step is to convert a Rem, PDF, or website into an "Incremental Rem" so
 
 ### Method 2: Keyboard Shortcut
 
-- **[Alt+X](Keyboard-Shortcuts#core-commands)** (or **Opt+X** on Mac) — Makes the focused Rem incremental with inherited or default priority
-- **[Alt+Shift+X](Keyboard-Shortcuts#core-commands)** — Makes the Rem incremental AND opens the priority popup
+- **[Alt+X](Keyboard-Shortcuts#core-commands)** (or **Opt+X** on Mac) — Makes the focused Rem incremental. **If text is selected**, it creates a new **[[Text Extract|Reviewing-Items-in-the-Editor#extracting-text]]** from that selection.
+- **[Alt+Shift+X](Keyboard-Shortcuts#core-commands)** — Makes the Rem incremental AND opens the priority popup. Supports **[[text extraction|Reviewing-Items-in-the-Editor#extracting-text]]** from selections.
 
 ### Method 3: Document Menu
 

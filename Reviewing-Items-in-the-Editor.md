@@ -19,6 +19,10 @@ This page covers the two main alternative workflows for reviewing items outside 
   - [The Workflow](#the-workflow)
   - [Layout & Responsiveness](#layout--responsiveness)
   - [Reviewing PDF Items](#reviewing-pdf-items)
+- [3. Incremental Reading: Extracts & Clozes](#3-incremental-reading-extracts--clozes)
+  - [Extracting Text](#extracting-text)
+  - [Creating Clozes](#creating-clozes)
+  - [Built-in Remove From Queue Support](#built-in-remove-from-queue-support)
 
 ---
 
@@ -110,3 +114,39 @@ To access the timer and review controls, you must click the **"Notes"** button w
 <img width="800" alt="PDF Viewer interface" src="https://github.com/user-attachments/assets/9a136bf1-d00c-423c-acb9-6e998640a3a7" />
 
 <img width="900" alt="Notes pane showing the Review in Editor Timer" src="https://github.com/user-attachments/assets/b802926f-a168-463c-8b63-892333bef427" />
+
+---
+
+## 3. Incremental Reading: Extracts & Clozes
+
+For users coming from **SuperMemo**, the plugin supports a native "Incremental Reading" workflow within the RemNote editor. This allows you to break down large documents into smaller pieces (Extracts) and create flashcards (Clozes) without interrupting your reading flow.
+
+### Extracting Text
+
+When reading a long Incremental Rem (like a chapter or an article) in the editor, you can create a "sub-extract" from any portion of text:
+
+1.  **Select the text** you want to extract.
+2.  Press **`Alt+X`** (standard) or **`Alt+Shift+X`** (to set a specific priority for the new piece).
+3.  **What happens**:
+    *   The selected text in the original Rem is highlighted in **blue**.
+    *   A **reference pin** (↗) is inserted immediately after the highlight. Clicking this pin takes you to the new child Rem.
+    *   A new child Rem is created containing the selected text.
+    *   The **parent Rem** is automatically tagged with `#remove-from-queue` to prevent redundant queuing.
+    *   The new Rem is initialized as an **Incremental Rem**.
+    *   The new Rem includes a **back-reference pin** at the end, pointing back to the source document.
+
+This allows you to "shred" a document into its most important parts while maintaining perfect traceability.
+
+### Creating Clozes
+
+To create flashcards during the reading process:
+
+1.  **Select the keyword** or phrase.
+2.  Press **`Alt+Z`**.
+3.  **What happens**: The selection is instantly converted into a RemNote **Cloze Deletion**. This mimics the standard SuperMemo shortcut for rapid card creation.
+
+### Built-in Remove From Queue Support
+
+The plugin natively handles the styling for the `#remove-from-queue` tag used by extracts.
+- When an extract is created, the parent/context Rem is tagged with `#remove-from-queue` so that its queue item acts seamlessly.
+- This ensures that you only see the specific snippet you extracted or interact with it properly, focusing your review on the most atomic piece of information.

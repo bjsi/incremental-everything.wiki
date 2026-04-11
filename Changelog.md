@@ -6,6 +6,32 @@ This page documents the major changes and improvements for each version of the I
 
 ## v0.2.169 - April 11th, 2026
 
+### ✨ New: SuperMemo-style Extract & Cloze Logic
+
+We've introduced a major enhancement to the text-processing workflow, bringing full **SuperMemo-like Incremental Reading** capabilities directly to the editor.
+
+#### 📝 Extract Selection (`Opt+X` / `Opt+Shift+X`)
+
+You can now extract specific sub-sections of text into new Incremental Rems with a single keystroke. When you select text and trigger the extract command:
+- **Automatic Highlighting:** The source text in your document is automatically formatted with a **blue highlight** to mark its extraction.
+- **Reference Pin:** A clickable **Rem Reference Pin** is inserted immediately after the highlighted text, pointing directly to the new extract.
+- **Smart Formatting:** The new extract Rem contains your selected text plus a **back-reference pin** to its parent, and is initialized as an Incremental Rem. The **parent Rem** is automatically tagged with `#remove-from-queue`.
+- **Priority Sync:** For `Opt+Shift+X`, the **Priority & Interval** popup opens instantly for the new extract.
+- **Intelligent Fallback:** If no text is selected, the command safely falls back to making the active Rem itself Incremental.
+
+#### ✂️ Create Cloze Deletion (`Opt+Z`)
+
+A new dedicated command to quickly generate **Cloze Deletions** on any selected text. 
+- **Workflow-Native:** Mimics the standard SuperMemo shortcut for fast card creation during incremental reading.
+- **Instant Validation:** Includes built-in checks to prevent the creation of "ghost" cards from empty selections, with helpful toast notifications.
+
+#### 🛡️ Built-in "Remove From Queue" Styling
+
+The plugin now natively includes the CSS required for the `#remove-from-queue` tag. This ensures that the parent document of an extract doesn't show up in the queue alongside the extract, keeping your queue uncluttered and your focus on the extracted snippet.
+
+---
+
+
 ### 🐛 Bug Fix: Flashcard Insights & AI Widgets Hidden During Regular Flashcard Review
 
 This release resolves a persistent bug where the **Flashcard Insights**, **Bottom-of-card AI Suggestions**, and **Flashcard Repetition History** widgets were incorrectly hidden while reviewing regular flashcards, when they should only be suppressed during Incremental Rem review turns.

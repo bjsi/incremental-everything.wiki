@@ -10,15 +10,20 @@ See the [[Keyboard Shortcuts]] page for default bindings.
 ## Core Incremental Commands
 
 - **[Incremental Everything](Getting-Started#making-a-rem-incremental)** (`Opt+X` / `Alt+X`)
-  Tag the focused Rem with the `#Incremental` powerup, adding it to your learning queue.
+  Tags the focused Rem with the `#Incremental` powerup.
+  **Text Selection:** If text is selected in the editor, it performs a **[[Text Extract|Reviewing-Items-in-the-Editor#extracting-text]]** (see below). If no text is selected, it initializes the current Rem with inherited or default priority.
 
 - **[Extract with Priority](Getting-Started#making-a-rem-incremental)** (`Opt+Shift+X` / `Alt+Shift+X`)
-  Tags the focused Rem (or selected PDF/article highlight) with the `#Incremental` powerup and immediately opens the **Priority & Interval Popup**, allowing you to set the item's priority *and* its first review interval in a single step.
-  **Multi-rem selection:** When multiple Rems are selected in the editor, all are initialized as Incremental and the popup opens in **batch mode** — the chosen priority and interval are applied to every selected Rem on save.
+  Tags the target with the `#Incremental` powerup and immediately opens the **Priority & Interval Popup**.
+  **Text Selection:** Performs a **[[Text Extract|Reviewing-Items-in-the-Editor#extracting-text]]**, creating a new child Rem from the selected text. The source text is highlighted in **blue**, and a **reference pin** to the new extract is inserted immediately after. The **parent Rem** is tagged with `#remove-from-queue`, and the new extract includes a back-reference to the parent.
+  **Multi-rem selection:** When multiple Rems are selected, all are initialized as Incremental and the popup opens in **batch mode**.
 
 
 - **[Reschedule Incremental Rem](Reviewing-Items-in-the-Queue#reschedule)** (`Ctrl+J`)
   Manually pick a new target date interval, overriding the standard scheduler algorithm.
+
+- **Create Cloze Deletion** (`Opt+Z` / `Alt+Z`)
+  Applies the native RemNote **Cloze Deletion** formatting to the selected text. Mimics the SuperMemo workflow for rapid creation of flashcards during incremental reading. Requires a text selection.
 
 - **[Dismiss Incremental Rem](Getting-Started#dismissing-and-re-activating-rems)** (`Ctrl+D`)
   Equivalent to clicking the "[Dismiss](Reviewing-Items-in-the-Queue#dismiss)" button. Removes the Incremental and transfers its history to the Dismissed powerup.
