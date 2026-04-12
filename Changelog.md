@@ -6,6 +6,12 @@ This page documents the major changes and improvements for each version of the I
 
 ## v0.2.170 - April 12th, 2026
 
+### ✨ Re-enabled: Collapse Queue Top Bar (IncRem Only)
+
+The **Collapse Queue Top Bar** setting is back — previously disabled due to cross-widget timing issues, it has been re-implemented cleanly using the same `:has()` CSS-gating pattern established in this release.
+
+**How it works:** When enabled (default: off), the queue top bar collapses to a 3px strip during Incremental Rem turns, freeing vertical space for the content. Hover over the strip to reveal it smoothly; it auto-collapses 0.6s after the cursor leaves. The progress bar (`.rn-queue__progress-bar`) is also hidden during IncRem turns.
+
 ### 🐛 Bug Fix: Definitive Queue CSS — Flashcard History Wrongly Hidden During Regular Flashcards
 
 This release delivers the final, stable resolution of the long-running issue where the **Flashcard Repetition History** and **AI Suggestions** widgets were incorrectly hidden during regular flashcard turns.
