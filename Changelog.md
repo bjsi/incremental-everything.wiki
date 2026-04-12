@@ -36,6 +36,10 @@ No — because the `queue` widget is registered with `queueItemTypeFilter: Queue
 
 The CSS is now registered **once globally at plugin startup** (alongside the layout fix CSS), eliminating all `registerCSS(id, '')` / `registerCSS(id, CSS)` toggle calls from `GetNextCard`. This removes the pre-fetch race condition entirely: there is nothing to race against. The browser's CSS engine handles the on/off logic by evaluating `:has()` live against the DOM — the rule activates the instant the `queue` iframe mounts and deactivates the instant it unmounts.
 
+#### Also Fixed: Excess Top Padding in the IncRem Action Bar
+
+The `spaced-repetition__bottom` container carries a hard-coded `pt-6` (1.5 rem top padding) from RemNote's default styles. When the **Answer Buttons** widget fills that container, this padding created unwanted blank space above the buttons. A scoped `:has()` rule now zeroes out `padding-top` exactly when our `answer_buttons` iframe is present, leaving regular flashcard turns unaffected.
+
 ---
 
 ## v0.2.169 - April 11th, 2026
