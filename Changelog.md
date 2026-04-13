@@ -4,6 +4,17 @@ This page documents the major changes and improvements for each version of the I
 
 ---
 
+## v0.2.172 - April 13th, 2026
+
+### 🐛 Bug Fixes & Compatibility
+
+* **Queue Caching Issue Resolved:** Fixed a bug where reviewed Incremental Rems would incorrectly reappear in the queue shortly after being answered. 
+  * *The Issue:* The session cache was being updated with stale data because the plugin queried the database (`rem.findOne`) immediately after writing the new due date, hitting the SDK's local read cache before the database write had fully propagated.
+  * *The Fix:* We bypassed the delayed SDK read cache entirely by manually constructing the updated cache object using the freshly calculated scheduling data and injecting it directly into the session cache.
+* **Dynamic Bookmarking in Toggle Toolbar Fixed:** Fixed an issue where the "Toggle Incremental" toolbar button failed to dynamically save PDF bookmark positions.
+  * *The Issue:* The previous implementation relied on a weak session variable (`pageRangeContext`) which often failed to accurately identify the currently active Incremental Rem being reviewed in the queue.
+  * *The Fix:* Implemented a strict queue context validation (verifying the `incrementalQueueActiveKey` and utilizing `findPDFinRem`) to reliably identify the exact parent context. The bookmark now accurately binds to the active queue item, providing immediate visual feedback via toasts.
+
 ## v0.2.170 - April 13th, 2026
 
 ### ✨ PDF Incremental Reading Flow Improvements
