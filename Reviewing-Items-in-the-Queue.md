@@ -278,9 +278,7 @@ The info bar includes (from left to right):
 
 <img width="900" alt="Card Priority Display" src="./assets/card-priority-display.png" />
 
-<img src="./assets/DSR-stats-zoom.png" width="900" alt="Card Stats with FSRS DSR" />
-
-<img src="./assets/DSR-stats.png" width="900" alt="Card Stats with FSRS DSR" />
+<img src="./assets/card-priority-display-full-queue.png" width="900" alt="Card Toolbar in the Queue" />
 
 **Understanding D, S, and R:**
 
