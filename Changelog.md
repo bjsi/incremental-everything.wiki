@@ -4,7 +4,7 @@ This page documents the major changes and improvements for each version of the I
 
 ---
 
-## v0.2.170 - April 12th, 2026
+## v0.2.170 - April 13th, 2026
 
 ### ✨ Overhaul: PDF Incremental Reading Flow
 
