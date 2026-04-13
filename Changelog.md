@@ -14,6 +14,8 @@ This page documents the major changes and improvements for each version of the I
 
 <img width="900" alt="Card Toolbar Increm Indicator" src="./assets/card-toolbar-increm-indicator.png" />
 
+<img src="./assets/card-priority-display-full-queue.png" width="900" alt="Card Toolbar in the Queue" />
+
 ## v0.2.173 - April 13th, 2026
 
 ### 🐛 Bug Fixes & Compatibility
