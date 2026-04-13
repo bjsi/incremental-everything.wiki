@@ -82,8 +82,8 @@ This is perfect to avoid friction with the queue interface, and when an item ins
 This button appears for **PDF highlights, HTML highlights, and Incremental Rems with PDF sources**. 
   * If you are reviewing a highlight, clicking this instantly snaps your view back to the highlight's position in the document.
   * If you are reviewing a full PDF chapter (an Incremental Rem with a PDF source), this button acts as a **Scroll to Bookmark**. It jumps directly to your last recorded reading position within that chapter/PDF/IncRem.
-  * *See the [PDF Incremental Reading Workflow](./PDF-Incremental-Reading-Workflow.md#4-pdf-highlight-toolbar-utilities) guide to learn how bookmark positions are automatically tracked when extracting highlights.*
-  * *See also: **[[Create Incremental Rem from PDF Highlights]]** for how to turn highlights into active learning material.*
+  * *See the [[PDF Incremental Reading Workflow|PDF-Incremental-Reading-Workflow#4-pdf-highlight-toolbar-utilities]] guide to learn how bookmark positions are automatically tracked when extracting highlights.*
+  * *See also: **[[Create-Incremental-Rem-from-PDF-Highlights]]** for how to turn highlights into active learning material.*
 
 * **[Open Editor in New Tab](#Open-Editor-in-New-Tab)**:
 Clicking this button instantly opens the full source document in a new browser tab, right at the location of your highlight/PDF document/Rem. Use it to take notes of what you are reading in a PDF section, to paste highlighted extracts right there (tagging it "incremental" in the editor note rather than in the PDF highlight itself, for easier manipulation and future flashcard creation), to have access to all of RemNote's formatting tools, and to link to other ideas.

@@ -121,7 +121,7 @@ When you are reading a PDF in the editor (instead of the queue), your reading po
 
 1. Create a highlight and click the **Bookmark (🔖)** widget in the PDF Highlight Toolbar.
 2. The popup will ask you to select which Incremental Rem you want to save the bookmark to (since a single PDF might be linked to multiple sibling chapters, and the plugin needs to know which one you are currently reviewing).
-3. **Smart Suggestions**: If you previously assigned page ranges to your chapters (via the [PDF Control Panel](./PDF-Incremental-Reading-Workflow.md#3-pdf-control-panel) or inline widget), the Bookmarks popup will automatically suggest the correct Incremental Rem (marked with a ★) based on the page you are currently on.
+3. **Smart Suggestions**: If you previously assigned page ranges to your chapters (via the [[PDF Control Panel|PDF-Incremental-Reading-Workflow#3-pdf-control-panel]] or inline widget), the Bookmarks popup will automatically suggest the correct Incremental Rem (marked with a ★) based on the page you are currently on.
 
 ---
 
