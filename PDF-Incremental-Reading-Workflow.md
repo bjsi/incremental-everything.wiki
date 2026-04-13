@@ -108,6 +108,8 @@ When you select text in the PDF Reader and create a highlight, the native RemNot
 | <img src="https://cdn-icons-png.flaticon.com/512/8365/8365483.png" width="16" /> | **Create Incremental Rem** | Extracts the highlight into a standalone Incremental Rem and lets you choose precisely where it should live in your Knowledge Base hierarchy. See the [[dedicated guide here|Create-Incremental-Rem-from-PDF-Highlights]] for full details. |
 | <img src="https://cdn-icons-png.flaticon.com/512/1504/1504044.png" width="16" /> | **Toggle Incremental Rem** | Quick-tags the highlight itself as an Incremental Rem without moving it. The button background turns blue to indicate the highlight is now actively tracked in your queue. |
 
+<img width="700" alt="Pdf highlight menu buttons" src="./assets/pdfhighlight-toolbar.png" />
+
 ### Automatic Position Tracking
 A major benefit of using the **Create Incremental Rem** or **Toggle Incremental Rem** tools while you are reviewing a chapter in the Queue is that the plugin **automatically assumes you have read up to that highlight's page**.
 
