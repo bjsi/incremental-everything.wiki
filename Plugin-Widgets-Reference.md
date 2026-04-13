@@ -45,7 +45,7 @@ Displayed immediately below flashcards in the queue, this widget shows the card'
 - **(7) 🔬**: Opens the Flashcard Repetition History popup
 - **(8) Incremental Rem Status Indicator**: An icon displayed on the right border whenever the current card is also an Incremental Rem, providing instant visual feedback of its dual-status.
 
-<img width="900" alt="Card Toolbar Increm Indicator" src="./assets/card-toolbar-increm-indicator.png" />
+<img width="900" alt="Card Priority Display" src="./assets/card-priority-display.png" />
 
 <img src="./assets/DSR-stats-zoom.png" width="900" alt="Card Stats with SInc Zoomed" />
 
