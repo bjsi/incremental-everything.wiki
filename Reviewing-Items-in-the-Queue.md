@@ -268,15 +268,15 @@ The info bar includes (from left to right):
 
 | Section | Description |
 |---------|-------------|
-| **Priority** | Absolute priority value with KB and Document percentiles |
-| **Incremental Rem Status Indicator** | An icon displayed on the right border whenever the current card is also an Incremental Rem |
-| **Card Shield** | Shield status (if enabled) |
-| **Weighted Shield** | Exponential priority-weighted workload percentage (if enabled) |
-| **Reps & Time** | Total number of reviews (with **lapses** in red parentheses), cumulative review time, **card age**, and **cost** (per year of age/coverage) for this card. Hover over it for an explanatory tooltip. |
-| **D · S · R · SInc** | FSRS Difficulty, Stability (and time passed since last review), Retrievability, and Stability Increase (if enabled) |
-| **🔬** | Opens the Flashcard Repetition History popup |
+|(1) **Priority** | Absolute priority value with KB and Document percentiles |
+|(2) **Card Shield** | Shield status (if enabled) |
+|(3) **Weighted Shield** | Exponential priority-weighted workload percentage (if enabled) |
+|(4) **Reps & Time** | Total number of reviews (with **lapses** in red parentheses), cumulative review time, **card age**, and **cost** (per year of age/coverage) for this card. Hover over it for an explanatory tooltip. |
+|(5)(6) **D · S · R · SInc** | FSRS Difficulty, Stability (and time passed since last review), Retrievability, and Stability Increase (if enabled) |
+|(7) **🔬** | Opens the Flashcard Repetition History popup |
+|(8) **Incremental Rem Status Indicator** | An icon displayed on the right border whenever the current card is also an Incremental Rem |
 
-<img width="900" alt="Card Toolbar Increm Indicator" src="./assets/card-toolbar-increm-indicator.png" />
+<img width="900" alt="Card Priority Display" src="./assets/card-priority-display.png" />
 
 <img src="./assets/DSR-stats-zoom.png" width="900" alt="Card Stats with FSRS DSR" />
 
