@@ -47,6 +47,8 @@ Displayed immediately below flashcards in the queue, this widget shows the card'
 
 <img width="900" alt="Card Priority Display" src="./assets/card-priority-display.png" />
 
+<img src="./assets/card-priority-display-full-queue.png" width="900" alt="Card Toolbar in the Queue" />
+
 ### Queue Toolbar Priority
 Installed directly into the native RemNote Queue Toolbar, this widget guarantees that the **absolute priority** of the current item (both Flashcards and Incremental Rems) is persistently visible during review.
 
