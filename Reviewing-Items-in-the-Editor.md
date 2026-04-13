@@ -115,6 +115,14 @@ To access the timer and review controls, you must click the **"Notes"** button w
 
 <img width="900" alt="Notes pane showing the Review in Editor Timer" src="https://github.com/user-attachments/assets/b802926f-a168-463c-8b63-892333bef427" />
 
+#### Tracking Progress in the Editor
+
+When you are reading a PDF in the editor (instead of the queue), your reading position is not tracked automatically unless you use the extract/toggle widgets. To manually save an exact point as your current reading position:
+
+1. Create a highlight and click the **Bookmark (🔖)** widget in the PDF Highlight Toolbar.
+2. The popup will ask you to select which Incremental Rem you want to save the bookmark to (since a single PDF might be linked to multiple sibling chapters, and the plugin needs to know which one you are currently reviewing).
+3. **Smart Suggestions**: If you previously assigned page ranges to your chapters (via the [PDF Control Panel](./PDF-Incremental-Reading-Workflow.md#3-pdf-control-panel) or inline widget), the Bookmarks popup will automatically suggest the correct Incremental Rem (marked with a ★) based on the page you are currently on.
+
 ---
 
 ## 3. Incremental Reading: Extracts & Clozes
