@@ -4,6 +4,16 @@ This page documents the major changes and improvements for each version of the I
 
 ---
 
+## v0.2.174 - April 13th, 2026
+
+### ✨ New: Create Incremental Rem from Queue Flashcards natively
+* **Direct Queue Conversion:** You can now press `Alt+X` (Incremental Everything) or `Alt+Shift+X` (Extract with Priority) while reviewing a flashcard in the queue to instantly turn that specific flashcard into an Incremental Rem. The command smartly targets the active flashcard Rem without requiring you to manually select the text or use the previewer, integrating flawlessly into your routine flow if you realize a certain flashcard should become a reading task (to clarify issues, add extra details, etc).
+
+### 🎨 UI Polish: Card Priority Display Indicator
+* **Incremental Rem Status Indicator:** The **Card Priority Display** widget (at the bottom of flashcards) now displays an unmistakable visual indicator (the mining icon) on the right border whenever the card you are answering is also an Incremental Rem. This allows you to instantly know the dual-status of the material.
+
+<img width="600" alt="Card Toolbar Increm Indicator" src="./assets/card-toolbar-increm-indicator.png" />
+
 ## v0.2.173 - April 13th, 2026
 
 ### 🐛 Bug Fixes & Compatibility
