@@ -275,7 +275,7 @@ The info bar includes (from left to right):
 | **D · S · R · SInc** | FSRS Difficulty, Stability (and time passed since last review), Retrievability, and Stability Increase (if enabled) |
 | **🔬** | Opens the Flashcard Repetition History popup |
 
-<img width="500" alt="Card Toolbar Increm Indicator" src="./assets/card-toolbar-increm-indicator.png" />
+<img width="800" alt="Card Toolbar Increm Indicator" src="./assets/card-toolbar-increm-indicator.png" />
 
 <img src="./assets/DSR-stats-zoom.png" width="900" alt="Card Stats with FSRS DSR" />
 

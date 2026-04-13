@@ -12,7 +12,7 @@ This page documents the major changes and improvements for each version of the I
 ### 🎨 UI Polish: Card Priority Display Indicator
 * **Incremental Rem Status Indicator:** The **Card Priority Display** widget (at the bottom of flashcards) now displays an unmistakable visual indicator (the mining icon) on the right border whenever the card you are answering is also an Incremental Rem. This allows you to instantly know the dual-status of the material.
 
-<img width="600" alt="Card Toolbar Increm Indicator" src="./assets/card-toolbar-increm-indicator.png" />
+<img width="800" alt="Card Toolbar Increm Indicator" src="./assets/card-toolbar-increm-indicator.png" />
 
 ## v0.2.173 - April 13th, 2026
 

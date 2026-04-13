@@ -43,7 +43,7 @@ Displayed immediately below flashcards in the queue, this widget shows the card'
 - **FSRS DSR Analytics**: Difficulty (D), Stability (S), and Retrievability (R) computed by the plugin's embedded FSRS v6 engine. The exact time passed since the last review is shown next to Stability. Hovering over this section reveals the projected **Next Difficulty** for all four grading options (Again, Hard, Good, Easy).
 - **SInc (Stability Increase)**: The multiplier showing how much stability will grow after a successful review. Hover to see projections for Hard / Good / Easy.
 
-<img width="500" alt="Card Toolbar Increm Indicator" src="./assets/card-toolbar-increm-indicator.png" />
+<img width="800" alt="Card Toolbar Increm Indicator" src="./assets/card-toolbar-increm-indicator.png" />
 
 <img src="./assets/DSR-stats-zoom.png" width="900" alt="Card Stats with SInc Zoomed" />
 
