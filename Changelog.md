@@ -6,6 +6,24 @@ This page documents the major changes and improvements for each version of the I
 
 ## v0.2.170 - April 12th, 2026
 
+### ✨ Overhaul: PDF Incremental Reading Flow
+
+We've re-engineered how PDFs are handled to support deep, structured reading. This update focuses on position tracking, streamlined extraction, and better management of long documents.
+
+* **Smart Position Tracking:** The plugin now automatically remembers your last saved reading position for every PDF chapter (provided you created extracts or set the bookmark in a PDF highlight). When you review an Incremental Rem in the queue, the reader scrolls precisely to where you left off.
+* **Automatic Bookmarking:** Creating an extract or toggling a highlight as incremental now automatically updates your reading position to that location, adding an entry to your reading history.
+* **Enhanced PDF Toolbar:** Three new utility buttons have been added to the native PDF highlight menu:
+    * 🔖 **Set Bookmark Position:** Manually record your current page.
+    * <img src="https://cdn-icons-png.flaticon.com/512/8365/8365483.png" width="16" /> **Create Incremental Rem:** Extract highlights into standalone items and choose their location in your hierarchy.
+    * <img src="https://cdn-icons-png.flaticon.com/512/1504/1504044.png" width="16" /> **Toggle Incremental Rem:** Quick-tag a highlight for later review without moving it.
+* **Hierarchical Management:** Use the **PDF Control Panel** to split long PDFs into chapters, manage page ranges, and view reading statistics in a containment tree.
+* **Inline Management:** Manage PDF page ranges and record positions directly from the **Priority Editor** sidebar without leaving your document.
+
+📖 **Learn more:** See the full [[PDF Incremental Reading Workflow]] and the guide on [[Creating IncRems from PDF Highlights|Create-Incremental-Rem-from-PDF-Highlights]].
+
+<img width="700" alt="Pdf highlight menu buttons" src="./assets/pdfhighlight-toolbar.png" />
+
+
 ### ✨ Re-enabled: Collapse Queue Top Bar (IncRem Only)
 
 The **Collapse Queue Top Bar** setting is back — previously disabled due to cross-widget timing issues, it has been re-implemented cleanly using the same `:has()` CSS-gating pattern established in this release.
