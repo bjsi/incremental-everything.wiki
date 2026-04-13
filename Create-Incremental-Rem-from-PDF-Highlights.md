@@ -4,11 +4,11 @@ This feature allows you to extract PDF highlights into standalone Incremental Re
 
 1. **Create a highlight** in a PDF by selecting text
 2. **Click the highlight** to open the popup menu
-3. **Click "Create Incremental Rem"** (the puzzle icon button)
+3. **Click "Create Incremental Rem"** (the funnel icon button)
 4. **Select a parent** from the hierarchical tree that appears
 5. **Press Enter** to confirm — your new Incremental Rem is created
 
-<img width="700" alt="Create Inc Rem pdf highlight menu button" src="https://github.com/user-attachments/assets/b54cc992-2610-4bfa-9bfd-3196a5c377ff" />
+<img width="700" alt="Create Inc Rem pdf highlight menu button" src="/assets/pdfhighlight-create-inc-rem.png" />
 
 ## Parent Selector Features
 
@@ -46,7 +46,9 @@ If you need a destination that doesn't exist yet (e.g., "Section D" under "Chapt
 
 - **New Rem**: Created under your chosen parent with the highlight text + a pinned reference to the source
 - **Incremental status**: The new Rem is tagged as Incremental and scheduled for review
-- **Original highlight**: Its Incremental tag is removed (if any) and color resets to yellow
+- **Original highlight**: Its Incremental tag is removed (if any) and it is tagged with `pdfextract` (which handles its visual styling via CSS).
+- **Auto-Bookmark**: If you are in the Queue, your current reading position is automatically updated to the location of this highlight, and an entry is added to your reading history.
+
 
 ## When to Use
 
@@ -61,7 +63,7 @@ If you need a destination that doesn't exist yet (e.g., "Section D" under "Chapt
 | Feature | Toggle Incremental Rem | Create Incremental Rem |
 |---------|------------------------|------------------------|
 | **Location** | Highlight stays in PDF structure | New Rem under parent of your choice |
-| **Original highlight** | Becomes the Incremental Rem | Remains as yellow reference |
+| **Original highlight** | Becomes the Incremental Rem | Remains as a reference |
 | **Use when** | Quick marking for later review | Organizing into knowledge structure |
 
 
