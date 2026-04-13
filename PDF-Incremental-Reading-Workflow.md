@@ -4,17 +4,26 @@ This page documents how to use the **Incremental Everything** plugin to incremen
 
 ---
 
-## Overview: The PDF Split Approach
+## Overview: The Full Incremental Workflow
+
+The **Incremental Everything** approach to PDFs is designed to support deep reading without feeling overwhelmed. The workflow typically looks like this:
+
+1. **Split & Prioritize**: Instead of one massive PDF to read, you create multiple Incremental Rems for the PDF (e.g., one per chapter or section) and assign each a priority.
+2. **Read in the Queue**: When a chapter is due, it appears in your Queue. The PDF Reader automatically opens at your last saved reading position.
+3. **Extract & Organize**: As you encounter important information, you use PDF highlights. With the PDF Highlight Toolbar utilities, you can easily turn these highlights into their own Incremental Rems, seamlessly organizing them into your Knowledge Base structure.
+4. **Track Position**: When you extract information (or toggle a highlight as incremental), the plugin **automatically saves that highlight's page as your current reading position**. You can also update the position manually using the inline priority widget or toolbar.
+5. **Manage Globally**: Use the **PDF Control Panel** to manage all chapters from a single interface.
+
+
+---
+
+## Step-by-Step Setup
 
 The core idea is to **link multiple Incremental Rems to the same PDF**, each covering a different page range. This lets you:
 
 - Queue chapters independently with their own priorities and schedules
 - Use the **PDF Control Panel** to manage all chapters from a single interface
 - Switch between reading the PDF and processing your notes per chapter
-
----
-
-## Step-by-Step Setup
 
 ### 1. PDF Structure Setup
 
@@ -89,7 +98,24 @@ This is useful when you split a chapter into sub-sections during incremental rea
 
 ---
 
-## 4. Flexible Processing Modes
+## 4. PDF Highlight Toolbar Utilities
+
+When you select text in the PDF Reader and create a highlight, the native RemNote popup toolbar appears. The plugin injects three powerful widgets into this toolbar to help you process and organize information on the fly:
+
+| Icon | Tool | Description |
+|------|------|-------------|
+| 🔖 | **Set Bookmark Position** | Manually records your current reading position at this highlight's exact page. *(Note: Using the extraction tools below will also do this automatically).* |
+| <img src="https://cdn-icons-png.flaticon.com/512/8365/8365483.png" width="16" /> | **Create Incremental Rem** | Extracts the highlight into a standalone Incremental Rem and lets you choose precisely where it should live in your Knowledge Base hierarchy. See the [dedicated guide here](Create-Incremental-Rem-from-PDF-Highlights.md) for full details. |
+| <img src="https://cdn-icons-png.flaticon.com/512/1504/1504044.png" width="16" /> | **Toggle Incremental Rem** | Quick-tags the highlight itself as an Incremental Rem without moving it. The button background turns blue to indicate the highlight is now actively tracked in your queue. |
+
+### Automatic Position Tracking
+A major benefit of using the **Create Incremental Rem** or **Toggle Incremental Rem** tools while you are reviewing a chapter in the Queue is that the plugin **automatically assumes you have read up to that highlight's page**.
+
+It will seamlessly update the bookmark/reading position for the current chapter, so the next time the item is due, you will be taken right back to where you left off — no need to manually click the 🔖 button.
+
+---
+
+## 5. Flexible Processing Modes
 
 Each chapter rem can be opened in two modes, controlled by tags:
 
@@ -128,7 +154,7 @@ If an Incremental Rem has **multiple PDF sources**, the plugin uses the `#prefer
 
 ---
 
-## 5. Inline PDF Range Management (Priority Editor)
+## 6. Inline PDF Range Management (Priority Editor)
 
 For a faster workflow when the PDF is open on the right side of the screen, you can manage a rem's page range **directly from the Priority Editor** sidebar widget — without opening any popup.
 
