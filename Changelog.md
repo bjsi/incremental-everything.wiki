@@ -6,9 +6,9 @@ This page documents the major changes and improvements for each version of the I
 
 ## v0.2.170 - April 13th, 2026
 
-### ✨ Overhaul: PDF Incremental Reading Flow
+### ✨ PDF Incremental Reading Flow Improvements
 
-We've re-engineered how PDFs are handled to support deep, structured reading. This update focuses on position tracking, streamlined extraction, and better management of long documents.
+We've improved how PDFs are handled to support deep, structured reading. This update focuses on position tracking, streamlined extraction, and better management of long documents.
 
 * **Smart Position Tracking:** The plugin now automatically remembers your last saved reading position for every PDF chapter (provided you created extracts or set the bookmark in a PDF highlight). When you review an Incremental Rem in the queue, the reader scrolls precisely to where you left off.
 * **Automatic Bookmarking:** Creating an extract or toggling a highlight as incremental now automatically updates your reading position to that location, adding an entry to your reading history.
