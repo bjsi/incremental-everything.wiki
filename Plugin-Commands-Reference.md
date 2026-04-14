@@ -122,6 +122,11 @@ See the [[Keyboard Shortcuts]] page for default bindings.
 - **Toggle Inc Rems in this device** (Queue Menu)
   Permanently toggle whether Incremental Rems should appear in the queue on the current device (saved to local storage). Useful for devices with smaller screens where the reading interface is cluttered. A yellow banner will appear for 10 seconds whenever you enter the queue to remind you if they are disabled.
 
+
+  <img width="400" alt="Queue Menu in Mobile" src="./assets/queue-memu-mobile.png" />
+
+  <img width="400" alt="Queue in Mobile showing No Inc Rem in this Device indicator" src="./assets/queue-mobile-devicenoincrem-indicator.png" />
+
 ## System & Maintenance Commands
 
 - **Update all inherited Card Priorities**
