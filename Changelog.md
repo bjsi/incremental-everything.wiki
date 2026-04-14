@@ -8,10 +8,10 @@ This page documents the major changes and improvements for each version of the I
 
 ### ✨ New: Device-Specific Incremental Rem Toggle
 * **Local Disable via Queue Menu:** You can now permanently disable the injection of Incremental Rems on a specific device (like your mobile phone) via the new **"Toggle Inc Rems in this device"** option in the Queue Menu (top right corner).
-* **Persistent Visual Feedback:** When disabled, a persistent `🚫 Inc Rems disabled (Device)` yellow banner appears in the Queue Toolbar during the first 10 seconds of entering the queue. It provides a quick way to re-enable Incremental Rems without pestering you or taking up valuable mobile screen real-estate permanently.
+* **Visual Feedback:** When disabled, a `🚫 Inc Rems disabled (Device)` yellow banner appears in the Queue Toolbar during the first 10 seconds of entering the queue. It provides a quick way to re-enable Incremental Rems without pestering you or taking up valuable mobile screen real-estate permanently.
 * **Separated from 15-Min Timer:** This new device-specific state behaves identically to the "15 min" timer (temporarily blocking IncRems), but is correctly saved to Local Storage instead of Synced Storage so toggling it on your phone won't affect your desktop. 
 
-<img width="400" alt="Queue Menu in Mobile" src="./assets/queue-memu-mobile.png" />
+<img width="400" alt="Queue Menu in Mobile" src="./assets/queue-menu-mobile.png" />
 
 <img width="400" alt="Queue in Mobile showing No Inc Rem in this Device indicator" src="./assets/queue-mobile-devicenoincrem-indicator.png" />
 
