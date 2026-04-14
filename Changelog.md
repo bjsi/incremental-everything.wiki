@@ -4,7 +4,7 @@ This page documents the major changes and improvements for each version of the I
 
 ---
 
-## v0.2.174 - April 13th, 2026
+## v0.2.174 - April 14th, 2026
 
 ### ✨ New: Device-Specific Incremental Rem Toggle
 * **Local Disable via Queue Menu:** You can now permanently disable the injection of Incremental Rems on a specific device (like your mobile phone) via the new **"Toggle Inc Rems in this device"** option in the Queue Menu (top right corner).
