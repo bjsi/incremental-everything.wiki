@@ -116,6 +116,12 @@ See the [[Keyboard Shortcuts]] page for default bindings.
 - **Jump to Rem by ID**
   Utility to navigate quickly based on raw IDs.
 
+- **No Inc Rem for 15 min** (Queue Menu)
+  Temporarily disables the injection of Incremental Rems into your queue for 15 minutes, allowing you to focus purely on flashcards. A timer countdown widget appears in the queue to show the remaining time.
+
+- **Toggle Inc Rems in this device** (Queue Menu)
+  Permanently toggle whether Incremental Rems should appear in the queue on the current device (saved to local storage). Useful for devices with smaller screens where the reading interface is cluttered. A yellow banner will appear for 10 seconds whenever you enter the queue to remind you if they are disabled.
+
 ## System & Maintenance Commands
 
 - **Update all inherited Card Priorities**

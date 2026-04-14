@@ -6,6 +6,11 @@ This page documents the major changes and improvements for each version of the I
 
 ## v0.2.174 - April 13th, 2026
 
+### ✨ New: Device-Specific Incremental Rem Toggle
+* **Local Disable via Queue Menu:** You can now permanently disable the injection of Incremental Rems on a specific device (like your mobile phone) via the new **"Toggle Inc Rems in this device"** option in the Queue Menu (top right corner).
+* **Persistent Visual Feedback:** When disabled, a persistent `🚫 Inc Rems disabled (Device)` yellow banner appears in the Queue Toolbar during the first 10 seconds of entering the queue. It provides a quick way to re-enable Incremental Rems without pestering you or taking up valuable mobile screen real-estate permanently.
+* **Separated from 15-Min Timer:** This new device-specific state behaves identically to the "15 min" timer (temporarily blocking IncRems), but is correctly saved to Local Storage instead of Synced Storage so toggling it on your phone won't affect your desktop. 
+
 ### ✨ New: Create Incremental Rem from Queue Flashcards natively
 * **Direct Queue Conversion:** You can now press `Alt+X` (Incremental Everything) or `Alt+Shift+X` (Extract with Priority) while reviewing a flashcard in the queue to instantly turn that specific flashcard into an Incremental Rem. The command smartly targets the active flashcard Rem without requiring you to manually select the text or use the previewer, integrating flawlessly into your routine flow if you realize a certain flashcard should become a reading task (to clarify issues, add extra details, etc).
 
