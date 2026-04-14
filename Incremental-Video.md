@@ -98,7 +98,7 @@ The extract becomes a new Incremental Rem in your queue. When you review it late
 ## Automatic Transcription (macOS)
 
 > [!NOTE]
-> [P.S.: Currently down after YouTube recent anti-bot measures]
+> Currently down after YouTube recent anti-bot measures
 
 When creating a Video Extract, the plugin can automatically fetch the YouTube transcript for that segment and save it as a child Rem under the extract. This makes the spoken content searchable and reviewable as text, and makes it much easier to process the content (create flashcards, summarize, etc).
 
