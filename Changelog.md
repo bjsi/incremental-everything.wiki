@@ -50,6 +50,13 @@ Two improvements to the **Card Priority Shield** (the 🛡️ metric shown on fl
 
 📖 See [[Priorities for Flashcards|Priorities-for-Flashcards#monitoring-your-load-card-shield]] and [[Prioritization & Sorting|Prioritization-&-Sorting#priority-shield]] for details.
 
+### 🐛 Bug Fix: Opt+x Priority Inheritance Cache Gap
+
+Fixed a race condition that prevented newly created Incremental Rems via `opt+x` (Extract) from reliably inheriting the priority of their parent Incremental Rem on Web and Mobile platforms.
+
+*   **The Issue:** RemNote's cross-iframe SDK bridge introduces a tiny delay when moving a Rem (`setParent`). At creation, the background tree-climbing function checked `extractRem.parent`, found it `undefined` (due to the cache delay), and incorrectly fell back to the default priority instead of inheriting from the source extraction Rem.
+*   **The Fix:** Added an `explicitParentId` override parameter to `initIncrementalRem` and the tree-traversal logic (`findClosestAncestorWithAnyPriority`). Since `opt+x` *knows* what parent it just assigned the extract to, it passes the ID directly, bypassing the SDK's stale local cache entirely for the critical first step.
+
 ---
 
 ## v0.2.175 - April 14th, 2026
