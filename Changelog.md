@@ -27,6 +27,14 @@ The 5-second debounce that delayed the background inheritance cascade has been r
 
 The cascade now fires immediately upon any priority write. The existing serialization guard (`cascadeRunning` queue) is preserved for the case where a new trigger arrives while a cascade is still executing.
 
+### ⚡ Performance & UX: PDF Bookmark Popup Improvements
+
+Two improvements to the **🔖 Set Bookmark Position** popup (opened from the PDF Highlight Toolbar):
+
+* **Instant open when reviewing in the Queue:** The popup previously called `findPDFinRem` — a recursive child-search through the active IncRem's subtree — to confirm the on-screen PDF matched the queue item before showing the "Update Current Queue Reading" button. This validation was unnecessary: the highlight's `docId` is already derived from the highlight rem itself (via `getPdfInfoFromHighlight`), so a PDF/IncRem mismatch is impossible in this context. The call has been removed. The popup now displays its queue-context button instantly, with no traversal overhead.
+
+* **"Update Current Queue Reading" now closes the popup automatically:** Previously the button fired `saveBookmark` without waiting for it to complete, and then left the popup open. The handler is now `async`, properly `await`s the save, and then calls `closePopup()` — ensuring the popup is never torn down mid-write.
+
 ---
 
 ## v0.2.175 - April 14th, 2026

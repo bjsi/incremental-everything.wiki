@@ -115,6 +115,12 @@ A major benefit of using the **Create Incremental Rem** or **Toggle Incremental 
 
 It will seamlessly update the bookmark/reading position for the current chapter, so the next time the item is due, you will be taken right back to where you left off — no need to manually click the 🔖 button.
 
+### 🔖 Set Bookmark Position — Queue Behaviour
+
+When you click 🔖 while reviewing in the Queue, the popup opens instantly (no search overhead) and shows a single **"Update Current Queue Reading"** button pre-targeted at the active chapter. Clicking it saves the bookmark and **closes the popup automatically** so you can continue reading without an extra click.
+
+- Outside the Queue, the popup falls back to showing all Incremental Rems linked to this PDF (the full list), letting you choose which chapter should receive the bookmark.
+
 ---
 
 ## 5. Flexible Processing Modes
