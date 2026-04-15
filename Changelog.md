@@ -29,11 +29,16 @@ The cascade now fires immediately upon any priority write. The existing serializ
 
 ### ⚡ Performance & UX: PDF Bookmark Popup Improvements
 
-Two improvements to the **🔖 Set Bookmark Position** popup (opened from the PDF Highlight Toolbar):
+Three improvements to the **🔖 Set Bookmark Position** popup (opened from the PDF Highlight Toolbar):
 
-* **Instant open when reviewing in the Queue:** The popup previously called `findPDFinRem` — a recursive child-search through the active IncRem's subtree — to confirm the on-screen PDF matched the queue item before showing the "Update Current Queue Reading" button. This validation was unnecessary: the highlight's `docId` is already derived from the highlight rem itself (via `getPdfInfoFromHighlight`), so a PDF/IncRem mismatch is impossible in this context. The call has been removed. The popup now displays its queue-context button instantly, with no traversal overhead.
+* **Instant open when reviewing in the Queue:** When in the queue, the popup now uses a dedicated fast path that skips all KB-wide searches. Specifically:
+    * `findAllRemsForPDF` — a full-KB scan that iterates every rem to find all IncRems associated with the same PDF — is **completely skipped**. It was the primary source of the lag (the popup was iterating thousands of rems to build the hierarchical list of associated reading items), and its result was not even rendered in queue mode (the associated rem list is hidden in favour of the single-rem queue button).
+    * `findPDFinRem` — a recursive child-search through the active IncRem's subtree used for queue-context validation — was also skipped (this was the fix in the prior text; `findAllRemsForPDF` is the more significant one).
+    * The queue path now performs exactly: one `rem.findOne` (the current queue rem) + one `safeRemTextToString` (for the label) + one `getPageHistory` (to show the "Queue Reading Bookmarks" section). The popup renders in near-zero time.
 
 * **"Update Current Queue Reading" now closes the popup automatically:** Previously the button fired `saveBookmark` without waiting for it to complete, and then left the popup open. The handler is now `async`, properly `await`s the save, and then calls `closePopup()` — ensuring the popup is never torn down mid-write.
+
+* **Robustness: `safeRemTextToString` for rem name display:** The queue-context label (shown below the "Update Current Queue Reading" button) now uses `safeRemTextToString` instead of `plugin.richText.toString`. This handles IncRem names that contain embedded references, images, or other complex rich-text elements that the native conversion cannot process cleanly.
 
 ### 🛡️ Improved: Card Priority Shield Stability
 
