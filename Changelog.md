@@ -35,6 +35,16 @@ Two improvements to the **🔖 Set Bookmark Position** popup (opened from the PD
 
 * **"Update Current Queue Reading" now closes the popup automatically:** Previously the button fired `saveBookmark` without waiting for it to complete, and then left the popup open. The handler is now `async`, properly `await`s the save, and then calls `closePopup()` — ensuring the popup is never torn down mid-write.
 
+### 🛡️ Improved: Card Priority Shield Stability
+
+Two improvements to the **Card Priority Shield** (the 🛡️ metric shown on flashcard turns):
+
+* **"Start of Today" due boundary:** The shield now only considers cards that were due **before the start of today** (midnight in the user's local timezone). Previously, any card that became due during a session — for example after being rated *Again*, resetting its interval to a few minutes — would immediately colour the shield, causing unstable readings throughout the day. With this change, the shield exclusively reflects cards that were already waiting for review *before* the session started, aligning with the SuperMemo philosophy that the "Outstanding Queue" is defined once per day and its composition never changes intra-day. **This change applies to both the live display and the QueueExit history record.**
+
+* **QueueExit live verification:** When the session ends and the shield value is written to the history graph, the plugin now performs a live `rem.getCards()` check on the top-priority candidate before committing the result. If the cache entry turns out to be stale (e.g. the card was rescheduled earlier in the session), the plugin automatically escalates to the next priority level and retries — up to 20 API calls total, grouped by priority tier. This eliminates phantom low-shield readings caused by stale cache data persisting into the history.
+
+📖 See [[Priorities for Flashcards|Priorities-for-Flashcards#monitoring-your-load-card-shield]] and [[Prioritization & Sorting|Prioritization-&-Sorting#priority-shield]] for details.
+
 ---
 
 ## v0.2.175 - April 14th, 2026

@@ -289,6 +289,9 @@ The shield displays the priority of the **most important due Incremental Rem / F
 
 The Shield metric for Incremental Rems is separate of that for Flashcards; each one consider exclusively its own scope (IncRems or Flashcards).
 
+> [!NOTE]
+> **Card Shield only:** The card shield uses a **"start of today"** boundary — only cards with a `nextRepetitionTime` on or before midnight of the current day (user's local timezone) are counted. Cards that become due *during* the session (e.g. from an *Again* rating) are excluded until the next day. This keeps the shield stable throughout the day and aligns with the SuperMemo principle that the Outstanding Queue is formed once per day. See [[Priorities for Flashcards|Priorities-for-Flashcards#start-of-today-boundary]] for full details.
+
 <img width="1000" alt="priority-shield-increm" src="https://github.com/user-attachments/assets/b698cb43-4f16-4907-a92a-ab1cda800ca7" />
 
 <img width="1000" alt="priority-shield-cards" src="https://github.com/user-attachments/assets/206bcc27-a186-42be-9d52-66afccc16b9e" />

@@ -150,7 +150,23 @@ Just like for reading material, the queue displays a **[Priority Shield](Priorit
     * Shield = **P10**: You are safe. You've reviewed everything more important than P10.
     * Shield = **P1**: **Danger.** You have extremely critical cards pending review. Stop reading new things and clear your cards!
 
-You can view the history of your Card Shield in the "Priority Shield History" graph to track your retention discipline over time.
+### "Start of Today" Boundary
+
+The Card Shield uses a **start-of-today** threshold to decide which cards count as "due". Only cards with a `nextRepetitionTime` on or before **midnight** of the current day (in your local timezone) are included.
+
+This means cards that became due *during* the current session — for example, a card you rated *Again* a few minutes ago, which gets a very short new interval — do **not** immediately affect the shield. This design choice is deliberate:
+
+* **Stability:** In SuperMemo's model, the "Outstanding Queue" is formed once at the start of a study day and does not change throughout the day. The shield should reflect *pre-existing* overdue priority pressure, not intraday scheduling noise.
+* **Honest measurement:** A card you just rated *Again* is not something you "missed" — it is part of the current session's work. Including it would cause the shield to artificially drop during normal review.
+
+> [!NOTE]
+> This boundary applies to **both** the live shield shown during the queue and the QueueExit value written to the history graph.
+
+### QueueExit Live Verification
+
+When the session ends, before writing the shield value to the history graph, the plugin performs a **live `rem.getCards()` check** on the highest-priority candidate from the cache. If the cache entry turns out to be stale (e.g., the card was reviewed or rescheduled since the cache was last built), the plugin escalates to the next priority tier and retries — up to **20 API calls total**, grouped by priority level. This prevents phantom low-shield readings in the history caused by stale cache data.
+
+You can view the history of your Card Shield in the "[[Priority Shield History|Prioritization-&-Sorting#priority-shield-history]]" graph to track your retention discipline over time.
 
 <img width="800" alt="Card Priority Shield history" src="https://github.com/user-attachments/assets/d082cc01-a089-41c0-a6c0-24ece4662400" />
 
