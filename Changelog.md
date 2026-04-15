@@ -4,6 +4,25 @@ This page documents the major changes and improvements for each version of the I
 
 ---
 
+## v0.2.178 - April 15th, 2026
+
+### ✨ New: Card Cluster Awareness in Priority Review Documents
+
+The **Priority Review Document** generator now respects RemNote's native **[Card Cluster](https://help.remnote.com/en/articles/10104223-card-clusters)** powerup (added via `/cluster`).
+
+**The problem it solves:** When building a Priority Review Document, the plugin would select individual flashcard rems based on priority. If, for example, only one member of a cluster was selected (the one with the highest individual priority), the other cluster members would be absent from the document. RemNote requires all cluster members to be present together to render and schedule the cluster correctly — so the cluster would silently break inside the review queue.
+
+**The fix:** During document generation, every time a flashcard rem is selected, the plugin now checks whether its **direct parent** carries the Card Cluster powerup. If it does, all sibling rems (children of the same clustered parent) that also have due cards are automatically pulled into the document alongside it.
+
+* **Cluster integrity preserved:** All due cluster siblings are added immediately after the triggering rem, so they appear together as a unit in the resulting queue — exactly as RemNote's native clustering expects.
+* **No duplicate portals:** A deduplication set ensures each rem appears at most once, even if multiple cluster members independently meet the priority threshold.
+* **Graceful fallback:** The cluster check is fully non-fatal. If the powerup code cannot be resolved (RemNote does not yet expose it in the public SDK), the plugin also checks the parent rem's tags for any text containing "cluster", covering any future SDK gaps.
+* **Siblings outside the item budget:** Cluster siblings are added regardless of whether the total count exceeds the requested number of items — this is intentional, as a partial cluster would be worse than a slightly larger document.
+
+📖 See [[Priority Review Document|Priority-Review-Document#card-cluster-support]] for more details.
+
+---
+
 ## v0.2.175 - April 14th, 2026
 
 ### ✨ New: Device-Specific Incremental Rem Toggle

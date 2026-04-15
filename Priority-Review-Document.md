@@ -12,6 +12,7 @@ The **Priority Review Document** is a powerful feature designed to solve the "in
   - [3. Review](#3-review)
 - [How Items Are Selected](#how-items-are-selected)
   - [Priority Review Document Graph View](#priority-review-document-graph-view)
+- [Card Cluster Support](#card-cluster-support)
 - [Smart Scope & Priority Shield Integration](#smart-scope--priority-shield-integration)
 - [Best Practices](#best-practices)
 
@@ -104,6 +105,40 @@ This visualization helps you verify:
 <img width="400" alt="Sorting Criteria randomness" src="https://github.com/user-attachments/assets/544ec922-131d-4017-95dd-df6a6798b8c1" />
 
 <img width="500" alt="Create Priority Review Doc dialog" src="https://github.com/user-attachments/assets/6f8f9a49-16e9-469f-b204-420e90814f40" />
+
+## Card Cluster Support
+
+RemNote's **[Card Cluster](https://help.remnote.com/en/articles/10104223-card-clusters)** powerup (activated via `/cluster`) lets you group closely related flashcards under a shared parent so they are always reviewed together in the queue. When you practice a cluster, RemNote shows the sibling cards in order — the ones before the active card in grey for context, and the remaining ones as empty boxes.
+
+### The Problem
+
+Without any special handling, the Priority Review Document generator would select individual flashcard rems based solely on priority. If a clustered parent had three children — all with due cards — but only one ranked among the top-N by priority, the other two siblings would be absent from the document. When RemNote encountered that isolated rem during the review queue, it would have no cluster siblings to display, silently breaking the cluster experience.
+
+### How the Plugin Handles It
+
+Starting from **v0.2.178**, every time a flashcard rem is selected for inclusion in the document, the plugin:
+
+1. Looks up the rem's **direct parent**.
+2. Checks whether the parent carries the Card Cluster powerup (using multiple code variants and a tag-name fallback, since RemNote does not yet expose the cluster powerup code in its public Plugin SDK).
+3. If a cluster is detected, **all sibling rems** (other direct children of that parent) that currently have **due cards** are automatically added to the document alongside the triggering rem.
+
+### What This Means in Practice
+
+| Scenario | Behaviour |
+|---|---|
+| Only one cluster member meets the priority threshold | All due siblings are pulled in automatically |
+| Multiple cluster members independently meet the threshold | Each one triggers the cluster check; the deduplication set ensures no rem is added twice |
+| No cluster members are due | Nothing extra is added (the normal selection path applies) |
+| Cluster siblings push the total above the configured item limit | Siblings are still included — a partial cluster would break the queue experience |
+
+> [!NOTE]
+> The item count shown in the document metadata reflects the **actual** number of portals created, which may exceed your requested limit when cluster siblings are added. This is intentional and expected.
+
+### Why You Don't Need to Do Anything
+
+The cluster expansion is **fully automatic**. As long as your flashcard rems have been grouped under a parent tagged with `/cluster`, the plugin detects and respects the cluster. No extra configuration is required.
+
+---
 
 ## Smart Scope & Priority Shield Integration
 
