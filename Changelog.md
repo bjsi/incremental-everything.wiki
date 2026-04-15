@@ -40,6 +40,14 @@ Three improvements to the **🔖 Set Bookmark Position** popup (opened from the 
 
 * **Robustness: `safeRemTextToString` for rem name display:** The queue-context label (shown below the "Update Current Queue Reading" button) now uses `safeRemTextToString` instead of `plugin.richText.toString`. This handles IncRem names that contain embedded references, images, or other complex rich-text elements that the native conversion cannot process cleanly.
 
+### ✨ Improved: PDF Bookmark Popup — Highlight Text Preview & Order
+
+Two UX improvements to the **Queue Reading Bookmarks** section of the 🔖 Bookmark Position popup:
+
+*   **Highlight text preview:** Each saved bookmark entry now shows a second line with the text of the original PDF highlight it was created from (italic, muted, capped at 90 characters). This makes it easy to identify which part of the reading the bookmark corresponds to at a glance.
+*   **Most-recent-first ordering:** Bookmark entries are now sorted by timestamp descending — the most recent bookmark appears at the top of the list.
+
+
 ### 🛡️ Improved: Card Priority Shield Stability
 
 Two improvements to the **Card Priority Shield** (the 🛡️ metric shown on flashcard turns):
@@ -62,6 +70,14 @@ Fixed a race condition that prevented newly created Incremental Rems via `opt+x`
 When executing an Extract command (`Opt+X` / `Opt+Shift+X`) on an Incremental Rem that was originally extracted from a PDF highlight, the newly created sub-extract will now **automatically inherit the reference pin to the original PDF highlight**. 
 
 This means deep child extracts will contain two pins: one pointing to the immediate parent, and a second one bridging directly back to the original native PDF highlight, preserving one-click access to the source document context no matter how deep your extraction tree goes.
+
+### 🐛 Bug Fix: Create IncRem Toolbar Extracting Wrong Highlight
+
+Fixed a bug where pressing the **Create IncRem** button (funnel icon in the PDF Highlight Toolbar) on a **second** highlight would incorrectly create the extract from the **first** highlight of the session instead.
+
+*   **The Issue:** The toolbar widget cached the highlight's rem ID in React state (`useState`) on mount, read once via `useEffect`. RemNote reuses the same toolbar widget instance across different highlight selections without remounting it — so the state was never updated after the first selection, causing all subsequent clicks to use the stale first-highlight ID.
+*   **The Fix:** Removed the cached state entirely. The widget context (`getWidgetContext`) is now called fresh inside the click handler on every press, guaranteeing the currently-selected highlight's ID is always used.
+
 
 ---
 
