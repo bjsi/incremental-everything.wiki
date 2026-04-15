@@ -47,6 +47,7 @@ If you need a destination that doesn't exist yet (e.g., "Section D" under "Chapt
 - **New Rem**: Created under your chosen parent with the highlight text + a pinned reference to the source
 - **Incremental status**: The new Rem is tagged as Incremental and scheduled for review
 - **Original highlight**: Its Incremental tag is removed (if any) and it is tagged with `pdfextract` (which handles its visual styling via CSS).
+- **Deep Reference Pinning**: Any future sub-extracts made from this new Rem (using the `Opt+X` or `Opt+Shift+X` shortcuts) will automatically inherit the reference pin bridged to the original highlight!
 - **Auto-Bookmark**: If you are in the Queue, your current reading position is automatically updated to the location of this highlight, and an entry is added to your reading history.
 
 

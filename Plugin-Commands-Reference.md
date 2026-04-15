@@ -15,7 +15,7 @@ See the [[Keyboard Shortcuts]] page for default bindings.
 
 - **[Extract with Priority](Getting-Started#making-a-rem-incremental)** (`Opt+Shift+X` / `Alt+Shift+X`)
   Tags the target with the `#Incremental` powerup and immediately opens the **Priority & Interval Popup**.
-  **Text Selection:** Performs a **[[Text Extract|Reviewing-Items-in-the-Editor#extracting-text]]**, creating a new child Rem from the selected text. The source text is highlighted in **blue**, and a **reference pin** to the new extract is inserted immediately after. The **parent Rem** is tagged with `#remove-from-queue`, and the new extract includes a back-reference to the parent.
+  **Text Selection:** Performs a **[[Text Extract|Reviewing-Items-in-the-Editor#extracting-text]]**, creating a new child Rem from the selected text. The source text is highlighted in **blue**, and a **reference pin** to the new extract is inserted immediately after. The **parent Rem** is tagged with `#remove-from-queue`, and the new extract includes a back-reference to the parent. If you extract from a PDF highlight, the new sub-extract will also automatically inherit a reference pin bridging directly back to the original PDF source!
   **Multi-rem selection:** When multiple Rems are selected, all are initialized as Incremental and the popup opens in **batch mode**.
 
 ![Extract Selection Demo](./assets/extract-selected-text.gif)

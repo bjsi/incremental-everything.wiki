@@ -57,6 +57,12 @@ Fixed a race condition that prevented newly created Incremental Rems via `opt+x`
 *   **The Issue:** RemNote's cross-iframe SDK bridge introduces a tiny delay when moving a Rem (`setParent`). At creation, the background tree-climbing function checked `extractRem.parent`, found it `undefined` (due to the cache delay), and incorrectly fell back to the default priority instead of inheriting from the source extraction Rem.
 *   **The Fix:** Added an `explicitParentId` override parameter to `initIncrementalRem` and the tree-traversal logic (`findClosestAncestorWithAnyPriority`). Since `opt+x` *knows* what parent it just assigned the extract to, it passes the ID directly, bypassing the SDK's stale local cache entirely for the critical first step.
 
+### ✨ Improved: Deep PDF Reference Pinning for Extracts
+
+When executing an Extract command (`Opt+X` / `Opt+Shift+X`) on an Incremental Rem that was originally extracted from a PDF highlight, the newly created sub-extract will now **automatically inherit the reference pin to the original PDF highlight**. 
+
+This means deep child extracts will contain two pins: one pointing to the immediate parent, and a second one bridging directly back to the original native PDF highlight, preserving one-click access to the source document context no matter how deep your extraction tree goes.
+
 ---
 
 ## v0.2.175 - April 14th, 2026

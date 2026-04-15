@@ -11,7 +11,7 @@ The **Incremental Everything** approach to PDFs is designed to support deep read
 1. **Split & Prioritize**: Instead of one massive PDF to read, you create multiple Incremental Rems for the PDF (e.g., one per chapter or section) and assign each a priority.
 2. **Read in the Queue**: When a chapter is due, it appears in your Queue. The PDF Reader automatically opens at your last saved reading position.
 3. **Extract & Organize**: As you encounter important information, you use PDF highlights. With the PDF Highlight Toolbar utilities, you can easily turn these highlights into their own Incremental Rems, seamlessly organizing them into your Knowledge Base structure.
-4. **Track Position**: When you extract information (or toggle a highlight as incremental), the plugin **automatically saves that highlight's page as your current reading position**. You can also update the position manually using the inline priority widget or toolbar.
+4. **Track Position & Deep Link**: When you extract information (or toggle a highlight as incremental), the plugin **automatically saves that highlight's page as your current reading position**. Furthermore, if you extract sub-text from those Incremental Rems later, the new sub-extracts will smartly inherit a reference pin bridging directly back to the original PDF highlight!
 5. **Manage Globally**: Use the **PDF Control Panel** to manage all chapters from a single interface.
 
 
