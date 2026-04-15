@@ -21,6 +21,12 @@ The **Priority Review Document** generator now respects RemNote's native **[Card
 
 📖 See [[Priority Review Document|Priority-Review-Document#card-cluster-support]] for more details.
 
+### ⚡ Internal: Cascade Debounce Removed
+
+The 5-second debounce that delayed the background inheritance cascade has been removed. It was originally introduced to prevent rapid `Ctrl+Opt+Up/Down` keypresses from triggering overlapping cascades, but that problem was already solved by the **Delta Queue system** (introduced in v0.2.155), which atomically accumulates and sums rapid keystrokes before ever writing to `pendingInheritanceCascade`. The debounce was therefore keeping `plugin_operation_active` and `incRemBatchActive` suppression flags held for five unnecessary seconds after every priority change.
+
+The cascade now fires immediately upon any priority write. The existing serialization guard (`cascadeRunning` queue) is preserved for the case where a new trigger arrives while a cascade is still executing.
+
 ---
 
 ## v0.2.175 - April 14th, 2026
