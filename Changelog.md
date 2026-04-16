@@ -14,6 +14,13 @@ Fixed an issue where the CSS rules designed to hide raw backend properties (like
 * **The Fix:** The CSS has been precision-scoped leveraging RemNote's `.rem-powerup-icon` (the native ⚡ lightning bolt). Now, properties like "History" are only forcefully hidden if they belong to a plugin Powerup. User-authored templates, which lack the lightning bolt icon, are completely spared.
 * **Note:** The `prioritySource` slot is now also hidden by default to further reduce outliner clutter.
 
+### 🐛 Bug Fix: IncRems with PDF Sources Not Listed as Parent Selector Candidates
+
+Fixed an issue where Incremental Rems that had a PDF as their source were not appearing as candidates in the **Hierarchical Parent Selector** — the popup used when creating an extract from a PDF highlight to choose where it should be placed.
+
+* **The Issue:** The Parent Selector's `performFullPDFSearch` relies on two paths to discover eligible IncRems: a slow iteration of the session cache (PART 1), and a fast lookup of the `known_pdf_rems_` synced-storage index (PART 2). The `known_pdf_rems_` index was only populated by specific "Add Source" commands, but never by `initIncrementalRem` — the core function called when toggling a rem as Incremental via any workflow (Toggle Incremental, toolbar, `Alt+X`, etc.). As a result, the fast synced-storage path always missed these IncRems.
+* **The Fix:** `initIncrementalRem` now automatically checks if the newly initialized rem has a PDF source (via `findPDFinRem`) and, if so, registers it in the `known_pdf_rems_` synced-storage index via `registerRemsAsPdfKnown`. This ensures all IncRems with PDF sources are immediately discoverable via the fast path without requiring any expensive global database scan.
+
 ## v0.2.178 - April 15th, 2026
 
 ### ✨ New: Card Cluster Awareness in Priority Review Documents
