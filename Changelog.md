@@ -4,6 +4,16 @@ This page documents the major changes and improvements for each version of the I
 
 ---
 
+## v0.2.179 - April 16th, 2026
+
+### 🐛 Bug Fix: Incremental Properties CSS Collision
+
+Fixed an issue where the CSS rules designed to hide raw backend properties (like *History*, *Created*, and *Priority*) were overly broad and would inadvertently hide user-created properties if they happened to share the same name (e.g., a user's custom "History" template slot).
+
+* **The Issue:** Because RemNote's outliner virtualizes the DOM into a flat list, the previous CSS could not rely on parent-child tag relationships (like `[data-rem-tags~="incremental"]`) to safely limit the hiding rule to just the plugin's properties.
+* **The Fix:** The CSS has been precision-scoped leveraging RemNote's `.rem-powerup-icon` (the native ⚡ lightning bolt). Now, properties like "History" are only forcefully hidden if they belong to a plugin Powerup. User-authored templates, which lack the lightning bolt icon, are completely spared.
+* **Note:** The `prioritySource` slot is now also hidden by default to further reduce outliner clutter.
+
 ## v0.2.178 - April 15th, 2026
 
 ### ✨ New: Card Cluster Awareness in Priority Review Documents
