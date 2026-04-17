@@ -40,19 +40,6 @@ See the [[Keyboard Shortcuts]] page for default bindings.
   Records a rep and advances to the next item. Equivalent of clicking the "Next" button. Also saves PDF page history before advancing.
 
 
-## Utilities
-
-- **Text Case Converter** (`Shift+F3`) — `quick: case`
-  Cycles through **Title Case** → **UPPERCASE** → **lowercase**.
-  - **Smart Detection:** Automatically detects the current case and moves to the next stage.
-  - **Rich-Text Safe:** Preserves bold, italic, highlights, and other formatting even across element boundaries.
-  - **Inspired by:** This feature was inspired by Toshi's ["Text Case Converter"](https://github.com/hitsu3r/remnote-text-case-converter) plugin.
-
-  📖 See [[Utilities]] for more details and Title Case rules.
-
-  ![Text Case Converter demo](./assets/text-case-converter.gif)
-
-
 ## Prioritization Commands
 
 - **[Set Priority](Prioritization-&-Sorting#set-priority-popup)** (`Opt+P` / `Alt+P`) — `quick: pri`
@@ -128,9 +115,6 @@ See the [[Keyboard Shortcuts]] page for default bindings.
 - **[Paste Rem Sources](PDF-Incremental-Reading-Workflow#2-copying-and-pasting-sources)** (`Opt+Shift+V` / `Alt+Shift+V`) — `quick: paste`
   Adds the previously copied sources to **all selected Rems** (multi-select supported), or to the focused Rem if nothing is selected. Sources already present are silently skipped (idempotent). Together with **Copy Rem Sources**, this automates the [[PDF split workflow|PDF-Incremental-Reading-Workflow#2-copying-and-pasting-sources]].
 
-- **Jump to Rem by ID**
-  Utility to navigate quickly based on raw IDs.
-
 - **No Inc Rem for 15 min** (Queue Menu)
   Temporarily disables the injection of Incremental Rems into your queue for 15 minutes, allowing you to focus purely on flashcards. A timer countdown widget appears in the queue to show the remaining time.
 
@@ -141,6 +125,23 @@ See the [[Keyboard Shortcuts]] page for default bindings.
   <img width="400" alt="Queue Menu in Mobile" src="./assets/queue-menu-mobile.png" />
 
   <img width="400" alt="Queue in Mobile showing No Inc Rem in this Device indicator" src="./assets/queue-mobile-devicenoincrem-indicator.png" />
+
+
+
+## Utilities
+
+- **Text Case Converter** (`Shift+F3`) — `quick: case`
+  Cycles through **Title Case** → **UPPERCASE** → **lowercase**.
+  - **Smart Detection:** Automatically detects the current case and moves to the next stage.
+  - **Rich-Text Safe:** Preserves bold, italic, highlights, and other formatting even across element boundaries.
+  - **Inspired by:** This feature was inspired by Toshi's ["Text Case Converter"](https://github.com/hitsu3r/remnote-text-case-converter) plugin.
+
+  📖 See [[Utilities]] for more details and Title Case rules.
+
+  ![Text Case Converter demo](./assets/text-case-converter.gif)
+
+- **Jump to Rem by ID**
+  Utility to navigate quickly based on raw IDs.
 
 ## System & Maintenance Commands
 
