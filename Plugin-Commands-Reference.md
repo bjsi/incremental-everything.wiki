@@ -9,11 +9,11 @@ See the [[Keyboard Shortcuts]] page for default bindings.
 
 ## Core Incremental Commands
 
-- **[Incremental Everything](Getting-Started#making-a-rem-incremental)** (`Opt+X` / `Alt+X`)
+- **[Make Incremental (Extract)](Getting-Started#making-a-rem-incremental)** (`Opt+X` / `Alt+X`) — `quick: extract`
   Tags the focused Rem with the `#Incremental` powerup.
   **Text Selection:** If text is selected in the editor, it performs a **[[Text Extract|Reviewing-Items-in-the-Editor#extracting-text]]** (see below). If no text is selected, it initializes the current Rem with inherited or default priority.
 
-- **[Extract with Priority](Getting-Started#making-a-rem-incremental)** (`Opt+Shift+X` / `Alt+Shift+X`)
+- **[Extract with Priority](Getting-Started#making-a-rem-incremental)** (`Opt+Shift+X` / `Alt+Shift+X`) — `quick: ep`
   Tags the target with the `#Incremental` powerup and immediately opens the **Priority & Interval Popup**.
   **Text Selection:** Performs a **[[Text Extract|Reviewing-Items-in-the-Editor#extracting-text]]**, creating a new child Rem from the selected text. The source text is highlighted in **blue**, and a **reference pin** to the new extract is inserted immediately after. The **parent Rem** is tagged with `#remove-from-queue`, and the new extract includes a back-reference to the parent. If you extract from a PDF highlight, the new sub-extract will also automatically inherit a reference pin bridging directly back to the original PDF source!
   **Multi-rem selection:** When multiple Rems are selected, all are initialized as Incremental and the popup opens in **batch mode**.
@@ -21,31 +21,44 @@ See the [[Keyboard Shortcuts]] page for default bindings.
 ![Extract Selection Demo](./assets/extract-selected-text.gif)
 
 
-- **[Reschedule Incremental Rem](Reviewing-Items-in-the-Queue#reschedule)** (`Ctrl+J`)
+- **[Reschedule Incremental Rem](Reviewing-Items-in-the-Queue#reschedule)** (`Ctrl+J`) — `quick: res`
   Manually pick a new target date interval, overriding the standard scheduler algorithm.
 
 - **Create Cloze Deletion** (`Opt+Z` / `Alt+Z`)
   Applies the native RemNote **Cloze Deletion** formatting to the selected text. Mimics the SuperMemo workflow for rapid creation of flashcards during incremental reading. Requires a text selection.
 
-- **[Dismiss Incremental Rem](Getting-Started#dismissing-and-re-activating-rems)** (`Ctrl+D`)
+- **[Dismiss Incremental Rem](Getting-Started#dismissing-and-re-activating-rems)** (`Ctrl+D`) — `quick: dismiss`
   Equivalent to clicking the "[Dismiss](Reviewing-Items-in-the-Queue#dismiss)" button. Removes the Incremental and transfers its history to the Dismissed powerup.
 
-- **[Open Repetition History](Getting-Started#repetition-history--statistics)** (`Ctrl+Shift+H`)
+- **[Open Repetition History](Getting-Started#repetition-history--statistics)** (`Ctrl+Shift+H`) — `quick: history`
   Displays a comprehensive history popup. For Incremental Rems, opens the [IncRem Repetition History](Getting-Started#repetition-history--statistics). For regular flashcards, opens the [Flashcard Repetition History](Reviewing-Items-in-the-Queue#flashcard-repetition-history).
 
-- **[Execute Incremental Rem Repetition (Review in Editor)](Reviewing-Items-in-the-Queue#execute-repetition-command-editor-review)** (`Ctrl+Shift+J`)
+- **[Execute Incremental Rem Repetition (Review in Editor)](Reviewing-Items-in-the-Queue#execute-repetition-command-editor-review)** (`Ctrl+Shift+J`) — `quick: er`
   Open the Editor Review Timer to log a spaced-repetition event directly from your document, without needing to enter the queue.
 
-- **[Next Item in Queue](Reviewing-Items-in-the-Queue#next)** (`Cmd+Right` / `Ctrl+Right`)
+- **[Next Item in Queue](Reviewing-Items-in-the-Queue#next)** (`Cmd+Right` / `Ctrl+Right`) — `quick: next`
   Records a rep and advances to the next item. Equivalent of clicking the "Next" button. Also saves PDF page history before advancing.
+
+
+## Utilities
+
+- **Text Case Converter** (`Shift+F3`) — `quick: case`
+  Cycles through **Title Case** → **UPPERCASE** → **lowercase**.
+  - **Smart Detection:** Automatically detects the current case and moves to the next stage.
+  - **Rich-Text Safe:** Preserves bold, italic, highlights, and other formatting even across element boundaries.
+  - **Inspired by:** This feature was inspired by Toshi's ["Text Case Converter"](https://github.com/hitsu3r/remnote-text-case-converter) plugin.
+
+  📖 See [[Utilities]] for more details and Title Case rules.
+
+  ![Text Case Converter demo](./assets/text-case-converter.gif)
 
 
 ## Prioritization Commands
 
-- **[Set Priority](Prioritization-&-Sorting#set-priority-popup)** (`Opt+P` / `Alt+P`)
+- **[Set Priority](Prioritization-&-Sorting#set-priority-popup)** (`Opt+P` / `Alt+P`) — `quick: pri`
   Opens the Full Priority widget to deeply adjust absolute and relative rankings of the Rem.
 
-- **[Quick Set Priority](Prioritization-&-Sorting#set-priority-popup)** (Light Widget) (`Ctrl+Opt+P` / `Ctrl+Alt+P`)
+- **[Quick Set Priority](Prioritization-&-Sorting#set-priority-popup)** (Light Widget) (`Ctrl+Opt+P` / `Ctrl+Alt+P`) — `quick: qpri`
   Opens the zero-lag Light Priority widget for immediate integer adjustments.
 
 - **Quick Increase Priority Number (Less Important)** (`Ctrl+Opt+Up` / `Ctrl+Alt+Up`)
@@ -54,8 +67,9 @@ See the [[Keyboard Shortcuts]] page for default bindings.
 - **Quick Decrease Priority Number (More Important)** (`Ctrl+Opt+Down` / `Ctrl+Alt+Down`)
   Instantly decreases the priority number (making the item *more* important) by the configured [Priority Step Size](Plugin-Settings-Reference#priority) (default: `10`). No popup is shown.
 
-- **[Batch Priority Change](Prioritization-&-Sorting#batch-priority-change-incremental-rems)**
-  A powerful widget for managing the priorities of multiple Incremental Rems at once, designed for large documents with many nested items.
+- **[Batch Priority Change](Prioritization-&-Sorting#batch-priority-change-increms--flashcards)**
+  A powerful widget for managing the priorities of multiple Incremental Rems and Flashcards at once, designed for large documents with many nested items.
+
 
   **Use Cases:** Batch decrease priority of a document/branch after a test, or adjust priorities when your interest in a given subject increases or decreases.
 
@@ -90,27 +104,27 @@ See the [[Keyboard Shortcuts]] page for default bindings.
 
 ## Special Operations
 
-- **[Create Priority Review Document](Priority-Review-Document)** (`Opt+Shift+R` / `Alt+Shift+R`)
+- **[Create Priority Review Document](Priority-Review-Document)** (`Opt+Shift+R` / `Alt+Shift+R`) — `quick: prd`
   Generate a custom document that compiles your absolute highest priority Rems mixed with standard Flashcards for subset review.
 
-- **[Open Sorting Criteria](Prioritization-&-Sorting#sorting-criteria)**
+- **[Open Sorting Criteria](Prioritization-&-Sorting#sorting-criteria)** — `quick: sort`
   Brings up the Sorting dialog to manipulate the flashcard:increm ratio and queue randomization.
 
-- **[Open Priority Shield Graph](Prioritization-&-Sorting#priority-shield)**
+- **[Open Priority Shield Graph](Prioritization-&-Sorting#priority-shield)** — `quick: shield`
   Open your dynamic progress tracker graph.
 
-- **[Open Incremental Rems Main View](IncRem-List-and-Main-View)** (`Opt+Shift+I` / `Alt+Shift+I`)
+- **[Open Incremental Rems Main View](IncRem-List-and-Main-View)** (`Opt+Shift+I` / `Alt+Shift+I`) — `quick: increms`
   Opens a full-page tracking list of every Incremental Rem in your Knowledge Base.
 
-- **[PDF Control Panel](PDF-Incremental-Reading-Workflow#3-pdf-control-panel)**
+- **[PDF Control Panel](PDF-Incremental-Reading-Workflow#3-pdf-control-panel)** — `quick: pdf`
   Opens the advanced PDF Control Panel popup for the current PDF source. Allows you to set page ranges for chapters, view and manage all other Rems using the same PDF, track reading time per session and total, view reading history, and set priorities — all from a single interface.
 
   <img width="550" alt="PDF Control Panel" src="https://github.com/user-attachments/assets/b4efa027-aed6-4e1e-ac7c-f8d310af2f88" />
 
-- **[Copy Rem Sources](PDF-Incremental-Reading-Workflow#2-copying-and-pasting-sources)** (`Ctrl+Shift+F1`)
+- **[Copy Rem Sources](PDF-Incremental-Reading-Workflow#2-copying-and-pasting-sources)** (`Ctrl+Shift+F1`) — `quick: copy`
   Copies all sources from the **focused Rem** into a session clipboard. Use this to capture the PDF source rem from a template chapter before pasting it onto other chapters/sections.
 
-- **[Paste Rem Sources](PDF-Incremental-Reading-Workflow#2-copying-and-pasting-sources)** (`Opt+Shift+V` / `Alt+Shift+V`)
+- **[Paste Rem Sources](PDF-Incremental-Reading-Workflow#2-copying-and-pasting-sources)** (`Opt+Shift+V` / `Alt+Shift+V`) — `quick: paste`
   Adds the previously copied sources to **all selected Rems** (multi-select supported), or to the focused Rem if nothing is selected. Sources already present are silently skipped (idempotent). Together with **Copy Rem Sources**, this automates the [[PDF split workflow|PDF-Incremental-Reading-Workflow#2-copying-and-pasting-sources]].
 
 - **Jump to Rem by ID**
@@ -129,7 +143,7 @@ See the [[Keyboard Shortcuts]] page for default bindings.
 
 ## System & Maintenance Commands
 
-- **Update all inherited Card Priorities**
+- **Update all inherited Card Priorities** — `quick: ucp`
   Crucial maintenance task. Recursively processes every flashcard and tagged Rem in your knowledge base, pre-computing and propagating `cardPriority` tags so that the queue loads instantly on startup.
 
   After the update completes, if any **"Rem not found"** errors were detected, the command automatically offers to **remove orphan cards** — flashcards whose parent Rem has since been deleted. The cleanup flow:

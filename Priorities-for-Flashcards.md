@@ -77,6 +77,17 @@ If you previously used tags like `#HighPriority` or `#P1` to organise your cards
 
 <img src="./assets/batch-card-assign-priority-taggedrems.png" width="900" alt="Batch Card Priority widget" />
 
+### 3. Unified Batch Priority Change
+
+While the tool above is specialized for migrations, the **[[Batch Priority Change|Prioritization-&-Sorting#batch-priority-change-increms--flashcards]]** widget provides a unified interface for managing existing priorities across an entire document tree.
+
+- **Unified Interface:** Shows both Incremental Rems and Flashcard priorities in a single table.
+- **Bulk Adjustment:** Increase or decrease all selected card priorities by a specific amount or percentage.
+- **Range Spreading:** Evenly distribute priorities across a range (e.g., set top cards from 0 to 10).
+- **Filtering:** Use the "Has Cards" filter to focus exclusively on flashcard management.
+
+**Access:** Search for "Batch Priority Change" in the Command Palette, or use the **Document Menu** (⋯) on any Rem.
+
 **Widget features:**
 
 *   **Scope selector** — choose which rems to load:

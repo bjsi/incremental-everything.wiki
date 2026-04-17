@@ -11,7 +11,7 @@ This table lists all the custom keyboard shortcuts that are unique to the Increm
 
 | Shortcut | Command Name | Function | Context |
 | :--- | :--- | :--- | :--- |
-| `Alt` + `X` | Incremental Everything | Tags the currently focused Rem as "Incremental". Performs a **[[Text Extract|Reviewing-Items-in-the-Editor#extracting-text]]** if text is selected. If triggered in the queue on a flashcard with no text selected, it intelligently converts that specific flashcard to an Incremental Rem natively. | Editor and Queue |
+| `Alt` + `X` | Make Incremental (Extract) | Tags the currently focused Rem as "Incremental". Performs a **[[Text Extract|Reviewing-Items-in-the-Editor#extracting-text]]** if text is selected. If triggered in the queue on a flashcard with no text selected, it intelligently converts that specific flashcard to an Incremental Rem natively. | Editor and Queue |
 | `Alt` + `Shift` + `X` | Extract with Priority | Tags as "Incremental" and opens the Priority & Interval popup. Performs a **[[Text Extract|Reviewing-Items-in-the-Editor#extracting-text]]** if text is selected. If triggered in the queue on a flashcard with no text selected, it smartly converts the flashcard to an Incremental Rem and opens the Priority popup. | Editor and Queue |
 | `Alt` + `Z` | Create Cloze Deletion | Applies **[[Cloze Deletion|Reviewing-Items-in-the-Editor#creating-clozes]]** formatting to the selected text. | Editor Only |
 | `Ctrl` + `J` | [Reschedule Incremental Rem](Reviewing-Items-in-the-Queue#reschedule) | Opens the Reschedule popup to set a custom next review date and priority. *(On macOS: also `Ctrl+J`, not `Cmd+J`)* | Editor and Queue |
@@ -41,7 +41,7 @@ This table lists all the custom keyboard shortcuts that are unique to the Increm
 | Shortcut | Command Name | Function | Context |
 | :--- | :--- | :--- | :--- |
 | `Alt` + `Shift` + `R` | [Create Priority Review Document](Priority-Review-Document) | Creates a review document with IncRems and cards sorted by priority. | Editor Only |
-| `Alt` + `Shift` + `P` | Batch Priority Change for IncRems | Opens popup to change priorities of Incremental Rems in bulk (Increase, Decrease, Spread evenly, Adjust proportionally). | Editor Only |
+| (n/a) | Batch Priority Change (IncRems & Flashcards) | Opens popup to change priorities of Incremental Rems and Flashcards in bulk (Increase, Decrease, Spread evenly, Adjust proportionally). Access via Command Palette or Document Menu. | Editor Only |
 | `Alt` + `Shift` + `C` | Batch Assign Card Priority | Opens popup to assign card priorities in bulk for all flashcards tagged with the focused Rem. | Editor Only |
 
 ### View & Navigation

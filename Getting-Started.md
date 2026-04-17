@@ -32,7 +32,7 @@ The first step is to convert a Rem, PDF, or website into an "Incremental Rem" so
 ### Method 1: Slash Command
 
 1. Focus on any Rem in the editor
-2. Type `/Incremental Everything` and select the command
+2. Type `/Make Incremental (Extract)` and select the command
 3. The Rem is now tagged with the `Incremental` powerup
 
 ### Method 2: Keyboard Shortcut

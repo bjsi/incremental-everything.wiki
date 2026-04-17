@@ -125,7 +125,7 @@ Fixed a bug where pressing the **Create IncRem** button (funnel icon in the PDF 
 <img width="400" alt="Queue in Mobile showing No Inc Rem in this Device indicator" src="./assets/queue-mobile-devicenoincrem-indicator.png" />
 
 ### ✨ New: Create Incremental Rem from Queue Flashcards natively
-* **Direct Queue Conversion:** You can now press `Alt+X` (Incremental Everything) or `Alt+Shift+X` (Extract with Priority) while reviewing a flashcard in the queue to instantly turn that specific flashcard into an Incremental Rem. The command smartly targets the active flashcard Rem without requiring you to manually select the text or use the previewer, integrating flawlessly into your routine flow if you realize a certain flashcard should become a reading task (to clarify issues, add extra details, etc).
+* **Direct Queue Conversion:** You can now press `Alt+X` (Make Incremental (Extract)) or `Alt+Shift+X` (Extract with Priority) while reviewing a flashcard in the queue to instantly turn that specific flashcard into an Incremental Rem. The command smartly targets the active flashcard Rem without requiring you to manually select the text or use the previewer, integrating flawlessly into your routine flow if you realize a certain flashcard should become a reading task (to clarify issues, add extra details, etc).
 
 ### 🎨 UI Polish: Card Priority Display Indicator
 * **Incremental Rem Status Indicator:** The **Card Priority Display** widget (at the bottom of flashcards) now displays an unmistakable visual indicator (the mining icon) on the right border whenever the card you are answering is also an Incremental Rem. This allows you to instantly know the dual-status of the material.
