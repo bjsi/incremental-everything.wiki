@@ -9,7 +9,7 @@ This page documents the major changes and improvements for each version of the I
 ### 📚 Documentation & Command Standardization
 
 * **Command Renaming:** The primary `Alt+X` command previously known as "Incremental Everything" has been officially renamed to **Make Incremental (Extract)** across all documentation and the Command Palette to better reflect its core functionality.
-* **Command Quick Codes:** Added **Quick Codes** to 18 registered commands, allowing you to trigger tasks even faster via the Command Palette (e.g., `/extract`, `/pri`, `/res`, `/pdf`).
+* **Command Quick Codes:** Added **Quick Codes** to 18 registered commands, allowing you to trigger tasks even faster via the Command Palette (e.g., `/ext` for Extract, `/pri` for Set Priority, `/res` for Reschedule, `/dis` for Dismiss Incremental Rem, `/pdf` for PDF Control Panel, `/inc` for Incremental Rems Main View, `/shi` for Priority Shield Graph).
 
 📖 See the updated [[Plugin Commands Reference]] or [[Keyboard Shortcuts]] for the full list of command names, shortcuts, and Quick Codes.
 

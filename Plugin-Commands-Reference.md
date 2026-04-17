@@ -9,7 +9,7 @@ See the [[Keyboard Shortcuts]] page for default bindings.
 
 ## Core Incremental Commands
 
-- **[Make Incremental (Extract)](Getting-Started#making-a-rem-incremental)** (`Opt+X` / `Alt+X`) — `quick: extract`
+- **[Make Incremental (Extract)](Getting-Started#making-a-rem-incremental)** (`Opt+X` / `Alt+X`) — `quick: ext`
   Tags the focused Rem with the `#Incremental` powerup.
   **Text Selection:** If text is selected in the editor, it performs a **[[Text Extract|Reviewing-Items-in-the-Editor#extracting-text]]** (see below). If no text is selected, it initializes the current Rem with inherited or default priority.
 
@@ -27,10 +27,10 @@ See the [[Keyboard Shortcuts]] page for default bindings.
 - **Create Cloze Deletion** (`Opt+Z` / `Alt+Z`)
   Applies the native RemNote **Cloze Deletion** formatting to the selected text. Mimics the SuperMemo workflow for rapid creation of flashcards during incremental reading. Requires a text selection.
 
-- **[Dismiss Incremental Rem](Getting-Started#dismissing-and-re-activating-rems)** (`Ctrl+D`) — `quick: dismiss`
+- **[Dismiss Incremental Rem](Getting-Started#dismissing-and-re-activating-rems)** (`Ctrl+D`) — `quick: dis`
   Equivalent to clicking the "[Dismiss](Reviewing-Items-in-the-Queue#dismiss)" button. Removes the Incremental and transfers its history to the Dismissed powerup.
 
-- **[Open Repetition History](Getting-Started#repetition-history--statistics)** (`Ctrl+Shift+H`) — `quick: history`
+- **[Open Repetition History](Getting-Started#repetition-history--statistics)** (`Ctrl+Shift+H`) — `quick: his`
   Displays a comprehensive history popup. For Incremental Rems, opens the [IncRem Repetition History](Getting-Started#repetition-history--statistics). For regular flashcards, opens the [Flashcard Repetition History](Reviewing-Items-in-the-Queue#flashcard-repetition-history).
 
 - **[Execute Incremental Rem Repetition (Review in Editor)](Reviewing-Items-in-the-Queue#execute-repetition-command-editor-review)** (`Ctrl+Shift+J`) — `quick: er`
@@ -98,10 +98,10 @@ See the [[Keyboard Shortcuts]] page for default bindings.
 - **[Open Sorting Criteria](Prioritization-&-Sorting#sorting-criteria)** — `quick: sort`
   Brings up the Sorting dialog to manipulate the flashcard:increm ratio and queue randomization.
 
-- **[Open Priority Shield Graph](Prioritization-&-Sorting#priority-shield)** — `quick: shield`
+- **[Open Priority Shield Graph](Prioritization-&-Sorting#priority-shield)** — `quick: shi`
   Open your dynamic progress tracker graph.
 
-- **[Open Incremental Rems Main View](IncRem-List-and-Main-View)** (`Opt+Shift+I` / `Alt+Shift+I`) — `quick: increms`
+- **[Open Incremental Rems Main View](IncRem-List-and-Main-View)** (`Opt+Shift+I` / `Alt+Shift+I`) — `quick: inc`
   Opens a full-page tracking list of every Incremental Rem in your Knowledge Base.
 
 - **[PDF Control Panel](PDF-Incremental-Reading-Workflow#3-pdf-control-panel)** — `quick: pdf`
