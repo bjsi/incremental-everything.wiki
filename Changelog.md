@@ -3,23 +3,32 @@
 This page documents the major changes and improvements for each version of the Incremental Everything (Plus) plugin.
 
 ---
- 
- ## v0.2.180 - April 17th, 2026
- 
- ### ✨ New: Text Case Converter (Utilities)
- 
- Introduced a [Microsoft] Word-like **Text Case Converter** that cycles selected text through three styles with a single shortcut: **Shift+F3**.
- 
- * **How it works:** Cycles through **Title Case** → **UPPERCASE** → **lowercase**.
- * **Smart Detection:** Automatically detects the current case and moves to the next stage.
- * **Rich-Text Safe:** Preserves bold, italic, highlights, and other formatting even across element boundaries.
- * **Inspired by:** This feature was inspired by Toshi's ["Text Case Converter"](https://github.com/hitsu3r/remnote-text-case-converter) plugin.
- 
- 📖 See [[Utilities]] for more details and Title Case rules.
 
- ![Text Case Converter demo](./assets/text-case-converter.gif)
+## v0.2.181 - April 17th, 2026
+
+### 📚 Documentation & Command Standardization
+
+* **Command Renaming:** The primary `Alt+X` command previously known as "Incremental Everything" has been officially renamed to **Make Incremental (Extract)** across all documentation and the Command Palette to better reflect its core functionality.
+* **Command Quick Codes:** Added **Quick Codes** to 18 registered commands, allowing you to trigger tasks even faster via the Command Palette (e.g., `/extract`, `/pri`, `/res`, `/pdf`).
+
+📖 See the updated [[Plugin Commands Reference]] or [[Keyboard Shortcuts]] for the full list of command names, shortcuts, and Quick Codes.
+
+## v0.2.180 - April 17th, 2026
  
- ## v0.2.179 - April 16th, 2026
+## ✨ New: Text Case Converter (Utilities)
+ 
+Introduced a [Microsoft] Word-like **Text Case Converter** that cycles selected text through three styles with a single shortcut: **Shift+F3**.
+ 
+* **How it works:** Cycles through **Title Case** → **UPPERCASE** → **lowercase**.
+* **Smart Detection:** Automatically detects the current case and moves to the next stage.
+* **Rich-Text Safe:** Preserves bold, italic, highlights, and other formatting even across element boundaries.
+* **Inspired by:** This feature was inspired by Toshi's ["Text Case Converter"](https://github.com/hitsu3r/remnote-text-case-converter) plugin.
+ 
+📖 See [[Utilities]] for more details and Title Case rules.
+
+![Text Case Converter demo](./assets/text-case-converter.gif)
+ 
+## v0.2.179 - April 16th, 2026
 
 ### 🐛 Bug Fix: Incremental Properties CSS Collision
 
