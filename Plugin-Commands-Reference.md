@@ -67,8 +67,8 @@ See the [[Keyboard Shortcuts]] page for default bindings.
 - **Quick Decrease Priority Number (More Important)** (`Ctrl+Opt+Down` / `Ctrl+Alt+Down`)
   Instantly decreases the priority number (making the item *more* important) by the configured [Priority Step Size](Plugin-Settings-Reference#priority) (default: `10`). No popup is shown.
 
-- **[Batch Priority Change](Prioritization-&-Sorting#batch-priority-change-increms--flashcards)**
-  A powerful widget for managing the priorities of multiple Incremental Rems and Flashcards at once, designed for large documents with many nested items.
+- **[Batch Priority Change](Prioritization-&-Sorting#batch-priority-change-incremental-rems)**
+  A powerful widget for managing the priorities of multiple Incremental Rems at once, designed for large documents with many nested items. (No quick code)
 
 
   **Use Cases:** Batch decrease priority of a document/branch after a test, or adjust priorities when your interest in a given subject increases or decreases.
@@ -86,7 +86,8 @@ See the [[Keyboard Shortcuts]] page for default bindings.
   **Advanced Features:** Interactive table with filtering by name/type/priority range, sorting by any column, "Preview Changes" mode, and CSV export.
 
   <img width="250" alt="Batch Priority Change — Document Menu" src="https://github.com/user-attachments/assets/8589e1e8-1af1-410c-b705-5b56c9e6ee56" />
-  <img width="800" alt="Batch Priority Change Widget" src="https://github.com/user-attachments/assets/823c53ef-c6dc-4def-b4b7-1c85cbd6f345" />
+
+  <img width="900" alt="batch priority change widget" src="./assets/batch-priority-change-widget-new.png" />
 
 - **[Batch Assign Card Priority for tagged rems](Prioritization-&-Sorting#batch-card-priority-flashcards)** (`Opt+Shift+C` / `Alt+Shift+C`)
   Assign `CardPriority` to hundreds of rems at once, based on a tag. 
