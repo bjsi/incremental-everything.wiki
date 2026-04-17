@@ -1,6 +1,6 @@
 # Text Case Converter
 
-A RemNote plugin that cycles selected text through three case styles with a single shortcut — just like **Shift+F3** in Microsoft Word.
+This incorportated utility cycles selected text through three case styles with a single shortcut — just like **Shift+F3** in Microsoft Word.
 
 ![Text Case Converter demo](./assets/text-case-converter.gif)
 

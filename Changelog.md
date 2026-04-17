@@ -8,7 +8,7 @@ This page documents the major changes and improvements for each version of the I
  
  ### ✨ New: Text Case Converter (Utilities)
  
- Introduced a Word-like **Text Case Converter** that cycles selected text through three styles with a single shortcut: **Shift+F3**.
+ Introduced a [Microsoft] Word-like **Text Case Converter** that cycles selected text through three styles with a single shortcut: **Shift+F3**.
  
  * **How it works:** Cycles through **Title Case** → **UPPERCASE** → **lowercase**.
  * **Smart Detection:** Automatically detects the current case and moves to the next stage.
