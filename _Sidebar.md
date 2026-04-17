@@ -18,6 +18,7 @@
   * [Plugin Settings Reference](Plugin-Settings-Reference)
   * [IncRem Scheduler](IncRem-Scheduler)
   * [Keyboard Shortcuts](Keyboard-Shortcuts)
+  * [Utilities](Utilities)
 * **7. FAQ & Troubleshooting**
   * [Does the plugin prioritize items that are due today over older items?](Does-the-plugin-prioritize-items-that-are-due-today-over-older-items?)
   * [How the Incremental Queue takes priority and due date in consideration](How-the-Incremental-Queue-takes-priority-and-due-date-in-consideration)
