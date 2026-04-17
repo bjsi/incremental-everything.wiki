@@ -16,6 +16,8 @@ This page documents the major changes and improvements for each version of the I
  * **Inspired by:** This feature was inspired by Toshi's ["Text Case Converter"](https://github.com/hitsu3r/remnote-text-case-converter) plugin.
  
  📖 See [[Utilities]] for more details and Title Case rules.
+
+ ![Text Case Converter demo](./assets/text-case-converter.gif)
  
  ## v0.2.179 - April 16th, 2026
 
