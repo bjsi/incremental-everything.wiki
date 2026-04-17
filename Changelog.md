@@ -13,6 +13,13 @@ This page documents the major changes and improvements for each version of the I
 
 📖 See the updated [[Plugin Commands Reference]] or [[Keyboard Shortcuts]] for the full list of command names, shortcuts, and Quick Codes.
 
+### 🐛 Bug Fix: Card Priority Display Stuck Inside Card Clusters
+
+The **Card Priority Display** widget (the strip under each flashcard showing priority, Card Shield, Weighted Shield, review stats, and FSRS DSR) was not refreshing when stepping through cards inside a RemNote [Card Cluster](https://help.remnote.com/en/articles/10104223-card-clusters) — every sibling card in the cluster would be annotated with the first sibling's priority, history, and FSRS state.
+
+* **The Issue:** The widget was deriving the current card from `rp.widget.getWidgetContext().remId`. Inside a cluster, RemNote keeps a **single** `FlashcardUnder` widget instance mounted across all sibling cards, and the `remId` field in that context stays pinned to the cluster's **parent** rem. Only the `cardId` field advances per sibling. As a bonus gotcha, `plugin.queue.getCurrentCard()` — the other obvious source — stays locked on the cluster's anchor card too, so it wasn't a usable fallback.
+* **The Fix:** The widget now tracks the current sibling by polling `getWidgetContext().cardId` (and listening to `AppEvents.QueueLoadCard` for instant updates), then resolving that `cardId` back to the sibling's real rem via `plugin.card.findOne(cardId).remId`. The downstream `rem` and `cardRepData` trackers depend on that resolved rem, so shield, percentile, FSRS state, and repetition history now recompute per sibling. Verified end-to-end against a 9-sibling cluster in the priority review queue.
+
 ## v0.2.180 - April 17th, 2026
  
 ## ✨ New: Text Case Converter (Utilities)
