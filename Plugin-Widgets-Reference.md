@@ -219,7 +219,7 @@ A combined popup that appears automatically when a new Incremental Rem is create
 
 Controls three aspects of your queue algorithm: **IncRem Randomness** (how strictly the queue follows priority order), **Flashcard Randomness** (used for [Priority Review Documents](Priority-Review-Document)), and **Flashcard Ratio** (the balance between flashcards and IncRems per session).
 
-<img src="./assets/Sorting-Criteria-randomness.png" width="500" alt="Sorting Criteria" />
+<img width="350" alt="Screenshot of the 'Sorting Criteria' menu" src="./assets/sorting-criteria.png" />
 
 📖 **Full documentation:** [Prioritization & Sorting](Prioritization-&-Sorting) — covers the priority system, inheritance, all priority tools, sorting criteria, and the Priority Shield.
 
