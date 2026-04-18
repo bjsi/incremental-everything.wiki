@@ -2,33 +2,41 @@
 This page serves as a comprehensive visual and functional guide to every widget in the **Incremental Everything (Plus)** plugin.
 
 ## Table of Contents
-- [In-Queue Widgets](#in-queue-widgets)
-  - [Card Priority Display](#card-priority-display)
-  - [Queue Toolbar Priority](#queue-toolbar-priority)
-  - [Answer Buttons Info Bar](#answer-buttons-info-bar)
-- [History & Progress Tracking](#history--progress-tracking)
-  - [Flashcard Repetition History](#flashcard-repetition-history)
-  - [IncRem Repetition History & Aggregated View](#increm-repetition-history--aggregated-view)
-  - [Incremental Rem History](#incremental-rem-history)
-- [Prioritization & Sorting Widgets](#prioritization--sorting-widgets)
-  - [Full Priority Widget](#full-priority-widget)
-  - [Light Priority Widget](#light-priority-widget)
-  - [Priority & Interval Popup](#priority--interval-popup)
-  - [Sorting Criteria Menu](#sorting-criteria-menu)
-- [Analysis & Visualization](#analysis--visualization)
-  - [Priority Distribution Graphs (Document & KB)](#priority-distribution-graphs)
-  - [Priority Shield Graph](#priority-shield-graph)
-- [List & Overview Views](#list--overview-views)
-  - [IncRem List & Main View](#increm-list--main-view)
-- [Utility Popups](#utility-popups)
-  - [Reschedule Widget](#reschedule-widget)
-  - [Parent Selector](#parent-selector)
+- [1. In-Queue Widgets](#1-in-queue-widgets)
+  - [1.1. Card Priority Display](#11-card-priority-display)
+  - [1.2. Queue Toolbar Priority](#12-queue-toolbar-priority)
+  - [1.3. Answer Buttons Info Bar](#13-answer-buttons-info-bar)
+- [2. History & Progress Tracking](#2-history--progress-tracking)
+  - [2.1. Review History popups](#21-review-history-popups-for-individual-itemsbranches)
+    - [2.1.1. Flashcard Repetition History](#211-flashcard-repetition-history)
+    - [2.1.2. IncRem Repetition History & Aggregated View](#212-increm-repetition-history--aggregated-view)
+  - [2.2. Last seen items history in Right-Sidebar](#22-last-seen-items-history-in-right-sidebar)
+    - [2.2.1. Incremental Rem History](#221-incremental-rem-history)
+    - [2.2.2. Visited Rem History](#222-visited-rem-history)
+    - [2.2.3. Flashcard History Sidebar](#223-flashcard-history-sidebar)
+- [3. Prioritization & Sorting Widgets](#3-prioritization--sorting-widgets)
+  - [3.1. Full Priority Widget](#31-full-priority-widget)
+  - [3.2. Light Priority Widget](#32-light-priority-widget)
+  - [3.3. Priority & Interval Popup](#33-priority--interval-popup)
+  - [3.4. Sorting Criteria Menu](#34-sorting-criteria-menu)
+- [4. Analysis & Visualization](#4-analysis--visualization)
+  - [4.1. Practiced Queues History & Live Dashboard](#41-practiced-queues-history--live-dashboard)
+  - [4.2. Priority Distribution Graphs](#42-priority-distribution-graphs)
+  - [4.3. Priority Shield Graph](#43-priority-shield-graph)
+- [5. List & Overview Views](#5-list--overview-views)
+  - [5.1. IncRem List & Main View](#51-increm-list--main-view)
+- [6. Utility Popups](#6-utility-popups)
+  - [6.1. Reschedule Widget](#61-reschedule-widget)
+  - [6.2. Parent Selector](#62-parent-selector)
+- [7. Mastery Drill](#7-mastery-drill)
+  - [7.1. Mastery Drill Popup](#71-mastery-drill-popup)
+  - [7.2. Mastery Drill Notification](#72-mastery-drill-notification)
 
 ---
 
-## In-Queue Widgets
+## 1. In-Queue Widgets
 
-### Card Priority Display
+### 1.1. Card Priority Display
 *(Flashcards only)*
 
 Displayed immediately below flashcards in the queue, this widget shows the card's priority, review statistics, and FSRS memory state.
@@ -49,7 +57,7 @@ Displayed immediately below flashcards in the queue, this widget shows the card'
 
 <img src="./assets/card-priority-display-full-queue.png" width="900" alt="Card Toolbar in the Queue" />
 
-### Queue Toolbar Priority
+### 1.2. Queue Toolbar Priority
 Installed directly into the native RemNote Queue Toolbar, this widget guarantees that the **absolute priority** of the current item (both Flashcards and Incremental Rems) is persistently visible during review.
 
 Unlike the *Card Priority Display*, which lives at the bottom of flashcards and can be easily scrolled out of view on long documents, the Queue Toolbar Priority widget is anchored to the top toolbar, making it accessible instantly. 
@@ -60,7 +68,7 @@ Unlike the *Card Priority Display*, which lives at the bottom of flashcards and 
 <img src="./assets/queue-toolbar-priority-widget.png" width="600" alt="Priority shown above Queue" />
 
 
-### Answer Buttons Info Bar
+### 1.3. Answer Buttons Info Bar
 *(Incremental Rems only)*
 An info bar shown below the answer buttons when reviewing an Incremental Rem in the queue. It displays review stats, the [Priority Shield](Prioritization-&-Sorting#priority-shield) counter, and a **📊** button to open the [IncRem Repetition History](Getting-Started#repetition-history-widget).
 
@@ -68,11 +76,11 @@ An info bar shown below the answer buttons when reviewing an Incremental Rem in 
 
 ---
 
-## History & Progress Tracking
+## 2. History & Progress Tracking
 
-### Review History popups (for individual items/branches)
+### 2.1. Review History popups (for individual items/branches)
 
-#### Flashcard Repetition History
+#### 2.1.1. Flashcard Repetition History
 *(Flashcards only)*
 
 A detailed popup for regular flashcards, enriched with FSRS analytics. Open it via the 🔬 button on the [Card Priority Display](#card-priority-display), or press `Ctrl+Shift+H` while a flashcard is showing. Press `Esc` to close.
@@ -90,7 +98,7 @@ A detailed popup for regular flashcards, enriched with FSRS analytics. Open it v
 
 📖 **Full documentation:** [Card Stats & FSRS Integration](Reviewing-Items-in-the-Queue#card-stats--fsrs-integration)
 
-#### IncRem Repetition History & Aggregated View
+#### 2.1.2. IncRem Repetition History & Aggregated View
 *(Incremental Rems only)*
 
 Two interconnected popups for Incremental Rems, both accessed via `Ctrl+Shift+H`:
@@ -107,9 +115,9 @@ The `Ctrl+Shift+H` command **intelligently routes** to the right view: Single fo
 
 ---
 
-### Last seen items history in Right-Sidebar
+### 2.2. Last seen items history in Right-Sidebar
 
-#### Incremental Rem History
+#### 2.2.1. Incremental Rem History
 *(Right Sidebar)*
 
 A distinct widget that serves as a **chronological log** of all your Incremental activity — unlike the popups above which show *per-item review details*, this widget tracks *what you saw and when*, now including creation events.
@@ -123,7 +131,7 @@ A distinct widget that serves as a **chronological log** of all your Incremental
 
 ---
 
-#### Visited Rem History
+#### 2.2.2. Visited Rem History
 *(Right Sidebar)*
 
 A chronological log of the Rems you have navigated to in the Editor. Helps you quickly jump back to documents you were just working on.
@@ -138,7 +146,7 @@ A chronological log of the Rems you have navigated to in the Editor. Helps you q
 
 ---
 
-#### Flashcard History Sidebar
+#### 2.2.3. Flashcard History Sidebar
 *(Right Sidebar)*
 
 Records the chronological history of every flashcard reviewed in the queue (cluster-aware: each sibling in a card cluster is logged individually as it becomes visible).
@@ -155,9 +163,9 @@ Records the chronological history of every flashcard reviewed in the queue (clus
 
 ---
 
-## Prioritization & Sorting Widgets
+## 3. Prioritization & Sorting Widgets
 
-### Full Priority Widget
+### 3.1. Full Priority Widget
 **Shortcut:** `Opt+P` (or `/Prioritize`, or the Change Priority button in the queue)
 
 The comprehensive priority interface. Context-aware: the sections it displays adapt to what the focused Rem is.
@@ -178,14 +186,14 @@ Each section includes an absolute slider (0–100), a color-coded relative perce
 
 <img src="./assets/priority-dialog.png" width="500" alt="Priority Dialog" />
 
-### Light Priority Widget
+### 3.2. Light Priority Widget
 **Shortcut:** `Ctrl+Opt+P`
 
 A zero-lag alternative that opens instantly by skipping expensive KB-wide calculations. Provides absolute-priority sliders for both Incremental Rem and Flashcard priorities, with keyboard arrows and acceleration for rapid adjustment. Ideal for routine adjustments on mobile, web, or during fast review sessions.
 
 <img src="./assets/light-priority-widget.png" width="400" alt="Light Priority Widget" />
 
-### Priority & Interval Popup
+### 3.3. Priority & Interval Popup
 **Triggered by:** Extract with Priority (`Opt+Shift+X`), Create Incremental Rem (PDF/web highlight menu), Toggle Incremental Rem (document menu)
 
 A combined popup that appears automatically when a new Incremental Rem is created, letting you set both its **priority** and its **first review interval** in a single step.
@@ -205,7 +213,7 @@ A combined popup that appears automatically when a new Incremental Rem is create
 
 <img src="./assets/extract-multiple-rems-with-priority.gif" width="800" alt="Extract with Priority - Multi-Rem Batch Mode" />
 
-### Sorting Criteria Menu
+### 3.4. Sorting Criteria Menu
 
 **Access:** Three-dot menu in the top-right corner of the queue (or using the `Sorting Criteria` command)
 
@@ -217,9 +225,9 @@ Controls three aspects of your queue algorithm: **IncRem Randomness** (how stric
 
 ---
 
-## Analysis & Visualization
+## 4. Analysis & Visualization
 
-### Practiced Queues History & Live Dashboard
+### 4.1. Practiced Queues History & Live Dashboard
 *(Right Sidebar)*
 
 Tracks every practice session with a real-time live view and a full history table.
@@ -242,7 +250,7 @@ Tracks every practice session with a real-time live view and a full history tabl
 
 ---
 
-### Priority Distribution Graphs
+### 4.2. Priority Distribution Graphs
 **Access:** 📊 button on the [IncRem Counter widget](#) (document-level) or the [All Inc Rems main view](IncRem-List-and-Main-View) (KB-wide)
 
 Visualize how your items are distributed across the priority scale. Two views are available:
@@ -262,7 +270,7 @@ These graphs are also embedded at the top of generated [Priority Review Document
 
 📖 **Full documentation:** [IncRem List & Main View — Priority Distribution Graphs](IncRem-List-and-Main-View#priority-distribution-graphs)
 
-### Priority Shield Graph
+### 4.3. Priority Shield Graph
 **Access:** Three-dot menu in the queue → "Priority Shield History", or the `Open Priority Shield Graph` command
 
 Plots your daily [Priority Shield](Prioritization-&-Sorting#priority-shield) values over time, helping you identify trends in your capacity to process high-priority material.
@@ -287,9 +295,9 @@ Plots your daily [Priority Shield](Prioritization-&-Sorting#priority-shield) val
 
 ---
 
-## List & Overview Views
+## 5. List & Overview Views
 
-### IncRem List & Main View
+### 5.1. IncRem List & Main View
 **Access:** IncRem Counter widget → list icon (document-scoped) or `View All` button (KB-wide)
 
 A feature-rich table of all your Incremental Rems with two entry points:
@@ -313,9 +321,9 @@ A feature-rich table of all your Incremental Rems with two entry points:
 
 ---
 
-## Utility Popups
+## 6. Utility Popups
 
-### Reschedule Widget
+### 6.1. Reschedule Widget
 **Shortcut:** `Ctrl+J` (works in both queue and editor)
 
 Lets you manually override the next review date and adjust priority in one popup. Use `↑`/`↓` arrows with acceleration to adjust days and priority, `Tab` to cycle between fields, and `Esc` to cancel.
@@ -324,7 +332,7 @@ Lets you manually override the next review date and adjust priority in one popup
 
 📖 **Full documentation:** [Reschedule](Reviewing-Items-in-the-Queue#reschedule)
 
-### Parent Selector
+### 6.2. Parent Selector
 **Access:** Highlight text in a PDF or web page → click the puzzle piece icon → "Create Incremental Rem"
 
 A hierarchical tree selector that lets you choose where to place a new extract. Supports keyboard navigation (arrow keys, Enter to select), inline child creation via the `+` button, and automatic priority inheritance from the chosen parent.
@@ -333,9 +341,9 @@ A hierarchical tree selector that lets you choose where to place a new extract. 
 
 📖 **Full documentation:** [Create Incremental Rem from PDF Highlights](Create-Incremental-Rem-from-PDF-Highlights)
 
-## Mastery Drill
+## 7. Mastery Drill
 
-### Mastery Drill Popup
+### 7.1. Mastery Drill Popup
 *(Popup)*
 
 A focused sub-queue of flashcards rated *Forgot* or *Hard*, designed for deliberate re-practice until cards are mastered. Inspired by SuperMemo's Final Drill.
@@ -352,7 +360,7 @@ A focused sub-queue of flashcards rated *Forgot* or *Hard*, designed for deliber
 
 ---
 
-### Mastery Drill Notification
+### 7.2. Mastery Drill Notification
 *(Left Sidebar)*
 
 A periodic notification widget that appears in the Left Sidebar End when ≥ 10 cards are pending in the Mastery Drill queue.

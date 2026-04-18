@@ -161,7 +161,7 @@ Three tabs are added to the right sidebar:
 
 | Command | Quick Code | Description |
 |---|---|---|
-| `Mastery Drill` | `md` | Opens the Mastery Drill popup. |
+| `Mastery Drill` | `drill` | Opens the Mastery Drill popup. |
 | `Debug: Clear Flashcard History` | — | Clears all flashcard history data (useful if sync errors occur). |
 
 📖 See [[Plugin Commands Reference]] for the full command list.
