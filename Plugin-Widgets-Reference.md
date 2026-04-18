@@ -134,7 +134,7 @@ A chronological log of the Rems you have navigated to in the Editor. Helps you q
 
 📖 **Full documentation:** [Visited Rem History](History-Queue-Dashboard-and-Mastery-Drill#visited-rem-history)
 
-![Visited Rem History](https://raw.githubusercontent.com/hugomarins/final-drill-and-history/main/images/rem-history-editing.gif)
+<img src="https://raw.githubusercontent.com/hugomarins/final-drill-and-history/main/images/rem-history-editing.gif" alt="Visited Rem History" width="500">
 
 ---
 
@@ -149,9 +149,9 @@ Records the chronological history of every flashcard reviewed in the queue (clus
 
 📖 **Full documentation:** [Flashcard History](History-Queue-Dashboard-and-Mastery-Drill#flashcard-history)
 
-![Flashcard History](https://raw.githubusercontent.com/hugomarins/final-drill-and-history/main/images/flashcard-history.png)
+<img src="https://raw.githubusercontent.com/hugomarins/final-drill-and-history/main/images/flashcard-history.png" alt="Flashcard History" width="600">
 
-![Flashcard History Filter](https://raw.githubusercontent.com/hugomarins/final-drill-and-history/main/images/filter.gif)
+<img src="https://raw.githubusercontent.com/hugomarins/final-drill-and-history/main/images/filter.gif" alt="Flashcard History Filter" width="500">
 
 ---
 
@@ -236,9 +236,9 @@ Tracks every practice session with a real-time live view and a full history tabl
 
 📖 **Full documentation:** [Practiced Queues History & Live Dashboard](History-Queue-Dashboard-and-Mastery-Drill#practiced-queues-history--live-dashboard)
 
-![Practiced Queue History Live](https://raw.githubusercontent.com/hugomarins/final-drill-and-history/main/images/queue-history-live.png)
+<img src="https://raw.githubusercontent.com/hugomarins/final-drill-and-history/main/images/queue-history-live.png" alt="Practiced Queue History Live" width="500">
 
-![Practiced Queue History](https://raw.githubusercontent.com/hugomarins/final-drill-and-history/main/images/queue-history.png)
+<img src="https://raw.githubusercontent.com/hugomarins/final-drill-and-history/main/images/queue-history.png" alt="Practiced Queue History" width="700">
 
 ---
 
@@ -348,7 +348,7 @@ A focused sub-queue of flashcards rated *Forgot* or *Hard*, designed for deliber
 
 📖 **Full documentation:** [Mastery Drill](History-Queue-Dashboard-and-Mastery-Drill#mastery-drill)
 
-![Mastery Drill](https://raw.githubusercontent.com/hugomarins/final-drill-and-history/main/images/final-drill.png)
+<img src="https://raw.githubusercontent.com/hugomarins/final-drill-and-history/main/images/final-drill.png" alt="Mastery Drill" width="900">
 
 ---
 
@@ -364,5 +364,5 @@ A periodic notification widget that appears in the Left Sidebar End when ≥ 10 
 
 📖 **Full documentation:** [Mastery Drill](History-Queue-Dashboard-and-Mastery-Drill#mastery-drill)
 
-![Mastery Drill Notification](https://raw.githubusercontent.com/hugomarins/final-drill-and-history/main/images/final-drill-notification.png)
+<img src="https://raw.githubusercontent.com/hugomarins/final-drill-and-history/main/images/final-drill-notification.png" alt="Mastery Drill Notification" width="350">
 
