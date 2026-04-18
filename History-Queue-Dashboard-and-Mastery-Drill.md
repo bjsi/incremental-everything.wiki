@@ -150,6 +150,7 @@ Three tabs are added to the right sidebar:
 | Setting | Default | Description |
 |---|---|---|
 | `Flashcard Response Time Limit` | 180 s | Caps recorded study time per card to prevent inflated stats when you step away from your device. |
+| `Skip Mastery Drill` | Off | Master switch to disable all Mastery Drill features: hides the drill popup and sidebar notification widgets, removes the `Mastery Drill` command, and stops tracking *Again*/*Hard* cards. Flashcard and Practiced Queue history are not affected. |
 | `Old Items Threshold` | 7 days | Number of days after which a Mastery Drill item is flagged as stale. |
 | `Disable Mastery Drill Notification` | Off | Hides the periodic Left Sidebar notification widget. |
 
