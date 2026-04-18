@@ -30,6 +30,17 @@ The Mastery Drill is entirely optional — you can disable all its features (pop
 
 📖 See [[History, Queue Dashboard & Mastery Drill|History-Queue-Dashboard-and-Mastery-Drill]] for full documentation.
 
+> **⚠️ Migrating from the standalone plugin?** If you were previously using the *History, Queue Dashboard and Mastery Drill* plugin, follow the steps in [[History-Queue-Dashboard-and-Mastery-Drill#migrating-from-the-standalone-plugin|the migration guide]] before uninstalling it. Brief summary:
+>
+> 1. **Enable *Skip Mastery Drill* in IE settings and reload RemNote.** This disables IE's drill entirely, preventing duplicate Command Palette entries and double AGAIN/HARD tracking while both plugins coexist.
+> 2. **Complete your old Mastery Drill queue** *(optional — skip if you don't mind losing pending items; they will repopulate naturally).*
+> 3. **Export Practiced Queues** from the old plugin's sidebar tab.
+> 4. **Uninstall the old plugin** (RemNote Settings → Plugins).
+> 5. **Disable *Skip Mastery Drill* in IE settings and reload RemNote.**
+> 6. **Import Practiced Queues** into IE's sidebar tab. Duplicates are skipped automatically.
+>
+> Flashcard History and Visited Rem History cannot be migrated; IE has been building its own copies since it was installed.
+
 ---
 
 ## v0.2.181 - April 17th, 2026

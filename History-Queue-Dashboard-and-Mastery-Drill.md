@@ -8,6 +8,7 @@ They add a suite of history and practice tools to your right sidebar: a **Live S
 
 ## Table of Contents
 
+- [Migrating from the Standalone Plugin](#migrating-from-the-standalone-plugin)
 - [Visited Rem History](#visited-rem-history)
 - [Flashcard History](#flashcard-history)
 - [Practiced Queues History & Live Dashboard](#practiced-queues-history--live-dashboard)
@@ -15,6 +16,46 @@ They add a suite of history and practice tools to your right sidebar: a **Live S
 - [How to Use](#how-to-use)
 - [Settings](#settings)
 - [Commands](#commands)
+
+---
+
+## Migrating from the Standalone Plugin
+
+> **This section only applies to users who previously had the *History, Queue Dashboard and Mastery Drill* plugin installed.** If you are a new Incremental Everything user, skip ahead.
+
+### Background
+
+Both plugins store their data in isolated, plugin-scoped namespaces — so running them simultaneously will not corrupt any data. However, both plugins register a command with the same name (*Mastery Drill: deliberately practice poorly rated cards*), which causes two identical entries in the Command Palette. Each plugin also maintains its own separate drill queue; rating a card *Forgot* or *Hard* would add it to **both** queues independently. Running both at the same time is therefore confusing and not recommended.
+
+The cleanest migration path is to disable IE's Mastery Drill while you finish and export from the old plugin, then uninstall the old plugin and re-enable IE's drill.
+
+### Migration Protocol
+
+**Step 1 — Disable IE's Mastery Drill temporarily**
+
+In RemNote Settings → Plugins → Incremental Everything, enable the **Skip Mastery Drill** toggle. Then **reload RemNote**. This hides IE's drill popup, notification widget, and command, and stops IE from tracking AGAIN/HARD cards — leaving only the old plugin's drill active and unambiguous.
+
+**Step 2 — Complete your old Mastery Drill queue *(optional)*
+
+Open the old plugin's drill via Command Palette → *Mastery Drill* and practice the queue to completion. Any cards you don't practice will not transfer to IE — they will simply repopulate in IE's drill the next time you rate them *Forgot* or *Hard* in a regular queue session. If you don't mind losing the pending items, skip this step.
+
+**Step 3 — Export your Practiced Queues history from the old plugin**
+
+In the old plugin's *Practiced Queues History* sidebar tab, click the **Export** button and save the JSON file.
+
+> **What cannot be migrated:** Flashcard History and Visited Rem History do not transfer. IE has been tracking its own copies from the moment it was installed, so those tabs will already contain recent entries.
+
+**Step 4 — Uninstall the old plugin**
+
+Go to **RemNote Settings → Plugins**, find *History, Queue Dashboard and Mastery Drill*, and uninstall it.
+
+**Step 5 — Re-enable IE's Mastery Drill**
+
+In RemNote Settings → Plugins → Incremental Everything, disable the **Skip Mastery Drill** toggle. Then **reload RemNote**. IE's drill popup, notification widget, and command are now active again, and AGAIN/HARD tracking resumes.
+
+**Step 6 — Import your Practiced Queues history**
+
+In IE's *Practiced Queues History* sidebar tab, click the **Import** button and select the JSON file from step 3. Duplicate sessions are automatically detected and skipped.
 
 ---
 
