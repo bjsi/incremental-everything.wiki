@@ -26,6 +26,8 @@ The integration adds fixes not present in the standalone plugin, leveraging IE's
 - The **per-card live panel** (current/previous card stats) updates per sibling during cluster review.
 - Mastery Drill AGAIN/HARD tracking is attributed to the **actual sibling rated**, not the cluster anchor.
 
+The Mastery Drill is entirely optional — you can disable all its features (popup, notification widget, command, and AGAIN/HARD tracking) via the **Skip Mastery Drill** toggle in plugin settings. Flashcard and Practiced Queue history are unaffected by this toggle.
+
 📖 See [[History, Queue Dashboard & Mastery Drill|History-Queue-Dashboard-and-Mastery-Drill]] for full documentation.
 
 ---
