@@ -259,10 +259,12 @@ Visualize how your items are distributed across the priority scale. Two views ar
 - **KB Percentile View**: Shows how items in the current scope rank relative to the entire Knowledge Base.
 
 **Document Level:**
-<img src="./assets/priority-graph-doc.png" width="600" alt="Document Priority Graph" />
+
+<img src="./assets/priority-graph-doc.png" width="800" alt="Document Priority Graph" />
 
 **Knowledge Base Wide:**
-<img src="./assets/priority-graph-KB.png" width="600" alt="Knowledge Base Priority Graph" />
+
+<img src="./assets/priority-graph-KB.png" width="800" alt="Knowledge Base Priority Graph" />
 
 These graphs are also embedded at the top of generated [Priority Review Documents](Priority-Review-Document), so you can verify the effect of your randomness settings.
 
