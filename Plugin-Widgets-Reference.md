@@ -289,7 +289,7 @@ Plots your daily [Priority Shield](Prioritization-&-Sorting#priority-shield) val
     - **Yellow Area**: The visual volume of your dismissed material.
 - **Detailed Tooltips**: Hover over any IncRem graph to see a breakdown of your Incremental Rems, Dismissed Rems, Total Universe, and an calculated **Processing Percentage** metric showing exactly how much of your total universe has been successfully dismissed.
 
-<img src="./assets/Priority-Shield-for-Cards.png" width="700" alt="Priority Shield Graph" />
+<img width="1000" alt="priority-shield-cards" src="https://github.com/user-attachments/assets/206bcc27-a186-42be-9d52-66afccc16b9e" />
 
 <img src="./assets/priority-shield-graph-zoom.gif" width="800" alt="Priority Shield Graph Zoom" />
 
