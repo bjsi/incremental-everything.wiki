@@ -141,7 +141,7 @@ Three tabs are added to the right sidebar:
 3. Open the drill using the **`Mastery Drill`** command in the Command Palette (Quick Code: `md`), or click *Start Drill* in the notification widget.
 4. The queue clears as you master cards (rate them Good or Easy).
 
-<img src="https://raw.githubusercontent.com/hugomarins/final-drill-and-history/main/images/final-drill-notification.png" alt="Mastery Drill Notification" width="350">
+<img src="./assets/drill-notification.png" alt="Mastery Drill Notification" width="350">
 
 ---
 
