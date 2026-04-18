@@ -44,7 +44,7 @@ They add a suite of history and practice tools to your right sidebar: a **Live S
 
 **Cluster-aware recording:** Inside [Card Clusters](https://help.remnote.com/en/articles/10104223-card-clusters), each sibling card is recorded individually as it becomes visible — not just the cluster anchor. This ensures your history accurately reflects every card you actually reviewed.
 
-<img src="https://raw.githubusercontent.com/hugomarins/final-drill-and-history/main/images/flashcard-history.png" alt="Flashcard History" width="500">
+<img src="https://raw.githubusercontent.com/hugomarins/final-drill-and-history/main/images/flashcard-history.png" alt="Flashcard History" width="600">
 
 <img src="https://raw.githubusercontent.com/hugomarins/final-drill-and-history/main/images/filter.gif" alt="Flashcard History Filter" width="500">
 
@@ -56,7 +56,7 @@ They add a suite of history and practice tools to your right sidebar: a **Live S
 
 **Live Dashboard:** Displays real-time metrics for your currently active queue session, including current speed, retention rate, and the age of the exact card you are reviewing.
 
-<img src="https://raw.githubusercontent.com/hugomarins/final-drill-and-history/main/images/queue-history-live.png" alt="Practiced Queue History Live" width="600">
+<img src="https://raw.githubusercontent.com/hugomarins/final-drill-and-history/main/images/queue-history-live.png" alt="Practiced Queue History Live" width="500">
 
 ### Metrics Collected
 
@@ -80,7 +80,7 @@ They add a suite of history and practice tools to your right sidebar: a **Live S
 
 **Export & Import:** Back up your practice session history across all Knowledge Bases to a local JSON file, and import it back at any time (duplicate sessions are automatically skipped).
 
-<img src="https://raw.githubusercontent.com/hugomarins/final-drill-and-history/main/images/queue-history.png" alt="Practiced Queue History" width="800">
+<img src="https://raw.githubusercontent.com/hugomarins/final-drill-and-history/main/images/queue-history.png" alt="Practiced Queue History" width="700">
 
 ---
 
