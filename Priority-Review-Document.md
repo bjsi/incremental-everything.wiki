@@ -95,7 +95,7 @@ The plugin uses a sophisticated selection process to ensure you see the right ma
 
 To help users visualize how the items are selected, a **Priority Distribution Graph** is automatically generated at the **top** of the Priority Review Document (in a rem with the **Priority Review Graph** _powerup_).
 
-<img width="850" alt="Priority Review Graph" src="https://github.com/user-attachments/assets/aa809587-3b29-4cb9-9e0c-eefe962d87a0" />
+<img src="./assets/priority-review-doc-graph.png" width="800" alt="Priority Review Doc Graph" />
 
 This visualization helps you verify:
 *   **The effect of Randomness:** See how "shuffled" your review session is compared to a strict priority order.

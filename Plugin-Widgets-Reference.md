@@ -268,7 +268,7 @@ Visualize how your items are distributed across the priority scale. Two views ar
 
 These graphs are also embedded at the top of generated [Priority Review Documents](Priority-Review-Document), so you can verify the effect of your randomness settings.
 
-<img src="./assets/priority-review-doc-graphattop.png" width="800" alt="Priority Review Doc Graph" />
+<img src="./assets/priority-review-doc-graph.png" width="800" alt="Priority Review Doc Graph" />
 
 📖 **Full documentation:** [IncRem List & Main View — Priority Distribution Graphs](IncRem-List-and-Main-View#priority-distribution-graphs)
 
