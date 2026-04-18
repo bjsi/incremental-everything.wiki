@@ -4,6 +4,32 @@ This page documents the major changes and improvements for each version of the I
 
 ---
 
+## v0.2.182 - April 18th, 2026
+
+### ✨ New: History, Queue Dashboard & Mastery Drill (integrated from companion plugin)
+
+All features from the standalone *History, Queue Dashboard and Mastery Drill* plugin have been fully ported into **Incremental Everything**. You no longer need to install a separate plugin.
+
+**What's included:**
+
+- **Visited Rem History** (right sidebar) — a chronological log of Rems you've navigated to in the Editor, with inline expand/edit and multi-word search.
+- **Flashcard History** (right sidebar) — records every flashcard reviewed in the queue (cluster-aware: each sibling in a card cluster is logged individually), searchable by front and back text. Click any entry to open the Rem in the Editor.
+- **Practiced Queues History & Live Dashboard** (right sidebar) — tracks all your practice sessions with speed (CPM / s/card), retention rate, total time, and a breakdown of flashcard vs. Incremental Rem activity. Includes a live dashboard updating in real time during an active session, plus Export/Import for session history backup.
+- **Mastery Drill** — a focused sub-queue of cards you've rated *Forgot* or *Hard*, inspired by SuperMemo's Final Drill. Cards stay in the drill until you rate them *Good* or *Easy*. Accessible via the `Mastery Drill` command (Quick Code: `drill`) or the Left Sidebar notification widget (shown when ≥ 10 cards are pending).
+
+**Cluster-aware improvements (IE-specific, not in original plugin):**
+
+The integration adds fixes not present in the standalone plugin, leveraging IE's existing card cluster detection in the Card Priority Display widget:
+
+- Flashcard history records **each sibling** in a cluster individually as it becomes visible, not just the anchor.
+- Practiced Queues card count, time, and retention correctly track **per sibling**, so a 3-sibling cluster counts as 3 cards.
+- The **per-card live panel** (current/previous card stats) updates per sibling during cluster review.
+- Mastery Drill AGAIN/HARD tracking is attributed to the **actual sibling rated**, not the cluster anchor.
+
+📖 See [[History, Queue Dashboard & Mastery Drill|History-Queue-Dashboard-and-Mastery-Drill]] for full documentation.
+
+---
+
 ## v0.2.181 - April 17th, 2026
 
 ### 📚 Documentation & Command Standardization

@@ -223,6 +223,7 @@ Happy learning! 📚✨
         * **[[IncRem List & Main View|IncRem-List-and-Main-View]]**: Browse, filter, and manage your Incremental Rems outside the queue. Includes the Review in Editor flow and the KB Priority Distribution Graph.
         * Tips for **Incremental Writing**.
         * How to use document/folder-specific queues for **Subset Review**.
+        * **[[History, Queue Dashboard & Mastery Drill|History-Queue-Dashboard-and-Mastery-Drill]]**: Track session history, monitor real-time study metrics, find recently reviewed cards, and deliberately re-practice difficult material with the Mastery Drill.
 
 * **6. Essential References**
     * **Purpose:** A complete index of the plugin's visual and functional capabilities.

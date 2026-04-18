@@ -1,0 +1,167 @@
+# History, Queue Dashboard & Mastery Drill
+
+These features were originally developed as a companion plugin (*History, Queue Dashboard and Mastery Drill*) and have been fully integrated into **Incremental Everything** as of v0.2.182.
+
+They add a suite of history and practice tools to your right sidebar: a **Live Session Dashboard** with real-time study metrics, a **Practiced Queues History** to track sessions over time, a **Flashcard History** to find recently reviewed cards, a **Visited Rem History** to retrace your navigation, and a **Mastery Drill** queue to deliberately target your most difficult material.
+
+---
+
+## Table of Contents
+
+- [Visited Rem History](#visited-rem-history)
+- [Flashcard History](#flashcard-history)
+- [Practiced Queues History & Live Dashboard](#practiced-queues-history--live-dashboard)
+- [Mastery Drill](#mastery-drill)
+- [How to Use](#how-to-use)
+- [Settings](#settings)
+- [Commands](#commands)
+
+---
+
+## Visited Rem History
+
+**What it does:** Records a chronological history of the Rems you have navigated to in the Editor.
+
+**Why use it:** Quickly jump back to documents you were just working on without losing your place.
+
+**Interaction:** You can expand and edit the Rem directly in the right sidebar.
+
+**Search:** Includes a search bar to instantly filter your history. Supports multi-word queries (e.g., "Biology Exam") and deep text search across all recorded items.
+
+![Visited Rem History](https://raw.githubusercontent.com/hugomarins/final-drill-and-history/main/images/rem-history-editing.gif)
+
+---
+
+## Flashcard History
+
+**What it does:** Records the chronological history of the Rems associated with the flashcards you have just seen in the Flashcard Queue.
+
+**Why use it:** If you want to check context or edit a flashcard you just reviewed, you can easily find it here without interrupting your session flow.
+
+**Interaction:** Clicking on a flashcard will open the Rem in the Editor.
+
+**Search:** Effortlessly find a card you practiced moments or days ago. The search checks both the front (question) and back (answer/context) of your cards.
+
+**Cluster-aware recording:** Inside [Card Clusters](https://help.remnote.com/en/articles/10104223-card-clusters), each sibling card is recorded individually as it becomes visible — not just the cluster anchor. This ensures your history accurately reflects every card you actually reviewed.
+
+![Flashcard History](https://raw.githubusercontent.com/hugomarins/final-drill-and-history/main/images/flashcard-history.png)
+
+![Flashcard History Filter](https://raw.githubusercontent.com/hugomarins/final-drill-and-history/main/images/filter.gif)
+
+---
+
+## Practiced Queues History & Live Dashboard
+
+**What it does:** Tracks your practice sessions and metrics.
+
+**Live Dashboard:** Displays real-time metrics for your currently active queue session, including current speed, retention rate, and the age of the exact card you are reviewing.
+
+![Practiced Queue History Live](https://raw.githubusercontent.com/hugomarins/final-drill-and-history/main/images/queue-history-live.png)
+
+### Metrics Collected
+
+| Metric | Description |
+|---|---|
+| **Total Time** | Total time spent in the session |
+| **Retention Rate** | Remembered vs. Forgot percentage |
+| **Speed (CPM / s/card)** | Cards per minute and seconds per card, with visual indicator |
+| **Card Age** | Age of the card currently being reviewed (live view only) |
+| **Cost** | Minutes per year of card age/coverage |
+| **Interval** | Time until next scheduled review (prev/current card) |
+| **Sessions Summary** | Aggregated stats for Today, Yesterday, This Week, Last Week, and more |
+| **Flashcards** | Count and time for regular flashcards |
+| **Incremental Rems** | Count and time for IncRems (from Incremental Everything) |
+
+**Cluster-aware tracking:** Card count, time, and retention are tracked per sibling card in a cluster — not just the cluster anchor. Average speed (s/card) and total card count correctly reflect all siblings rated.
+
+**Why use it:** Gain insights into your study habits, track your velocity, and monitor your usage of incremental reading tools alongside standard flashcards.
+
+**Interaction:** Clicking on a session opens the document in the Editor, so you can review the material again.
+
+**Export & Import:** Back up your practice session history across all Knowledge Bases to a local JSON file, and import it back at any time (duplicate sessions are automatically skipped).
+
+![Practiced Queue History](https://raw.githubusercontent.com/hugomarins/final-drill-and-history/main/images/queue-history.png)
+
+---
+
+## Mastery Drill
+
+Inspired by SuperMemo's *Final Drill*, the **Mastery Drill** creates a focused sub-queue of cards you have recently struggled with, so you can target them deliberately until they stick.
+
+![Mastery Drill](https://raw.githubusercontent.com/hugomarins/final-drill-and-history/main/images/final-drill.png)
+
+### How It Works
+
+- Any flashcard you rate **Forgot** or **Hard** is automatically added to the Mastery Drill queue.
+  - **Forgot** cards usually already have a RemNote relearning step. If you complete it successfully (Good/Easy), the card is cleared from the drill. The drill ensures you actually complete the relearning step, especially useful when studying document-scoped queues rather than the global queue.
+  - **Hard** cards are the real differentiator. Drilling them is equivalent to reviewing slightly ahead of time — FSRS accounts for this and the resulting interval is nearly unchanged. The purpose is to raise retrievability close to 100%.
+  - Unlike *SuperMemo*, these reviews **are recorded** in your repetition history.
+- Cards stay in the drill until you rate them **Good** or **Easy** inside the Mastery Drill.
+- A periodic notification widget appears in the Left Sidebar when ≥ 10 cards are pending, with a motivational phrase and a direct *Start Drill* button.
+
+### Why Use It
+
+Use the Mastery Drill to review only items you struggled with recently, ensuring you master them before they fall back into the scheduled queue. Working in a difficult-only mode puts your brain on an emergency alertness level — you approach repetitions differently when recall failure is expected, which is often enough to finally wrap your mind around harder material.
+
+> The Mastery Drill is optional. Not using it has no negative consequences: the scheduler will test you again at the next scheduled repetition and handle failures accordingly. But using it costs little and significantly increases success on subsequent repetitions.
+
+### Queue Management
+
+- **Old Items Warning:** If items linger in the queue past the configured threshold (default: 7 days), a warning appears. Clear stale items with a single click to keep drill sessions focused on fresh material.
+- **Clear Queue:** Empty the entire Mastery Drill queue at any time to start fresh.
+
+### Editor Access
+
+The Mastery Drill popup includes a built-in editor UI for cards that need editing:
+
+- **Edit Later:** Marks the card's Rem with the *Edit Later* powerup and removes it from the drill queue, so you can defer editing without losing track.
+- **Go to Rem:** Opens the Rem in RemNote's native Editor.
+- **Edit Previous:** Jumps to the Rem of the previously seen card.
+
+![Mastery Drill Editor](https://raw.githubusercontent.com/hugomarins/final-drill-and-history/main/images/final-drill-editor.png)
+
+**Known limitations:** The Mastery Drill popup is not responsive to native queue keyboard shortcuts and does not have access to RemNote's native Edit/Preview buttons.
+
+---
+
+## How to Use
+
+### Right Sidebar Tabs
+
+Three tabs are added to the right sidebar:
+
+1. **Rem History** — Navigate through your knowledge base as usual. Click items in the list to jump back.
+2. **Flashcard History** — Start a flashcard queue. As you rate cards, they appear here. Click a Rem to open it in the Editor.
+3. **Practiced Queue History** — Monitor session stats and click on a queue name to navigate back to it.
+
+### Mastery Drill
+
+1. Rate any flashcard **Forgot** or **Hard** during your regular queue.
+2. A notification will appear periodically in the Left Sidebar when the queue accumulates ≥ 10 pending cards.
+3. Open the drill using the **`Mastery Drill`** command in the Command Palette (Quick Code: `md`), or click *Start Drill* in the notification widget.
+4. The queue clears as you master cards (rate them Good or Easy).
+
+![Mastery Drill Notification](https://raw.githubusercontent.com/hugomarins/final-drill-and-history/main/images/final-drill-notification.png)
+
+---
+
+## Settings
+
+| Setting | Default | Description |
+|---|---|---|
+| `Flashcard Response Time Limit` | 180 s | Caps recorded study time per card to prevent inflated stats when you step away from your device. |
+| `Old Items Threshold` | 7 days | Number of days after which a Mastery Drill item is flagged as stale. |
+| `Disable Mastery Drill Notification` | Off | Hides the periodic Left Sidebar notification widget. |
+
+📖 See [[Plugin Settings Reference]] for the full settings list.
+
+---
+
+## Commands
+
+| Command | Quick Code | Description |
+|---|---|---|
+| `Mastery Drill` | `md` | Opens the Mastery Drill popup. |
+| `Debug: Clear Flashcard History` | — | Clears all flashcard history data (useful if sync errors occur). |
+
+📖 See [[Plugin Commands Reference]] for the full command list.

@@ -127,8 +127,12 @@ See the [[Keyboard Shortcuts]] page for default bindings.
   <img width="400" alt="Queue in Mobile showing No Inc Rem in this Device indicator" src="./assets/queue-mobile-devicenoincrem-indicator.png" />
 
 
+---
 
 ## Utilities
+
+- **Mastery Drill** — `quick: drill`
+  Opens the [Mastery Drill](History-Queue-Dashboard-and-Mastery-Drill#mastery-drill) popup — a focused re-practice queue for cards rated *Forgot* or *Hard*. Cards are added automatically as you review; they leave the drill once rated *Good* or *Easy*.
 
 - **Text Case Converter** (`Shift+F3`) — `quick: case`
   Cycles through **Title Case** → **UPPERCASE** → **lowercase**.
@@ -168,3 +172,6 @@ See the [[Keyboard Shortcuts]] page for default bindings.
 
 - **Debug Incremental Everything** / **Debug Video Detection**
   Outputs specialized state logs to your developer console to diagnose edge cases.
+
+- **Debug: Clear Flashcard History**
+  Clears all entries from the Flashcard History sidebar widget. Use this if you encounter sync errors with the flashcard history data (e.g., after a corrupted sync). A confirmation toast is shown on completion.

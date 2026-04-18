@@ -70,7 +70,9 @@ An info bar shown below the answer buttons when reviewing an Incremental Rem in 
 
 ## History & Progress Tracking
 
-### Flashcard Repetition History
+### Review History popups (for individual items/branches)
+
+#### Flashcard Repetition History
 *(Flashcards only)*
 
 A detailed popup for regular flashcards, enriched with FSRS analytics. Open it via the 🔬 button on the [Card Priority Display](#card-priority-display), or press `Ctrl+Shift+H` while a flashcard is showing. Press `Esc` to close.
@@ -88,7 +90,7 @@ A detailed popup for regular flashcards, enriched with FSRS analytics. Open it v
 
 📖 **Full documentation:** [Card Stats & FSRS Integration](Reviewing-Items-in-the-Queue#card-stats--fsrs-integration)
 
-### IncRem Repetition History & Aggregated View
+#### IncRem Repetition History & Aggregated View
 *(Incremental Rems only)*
 
 Two interconnected popups for Incremental Rems, both accessed via `Ctrl+Shift+H`:
@@ -103,7 +105,11 @@ Two interconnected popups for Incremental Rems, both accessed via `Ctrl+Shift+H`
 
 The `Ctrl+Shift+H` command **intelligently routes** to the right view: Single for individual items, Aggregated for folders. If triggered on a flashcard, it opens the [Flashcard Repetition History](#flashcard-repetition-history) instead.
 
-### Incremental Rem History
+---
+
+### Last seen items history in Right-Sidebar
+
+#### Incremental Rem History
 *(Right Sidebar)*
 
 A distinct widget that serves as a **chronological log** of all your Incremental activity — unlike the popups above which show *per-item review details*, this widget tracks *what you saw and when*, now including creation events.
@@ -114,6 +120,38 @@ A distinct widget that serves as a **chronological log** of all your Incremental
 - Useful companion to the [History and Final Drill](https://www.remnote.com/plugins/final_drill_and_history) plugin.
 
 <img src="./assets/incremental-history-created.png" width="400" alt="Incremental Rem History Widget showing Created and Reviewed badges" />
+
+---
+
+#### Visited Rem History
+*(Right Sidebar)*
+
+A chronological log of the Rems you have navigated to in the Editor. Helps you quickly jump back to documents you were just working on.
+
+- Tracks up to 200 items, filtered by the current Knowledge Base.
+- Searchable by text content with multi-word query support.
+- Each entry can be expanded and edited inline in the sidebar.
+
+📖 **Full documentation:** [Visited Rem History](History-Queue-Dashboard-and-Mastery-Drill#visited-rem-history)
+
+![Visited Rem History](https://raw.githubusercontent.com/hugomarins/final-drill-and-history/main/images/rem-history-editing.gif)
+
+---
+
+#### Flashcard History Sidebar
+*(Right Sidebar)*
+
+Records the chronological history of every flashcard reviewed in the queue (cluster-aware: each sibling in a card cluster is logged individually as it becomes visible).
+
+- Searchable by both front and back text of cards.
+- Click any entry to open the Rem in the Editor.
+- Holds up to 999 entries, filtered by current Knowledge Base.
+
+📖 **Full documentation:** [Flashcard History](History-Queue-Dashboard-and-Mastery-Drill#flashcard-history)
+
+![Flashcard History](https://raw.githubusercontent.com/hugomarins/final-drill-and-history/main/images/flashcard-history.png)
+
+![Flashcard History Filter](https://raw.githubusercontent.com/hugomarins/final-drill-and-history/main/images/filter.gif)
 
 ---
 
@@ -180,6 +218,29 @@ Controls three aspects of your queue algorithm: **IncRem Randomness** (how stric
 ---
 
 ## Analysis & Visualization
+
+### Practiced Queues History & Live Dashboard
+*(Right Sidebar)*
+
+Tracks every practice session with a real-time live view and a full history table.
+
+**Live Dashboard** (active during a queue session):
+- Current speed (CPM and s/card), retention rate, card age, cost, and interval for the card on screen.
+- Separate breakdowns for Flashcards and Incremental Rems.
+
+**History Table** (completed sessions):
+- Aggregated stats for Today, Yesterday, This Week, Last Week, and custom ranges.
+- Per-session detail: total time, card count, flashcard/IncRem split, speed, retention.
+- Click a session to open its source document in the Editor.
+- Export/Import session history to a local JSON file for backup.
+
+📖 **Full documentation:** [Practiced Queues History & Live Dashboard](History-Queue-Dashboard-and-Mastery-Drill#practiced-queues-history--live-dashboard)
+
+![Practiced Queue History Live](https://raw.githubusercontent.com/hugomarins/final-drill-and-history/main/images/queue-history-live.png)
+
+![Practiced Queue History](https://raw.githubusercontent.com/hugomarins/final-drill-and-history/main/images/queue-history.png)
+
+---
 
 ### Priority Distribution Graphs
 **Access:** 📊 button on the [IncRem Counter widget](#) (document-level) or the [All Inc Rems main view](IncRem-List-and-Main-View) (KB-wide)
@@ -271,3 +332,37 @@ A hierarchical tree selector that lets you choose where to place a new extract. 
 ![Creat Inc Rem parent selection](https://github.com/user-attachments/assets/9cbcdd80-b782-4dcc-b033-cda82fc91be8)
 
 📖 **Full documentation:** [Create Incremental Rem from PDF Highlights](Create-Incremental-Rem-from-PDF-Highlights)
+
+## Mastery Drill
+
+### Mastery Drill Popup
+*(Popup)*
+
+A focused sub-queue of flashcards rated *Forgot* or *Hard*, designed for deliberate re-practice until cards are mastered. Inspired by SuperMemo's Final Drill.
+
+- Cards enter the drill automatically when rated **Again** or **Hard**; leave when rated **Good** or **Easy**.
+- Reviews are recorded in your repetition history just like regular reviews.
+- Includes a built-in editor UI: **Edit Later** (defers editing via the Edit Later powerup), **Go to Rem**, and **Edit Previous** buttons.
+- **Old Items Warning**: cards lingering past the configured threshold (default 7 days) are flagged; clear them with a single click.
+- **Clear Queue**: empty the entire drill at any time.
+
+📖 **Full documentation:** [Mastery Drill](History-Queue-Dashboard-and-Mastery-Drill#mastery-drill)
+
+![Mastery Drill](https://raw.githubusercontent.com/hugomarins/final-drill-and-history/main/images/final-drill.png)
+
+---
+
+### Mastery Drill Notification
+*(Left Sidebar)*
+
+A periodic notification widget that appears in the Left Sidebar End when ≥ 10 cards are pending in the Mastery Drill queue.
+
+- Shows the count of pending cards with a rotating motivational phrase.
+- **Start Drill** button opens the Mastery Drill popup directly.
+- Dismiss button hides the notification; it reappears automatically every 2 hours.
+- Can be disabled entirely via the `Disable Mastery Drill Notification` setting.
+
+📖 **Full documentation:** [Mastery Drill](History-Queue-Dashboard-and-Mastery-Drill#mastery-drill)
+
+![Mastery Drill Notification](https://raw.githubusercontent.com/hugomarins/final-drill-and-history/main/images/final-drill-notification.png)
+

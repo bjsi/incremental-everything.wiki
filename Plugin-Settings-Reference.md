@@ -73,3 +73,13 @@ This page documents all configurable settings available in the **Incremental Eve
 | Setting | Type | Default | Description |
 |---------|------|---------|-------------|
 | **RemNote Environment** | Dropdown | `Regular` | Choose which RemNote environment documents open in when using the "Open Editor in New Tab" button. Options: *Regular (www.remnote.com)* or *Beta (beta.remnote.com)*. |
+
+---
+
+## History & Mastery Drill
+
+| Setting | Type | Default | Description |
+|---------|------|---------|-------------|
+| **Flashcard Response Time Limit** | Number | `180` s | Caps the recorded study time per card. If you step away from your device mid-card, only up to this limit is counted toward speed and total time metrics, mirroring RemNote's native behavior. |
+| **Old Items Threshold** | Number | `7` days | Number of days after which a card lingering in the [Mastery Drill](History-Queue-Dashboard-and-Mastery-Drill#mastery-drill) queue is flagged as stale. A warning appears in the widget and you can clear these items with a single click. |
+| **Disable Mastery Drill Notification** | Boolean | `false` | Hides the periodic Left Sidebar notification widget that appears when ≥ 10 cards are pending in the Mastery Drill queue. |

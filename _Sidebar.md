@@ -12,6 +12,7 @@
   * [Create Incremental Rem from PDF Highlights](Create-Incremental-Rem-from-PDF-Highlights)
   * [Incremental Video](Incremental-Video)
   * [IncRem List & Main View](IncRem-List-and-Main-View)
+  * [History, Queue Dashboard & Mastery Drill](History-Queue-Dashboard-and-Mastery-Drill)
 * **6. Essential References**
   * [Plugin Widgets Reference](Plugin-Widgets-Reference)
   * [Plugin Commands Reference](Plugin-Commands-Reference)
