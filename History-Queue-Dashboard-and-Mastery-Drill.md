@@ -28,7 +28,7 @@ They add a suite of history and practice tools to your right sidebar: a **Live S
 
 **Search:** Includes a search bar to instantly filter your history. Supports multi-word queries (e.g., "Biology Exam") and deep text search across all recorded items.
 
-![Visited Rem History](https://raw.githubusercontent.com/hugomarins/final-drill-and-history/main/images/rem-history-editing.gif)
+<img src="https://raw.githubusercontent.com/hugomarins/final-drill-and-history/main/images/rem-history-editing.gif" alt="Visited Rem History" style="max-width: 600px;">
 
 ---
 
@@ -44,9 +44,9 @@ They add a suite of history and practice tools to your right sidebar: a **Live S
 
 **Cluster-aware recording:** Inside [Card Clusters](https://help.remnote.com/en/articles/10104223-card-clusters), each sibling card is recorded individually as it becomes visible — not just the cluster anchor. This ensures your history accurately reflects every card you actually reviewed.
 
-![Flashcard History](https://raw.githubusercontent.com/hugomarins/final-drill-and-history/main/images/flashcard-history.png)
+<img src="https://raw.githubusercontent.com/hugomarins/final-drill-and-history/main/images/flashcard-history.png" alt="Flashcard History" style="max-width: 600px;">
 
-![Flashcard History Filter](https://raw.githubusercontent.com/hugomarins/final-drill-and-history/main/images/filter.gif)
+<img src="https://raw.githubusercontent.com/hugomarins/final-drill-and-history/main/images/filter.gif" alt="Flashcard History Filter" style="max-width: 600px;">
 
 ---
 
@@ -56,7 +56,7 @@ They add a suite of history and practice tools to your right sidebar: a **Live S
 
 **Live Dashboard:** Displays real-time metrics for your currently active queue session, including current speed, retention rate, and the age of the exact card you are reviewing.
 
-![Practiced Queue History Live](https://raw.githubusercontent.com/hugomarins/final-drill-and-history/main/images/queue-history-live.png)
+<img src="https://raw.githubusercontent.com/hugomarins/final-drill-and-history/main/images/queue-history-live.png" alt="Practiced Queue History Live" style="max-width: 600px;">
 
 ### Metrics Collected
 
@@ -80,7 +80,7 @@ They add a suite of history and practice tools to your right sidebar: a **Live S
 
 **Export & Import:** Back up your practice session history across all Knowledge Bases to a local JSON file, and import it back at any time (duplicate sessions are automatically skipped).
 
-![Practiced Queue History](https://raw.githubusercontent.com/hugomarins/final-drill-and-history/main/images/queue-history.png)
+<img src="https://raw.githubusercontent.com/hugomarins/final-drill-and-history/main/images/queue-history.png" alt="Practiced Queue History" style="max-width: 600px;">
 
 ---
 
@@ -88,7 +88,7 @@ They add a suite of history and practice tools to your right sidebar: a **Live S
 
 Inspired by SuperMemo's *Final Drill*, the **Mastery Drill** creates a focused sub-queue of cards you have recently struggled with, so you can target them deliberately until they stick.
 
-![Mastery Drill](https://raw.githubusercontent.com/hugomarins/final-drill-and-history/main/images/final-drill.png)
+<img src="https://raw.githubusercontent.com/hugomarins/final-drill-and-history/main/images/final-drill.png" alt="Mastery Drill" style="max-width: 600px;">
 
 ### How It Works
 
@@ -118,7 +118,7 @@ The Mastery Drill popup includes a built-in editor UI for cards that need editin
 - **Go to Rem:** Opens the Rem in RemNote's native Editor.
 - **Edit Previous:** Jumps to the Rem of the previously seen card.
 
-![Mastery Drill Editor](https://raw.githubusercontent.com/hugomarins/final-drill-and-history/main/images/final-drill-editor.png)
+<img src="https://raw.githubusercontent.com/hugomarins/final-drill-and-history/main/images/final-drill-editor.png" alt="Mastery Drill Editor" style="max-width: 600px;">
 
 **Known limitations:** The Mastery Drill popup is not responsive to native queue keyboard shortcuts and does not have access to RemNote's native Edit/Preview buttons.
 
@@ -141,7 +141,7 @@ Three tabs are added to the right sidebar:
 3. Open the drill using the **`Mastery Drill`** command in the Command Palette (Quick Code: `md`), or click *Start Drill* in the notification widget.
 4. The queue clears as you master cards (rate them Good or Easy).
 
-![Mastery Drill Notification](https://raw.githubusercontent.com/hugomarins/final-drill-and-history/main/images/final-drill-notification.png)
+<img src="https://raw.githubusercontent.com/hugomarins/final-drill-and-history/main/images/final-drill-notification.png" alt="Mastery Drill Notification" style="max-width: 600px;">
 
 ---
 
