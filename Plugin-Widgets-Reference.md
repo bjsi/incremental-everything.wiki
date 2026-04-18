@@ -374,5 +374,5 @@ A periodic notification widget that appears in the Left Sidebar End when ≥ 10 
 
 📖 **Full documentation:** [Mastery Drill](History-Queue-Dashboard-and-Mastery-Drill#mastery-drill)
 
-<img src="https://raw.githubusercontent.com/hugomarins/final-drill-and-history/main/images/final-drill-notification.png" alt="Mastery Drill Notification" width="350">
+<img src="./assets/drill-notification.png" alt="Mastery Drill Notification" width="350">
 
