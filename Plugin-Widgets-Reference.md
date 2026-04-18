@@ -184,7 +184,7 @@ Each section includes an absolute slider (0–100), a color-coded relative perce
 
 **Clear Card Priority button:** When only the **Inheritance Priority** section is shown and the Rem has **no flashcards of its own**, a **Clear Card Priority** button appears. This removes the `cardPriority` inheritance anchor from the Rem in a single click — the only in-widget path to do so without manually deleting the tag in the editor. The popup closes instantly (fire-and-forget); the actual powerup removal runs in the background tracker.
 
-<img src="./assets/priority-dialog.png" width="500" alt="Priority Dialog" />
+<img width="500" alt="Main priority dialog" src="https://github.com/user-attachments/assets/457026b6-0e93-44c4-be9c-84c230ee8b4a" />
 
 ### 3.2. Light Priority Widget
 **Shortcut:** `Ctrl+Opt+P`
