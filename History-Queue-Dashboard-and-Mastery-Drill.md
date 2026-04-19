@@ -129,7 +129,7 @@ In IE's *Practiced Queues History* sidebar tab, click the **Import** button and 
 
 Inspired by SuperMemo's *Final Drill*, the **Mastery Drill** creates a focused sub-queue of cards you have recently struggled with, so you can target them deliberately until they stick.
 
-<img src="https://raw.githubusercontent.com/hugomarins/final-drill-and-history/main/images/final-drill.png" alt="Mastery Drill" width="900">
+<img src="./assets/mastery-drill.png" alt="Mastery Drill" width="900">
 
 ### How It Works
 
