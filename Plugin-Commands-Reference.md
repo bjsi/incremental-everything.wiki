@@ -131,7 +131,7 @@ See the [[Keyboard Shortcuts]] page for default bindings.
 
 ## Utilities
 
-- **Mastery Drill** — `quick: drill`
+- **Mastery Drill** — `quick: dri`
   Opens the [Mastery Drill](History-Queue-Dashboard-and-Mastery-Drill#mastery-drill) popup — a focused re-practice queue for cards rated *Forgot* or *Hard*. Cards are added automatically as you review; they leave the drill once rated *Good* or *Easy*.
 
 - **Text Case Converter** (`Shift+F3`) — `quick: case`

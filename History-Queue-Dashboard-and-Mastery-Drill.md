@@ -202,7 +202,7 @@ Three tabs are added to the right sidebar:
 
 1. Rate any flashcard **Forgot** or **Hard** during your regular queue.
 2. A notification will appear periodically in the Left Sidebar when the queue accumulates ≥ 10 pending cards.
-3. Open the drill using the **`Mastery Drill`** command in the Command Palette (Quick Code: `md`), or click *Start Drill* in the notification widget.
+3. Open the drill using the **`Mastery Drill`** command in the Command Palette (Quick Code: `dri`), or click *Start Drill* in the notification widget.
 4. The queue clears as you master cards (rate them Good or Easy).
 
 <img src="./assets/drill-notification.png" alt="Mastery Drill Notification" width="350">
@@ -227,7 +227,7 @@ Three tabs are added to the right sidebar:
 
 | Command | Quick Code | Description |
 |---|---|---|
-| `Mastery Drill` | `drill` | Opens the Mastery Drill popup. |
+| `Mastery Drill` | `dri` | Opens the Mastery Drill popup. |
 | `Debug: Clear Flashcard History` | — | Clears all flashcard history data (useful if sync errors occur). |
 
 📖 See [[Plugin Commands Reference]] for the full command list.

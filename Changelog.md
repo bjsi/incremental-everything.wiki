@@ -15,7 +15,7 @@ All features from the standalone *History, Queue Dashboard and Mastery Drill* pl
 - **Visited Rem History** (right sidebar) — a chronological log of Rems you've navigated to in the Editor, with inline expand/edit and multi-word search.
 - **Flashcard History** (right sidebar) — records every flashcard reviewed in the queue (cluster-aware: each sibling in a card cluster is logged individually), searchable by front and back text. Click any entry to open the Rem in the Editor.
 - **Practiced Queues History & Live Dashboard** (right sidebar) — tracks all your practice sessions with speed (CPM / s/card), retention rate, total time, and a breakdown of flashcard vs. Incremental Rem activity. Includes a live dashboard updating in real time during an active session, plus Export/Import for session history backup.
-- **Mastery Drill** — a focused sub-queue of cards you've rated *Forgot* or *Hard*, inspired by SuperMemo's Final Drill. Cards stay in the drill until you rate them *Good* or *Easy*. Accessible via the `Mastery Drill` command (Quick Code: `drill`) or the Left Sidebar notification widget (shown when ≥ 10 cards are pending).
+- **Mastery Drill** — a focused sub-queue of cards you've rated *Forgot* or *Hard*, inspired by SuperMemo's Final Drill. Cards stay in the drill until you rate them *Good* or *Easy*. Accessible via the `Mastery Drill` command (Quick Code: `dri`) or the Left Sidebar notification widget (shown when ≥ 10 cards are pending).
 
 **Cluster-aware improvements (IE-specific, not in original plugin):**
 
