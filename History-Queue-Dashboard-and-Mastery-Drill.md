@@ -146,22 +146,45 @@ Use the Mastery Drill to review only items you struggled with recently, ensuring
 
 > The Mastery Drill is optional. Not using it has no negative consequences: the scheduler will test you again at the next scheduled repetition and handle failures accordingly. But using it costs little and significantly increases success on subsequent repetitions.
 
+### Minimum Delay
+
+Cards rated *Again* or *Hard* enter the drill queue immediately but are held back for a configurable cooldown period (default: **120 minutes**) before appearing in the drill. This prevents you from re-reviewing the same card seconds after rating it, giving the initial repetition time to consolidate. While cards are cooling, a **"X cooling"** badge is shown in the drill toolbar. The notification widget in the Left Sidebar also excludes cooling cards from its count, so it only shows cards that are genuinely ready to drill.
+
 ### Queue Management
 
-- **Old Items Warning:** If items linger in the queue past the configured threshold (default: 7 days), a warning appears. Clear stale items with a single click to keep drill sessions focused on fresh material.
-- **Clear Queue:** Empty the entire Mastery Drill queue at any time to start fresh.
+The drill toolbar (top row) provides several queue management tools:
+
+- **Clear Queue:** Empties the entire Mastery Drill queue at any time to start fresh.
+- **Clear Low Priority Cards:** Opens a distribution view showing how many drill cards fall into each of 20 priority buckets (0–5, 6–10, …, 96–100). Set a priority threshold and remove all cards above it in one click — useful when the queue has accumulated low-priority cards that aren't worth drilling urgently.
+- **Old Items Warning:** If items linger past the configured threshold (default: 7 days), a warning badge appears. Hover it to read an explanation of why stale items may be better left to the scheduler. Clear them with one click to keep sessions focused on fresh struggles.
 
 ### Editor Access
 
-The Mastery Drill popup includes a built-in editor UI for cards that need editing:
+The drill toolbar (bottom row) provides per-card actions for the currently visible card:
 
-- **Edit Later:** Marks the card's Rem with the *Edit Later* powerup and removes it from the drill queue, so you can defer editing without losing track.
-- **Go to Rem:** Opens the Rem in RemNote's native Editor.
-- **Edit Previous:** Jumps to the Rem of the previously seen card.
+- **Priority Badge:** Shows the current card's priority. Click it to open an inline priority editor directly in the toolbar — no popup needed.
+- **Go to Rem:** Opens the Rem in RemNote's native Editor (closes the drill popup; a resume trigger re-opens it on return).
+- **Edit Later:** Prompts for an optional note, marks the card's Rem with the *Edit Later* powerup (storing the note in the Message slot), and removes the card from the drill queue.
+- **Edit Previous:** Opens an inline editor for the card you just rated — useful for quick corrections after seeing the answer.
+- **Edit Current:** Opens an inline editor for the currently visible card.
+- **Remove from Drill:** Removes the current card from the drill queue without rating it.
 
 <img src="https://raw.githubusercontent.com/hugomarins/final-drill-and-history/main/images/final-drill-editor.png" alt="Mastery Drill Editor" width="900">
 
-**Known limitations:** The Mastery Drill popup is not responsive to native queue keyboard shortcuts and does not have access to RemNote's native Edit/Preview buttons.
+### Keyboard Shortcuts
+
+The Mastery Drill popup supports the standard RemNote queue keyboard shortcuts:
+
+| Key | Action |
+|---|---|
+| **1** | Again (if answer revealed) — or reveal answer first |
+| **2** | Hard (if answer revealed) — or reveal answer first |
+| **3** / **Space** | Good (if answer revealed) — or reveal answer first |
+| **4** | Easy (if answer revealed) — or reveal answer first |
+| **←** | Go back to the previous card |
+| **→** | Skip the current card (can be undone with ←) |
+
+If the answer has not yet been revealed, the first rating keystroke reveals it. The second keystroke records the rating. Shortcuts are suppressed when focus is on a text input or editable field.
 
 ---
 
@@ -192,8 +215,9 @@ Three tabs are added to the right sidebar:
 |---|---|---|
 | `Flashcard Response Time Limit` | 180 s | Caps recorded study time per card to prevent inflated stats when you step away from your device. |
 | `Skip Mastery Drill` | Off | Master switch to disable all Mastery Drill features: hides the drill popup and sidebar notification widgets, removes the `Mastery Drill` command, and stops tracking *Again*/*Hard* cards. Flashcard and Practiced Queue history are not affected. |
-| `Old Items Threshold` | 7 days | Number of days after which a Mastery Drill item is flagged as stale. |
-| `Disable Mastery Drill Notification` | Off | Hides the periodic Left Sidebar notification widget. |
+| `Old Items Threshold` | 7 days | Number of days after which a Mastery Drill item is flagged as stale. Hover the warning badge in the toolbar for an explanation. |
+| `Mastery Drill Minimum Delay` | 120 min | A card rated *Again* or *Hard* will not appear in the drill until at least this many minutes have passed. Prevents re-reviewing the same card too soon after the initial rating. |
+| `Disable Mastery Drill Notification` | Off | Hides the periodic Left Sidebar notification widget. The notification only counts cards that have passed the minimum delay and are genuinely ready to drill. |
 
 📖 See [[Plugin Settings Reference]] for the full settings list.
 

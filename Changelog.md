@@ -4,7 +4,7 @@ This page documents the major changes and improvements for each version of the I
 
 ---
 
-## v0.2.182 - April 18th, 2026
+## v0.2.182 - April 19th, 2026
 
 ### ✨ New: History, Queue Dashboard & Mastery Drill (integrated from companion plugin)
 
@@ -40,6 +40,26 @@ The Mastery Drill is entirely optional — you can disable all its features (pop
 > 6. **Import Practiced Queues** into IE's sidebar tab. Duplicates are skipped automatically.
 >
 > Flashcard History and Visited Rem History cannot be migrated; IE has been building its own copies since it was installed.
+
+### ✨ Mastery Drill: Additional Improvements
+
+**Keyboard shortcuts:**
+The drill popup now responds to the standard RemNote queue keyboard shortcuts. Pressing **1/2/3/4/Space** will first reveal the answer if it hasn't been shown yet; a second press records the rating (Again / Hard / Good / Good / Easy). **← →** navigate between cards: Left goes back to the previous card, Right skips the current card (undoable with Left).
+
+**Minimum delay (cooldown):**
+Cards rated *Again* or *Hard* now enter a configurable cooldown period before appearing in the drill (default: **120 minutes**, adjustable in settings). This prevents immediately re-drilling the same card right after rating it. Cooling cards are shown as a **"X cooling"** badge in the toolbar. The Left Sidebar notification widget also excludes cooling cards — it only shows cards genuinely ready to drill.
+
+**Clear Low Priority Cards:**
+A new toolbar button opens a distribution view displaying how many drill cards fall into each of 20 priority buckets (0–5, 6–10, … 96–100) as a horizontal bar chart. Set a priority threshold and remove all cards above it in one click.
+
+**Toolbar redesign:**
+The drill toolbar is now split into two rows: a top row for queue management (Remaining count, cooling badge, Clear Queue, Clear Low Priority, old-items warning) and a bottom row for per-card actions (priority badge, Go to Rem, Edit Later, Edit Previous, Edit Current, Remove from Drill). All labels are `whitespace-nowrap` to prevent text from breaking across lines.
+
+**Priority badge (reactive):**
+The current card's priority is displayed in the bottom toolbar row and updates reactively as cards change. Clicking the badge opens an inline priority editor directly in the toolbar.
+
+**"Clear Old" tooltip:**
+Hovering the old-items warning badge now shows an explanation of why stale items may be better left to the spaced repetition scheduler rather than drilled.
 
 ---
 
