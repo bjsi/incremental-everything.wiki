@@ -2,12 +2,76 @@
 
 This page describes the **Incremental Reading workflow** supported by the plugin — a SuperMemo-inspired loop for breaking down large documents into smaller, reviewable pieces and converting key passages into flashcards, all without leaving the editor.
 
-The two core commands are:
+The three commands that drive this workflow are:
 
 | Command | Shortcut | Action |
 |---|---|---|
 | **Create Extract** | `Alt+X` / `Alt+Shift+X` | Pulls selected text into a new child Rem and initializes it as an Incremental Rem |
 | **Create Cloze** | `Alt+Z` | Creates a standalone cloze-deletion child Rem from the selected text |
+| **PDF Control Panel** | Command Palette → *PDF Control Panel* | Central hub for splitting a PDF into chapters/sections, assigning page ranges, and tracking reading progress |
+
+---
+
+## Step 0: Splitting — Breaking Complexity Before Extracting
+
+Before you extract sentences or cloze individual words, there is a more fundamental step: **breaking the material itself into manageable pieces**. This is what separates sustainable incremental reading from the exhausting attempt to process a 300-page book in one sitting.
+
+The core principle is simple: **you cannot review what you cannot schedule**. A single Incremental Rem pointing at an entire book will appear in your queue as one monolithic item. You will open it, skim a few pages, feel overwhelmed, and hit "Next" — making no real progress. The solution is to split the material into units small enough to meaningfully review in a single session.
+
+### The Splitting Cascade
+
+Incremental Reading works as a **top-down cascade of decreasing granularity**:
+
+```
+Book (folder rem)
+  └── Chapter 1                ← Incremental Rem, pages 1–50
+        └── Key passage A      ← Extract (Alt+X): a paragraph worth returning to
+              └── "X is Y"     ← Cloze (Alt+Z): the atomic testable fact
+        └── Key passage B
+  └── Chapter 2
+  └── Chapter 3
+```
+
+At each level, you only go deeper on the material that **deserves** it. Most of a chapter may be skipped entirely on the first pass; a few dense paragraphs will generate multiple extracts; a handful of those will generate clozes. The queue handles each piece on its own schedule.
+
+### You Do Not Need to Get It Right on the First Pass
+
+This is the most important thing to internalize: **the split does not need to be perfect**. You do not need to identify every chapter, section, and sub-section before you start reading. The process is iterative and self-correcting:
+
+- Start with a rough split (e.g., one Rem per chapter, even without correct page ranges).
+- As you read Chapter 1 and encounter a natural section break, split it into two children on the spot.
+- The next time Chapter 1's sub-sections come up in the queue, one of them may itself be subdivided further.
+- After a few passes, the hierarchy naturally reflects the structure of the material — not because you planned it, but because the queue kept bringing you back to what mattered.
+
+The PDF Control Panel's **coverage badge** (visible on parent rows) helps you see at a glance how much of a chapter has already been sub-divided, so you always know where more granularity is needed.
+
+### How to Split a Long PDF
+
+For a full, step-by-step setup guide see the **[[PDF Incremental Reading Workflow]]** page. In summary:
+
+1. **Create a parent rem** for the book and add the PDF as its source.
+2. **Create one child rem per chapter** (or per rough section if the book has no clear chapters). Do not worry about exact page boundaries yet.
+3. **Tag the first chapter as Incremental** (`Alt+X`) and add the PDF as its source. Use **Copy & Paste Rem Sources** (`Ctrl+Shift+F1` then `Alt+Shift+V`) to propagate the PDF to all other chapters without repetition.
+4. **Open the PDF Control Panel** (Command Palette → *PDF Control Panel*) on any chapter to assign page ranges to all of them in one place.
+5. **Start reading**. When Chapter 1 appears in the queue, read until a natural break, then split by extracting the sub-section as a child rem with its own page range. Dismiss or schedule Chapter 1 for later.
+
+> [!TIP]
+> You do not need to split every chapter before you start. Queue only the chapters you are ready to engage with now and leave the rest at low priority. The queue will bring them forward when their turn comes.
+
+### Splitting Text-Based Material (Articles, Web Pages, Notes)
+
+Not all incremental reading involves PDFs. For articles pasted into RemNote, long notes, or imported web content, the same cascade applies — but splitting is even simpler:
+
+- Use **`Alt+X`** on a paragraph or section heading to extract it as a child Incremental Rem.
+- The parent (the full article) becomes a coarse-grained item you will eventually dismiss once all its important sub-sections have been extracted.
+- There is no need to pre-structure the document before you start. One pass through the material with `Alt+X` creates the structure organically.
+
+### Tips for Sustainable Splitting
+
+- **Err on the side of larger chunks first.** It is always easier to split a large rem into two than to merge two overly-granular ones. Start with chapters; refine into sections only when the chapter proves too long to read in one session.
+- **Use the Priority System to sequence your splits.** Assign the most important chapter the highest priority. You will naturally split it more finely because you encounter it more often.
+- **A rem that is "too long" is a signal, not a problem.** When you open a rem in the queue and feel you cannot make progress in one session, that is the cue to split it — right there, immediately, before hitting Next. Create two or three child rems from the headings you see, schedule the first, and dismiss the parent.
+- **The parent rem is not wasted after splitting.** After its children are created and queued, tag the parent with `#remove-from-queue` to suppress it from the queue. Its children are now doing the work.
 
 ---
 
