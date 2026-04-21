@@ -2,6 +2,7 @@
 * **1. [Getting Started](Getting-Started)**
 * **2. The Philosophy: [What is Incrementalism?](What-is-Incrementalism%3F)**
 * **3. The Core Loop**
+  * [IR Flow: Reading, Extracting & Clozing](IR-Flow--Reading-Extracting-and-Clozing)
   * [Reviewing Items in the Queue](Reviewing-Items-in-the-Queue)
   * [Reviewing Items in the Editor](Reviewing-Items-in-the-Editor)
 * **4. Mastering the Queue: [Prioritization & Sorting](Prioritization-&-Sorting)**

@@ -4,6 +4,17 @@ This page documents the major changes and improvements for each version of the I
 
 ---
 
+## v0.2.185 - April 21st, 2026
+
+### 🐛 Bug Fix: PDF Database Only Registered First Source on Multi-PDF Rems
+
+When triggering **Make Incremental (Alt+X)** on a rem that has **multiple PDF sources**, the synced `known_pdf_rems_` index (used by the Parent Selector widget to suggest parents for highlights) was only being populated for the **first** PDF source. Subsequent sources were silently skipped, so the Parent Selector would not surface this incremental rem when a highlight was created from those other PDFs.
+
+* **The Issue:** `initIncrementalRem` called `findPDFinRem(rem)` without a target PDF ID, which — by design for backward compatibility — returns only the first PDF found. The result was passed to `registerRemsAsPdfKnown`, so only one entry was written to the index regardless of how many PDF sources the rem had.
+* **The Fix:** The registration block now iterates all sources (and the rem itself), checks each one for the `UploadedFile` powerup and a `.pdf` URL, and calls `registerRemsAsPdfKnown` for every PDF found. Rems with multiple PDF sources are now correctly registered against all of them.
+
+---
+
 ## v0.2.182 - April 19th, 2026
 
 ### ✨ New: History, Queue Dashboard & Mastery Drill (integrated from companion plugin)

@@ -183,22 +183,26 @@ Happy learning! 📚✨
         * A brief introduction to the concepts of Incremental Reading, Writing, and Video.
         * Explain the benefits: avoiding burnout, fostering creativity, and tackling large volumes of material in parallel.
 
-* **3.1 The Core Loop: [Reviewing Items in the Queue](Reviewing-Items-in-the-Queue)**
-    * **Purpose:** This is the main "how-to" guide for daily use. Button functions explained.
-    * **Content:** A guide to the Answer Buttons bar.
-        * **[Next](Reviewing-Items-in-the-Queue#next):** How it works and what the interval text means.
-        * **[Reschedule](Reviewing-Items-in-the-Queue#reschedule):** How to manually set a new interval.
-        * **[Dismiss](Reviewing-Items-in-the-Queue#dismiss):** How to finish an item and remove it from the queue.
-        * **[Change Priority](Reviewing-Items-in-the-Queue#change-priority):** Its basic function of opening the priority menu.
-        * **[Review & Open](Reviewing-Items-in-the-Queue#review--open):** The workflow for moving from the queue to the editor.
-        * **[Scroll to Highlight](Reviewing-Items-in-the-Queue#scroll-to-highlight):** Its function for PDF extracts.
-        * **[Strategic Guide to the Answer Buttons](Reviewing-Items-in-the-Queue#a-strategic-guide-to-the-answer-buttons):** In-depth explanation of when to use each action.
+* **3. The Core Loop**
+    * **3.1 [IR Flow: Reading, Extracting & Clozing](IR-Flow--Reading-Extracting-and-Clozing)**
+        * **Purpose:** The SuperMemo-inspired IR loop — how to break down documents into Extracts (`Alt+X`) and convert key passages into standalone Cloze flashcards (`Alt+Z`). Includes a comparison between SuperMemo-style clozes and native RemNote clozes.
 
-* **3.2 The Alternative Loop: [Reviewing Items in the Editor](Reviewing-Items-in-the-Editor)**
-    * **Purpose:** Process complex items outside of the queue with maximum flexibility.
-    * **Content:**
-        * **Execute Repetition Command:** Register reviews directly in the editor without using the queue.
-        * **Sequential Review via IncRem List:** Learn how to "Sort for Review" in a table view and sequentially process items using the Editor Review Timer's "Next" button.
+    * **3.2 [Reviewing Items in the Queue](Reviewing-Items-in-the-Queue)**
+        * **Purpose:** This is the main "how-to" guide for daily use. Button functions explained.
+        * **Content:** A guide to the Answer Buttons bar.
+            * **[Next](Reviewing-Items-in-the-Queue#next):** How it works and what the interval text means.
+            * **[Reschedule](Reviewing-Items-in-the-Queue#reschedule):** How to manually set a new interval.
+            * **[Dismiss](Reviewing-Items-in-the-Queue#dismiss):** How to finish an item and remove it from the queue.
+            * **[Change Priority](Reviewing-Items-in-the-Queue#change-priority):** Its basic function of opening the priority menu.
+            * **[Review & Open](Reviewing-Items-in-the-Queue#review--open):** The workflow for moving from the queue to the editor.
+            * **[Scroll to Highlight](Reviewing-Items-in-the-Queue#scroll-to-highlight):** Its function for PDF extracts.
+            * **[Strategic Guide to the Answer Buttons](Reviewing-Items-in-the-Queue#a-strategic-guide-to-the-answer-buttons):** In-depth explanation of when to use each action.
+
+    * **3.3 [Reviewing Items in the Editor](Reviewing-Items-in-the-Editor)**
+        * **Purpose:** Process complex items outside of the queue with maximum flexibility.
+        * **Content:**
+            * **Execute Repetition Command:** Register reviews directly in the editor without using the queue.
+            * **Sequential Review via IncRem List:** Learn how to "Sort for Review" in a table view and sequentially process items using the Editor Review Timer's "Next" button.
 
 * **4. Mastering the Queue: [[Prioritization & Sorting|Prioritization-&-Sorting]]**
     * **Purpose:** Explain the priority and sorting menus in a comprehensive guide for advanced queue management.

@@ -153,7 +153,9 @@ To create flashcards during the reading process:
 
 1.  **Select the keyword** or phrase.
 2.  Press **`Alt+Z`**.
-3.  **What happens**: The selection is instantly converted into a RemNote **Cloze Deletion**. This mimics the standard SuperMemo shortcut for rapid card creation.
+3.  **What happens**: A **standalone child Rem** is created containing the parent's full text, with the selected word marked as a cloze deletion. The parent is tagged with `#remove-from-queue` and the selected text is highlighted in yellow/red to signal it has been extracted. A violet **↑** badge appears on the card in the queue.
+
+For a full explanation of what this command does, how it differs from native RemNote clozes, and when to use each approach, see **[[IR Flow: Reading, Extracting & Clozing|IR-Flow--Reading-Extracting-and-Clozing#create-cloze-altz]]**.
 
 ### Built-in Remove From Queue Support
 
