@@ -6,6 +6,32 @@ This page documents the major changes and improvements for each version of the I
 
 ## v0.2.185 - April 22nd, 2026
 
+### ✨ New: SuperMemo-style Create Cloze Deletion (`Alt+Z`)
+
+The **Create Cloze Deletion** command (`Alt+Z`) has been completely redesigned to follow the SuperMemo incremental reading workflow. Instead of marking the selected text as an inline cloze inside the original rem, it now creates a **standalone child rem** that functions as an independent flashcard.
+
+**What happens when you press `Alt+Z`:**
+
+1. A **child rem** is created containing the full text of the parent (front and back, if it is a flashcard). The card delimiter is replaced by a directional arrow (`⇒`, `⇐`, or `⇔`) derived from the rem's practice direction.
+2. The **selected text** is marked as a cloze deletion in the child.
+3. Any **existing cloze marks** in the parent text are stripped from the child copy and re-marked with yellow highlight + red font, so prior holes are visible without interfering with the new cloze.
+4. If the parent is a **Concept** rem, the front portion of the child is rendered in bold; if a **Descriptor**, in italic — matching RemNote's native UI conventions.
+5. A **back-reference pin** to the parent is appended at the end of the child's text.
+6. The **selected text in the parent** is highlighted in yellow + red font to signal that this passage has been cloze-extracted.
+7. The **parent rem** is tagged with `#remove-from-queue`.
+8. The child receives a **`cloze-extract` tag**, which renders a small violet **↑** badge in the queue (hover for tooltip) so you can always identify cards created via this workflow.
+
+**Compared to native RemNote clozes:** Native clozes have the advantage of offering **spoiler protection** (cards from the same rem are buried for ~1 hour). The new `Alt+Z` is recommended for when you want to create a **standalone rem** that can be incrementally simplified in wording over time — making each card more atomic and efficient for long-term retention. 
+
+### 🐛 Bug Fix: Extract (`Alt+X`) — Blue highlight and pin misplaced when parent already had a prior extract
+
+When triggering **Make Incremental with text selection** (`Alt+X`) on a rem that already contained a previous extract's reference pin, the blue highlight and pin were inserted up to 2 characters off from the correct position.
+
+**Root cause:** RemNote's cursor position model counts `i:'q'` reference/pin nodes as **2 characters**, but the plugin's position traversal counted them as 1. Each pin preceding the selection shifted `r_start` by 1 in RemNote's model but only by 1 in our traversal — causing a cumulative offset.
+
+**The fix:** Both `Alt+X` and `Alt+Z` now use **text-only string-matching** (`String.indexOf` on plain-text content) to locate the selection within its section, bypassing RemNote's cursor-width model for non-text nodes entirely. Reference and pin nodes are treated as zero-width in the traversal and pass through unchanged.
+
+
 ### 🐛 Bug Fix: Mastery Drill — Wrong Card Added/Removed Due to Stale Cluster Signal
 
 Cards rated **Good** or **Easy** in the regular queue were incorrectly appearing in the Mastery Drill, and cards rated **Again** or **Hard** were sometimes not added.
