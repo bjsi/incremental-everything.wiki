@@ -4,7 +4,19 @@ This page documents the major changes and improvements for each version of the I
 
 ---
 
-## v0.2.185 - April 21st, 2026
+## v0.2.185 - April 22nd, 2026
+
+### 🐛 Bug Fix: Mastery Drill — Wrong Card Added/Removed Due to Stale Cluster Signal
+
+Cards rated **Good** or **Easy** in the regular queue were incorrectly appearing in the Mastery Drill, and cards rated **Again** or **Hard** were sometimes not added.
+
+**Root cause:** `QueueCompleteCard` used `clusterVisibleCardId` (a session-storage key written asynchronously by the Card Priority Display widget) to identify the specific cluster sibling being rated. When transitioning between cards quickly, `clusterVisibleCardId` could already reflect the *next* card that had just loaded — causing the wrong card to be added or removed from the drill.
+
+**The fix (`src/register/events.ts`):** Before trusting `clusterVisibleCardId`, the listener now verifies that the referenced card belongs to the **same rem** as `data.cardId`. If it belongs to a different rem (i.e., it's stale from the next card), it is discarded and the event's own `data.cardId` is used instead. Legitimate cluster siblings — sharing the same rem — continue to work correctly.
+
+**Cleanup utility:** A new command **"Mastery Drill: Remove cards whose last rating was Good or Easy"** (`cleanup_mastery_drill`) is available in the Command Palette. It audits the current knowledge base's drill queue and removes any entries where the card is missing, has no history, or whose last meaningful rating was not Again or Hard — cleaning up entries corrupted by this bug.
+
+
 
 ### 🐛 Bug Fix: PDF Database Only Registered First Source on Multi-PDF Rems
 
