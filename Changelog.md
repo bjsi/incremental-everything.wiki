@@ -4,6 +4,54 @@ This page documents the major changes and improvements for each version of the I
 
 ---
 
+## v0.2.186 - April 23rd, 2026
+
+### 🐛 Bug Fix: Mastery Drill & Flashcard History — Card Cluster ratings not tracked
+
+Cards belonging to a **Card Cluster** (a parent rem with the Cluster powerup, whose children are distinct flashcard rems) were never added to or removed from the Mastery Drill, and never appeared in the Flashcard History sidebar, regardless of how they were rated.
+
+#### Why clusters are fundamentally different from normal cards
+
+A Card Cluster is a **parent rem** tagged with the Cluster powerup. Each **child rem** under it is an independent flashcard with its own `remId` and `cardId`. This is different from a single rem that happens to have forward, backward, and cloze card types — those all share one `remId`.
+
+When the queue displays a cluster, RemNote calls `QueueLoadCard` **once**, with the anchor child's `cardId` (this anchor being the first flashcard of the cluster). As the user navigates through subsequent siblings, `QueueLoadCard` does **not** re-fire — only the widget context changes inside the still-mounted queue view. When the user rates a sibling, two things break:
+
+1. **`QueueCompleteCard` does not fire at all** for cluster card ratings. The scheduler updates the card's repetition history directly, but the event is suppressed.
+2. **`data.cardId` in `QueueLoadCard` is the anchor's ID**, not the sibling currently on screen. Without additional signals, there is no way to know which sibling was just rated.
+
+#### The role of `card_priority_display` (FlashcardUnder widget)
+
+`card_priority_display.tsx` is a `FlashcardUnder` widget — it mounts inside the queue's card panel, re-rendering on each sibling transition via `getWidgetContext()`. It polls `getWidgetContext().cardId` every 500 ms and, when it detects a change, writes two keys to session storage:
+
+- `clusterVisibleCardId` — the `cardId` of the sibling currently on screen
+- `clusterVisibleCardLoadTime` — `Date.now()` at the moment of the write
+
+This gives the event listeners in `events.ts` a reliable, up-to-date pointer to the actual sibling being shown, bridging the gap that `QueueLoadCard`/`QueueCompleteCard` cannot fill.
+
+**Limitation:** `card_priority_display` is mounted inside the regular queue view. It is **not mounted** in the Mastery Drill popup — so `clusterVisibleCardId` is unavailable there.
+
+#### Why `GlobalRemChanged` fires instead of `QueueCompleteCard`
+
+When a cluster card is rated, the scheduler still modifies RemNote's internal data model. This triggers `GlobalRemChanged`, but with the **cluster parent rem's ID** — not any child rem's ID. The event fires 2–3 times per rating (for the parent and at least one other internal rem). This is the only event that signals a cluster card was rated.
+
+#### The three-path fix
+
+| Context | Card type | Mechanism |
+|---|---|---|
+| Regular queue | Non-cluster flashcard | `QueueCompleteCard` (existing) — `data.cardId` is reliable |
+| Regular queue | Cluster sibling | `GlobalRemChanged` on the cluster parent rem → read `clusterVisibleCardId` from session storage (written by `card_priority_display`) → look up the sibling card's repetition history to confirm a fresh rating within the last 10 s |
+| Mastery Drill | Any card (cluster or not) | `QueueLoadCard` / `QueueExit` → `processPreviousCard()` checks the **previous** card's repetition history; acts if the last entry is dated after that card's load time |
+
+**Deduplication in the `GlobalRemChanged` path:** because the event fires multiple times per rating (multiple remIds), the listener claims the remId in `recentlyProcessedCards` synchronously before the first `await`, then releases it in a `finally` block once the async work completes (< 1 second). This prevents concurrent invocations from double-writing. For non-cluster cards, `QueueCompleteCard` fires first and adds the remId to the same set, so `GlobalRemChanged` silently skips — the two paths never collide.
+
+**The drill path** (`registerDrillCardRatingListener`) is gated on `finalDrillActive` and does not interfere with the regular queue paths.
+
+#### Flashcard History also fixed
+
+`QueueCompleteCard` was the sole writer to `flashcardHistoryData` (the Flashcard History sidebar). Because it never fires for cluster cards or inside the drill popup, those ratings were silently absent from the history list. The `GlobalRemChanged` cluster path and `processPreviousCard()` now each write a history entry in the same format, closing both gaps.
+
+---
+
 ## v0.2.185 - April 22nd, 2026
 
 ### ✨ New: SuperMemo-style Create Cloze Deletion (`Alt+Z`)
@@ -21,7 +69,7 @@ The **Create Cloze Deletion** command (`Alt+Z`) has been completely redesigned t
 7. The **parent rem** is tagged with `#remove-from-queue`.
 8. The child receives a **`cloze-extract` tag**, which renders a small violet **↑** badge in the queue (hover for tooltip) so you can always identify cards created via this workflow.
 
-**Compared to native RemNote clozes:** Native clozes have the advantage of offering **spoiler protection** (cards from the same rem are buried for ~1 hour). The new `Alt+Z` is recommended for when you want to create a **standalone rem** that can be incrementally simplified in wording over time — making each card more atomic and efficient for long-term retention. 
+**Compared to native RemNote clozes:** Native clozes have the advantage of offering **spoiler protection** (cards from the same rem are buried for ~1 hour). The new `Alt+Z` is recommended for when you want to create a **standalone rem** that can be incrementally simplified in wording over time — making each card more atomic and efficient for long-term retention; and when you want to attach a different priority for that cloze.
 
 ### 🐛 Bug Fix: Extract (`Alt+X`) — Blue highlight and pin misplaced when parent already had a prior extract
 
