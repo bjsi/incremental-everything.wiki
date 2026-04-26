@@ -4,6 +4,20 @@ This page documents the major changes and improvements for each version of the I
 
 ---
 
+## v0.2.187 - April 26th, 2026
+
+### 🐛 Bug Fix: UI lag and freezes when editing rems
+
+Editing a single rem with a flashcard could cause RemNote to lock up for several seconds. The previous patch (`v0.2.186`) added a `lastUpdated > 0` clause to `autoAssignCardPriority`'s skip-write guards in an attempt to fix the **Card Priority widget not mounting** for newly cached cards. The clause was unnecessary — the widget already falls back to `getCardPriority()` for untagged rems via `lightCardInfo`, and the deferred batch pushes them into the cache by `remId` regardless of tag status. The real fix for the widget-mount issue was the separate `cardPriorityCacheRefreshKey` bump in `processDeferredCardPriorityCache`, which has been kept.
+
+**The side effect:** the new clause forced `autoAssignCardPriority` to write a CardPriority powerup tag on every untagged rem with cards that fired `GlobalRemChanged`. Each write (`addPowerup` + 3 parallel `setPowerupProperty` calls) re-fired `GlobalRemChanged`, fanning out to ancestors and the cache rebuild. A single flashcard creation generated ~50 events across ~10 rems, blocking RemNote's main thread for seconds.
+
+**The fix:** the `lastUpdated > 0` clauses in `autoAssignCardPriority` (`src/lib/card_priority/index.ts`) are reverted, restoring the original skip-on-match behavior. The `cardPriorityCacheRefreshKey` fix in `cache.ts` is preserved.
+
+**Also in this release:** the cluster-card detection block in the `GlobalRemChanged` listener now short-circuits on `clusterVisibleCardId` first. When no cluster review is in progress (the common case), the listener skips both the `skip_mastery_drill` settings read and the `recentlyProcessedCards` bookkeeping — one fewer await per raw event.
+
+---
+
 ## v0.2.186 - April 23rd, 2026
 
 ### 🐛 Bug Fix: Mastery Drill & Flashcard History — Card Cluster ratings not tracked
@@ -69,7 +83,7 @@ The **Create Cloze Deletion** command (`Alt+Z`) has been completely redesigned t
 7. The **parent rem** is tagged with `#remove-from-queue`.
 8. The child receives a **`cloze-extract` tag**, which renders a small violet **↑** badge in the queue (hover for tooltip) so you can always identify cards created via this workflow.
 
-**Compared to native RemNote clozes:** Native clozes have the advantage of offering **spoiler protection** (cards from the same rem are buried for ~1 hour). The new `Alt+Z` is recommended for when you want to create a **standalone rem** that can be incrementally simplified in wording over time — making each card more atomic and efficient for long-term retention; and when you want to attach a different priority for that cloze.
+**Compared to native RemNote clozes:** Native clozes have the advantage of offering **spoiler protection** (cards from the same rem are buried for ~1 hour). The new `Alt+Z` is recommended for when you want to create a **standalone rem** that can be incrementally simplified in wording over time — making each card more atomic and efficient for long-term retention; and when you want to attach different priorities for each cloze.
 
 ### 🐛 Bug Fix: Extract (`Alt+X`) — Blue highlight and pin misplaced when parent already had a prior extract
 
