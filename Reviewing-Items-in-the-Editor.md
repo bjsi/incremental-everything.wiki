@@ -19,6 +19,7 @@ This page covers the two main alternative workflows for reviewing items outside 
   - [The Workflow](#the-workflow)
   - [Layout & Responsiveness](#layout--responsiveness)
   - [Reviewing PDF Items](#reviewing-pdf-items)
+  - [Jumping Back to Your Last Bookmark](#jumping-back-to-your-last-bookmark)
 - [3. Incremental Reading: Extracts & Clozes](#3-incremental-reading-extracts--clozes)
   - [Extracting Text](#extracting-text)
   - [Creating Clozes](#creating-clozes)
@@ -122,10 +123,30 @@ When you are reading a PDF in the editor (instead of the queue), your reading po
 1. Create a highlight and click the **Bookmark (🔖)** widget in the PDF Highlight Toolbar.
 2. The popup will ask you to select which Incremental Rem you want to save the bookmark to (since a single PDF might be linked to multiple sibling chapters, and the plugin needs to know which one you are currently reviewing).
 3. **Smart Suggestions**: If you previously assigned page ranges to your chapters (via the [[PDF Control Panel|PDF-Incremental-Reading-Workflow#3-pdf-control-panel]] or inline widget), the Bookmarks popup will automatically suggest the correct Incremental Rem (marked with a ★) based on the page you are currently on.
+4. **Timer-aware**: If you are currently using the **Editor Review Timer** (e.g. you clicked "Start Timer" from the Execute Repetition popup), the Bookmark popup will automatically detect the active IncRem — the same fast-path that works in the queue — and show an **"Update Current Editor Review Reading"** button at the top, letting you save the bookmark in one click.
+
+#### Jumping Back to Your Last Bookmark
+
+Once you have a saved bookmark, the plugin gives you three ways to open the PDF and jump straight to it — all without closing your current document:
+
+| Where | What to do | Result |
+|---|---|---|
+| **Editor Toolbar** (right of IncRem) | Click **🔖 Scroll to Position** | PDF opens in a new pane to the right; reader scrolls to the bookmark |
+| **Execute Repetition popup** | Click **⏱️ Start Timer** | Same split-pane open + scroll, then timer begins |
+| **Editor Review Timer bar** | Click **🔖 Scroll** (appears next to page controls) | Same split-pane open + scroll |
+
+In all three cases the PDF mounts **to the right of your current layout** — the Incremental Rem you were reading stays visible on the left. If the PDF is already open in another pane, the plugin focuses that pane instead of creating a duplicate split.
+
+![Scroll to Position from Priority Editor — PDF opens in split pane](./assets/scroll-review-in-editor.gif)
+
+> **Note:** The **🔖 Scroll** button on the timer bar and the **🔖 Scroll to Position** button in the Priority Editor only appear when the last entry in your reading history carries a saved highlight bookmark (i.e. you previously clicked the 🔖 toolbar button on a highlight). A manually recorded page position (set via the Position button in the Priority Editor) does not show the scroll button, since there is no specific highlight to jump to.
+
+![Scroll button on the Editor Review Timer toolbar](./assets/scroll-from-editor-toolbar.gif)
 
 ---
 
 ## 3. Incremental Reading: Extracts & Clozes
+
 
 For users coming from **SuperMemo**, the plugin supports a native "Incremental Reading" workflow within the RemNote editor. This allows you to break down large documents into smaller pieces (Extracts) and create flashcards (Clozes) without interrupting your reading flow.
 

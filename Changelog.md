@@ -4,6 +4,40 @@ This page documents the major changes and improvements for each version of the I
 
 ---
 
+## v0.2.188 - April 27th, 2026
+
+### Summary: PDF split-pane scrolling in the Editor 📄
+
+When reading a PDF incrementally in the **Editor** (not the queue), you can now jump straight to your last saved bookmark without losing your place:
+
+- **Priority Editor** → click **🔖 Scroll to Position** — the PDF opens in a **new pane to the right** while your IncRem stays on the left
+- **Editor Review popup** → click **⏱️ Start Timer** — same behavior: PDF splits to the right, timer starts
+- **Review Timer bar** → a new **🔖 Scroll** button appears whenever your current IncRem has a saved bookmark highlight — one click to open the PDF and jump to it
+
+Also: the **🔖 Bookmark popup** now correctly identifies your active IncRem when you're reviewing in the Editor (not just in the Queue), so "Update Current Reading" and the bookmarks history work in that context too.
+
+### ✨ Scroll to Bookmark (in Editor): PDF Opens in a Split Pane
+
+The **🔖 Scroll to Position** button in the **Priority Editor** sidebar and the **⏱️ Start Timer** button in the **Editor Review** popup now open the PDF in a **new pane to the right**, while the Incremental Rem you were reading stays visible on the left.
+
+![Scroll to Position from Priority Editor — PDF opens in split pane](./assets/scroll-review-in-editor.gif)
+
+* **New helper — `openRemInNewPane`** (`src/lib/remHelpers.ts`): Uses the SDK's window-tree API (`getCurrentWindowTree` → strip pane IDs → wrap as `{direction:'row', first: existing, second: newRemId}` → `setRemWindowTree`). A smart fast-path detects when the PDF is already open in some pane and calls `setFocusedPaneId` instead of splitting again — so repeated clicks don't stack duplicate panes.
+* **Editor Review fix**: The `closePopup()` call was previously executed **before** the `openRemInNewPane` SDK call, which tore down the widget sandbox and caused all subsequent SDK operations to time out (`"operation has timed out"`). The popup is now closed **after** all SDK work completes.
+* **🔖 Scroll button on the Editor Review Timer**: The timer toolbar now shows a **🔖 Scroll** button (next to the page controls) when the current IncRem has a saved bookmark highlight. Clicking it opens the PDF in a split pane and jumps to the bookmarked position — identical behavior to the Priority Editor's button.
+
+![Scroll button on the Editor Review Timer toolbar](./assets/scroll-from-editor-toolbar.gif)
+
+### ✨ Improved: PDF Bookmark Popup & Create IncRem Toolbar — Editor-Review-Timer Context
+
+The **🔖 Bookmark Popup** and the **Create IncRem Toolbar** (funnel icon in the PDF highlight menu) now recognize the **Editor-Review Timer** as an active reading context, not just the queue.
+
+* **Previously**, both widgets only checked `currentIncRemKey` / `incrementalQueueActiveKey` to detect the active IncRem. When reviewing in the editor (via the timer), the URL-change listener clears those keys, so the widgets fell through to the slow full-KB search path or failed to identify the active IncRem entirely.
+* **Now**, when no queue context is found, both widgets check `editorReviewTimerRemIdKey` as a fallback. The timer's rem is validated by confirming it owns the current PDF (`findPDFinRem` with target doc ID match) before trusting it — the same safety pattern used by the queue path.
+* **UI labels adapt**: The Bookmark Popup's action button shows "Update Current Editor Review Reading" (instead of "Update Current Queue Reading") and the history section header shows "Editor Review Bookmarks:" when the context came from the timer.
+
+---
+
 ## v0.2.187 - April 26th, 2026
 
 ### 🐛 Bug Fix: UI lag and freezes when editing rems
