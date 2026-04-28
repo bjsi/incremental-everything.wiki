@@ -4,6 +4,12 @@ This page documents the major changes and improvements for each version of the I
 
 ---
 
+## v0.2.189 - April 28th, 2026
+
+- The **Bookmark** feature can now save and retrieve bookmarks in the **Text Reader** mode (PDFs) and **HTML Rem** as well.
+- Enhanced the **Editor Toolbar** integration with the bookmark and page controls.
+- When Reviewing in Editor using the Ctrl+Shift+J command, the IncRem PDF or HTML source is now opened in a new pane to the right, and scrolls to the last bookmarked highlight; a "Scroll" button is also available.
+
 ## v0.2.188 - April 27th, 2026
 
 ### Summary: PDF split-pane scrolling in the Editor 📄
