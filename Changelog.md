@@ -4,6 +4,10 @@ This page documents the major changes and improvements for each version of the I
 
 ---
 
+## v0.2.190 - April 29th, 2026
+
+- For setting priorities to **Canvases** and PDFs, now there is a Document Menu Item to **Set Priority**.
+
 ## v0.2.189 - April 28th, 2026
 
 - The **Bookmark** feature can now save and retrieve bookmarks in the **Text Reader** mode (PDFs) and **HTML Rem** as well.
