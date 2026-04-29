@@ -4,6 +4,17 @@ This page documents the major changes and improvements for each version of the I
 
 ---
 
+## v0.2.191 - April 29th, 2026
+
+### 🐛 Perf Fix: Priority Editor no longer refetches host data during inheritance cascades
+
+When changing the priority of an ancestor with many descendants, the Background inheritance cascade repeatedly flushed the card priority cache — triggering unnecessary refetches of PDF/HTML host data (source lookup, page range, history, stats) in every open Priority Editor widget.
+
+The fix splits data fetching into three independent hooks:
+- **Host identity** (`useRunAsync` on `remId`) — resolves the PDF/HTML source once; never reruns on priority changes.
+- **Range / history / stats** (separate `useTrackerPlugin` on `remId + hostId`) — subscribes only to its own synced storage keys; reruns when the user saves a range or bookmark, not during cascades.
+- **Priority data** (existing tracker) — reacts to cache flushes as before, but no longer drags along host lookups.
+
 ## v0.2.190 - April 29th, 2026
 
 - For setting priorities to **Canvases** and PDFs, now there is a Document Menu Item to **Set Priority**.
