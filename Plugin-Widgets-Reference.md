@@ -6,6 +6,7 @@ This page serves as a comprehensive visual and functional guide to every widget 
   - [1.1. Card Priority Display](#11-card-priority-display)
   - [1.2. Queue Toolbar Priority](#12-queue-toolbar-priority)
   - [1.3. Answer Buttons Info Bar](#13-answer-buttons-info-bar)
+  - [1.4. Document Notes Sidebar](#14-document-notes-sidebar)
 - [2. History & Progress Tracking](#2-history--progress-tracking)
   - [2.1. Review History popups](#21-review-history-popups-for-individual-itemsbranches)
     - [2.1.1. Flashcard Repetition History](#211-flashcard-repetition-history)
@@ -73,6 +74,13 @@ Unlike the *Card Priority Display*, which lives at the bottom of flashcards and 
 An info bar shown below the answer buttons when reviewing an Incremental Rem in the queue. It displays review stats, the [Priority Shield](Prioritization-&-Sorting#priority-shield) counter, and a **📊** button to open the [IncRem Repetition History](Getting-Started#repetition-history-widget).
 
 <img src="./assets/reps-info-bar.png" width="600" alt="Answer Buttons Info Bar" />
+
+### 1.4. Document Notes Sidebar
+*(PDF and HTML Incremental Rems only)*
+
+When reviewing a PDF or HTML Incremental Rem, you can click the **📝 Document Notes** icon in the document's top bar (next to the breadcrumbs) to open the current document's Rem in the Right Sidebar. 
+
+This dedicated widget allows you to seamlessly view and edit the document's notes, add child rems, and organize your thoughts side-by-side with the reading material without losing your place in the queue. It intelligently synchronizes with your queue state, showing the document notes only when an applicable IncRem is being reviewed, and gracefully displaying an empty state during flashcard turns.
 
 ---
 

@@ -4,6 +4,17 @@ This page documents the major changes and improvements for each version of the I
 
 ---
 
+## v0.2.198 - May 1st, 2026
+
+### ✨ New: Document Notes Sidebar for PDF/HTML IncRems
+
+When reviewing PDF or HTML Incremental Rems in the queue, you can now easily view and take notes on the underlying document directly in the right sidebar.
+- Click the **📝 Document Notes** icon in the PDF/HTML reader top bar.
+- The associated document opens in the right sidebar, allowing you to view it side-by-side and jot down notes without disrupting your reading flow.
+- The sidebar tab dynamically synchronizes with your queue, showing the document only when you are reviewing an applicable IncRem, and gracefully handling transitions to standard flashcards.
+
+---
+
 ## v0.2.194 - May 1st, 2026
 
 ### ✨ Improvement: Sorting Criteria is now Knowledge-Base Dependent
