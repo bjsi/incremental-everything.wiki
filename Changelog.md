@@ -4,6 +4,16 @@ This page documents the major changes and improvements for each version of the I
 
 ---
 
+## v0.2.192 - May 1st, 2026
+
+### 🐛 Fix: Deferred card-priority tagging at startup now actually persists tags
+
+On every startup, the cache loader's deferred phase reported successfully processing untagged cards (e.g. "Processed 29 cards in 0s"), but the next session would re-discover the **same** untagged cards and run the deferred phase again. The `Update all inherited Card Priorities` (UCP) command, by contrast, tagged them correctly.
+
+The deferred path was delegating to `autoAssignCardPriority()`, which is intentionally loop-safe in the `GlobalRemChanged` listener: it skips writes when the rem's computed priority already matches its inherited/default value. Since `getCardPriority()` resolves inheritance on-the-fly even for untagged rems, that guard always fired in the deferred context — and the powerup tag was never actually written. The in-memory cache entry made it look like work had happened, but the persistent state was unchanged.
+
+The fix mirrors the UCP pattern: the deferred process now computes via `calculateNewPriority()` (no writes) and unconditionally calls `setCardPriority()` for each untagged rem, bypassing the listener-safe guard. The pre-existing `plugin_operation_active` session flag continues to suppress `GlobalRemChanged` during the batch, so no write storm.
+
 ## v0.2.191 - April 29th, 2026
 
 ### 🐛 Perf Fix: Priority Editor no longer refetches host data during inheritance cascades
