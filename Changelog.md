@@ -4,6 +4,20 @@ This page documents the major changes and improvements for each version of the I
 
 ---
 
+## v0.2.193 - May 1st, 2026
+
+### ✨ Incremental Rem Tracking — All Review Surfaces
+
+IncRem time in the **Practiced Queues** dashboard is now tracked reliably from every place you can review an IncRem, not just the in-queue widget.
+
+**What changed:**
+
+- **All three review surfaces are now instrumented:** the in-queue `QueueComponent`, the **Editor Review Timer** (`⏱️ Start Timer`), and the **Editor Review popup** (manual-minutes confirm) all emit typed tracking signals via a session-storage event log. The main plugin process drains this log at 250 ms intervals and applies the events — the same cross-iframe messaging pattern used for card cluster tracking.
+- **Removed the `QueueItemType.Plugin` heuristic.** The old code inferred that the current queue item was an IncRem by checking `QueueItemType.Plugin`. This was fragile and would silently miss editor-side reviews. It has been replaced by explicit signals from the review components.
+- **Editor-only sessions.** If you review an IncRem directly from the editor (not from a queue), the plugin now opens a dedicated **"Editor Review"** session. That session auto-saves and closes after **60 minutes of inactivity**, keeping your history clean without any manual step.
+- **Queue → editor deduplication.** When you click *Review in Editor* from the queue, the time is counted once — it carries over into the same session rather than starting a separate engagement. The queue and editor timer together record a single continuous block.
+- **New setting — Auto focus Queue Dashboard** (default `false`): when enabled, the Practiced Queues dashboard opens automatically in the Right Sidebar every time you enter a queue. See [Plugin Settings Reference](Plugin-Settings-Reference#queue-display) for details.
+
 ## v0.2.192 - May 1st, 2026
 
 ### 🐛 Fix: Deferred card-priority tagging at startup now actually persists tags

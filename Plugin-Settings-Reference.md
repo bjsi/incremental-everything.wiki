@@ -34,6 +34,7 @@ This page documents all configurable settings available in the **Incremental Eve
 | **Show regular Rems in isolated view (Queue)** | Boolean | `false` | When enabled, plain Rems use the isolated card view in the queue instead of the full document context. A button in the queue lets you switch back. |
 | **Display Priority Shield in Queue** | Boolean | `true` | Shows a real-time count of your highest-priority due items in the queue. Appears below the Answer Buttons for IncRems and in the card priority widget for flashcards. |
 | **Display Weighted Priority Shield in Queue** | Boolean | `true` | If enabled, shows what fraction of your total priority-weighted workload has been processed. High-priority items carry exponentially more weight (~10× at the top vs bottom), so processing them gives a bigger boost. Always increases as you review items. |
+| **Auto focus Queue Dashboard** | Boolean | `false` | When enabled, opens the **Practiced Queues** dashboard in the Right Sidebar automatically every time you enter a queue. Useful if you always want the live session metrics visible without opening the sidebar manually. |
 
 
 ---
