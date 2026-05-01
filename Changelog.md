@@ -4,6 +4,17 @@ This page documents the major changes and improvements for each version of the I
 
 ---
 
+## v0.2.194 - May 1st, 2026
+
+### ✨ Improvement: Sorting Criteria is now Knowledge-Base Dependent
+
+The **Sorting Criteria** widget settings (Flashcard Ratio, Incremental Rem Randomness, and Flashcard Randomness) are now scoped to your current Knowledge Base.
+- If you use multiple Knowledge Bases, you can now have completely different sorting parameters for each one.
+- The active Knowledge Base name is now clearly displayed at the top of the Sorting Criteria popup so you always know which settings you are editing.
+- Your previous global settings have been preserved and act as a seamless fallback if you haven't set KB-specific criteria yet.
+
+---
+
 ## v0.2.193 - May 1st, 2026
 
 ### ✨ Incremental Rem Tracking — All Review Surfaces
