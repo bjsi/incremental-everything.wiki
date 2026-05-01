@@ -104,7 +104,6 @@ When you select text in the PDF Reader and create a highlight, the native RemNot
 
 | Icon | Tool | Description |
 |------|------|-------------|
-| 📝 | **Document Notes** | Opens the current PDF/HTML document in the right sidebar. This allows you to view the document and take notes side-by-side without leaving the queue or disrupting your reading flow. |
 | 🔖 | **Set Bookmark Position** | Manually records your current reading position at this highlight's exact page. *(Note: Using the extraction tools below will also do this automatically).* |
 | <img src="https://cdn-icons-png.flaticon.com/512/8365/8365483.png" width="16" /> | **Create Incremental Rem** | Extracts the highlight into a standalone Incremental Rem and lets you choose precisely where it should live in your Knowledge Base hierarchy. See the [[dedicated guide here|Create-Incremental-Rem-from-PDF-Highlights]] for full details. |
 | <img src="https://cdn-icons-png.flaticon.com/512/1504/1504044.png" width="16" /> | **Toggle Incremental Rem** | Quick-tags the highlight itself as an Incremental Rem without moving it. The button background turns blue to indicate the highlight is now actively tracked in your queue. |
@@ -124,7 +123,20 @@ When you click 🔖 while reviewing in the Queue, the popup opens instantly (no 
 
 ---
 
-## 5. Flexible Processing Modes
+## 5. Document Notes (Side-by-Side Reading)
+
+When reading a PDF or HTML Incremental Rem in the queue, you can easily pull up the document's notes in the right sidebar. This lets you read the source material and write notes simultaneously without constantly switching contexts.
+
+- Click the **📝 Document Notes** icon in the document's top bar (next to the breadcrumbs).
+- The document's own Rem opens in the Right Sidebar.
+- You can write notes, organize extracts, or add new child rems directly into the document's hierarchy while the PDF remains visible on the left.
+- The sidebar dynamically syncs with the queue: it shows the notes when you are reviewing an applicable IncRem, and gracefully shows an empty state during flashcard turns.
+
+![PDF Side Notes](./assets/pdf-side-notes.gif)
+
+---
+
+## 6. Flexible Processing Modes
 
 Each chapter rem can be opened in two modes, controlled by tags:
 
@@ -163,7 +175,7 @@ If an Incremental Rem has **multiple PDF sources**, the plugin uses the `#prefer
 
 ---
 
-## 6. Inline PDF Range Management (Priority Editor)
+## 7. Inline PDF Range Management (Priority Editor)
 
 For a faster workflow when the PDF is open on the right side of the screen, you can manage a rem's page range **directly from the Priority Editor** sidebar widget — without opening any popup.
 

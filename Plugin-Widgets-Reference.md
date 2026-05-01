@@ -82,6 +82,7 @@ When reviewing a PDF or HTML Incremental Rem, you can click the **📝 Document 
 
 This dedicated widget allows you to seamlessly view and edit the document's notes, add child rems, and organize your thoughts side-by-side with the reading material without losing your place in the queue. It intelligently synchronizes with your queue state, showing the document notes only when an applicable IncRem is being reviewed, and gracefully displaying an empty state during flashcard turns.
 
+![PDF Side Notes](./assets/pdf-side-notes.gif)
 ---
 
 ## 2. History & Progress Tracking

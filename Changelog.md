@@ -13,6 +13,10 @@ When reviewing PDF or HTML Incremental Rems in the queue, you can now easily vie
 - The associated document opens in the right sidebar, allowing you to view it side-by-side and jot down notes without disrupting your reading flow.
 - The sidebar tab dynamically synchronizes with your queue, showing the document only when you are reviewing an applicable IncRem, and gracefully handling transitions to standard flashcards.
 
+![PDF Side Notes](./assets/pdf-side-notes.gif)
+
+
+
 ---
 
 ## v0.2.194 - May 1st, 2026
