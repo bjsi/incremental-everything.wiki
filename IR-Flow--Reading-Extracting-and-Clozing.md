@@ -147,7 +147,7 @@ Both commands automatically assign a **Card Priority** to every new cloze, imple
    - A **back-reference pin** to the parent Rem is appended at the end of the child's text.
    - The parent's selection is marked with **yellow highlight + red font** to signal that this passage has already been cloze-extracted.
    - The **parent Rem** is tagged with `#remove-from-queue`.
-   - The child Rem receives a **`cloze-extract` tag**, which renders a small violet **↑** badge in the queue (hover for a tooltip) so you can always identify cards that originated from this workflow.
+   - The child Rem receives a **`cloze-extract` tag**. In the Queue, this tag renders a small violet **↑** badge (hover for a tooltip) to identify its origin. **In the Editor**, these tagged clozes deliberately appear **less conspicuous** (faded, grayscaled, and zoomed out). This visual cue signals that the Rem merely contains material copied from a parent Rem for priority scheduling purposes, so you can safely skip past it when reviewing your notes.
 
 ### Visual result in the child Rem
 

@@ -219,7 +219,7 @@ The **Create Cloze Deletion** command (`Alt+Z`) has been completely redesigned t
 5. A **back-reference pin** to the parent is appended at the end of the child's text.
 6. The **selected text in the parent** is highlighted in yellow + red font to signal that this passage has been cloze-extracted.
 7. The **parent rem** is tagged with `#remove-from-queue`.
-8. The child receives a **`cloze-extract` tag**, which renders a small violet **↑** badge in the queue (hover for tooltip) so you can always identify cards created via this workflow.
+8. The child receives a **`cloze-extract` tag**. In the Queue, this tag renders a small violet **↑** badge (hover for tooltip) to identify cards created via this workflow. **In the Editor**, these tagged clozes deliberately appear **less conspicuous** (faded, grayscaled, and zoomed out). This visual cue signals that the Rem merely contains material copied from a parent Rem for priority scheduling purposes, so you can safely skip past it when reviewing your notes.
 
 **Compared to native RemNote clozes:** Native clozes have the advantage of offering **spoiler protection** (cards from the same rem are buried for ~1 hour). The new `Alt+Z` is recommended for when you want to create a **standalone rem** that can be incrementally simplified in wording over time — making each card more atomic and efficient for long-term retention; and when you want to attach different priorities for each cloze.
 
