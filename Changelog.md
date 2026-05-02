@@ -6,13 +6,31 @@ This page documents the major changes and improvements for each version of the I
 
 ## v0.2.199 - May 2nd, 2026
 
-### ✨ New: Create Cloze Deletion with Priority (`Alt+Shift+Z`)
+### ✨ New: Auto-Priority for Cloze Deletions (`Alt+Z` and `Alt+Shift+Z`)
 
-A new variant of the **Create Cloze** command that immediately opens the **Light Priority popup** after creating the cloze child Rem, so you can assign a Card Priority without any extra steps.
+Both cloze commands now **automatically assign a Card Priority** to every new cloze child Rem, based on the parent extract's priority. The intended workflow is a natural priority graduation: the first cloze you create from an extract (the most important fact) gets the lowest priority number (highest importance); each subsequent cloze from the same extract gets a slightly higher priority number (less important), reflecting that you are extracting secondary, then tertiary information.
 
-- Use **`Alt+Z`** for the standard flow (cloze created, no popup).
-- Use **`Alt+Shift+Z`** when you want to explicitly set how important this card should be relative to the rest of your collection.
-- Useful when you want to explicitly rank the new card relative to your collection without extra steps. E.g. The first occasion you face an extract (short sentence), you make a cloze out of the most important information and attribute a priority of 10; the second occasion, you  make another cloze out of the secondary information and attribute a priority of 20. In the third and last occasion before dismissing the IncRem, you make the last cloze out of the less important information and attribute a priority of 30.
+**How the auto-priority is computed:**
+
+> `Card Priority = clamp(parentPriority + min(existingClozeCount, 5) × stepSize, 0, 100)`
+
+- **`parentPriority`** — the parent extract's priority, resolved in order: IncRem priority → own Card Priority slot → ancestor IncRem or Card Priority → default setting.
+- **`existingClozeCount`** — live count of `#cloze-extract`-tagged children already present on the parent (i.e., clozes created before the current one). The first cloze sees count = 0, so no decrement is applied and it inherits the parent's priority exactly.
+- **`stepSize`** — from the [Priority Step Size](Plugin-Settings-Reference#priority) setting (default: 10).
+- Decrements are **capped at 5** regardless of how many clozes already exist, so even the 10th cloze receives at most 5 extra steps of priority.
+
+**The two variants:**
+
+- **`Alt+Z`** — Creates the cloze and applies the auto-priority **silently**. No popup is shown. Use this when you trust the computed value or want to stay in flow.
+- **`Alt+Shift+Z`** — Creates the cloze and opens the **Light Priority popup**, pre-filled with the auto-computed priority. The popup shows a context panel with the parent extract's text, its resolved priority (with source label), the number of existing clozes, and the suggested priority with its full formula — so you can review and override if needed.
+
+**Example:** parent extract has priority 30, step size 5.
+| Cloze # | existingCount | Formula | Assigned Priority |
+|---|---|---|---|
+| 1st | 0 | 30 + 0×5 | 30 |
+| 2nd | 1 | 30 + 1×5 | 35 |
+| 3rd | 2 | 30 + 2×5 | 40 |
+| 6th+ | 5 (cap) | 30 + 5×5 | 55 |
 
 ---
 

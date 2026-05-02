@@ -102,7 +102,34 @@ This process is called **"shredding"** a document: you pass through it increment
 
 While reading, you often encounter a key term, definition, or fact that you want to memorize — not just re-read. `Alt+Z` converts the selected text into a **cloze deletion flashcard** in the SuperMemo style.
 
-> **`Alt+Shift+Z` — Create Cloze with Priority:** Identical to `Alt+Z`, but immediately opens the **Light Priority popup** after creating the cloze child Rem so you can set its Card Priority in one step. E.g. The first occasion you face an extract (short sentence), you make a cloze out of the most important information and attribute a priority of 10; the second occasion, you  make another cloze out of the secondary information and attribute a priority of 20. In the third and last occasion before dismissing the IncRem, you make the last cloze out of the less important information and attribute a priority of 30.
+> **`Alt+Shift+Z` — Create Cloze with Priority:** Identical to `Alt+Z`, but immediately opens the **Light Priority popup** after creating the cloze child Rem so you can review and optionally adjust the auto-computed Card Priority before saving.
+
+### Auto-Priority Graduation
+
+Both commands automatically assign a **Card Priority** to every new cloze, implementing the standard incremental reading workflow: the first fact you extract from a passage is the most important, so it should get the highest scheduling priority (lowest priority number). Each successive cloze from the same extract is inherently less critical, so it gets a slightly lower scheduling priority.
+
+**Formula:**
+
+> `Card Priority = clamp(parentPriority + min(existingClozeCount, 5) × stepSize, 0, 100)`
+
+- **`parentPriority`** — resolved from the parent extract in order: IncRem priority → own Card Priority → ancestor IncRem/Card Priority → plugin default.
+- **`existingClozeCount`** — the number of `#cloze-extract` children already on the parent **before** this cloze is created. The first cloze sees 0, so it inherits the parent's priority exactly.
+- **`stepSize`** — configured in Plugin Settings → Priority Step Size (default: 10).
+- Decrements are **capped at 5**, so even the 10th cloze from the same extract receives at most 5 extra steps.
+
+**Example** — parent extract at priority 30, step size 5:
+
+| Cloze # | Existing clozes | Formula | Assigned priority |
+|---|---|---|---|
+| 1st (most important) | 0 | 30 + 0×5 | **30** |
+| 2nd | 1 | 30 + 1×5 | **35** |
+| 3rd | 2 | 30 + 2×5 | **40** |
+| 6th and beyond | 5 (cap) | 30 + 5×5 | **55** |
+
+**Choosing between the two variants:**
+
+- **`Alt+Z`** — Applies the auto-priority silently and returns focus to the editor immediately. Best when you trust the computed value and want to stay in reading flow.
+- **`Alt+Shift+Z`** — Opens the Light Priority popup pre-filled with the computed value. The popup shows a **parent extract context panel** (parent text, its priority with source label, existing cloze count, and the formula breakdown), so you can verify the calculation and override if needed. Best when the extract has an unusual priority or when you want deliberate control over the card's rank.
 
 ### What happens
 
