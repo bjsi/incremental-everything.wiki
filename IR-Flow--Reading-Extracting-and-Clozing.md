@@ -110,12 +110,15 @@ Both commands automatically assign a **Card Priority** to every new cloze, imple
 
 **Formula:**
 
-> `Card Priority = clamp(parentPriority + min(existingClozeCount, 5) × stepSize, 0, 100)`
+> `Card Priority = clamp(parentPriority + min(existingCount, 10) × stepSize, 0, 100)`
 
 - **`parentPriority`** — resolved from the parent extract in order: IncRem priority → own Card Priority → ancestor IncRem/Card Priority → plugin default.
-- **`existingClozeCount`** — the number of `#cloze-extract` children already on the parent **before** this cloze is created. The first cloze sees 0, so it inherits the parent's priority exactly.
+- **`existingCount`** — sum of two live counts read **before** the new cloze is created:
+  - the parent's `#cloze-extract` children (clozes previously extracted from it as siblings of the new one), plus
+  - the cards the parent rem owns itself — native cloze markers inside its text and front/back-direction cards if it is a flashcard.
+  A first cloze from a plain text extract sees `existingCount = 0` and inherits the parent's priority exactly. A first cloze from a Concept/Descriptor extract (which already has 2 own cards) or from a rem that already contains native clozes starts with a non-zero count, reflecting that the material is already partially cardified.
 - **`stepSize`** — configured in Plugin Settings → Priority Step Size (default: 10).
-- Decrements are **capped at 5**, so even the 10th cloze from the same extract receives at most 5 extra steps.
+- Decrements are **capped at 10**, so even the 15th cloze from the same extract receives at most 10 extra steps.
 
 **Example** — parent extract at priority 30, step size 5:
 
@@ -124,7 +127,7 @@ Both commands automatically assign a **Card Priority** to every new cloze, imple
 | 1st (most important) | 0 | 30 + 0×5 | **30** |
 | 2nd | 1 | 30 + 1×5 | **35** |
 | 3rd | 2 | 30 + 2×5 | **40** |
-| 6th and beyond | 5 (cap) | 30 + 5×5 | **55** |
+| 11th and beyond | 10 (cap) | 30 + 10×5 | **80** |
 
 **Choosing between the two variants:**
 

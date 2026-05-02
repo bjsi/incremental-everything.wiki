@@ -12,12 +12,15 @@ Both cloze commands now **automatically assign a Card Priority** to every new cl
 
 **How the auto-priority is computed:**
 
-> `Card Priority = clamp(parentPriority + min(existingClozeCount, 5) × stepSize, 0, 100)`
+> `Card Priority = clamp(parentPriority + min(existingCount, 10) × stepSize, 0, 100)`
 
 - **`parentPriority`** — the parent extract's priority, resolved in order: IncRem priority → own Card Priority slot → ancestor IncRem or Card Priority → default setting.
-- **`existingClozeCount`** — live count of `#cloze-extract`-tagged children already present on the parent (i.e., clozes created before the current one). The first cloze sees count = 0, so no decrement is applied and it inherits the parent's priority exactly.
+- **`existingCount`** — sum of two live counts:
+  - `#cloze-extract`-tagged **children** of the parent (clozes already extracted from it as siblings of the new one), plus
+  - cards the **parent rem owns itself** — native cloze markers inside its text and front/back-direction cards if it is a flashcard.
+  The first cloze from a plain (non-flashcard) extract sees count = 0, so it inherits the parent's priority exactly. A cloze made from a Concept/Descriptor extract or from a rem that already contains native clozes starts higher up the count.
 - **`stepSize`** — from the [Priority Step Size](Plugin-Settings-Reference#priority) setting (default: 10).
-- Decrements are **capped at 5** regardless of how many clozes already exist, so even the 10th cloze receives at most 5 extra steps of priority.
+- Decrements are **capped at 10** regardless of how many cards/clozes already exist, so even the 15th cloze receives at most 10 extra steps of priority.
 
 **The two variants:**
 
@@ -30,7 +33,7 @@ Both cloze commands now **automatically assign a Card Priority** to every new cl
 | 1st | 0 | 30 + 0×5 | 30 |
 | 2nd | 1 | 30 + 1×5 | 35 |
 | 3rd | 2 | 30 + 2×5 | 40 |
-| 6th+ | 5 (cap) | 30 + 5×5 | 55 |
+| 11th+ | 10 (cap) | 30 + 10×5 | 80 |
 
 ---
 
