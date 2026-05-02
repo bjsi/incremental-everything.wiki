@@ -8,6 +8,7 @@ The three commands that drive this workflow are:
 |---|---|---|
 | **Create Extract** | `Alt+X` / `Alt+Shift+X` | Pulls selected text into a new child Rem and initializes it as an Incremental Rem |
 | **Create Cloze** | `Alt+Z` | Creates a standalone cloze-deletion child Rem from the selected text |
+| **Create Cloze with Priority** | `Alt+Shift+Z` | Same as above, then opens the Light Priority popup to set a Card Priority |
 | **PDF Control Panel** | Command Palette → *PDF Control Panel* | Central hub for splitting a PDF into chapters/sections, assigning page ranges, and tracking reading progress |
 
 ---
@@ -97,9 +98,11 @@ This process is called **"shredding"** a document: you pass through it increment
 
 ---
 
-## Create Cloze (`Alt+Z`)
+## Create Cloze (`Alt+Z` / `Alt+Shift+Z`)
 
 While reading, you often encounter a key term, definition, or fact that you want to memorize — not just re-read. `Alt+Z` converts the selected text into a **cloze deletion flashcard** in the SuperMemo style.
+
+> **`Alt+Shift+Z` — Create Cloze with Priority:** Identical to `Alt+Z`, but immediately opens the **Light Priority popup** after creating the cloze child Rem so you can set its Card Priority in one step. E.g. The first occasion you face an extract (short sentence), you make a cloze out of the most important information and attribute a priority of 10; the second occasion, you  make another cloze out of the secondary information and attribute a priority of 20. In the third and last occasion before dismissing the IncRem, you make the last cloze out of the less important information and attribute a priority of 30.
 
 ### What happens
 

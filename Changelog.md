@@ -4,6 +4,18 @@ This page documents the major changes and improvements for each version of the I
 
 ---
 
+## v0.2.199 - May 2nd, 2026
+
+### ✨ New: Create Cloze Deletion with Priority (`Alt+Shift+Z`)
+
+A new variant of the **Create Cloze** command that immediately opens the **Light Priority popup** after creating the cloze child Rem, so you can assign a Card Priority without any extra steps.
+
+- Use **`Alt+Z`** for the standard flow (cloze created, no popup).
+- Use **`Alt+Shift+Z`** when you want to explicitly set how important this card should be relative to the rest of your collection.
+- Useful when you want to explicitly rank the new card relative to your collection without extra steps. E.g. The first occasion you face an extract (short sentence), you make a cloze out of the most important information and attribute a priority of 10; the second occasion, you  make another cloze out of the secondary information and attribute a priority of 20. In the third and last occasion before dismissing the IncRem, you make the last cloze out of the less important information and attribute a priority of 30.
+
+---
+
 ## v0.2.198 - May 1st, 2026
 
 ### ✨ New: Document Notes Sidebar for PDF/HTML IncRems

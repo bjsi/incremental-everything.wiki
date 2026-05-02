@@ -27,6 +27,9 @@ See the [[Keyboard Shortcuts]] page for default bindings.
 - **Create Cloze Deletion** (`Opt+Z` / `Alt+Z`)
   Applies the native RemNote **Cloze Deletion** formatting to the selected text. Mimics the SuperMemo workflow for rapid creation of flashcards during incremental reading. Requires a text selection.
 
+- **Create Cloze Deletion with Priority** (`Opt+Shift+Z` / `Alt+Shift+Z`)
+  Identical to **Create Cloze Deletion**, but immediately opens the **[[Light Priority popup|Prioritization-&-Sorting#set-priority-popup]]** after creating the cloze child Rem. Useful when you want to explicitly rank the new card relative to your collection without extra steps. E.g. The first occasion you face an extract (short sentence), you make a cloze out of the most important information and attribute a priority of 10; the second occasion, you  make another cloze out of the secondary information and attribute a priority of 20. In the third and last occasion before dismissing the IncRem, you make the last cloze out of the less important information and attribute a priority of 30.
+
 - **[Dismiss Incremental Rem](Getting-Started#dismissing-and-re-activating-rems)** (`Ctrl+D`) — `quick: dis`
   Equivalent to clicking the "[Dismiss](Reviewing-Items-in-the-Queue#dismiss)" button. Removes the Incremental and transfers its history to the Dismissed powerup.
 
