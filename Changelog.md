@@ -4,6 +4,14 @@ This page documents the major changes and improvements for each version of the I
 
 ---
 
+## v0.2.202 - May 2nd, 2026
+
+### Performance: PDF Highlight Toolbar Consolidated into Single Widget
+
+The three separate widgets previously rendered in the PDF highlight toolbar (`pdf_bookmark_toolbar`, `create_inc_rem_toolbar`, `toggle_incremental_toolbar`) have been merged into a single `highlight_toolbar` widget. RemNote spins up an isolated iframe for each registered toolbar widget, so three widgets meant three plugin runtimes initializing every time a highlight was selected — the main cause of the visible lag. The new widget renders all three buttons (🔖 bookmark, extract, toggle incremental) from one React tree with a single `getWidgetContext()` call. Visual behavior, icons, and click actions are unchanged. Duplicate context-resolution logic (queue → editor timer → page range fallback) has been extracted into a shared helper in `src/lib/highlightToolbarActions.ts`.
+
+---
+
 ## v0.2.199 - May 2nd, 2026
 
 ### ✨ New: Auto-Priority for Cloze Deletions (`Alt+Z` and `Alt+Shift+Z`)
