@@ -12,7 +12,7 @@ This page documents the major changes and improvements for each version of the I
 - **Rating Filtering**: You can now filter the flashcard history by rating grade using a new set of radio buttons at the top of the widget, making it easy to find specific cards based on their performance.
 - Both standard flashcards and cluster cards are supported and record their rating accurately into the history.
 
-<img src=".assets/flashcard-history-sidebar.png" alt="Flashcard History Sidebar" width="600">
+<img src="./assets/flashcard-history-sidebar.png" alt="Flashcard History Sidebar" width="600">
 
 ---
 

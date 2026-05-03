@@ -87,7 +87,7 @@ In IE's *Practiced Queues History* sidebar tab, click the **Import** button and 
 
 **Cluster-aware recording:** Inside [Card Clusters](https://help.remnote.com/en/articles/10104223-card-clusters), each sibling card is recorded individually as it becomes visible — not just the cluster anchor. This ensures your history accurately reflects every card you actually reviewed.
 
-<img src=".assets/flashcard-history-sidebar.png" alt="Flashcard History" width="600">
+<img src="./assets/flashcard-history-sidebar.png" alt="Flashcard History" width="600">
 
 <img src="https://raw.githubusercontent.com/hugomarins/final-drill-and-history/main/images/filter.gif" alt="Flashcard History Filter" width="500">
 
