@@ -4,6 +4,18 @@ This page documents the major changes and improvements for each version of the I
 
 ---
 
+## v0.2.206 - May 3rd, 2026
+
+### ✨ New: Flashcard History Ratings and Filtering
+
+- **Rating Badges**: The Flashcard History widget now displays color-coded rating badges (Again, Hard, Good, Easy) for each flashcard, indicating how you graded the card during your review session.
+- **Rating Filtering**: You can now filter the flashcard history by rating grade using a new set of radio buttons at the top of the widget, making it easy to find specific cards based on their performance.
+- Both standard flashcards and cluster cards are supported and record their rating accurately into the history.
+
+<img src=".assets/flashcard-history-sidebar.png" alt="Flashcard History Sidebar" width="600">
+
+---
+
 ## v0.2.202 - May 2nd, 2026
 
 ### Performance: PDF Highlight Toolbar Consolidated into Single Widget

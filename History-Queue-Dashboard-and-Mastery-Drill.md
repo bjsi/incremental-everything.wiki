@@ -81,11 +81,13 @@ In IE's *Practiced Queues History* sidebar tab, click the **Import** button and 
 
 **Interaction:** Clicking on a flashcard will open the Rem in the Editor.
 
-**Search:** Effortlessly find a card you practiced moments or days ago. The search checks both the front (question) and back (answer/context) of your cards.
+**Search & Filter:** Effortlessly find a card you practiced moments or days ago. The search checks both the front (question) and back (answer/context) of your cards. You can also filter the history by rating grade (Again, Hard, Good, Easy) using the radio buttons at the top.
+
+**Rating Badges:** Each card in the history displays a colored badge indicating the grade you assigned to it during the review session.
 
 **Cluster-aware recording:** Inside [Card Clusters](https://help.remnote.com/en/articles/10104223-card-clusters), each sibling card is recorded individually as it becomes visible — not just the cluster anchor. This ensures your history accurately reflects every card you actually reviewed.
 
-<img src="https://raw.githubusercontent.com/hugomarins/final-drill-and-history/main/images/flashcard-history.png" alt="Flashcard History" width="600">
+<img src=".assets/flashcard-history-sidebar.png" alt="Flashcard History" width="600">
 
 <img src="https://raw.githubusercontent.com/hugomarins/final-drill-and-history/main/images/filter.gif" alt="Flashcard History Filter" width="500">
 
