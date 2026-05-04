@@ -132,7 +132,11 @@ When reading a PDF or HTML Incremental Rem in the queue, you can easily pull up 
 - You can write notes, organize extracts, or add new child rems directly into the document's hierarchy while the PDF remains visible on the left.
 - The sidebar dynamically syncs with the queue: it shows the notes when you are reviewing an applicable IncRem, and gracefully shows an empty state during flashcard turns.
 
+**Highlight IncRems:** The sidebar also works when reviewing **PDF Highlight** or **HTML Highlight** Incremental Rems. Since highlights are linked to the source PDF/HTML document (not directly to the reading IncRem that created them), the sidebar automatically discovers all Incremental Rems that read the same source. If multiple are found, a selector is shown so you can choose which IncRem's notes to view. If only one exists, it is auto-selected.
+
 ![PDF Side Notes](./assets/pdf-side-notes.gif)
+
+<img src="./assets/side-notes-highlights.png" width="800" alt="Document Notes Sidebar — Highlight IncRem Selector" />
 
 ---
 

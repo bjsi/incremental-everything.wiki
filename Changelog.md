@@ -4,6 +4,24 @@ This page documents the major changes and improvements for each version of the I
 
 ---
 
+## v0.2.207 - May 4th, 2026
+
+### ✨ Improved: Document Notes Sidebar — Highlight IncRem Support
+
+The **📝 Document Notes** sidebar now works when reviewing **PDF Highlight** or **HTML Highlight** Incremental Rems in the queue — not just full PDF/HTML document IncRems.
+
+**The problem:** Previously, when the sidebar opened during a highlight review, it displayed the highlight extract Rem itself — which typically has no children or notes. The sidebar appeared empty because `currentIncRemKey` pointed to the extract Rem, not the parent reading IncRem.
+
+**How it works now:**
+- The queue now publishes the **host document ID** (the PDF/HTML source Rem) as a new session signal (`currentHostDocumentIdKey`).
+- When the sidebar detects a highlight type, it uses `findAllRemsForPDF` / `findAllRemsForHTML` to discover all Incremental Rems that read the same source document.
+- **Single IncRem:** Auto-selects and shows the `DocumentViewer` for that IncRem immediately — no extra click needed.
+- **Multiple IncRems:** Shows a **selector** listing all discovered IncRems, so you can pick which one's notes to view. A "← Switch" button in the header lets you return to the selector at any time.
+
+<img src="./assets/side-notes-highlights.png" width="800" alt="Document Notes Sidebar — Highlight IncRem Selector" />
+
+---
+
 ## v0.2.206 - May 3rd, 2026
 
 ### ✨ New: Flashcard History Ratings and Filtering

@@ -76,13 +76,17 @@ An info bar shown below the answer buttons when reviewing an Incremental Rem in 
 <img src="./assets/reps-info-bar.png" width="600" alt="Answer Buttons Info Bar" />
 
 ### 1.4. Document Notes Sidebar
-*(PDF and HTML Incremental Rems only)*
+*(PDF and HTML Incremental Rems, including PDF/HTML Highlights)*
 
 When reviewing a PDF or HTML Incremental Rem, you can click the **📝 Document Notes** icon in the document's top bar (next to the breadcrumbs) to open the current document's Rem in the Right Sidebar. 
 
 This dedicated widget allows you to seamlessly view and edit the document's notes, add child rems, and organize your thoughts side-by-side with the reading material without losing your place in the queue. It intelligently synchronizes with your queue state, showing the document notes only when an applicable IncRem is being reviewed, and gracefully displaying an empty state during flashcard turns.
 
+**Highlight Support:** When reviewing a **PDF Highlight** or **HTML Highlight** Incremental Rem in the queue, the sidebar automatically discovers all Incremental Rems associated with the same source document (using the same discovery mechanism as the Bookmark Popup). If only one IncRem is found, its notes are shown directly. If multiple IncRems share the same source PDF/HTML, a **selector** is presented so you can pick which IncRem's notes to view. A "← Switch" button lets you return to the selector at any time.
+
 ![PDF Side Notes](./assets/pdf-side-notes.gif)
+
+<img src="./assets/side-notes-highlights.png" width="800" alt="Document Notes Sidebar — Highlight IncRem Selector" />
 ---
 
 ## 2. History & Progress Tracking
