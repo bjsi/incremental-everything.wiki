@@ -25,9 +25,9 @@ A diagnostic per-day diff is logged to the console after each Refresh, showing a
 
 If the queue was interrupted without a `QueueExit` event (tab closed, page reloaded, plugin re-initialized), the in-progress session that was synced to session storage is now rescued into the Practiced Queues history on the next plugin activation. Previously these sessions were silently abandoned.
 
-### 🚀 Performance: Card Priority Cache Build (10×–50× Faster on Startup)
+### 🚀 Performance: Card Priority Cache Build (5x-10× Faster on Startup)
 
-The startup card-priority cache build has been rewritten around the same patterns the authoritative aggregator uses. For a knowledge base with ~200K cards, Phase 1 now completes in seconds instead of minutes.
+The startup card-priority cache build has been rewritten around the same patterns the authoritative aggregator uses. For a knowledge base with ~50K cards, Phase 1 now completes in seconds instead of minutes.
 
 **What changed:**
 - **Eliminated per-rem `findOne` and `hasPowerup` calls.** The build now consumes the `PluginRem` objects returned by `taggedRem()` directly — every rem in that list has the powerup by definition, so the per-rem lookup and powerup check are redundant.
