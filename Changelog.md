@@ -4,6 +4,42 @@ This page documents the major changes and improvements for each version of the I
 
 ---
 
+## v0.2.214 - May 7th, 2026
+
+### ✨ New: Authoritative Practiced Queues Statistics (Refresh Statistics button)
+
+The **Practiced Queues History** Summary Table now has a **Refresh Statistics** button that recomputes per-period totals (Today / This Week / Month / Year / Ever) by walking the durable state RemNote itself stores: every card's `repetitionHistory`, every Incremental Rem's history slot, and the Dismissed powerup's preserved history. The previous live-listener tracking remains in place for the per-session log below the Summary, but the Summary numbers themselves are now reconciled against ground truth on demand.
+
+**Why this matters:** the live listener can drop sessions when the queue is interrupted without a `QueueExit` event (tab closed, page navigated, plugin reloaded), and can over- or under-count IncRem time depending on engagement-tracking edge cases. The authoritative walk avoids these pitfalls — its numbers match what RemNote uses internally for its own statistics.
+
+**How it works:**
+- Click **Refresh Statistics** in the Summary header. A progress bar shows chunked progress (cards → IncRems → Dismissed) and the recompute is cancellable.
+- After the first compute, the Summary is sourced from authoritative aggregates; live listener data continues to fill any gap days *after* the recompute timestamp (so today's ongoing session keeps updating the totals).
+- Listener data is **never deleted** — both `practicedQueuesHistory` (raw recent sessions) and `practicedQueuesDailyAggregates` (rolled-over older buckets) remain intact and continue to power the per-session History log.
+- For days **before 2026-01-30** (when the Dismissed powerup was introduced), the per-day stat takes `MAX(authoritative, listener)` per field, so dismissed-and-deleted reps that the powerup walk can no longer see are recovered from the listener log when available.
+- Filters mirror RemNote's own conventions: `TOO_EARLY`, `VIEWED_AS_LEECH`, `RESET`, `MANUAL_DATE`, `MANUAL_EASE` flashcard scores are excluded; IncRem `rescheduledInEditor` / `manualDateReset` / lifecycle markers are excluded; flashcard response time is capped by the **Flashcard response time limit** setting (IncRem `reviewTimeSeconds` is intentionally not capped).
+
+A diagnostic per-day diff is logged to the console after each Refresh, showing any day where authoritative and listener disagree.
+
+### ✨ Improved: Interrupted-Session Recovery on Plugin Reload
+
+If the queue was interrupted without a `QueueExit` event (tab closed, page reloaded, plugin re-initialized), the in-progress session that was synced to session storage is now rescued into the Practiced Queues history on the next plugin activation. Previously these sessions were silently abandoned.
+
+### 🚀 Performance: Card Priority Cache Build (10×–50× Faster on Startup)
+
+The startup card-priority cache build has been rewritten around the same patterns the authoritative aggregator uses. For a knowledge base with ~200K cards, Phase 1 now completes in seconds instead of minutes.
+
+**What changed:**
+- **Eliminated per-rem `findOne` and `hasPowerup` calls.** The build now consumes the `PluginRem` objects returned by `taggedRem()` directly — every rem in that list has the powerup by definition, so the per-rem lookup and powerup check are redundant.
+- **Eliminated per-rem `rem.getCards()` calls.** A single `plugin.card.getAll()` at the top of the build buckets every card by remId into an in-memory `Map<RemId, Card[]>`, and `getCardPriority` now accepts a `preloadedCards` option to skip the per-rem round-trip entirely.
+- **Parallelized the three powerup slot reads** (`priority`, `prioritySource`, `lastUpdated`) inside `getCardPriority` via a single `Promise.all` instead of three sequential awaits.
+
+Together these reduce the per-rem cost from ~6 sequential round-trips to a single parallel batch — the same shape that makes the authoritative aggregator complete in seconds. The deferred phase (a small set of untagged rems that still need ancestor walks and powerup writes) is unchanged. Logs are also clearer now: prefixed with `[Card Priority Cache]`, with progress markers every 10% and total elapsed time at completion.
+
+This optimization also speeds up the `Update All Inherited Card Priorities` command's final cache-build step.
+
+---
+
 ## v0.2.207 - May 4th, 2026
 
 ### ✨ Improved: Document Notes Sidebar — Highlight IncRem Support

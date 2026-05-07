@@ -125,6 +125,22 @@ In IE's *Practiced Queues History* sidebar tab, click the **Import** button and 
 
 **Export & Import:** Back up your practice session history across all Knowledge Bases to a local JSON file, and import it back at any time (duplicate sessions are automatically skipped).
 
+### Refresh Statistics — Authoritative Summary Recompute
+
+Above the Sessions Summary table you'll find a **Refresh Statistics** button alongside an "Updated *N* ago" timestamp. Clicking it walks RemNote's durable state — every card's repetition history, every Incremental Rem's history slot, and the Dismissed powerup's preserved history — and recomputes the per-period totals from ground truth instead of from the live event listeners.
+
+**Why it exists:** event-listener tracking can miss sessions when the queue is interrupted without firing `QueueExit` (tab closed, page navigated, plugin reloaded), and can over- or under-count IncRem time in certain engagement edge cases. The authoritative recompute reconciles the Summary against the same data RemNote uses for its own statistics.
+
+**How it works:**
+- A chunked progress bar shows progress through cards → IncRems → Dismissed rems. The recompute is cancellable at any time.
+- After the first recompute, the Summary is sourced from authoritative aggregates. Live listener data continues to fill the **gap after the recompute timestamp**, so today's ongoing session still updates the totals in real time.
+- Listener data is **never deleted**. Both the raw recent-session list and the rolled-over older buckets remain intact and continue to power the per-session History log below the Summary.
+- For days *before 2026-01-30* (when the Dismissed powerup was introduced), the Summary takes `MAX(authoritative, listener)` per field per day — recovering reps from rems that were dismissed-and-deleted before powerup-based history preservation existed, when they were captured by the listener at the time.
+- Filters mirror RemNote's own conventions: only flashcard scores `Again`/`Hard`/`Good`/`Easy` count (`TOO_EARLY`, `VIEWED_AS_LEECH`, `RESET`, `MANUAL_DATE`, `MANUAL_EASE` are excluded); for IncRems only real reviews count (`rescheduledInEditor`, `manualDateReset`, and lifecycle markers are excluded). Flashcard response time is capped by the **Flashcard response time limit** setting; IncRem `reviewTimeSeconds` is intentionally uncapped (an IncRem rep can legitimately span several minutes of reading).
+- A diagnostic per-day diff is logged to the browser console after each Refresh — useful when investigating discrepancies between the authoritative and listener views.
+
+**When to use it:** click Refresh whenever you want to confirm the Summary numbers match RemNote's view of your practice — for example, if a session was interrupted, after restoring a backup, or simply to validate at the end of a study day. For knowledge bases with many IncRems, the recompute may take 30 s–2 min and surfaces real-time progress.
+
 <img src="https://raw.githubusercontent.com/hugomarins/final-drill-and-history/main/images/queue-history.png" alt="Practiced Queue History" width="700">
 
 ---
