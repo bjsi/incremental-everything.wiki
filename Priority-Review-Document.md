@@ -64,8 +64,9 @@ A popup will appear allowing you to tailor the session:
 
 <img width="600" alt="create priority review doc popup" src="https://github.com/user-attachments/assets/e35f166e-79a0-423c-adc2-b38c50773b27" />
 
-> **Keyboard tip :keyboard:** The popup is fully keyboard-navigable:
-> 
+
+> **Keyboard tip :keyboard: :** 
+> The popup is fully keyboard-navigable:
 > * **Initial focus** lands on the **Scope** radio buttons when the popup opens — no mouse click needed to start.
 > * **↑ / ↓ arrow keys** switch between "Current Document" (↑) and "Full Knowledge Base" (↓) (when "Scope" selection section is focused), and increment/decrement the "Number of Items" (if focused) by 10.
 > * **Tab / Shift+Tab** cycles between the Scope selection and the Number of Items field.
