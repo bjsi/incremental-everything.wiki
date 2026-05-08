@@ -15,6 +15,8 @@ The [Create Priority Review Document](Priority-Review-Document#how-to-create-a-p
 - **Tab / Shift+Tab** cycles between the Scope selection and the Number of Items field.
 - **Enter** at any point — regardless of which element has focus — triggers "Create Review Document" immediately, while **Esc** cancels the operation and closes the widget.
 
+<img width="600" alt="create priority review doc popup" src="./assets/priority-review-doc-creator.png" />
+
 ---
 
 ## v0.2.214 - May 7th, 2026
