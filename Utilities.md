@@ -104,9 +104,11 @@ Tag any Rem with **Hide Grandparent** (using the command `Hide Grandparent` or `
 
 Like **Hide Parent**, but more aggressive: the immediate parent is **completely removed** from the queue display on **both the front and back** of the card — no "Hidden in queue" placeholder, no indented blank space.
 
-The cloze (`Alt+Z`) and extract (`Alt+Shift+X`) creators apply this powerup automatically to the newly-created Rem, so the source Rem isn't shown redundantly during review **without** also affecting other descendant flashcards (e.g. Descriptor children) that need the parent visible for context.
+The cloze creator (`Alt+Z`) applies this powerup automatically to the newly-created cloze Rem, so the source Rem isn't shown redundantly during review **without** also affecting other descendant flashcards (e.g. Descriptor children) that need the parent visible for context.
 
-You can also apply it manually to any flashcard via the **Remove Parent** command or `/rp`.
+The extract creator (`Alt+Shift+X`) uses Remove Parent only as a **fallback**, when the **Remove from Queue** powerup isn't available. See [Create Extract behavior](#create-extract--source-rem-hiding-behavior) below for the full rule.
+
+You can also apply Remove Parent manually to any flashcard via the **Remove Parent** command or `/rp`.
 
 ---
 
@@ -115,6 +117,17 @@ You can also apply it manually to any flashcard via the **Remove Parent** comman
 Same as Remove Parent, but one level higher: the grandparent is fully removed from the queue display on both front and back of the card.
 
 Apply via the **Remove Grandparent** command or `/rgp`.
+
+---
+
+## Create Extract — Source Rem Hiding Behavior
+
+When you create an Extract (`Alt+Shift+X`), the source Rem is automatically tagged so it doesn't show up redundantly during review of the extract. The plugin picks one of two strategies depending on what's available:
+
+- **Preferred path — Remove from Queue on the source.** If the Remove from Queue powerup is registered (either via the **Enable Hide-in-Queue powerups and commands** setting above or via the standalone Hide in Queue plugin), it's applied directly to the source Rem. This survives extract relocation cleanly: if you later delete the source and let extracts stand on their own, the powerup goes with the source.
+- **Fallback path — Remove Parent on the extract.** If Remove from Queue isn't registered (neither integration enabled nor standalone plugin installed), Remove Parent is applied to the *extract* instead. This works for normal review, but has a caveat: if you later move the extract under a different parent, that new parent will also be hidden. To recover, remove the powerup manually from the extract — or enable the Hide-in-Queue integration so future extracts land in the preferred path.
+
+The cloze creator (`Alt+Z`) does **not** branch like this — it always applies Remove Parent to the newly-created cloze Rem, because clozes are tightly bound to their source via the pinned reference and aren't typically relocated independently.
 
 ---
 

@@ -6,11 +6,18 @@ This page documents the major changes and improvements for each version of the I
 
 ## v0.2.215 - May 8th, 2026
 
-### 🐛 Fix: Cloze (Alt+Z) and Extract Creation No Longer Hide Sibling Flashcards
+### 🐛 Fix: Cloze (Alt+Z) No Longer Hides Sibling Flashcards
 
-Creating a cloze (`Alt+Z`) or extracting from a Rem (`Alt+Shift+X`) used to apply the **Remove from Queue** tag to the *parent* Rem so the cloze/extract wouldn't show its source redundantly during review. The unintended side effect: any **other** flashcard descendants of that parent (e.g. Descriptor children with their own cards) lost their parent context too — a Descriptor flashcard requires its parent Concept above it to make sense.
+Creating a cloze (`Alt+Z`) used to apply the **Remove from Queue** tag to the *parent* Rem so the cloze wouldn't show its source redundantly during review. The unintended side effect: any **other** flashcard descendants of that parent (e.g. Descriptor children with their own cards) lost their parent context too — a Descriptor flashcard requires its parent Concept above it to make sense.
 
-The new behavior tags the **cloze rem itself** (or the extract rem itself) with the new **Remove Parent** powerup. The parent is hidden from the queue *only when this specific cloze/extract is the current card*, leaving sibling and descendant flashcards untouched.
+The new behavior tags the **cloze rem itself** with the new **Remove Parent** powerup. The parent is hidden from the queue *only when this specific cloze is the current card*, leaving sibling and descendant flashcards untouched.
+
+### ✨ Improved: Extract Creation — Powerup-Based Hide of Source Rem
+
+The same problem affected extracts (`Alt+Shift+X`): the source Rem was tagged with a plain Rem named `remove-from-queue`, leaving an orphan tag-rem in the KB. The extract creator now uses a powerup-based approach with a graceful fallback:
+
+- **Preferred path** — when the **Remove from Queue** powerup is registered (either by enabling our new Hide-in-Queue integration setting or by having the standalone Hide in Queue plugin installed): the source Rem is tagged with the powerup directly. Survives extract relocation cleanly — if the user later deletes the source and lets extracts stand on their own, the powerup goes with the source.
+- **Fallback path** — when the powerup is unavailable: the *extract* itself is tagged with **Remove Parent** instead. Works for the typical review case, with one caveat — if you later move the extract under a different parent, the new parent will be hidden too. Remove the powerup manually if that happens, or enable the Hide-in-Queue integration to land in the preferred path.
 
 ### ✨ New: Hide-in-Queue Powerups Incorporated (Optional Integration)
 

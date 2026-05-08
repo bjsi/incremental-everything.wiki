@@ -15,7 +15,7 @@ See the [[Keyboard Shortcuts]] page for default bindings.
 
 - **[Extract with Priority](Getting-Started#making-a-rem-incremental)** (`Opt+Shift+X` / `Alt+Shift+X`) — `quick: ep`
   Tags the target with the `#Incremental` powerup and immediately opens the **Priority & Interval Popup**.
-  **Text Selection:** Performs a **[[Text Extract|Reviewing-Items-in-the-Editor#extracting-text]]**, creating a new child Rem from the selected text. The source text is highlighted in **blue**, and a **reference pin** to the new extract is inserted immediately after. The **parent Rem** is tagged with `#remove-from-queue`, and the new extract includes a back-reference to the parent. If you extract from a PDF highlight, the new sub-extract will also automatically inherit a reference pin bridging directly back to the original PDF source!
+  **Text Selection:** Performs a **[[Text Extract|Reviewing-Items-in-the-Editor#extracting-text]]**, creating a new child Rem from the selected text. The source text is highlighted in **blue**, and a **reference pin** to the new extract is inserted immediately after. The new extract includes a back-reference to the parent. The source Rem is also hidden from queue display so its slot doesn't show redundantly during review of the extract — the mechanism depends on what's installed: **Remove from Queue** powerup on the parent (preferred, survives extract relocation) when the [Hide-in-Queue integration](Utilities#queue-display-utilities) is enabled or the standalone Hide in Queue plugin is installed; otherwise **Remove Parent** powerup on the extract itself (fallback — see [Create Extract behavior](Utilities#create-extract--source-rem-hiding-behavior)). If you extract from a PDF highlight, the new sub-extract will also automatically inherit a reference pin bridging directly back to the original PDF source!
   **Multi-rem selection:** When multiple Rems are selected, all are initialized as Incremental and the popup opens in **batch mode**.
 
 ![Extract Selection Demo](./assets/extract-selected-text.gif)
@@ -25,7 +25,7 @@ See the [[Keyboard Shortcuts]] page for default bindings.
   Manually pick a new target date interval, overriding the standard scheduler algorithm.
 
 - **Create Cloze Deletion** (`Opt+Z` / `Alt+Z`)
-  Applies the native RemNote **Cloze Deletion** formatting to the selected text. Mimics the SuperMemo workflow for rapid creation of flashcards during incremental reading. Requires a text selection.
+  Applies the native RemNote **Cloze Deletion** formatting to the selected text. Mimics the SuperMemo workflow for rapid creation of flashcards during incremental reading. Requires a text selection. The new cloze child is automatically tagged with the **Remove Parent** powerup, so the source Rem is hidden from queue display *only* while reviewing this specific cloze — sibling and descendant flashcards are unaffected. See [Remove Parent](Utilities#remove-parent-rp--new) in Queue Display Utilities.
 
 - **Create Cloze Deletion with Priority** (`Opt+Shift+Z` / `Alt+Shift+Z`)
   Identical to **Create Cloze Deletion**, but immediately opens the **[[Light Priority popup|Prioritization-&-Sorting#set-priority-popup]]** after creating the cloze child Rem. The popup is pre-filled with the auto-computed priority (see below) and shows a **parent extract context panel** — including the parent's text, its resolved priority with source label, the number of existing cloze children, and the suggested priority with its formula (e.g. `30 + 2×10`). Use this when you want to review and optionally override the computed value.
@@ -138,6 +138,32 @@ Both `Alt+Z` and `Alt+Shift+Z` apply **automatic Card Priority graduation**: eac
 
 - **Mastery Drill** — `quick: dri`
   Opens the [Mastery Drill](History-Queue-Dashboard-and-Mastery-Drill#mastery-drill) popup — a focused re-practice queue for cards rated *Forgot* or *Hard*. Cards are added automatically as you review; they leave the drill once rated *Good* or *Easy*.
+
+### Queue Display Commands
+
+These commands tag a Rem with one of the [[Queue Display Utilities|Utilities#queue-display-utilities]] powerups. The tagged Rem then renders differently (or is removed entirely) during queue review. All commands work both from the editor and directly inside the Queue. See the [Utilities](Utilities#queue-display-utilities) page for visual examples and full behavior of each powerup.
+
+**Always available:**
+
+- **Remove Parent** — `quick: rp`
+  Hides the immediate parent of the tagged Rem from the queue, on **both front and back** of the card (no "Hidden in queue" placeholder). Used internally by **Create Cloze Deletion** above.
+- **Remove Grandparent** — `quick: rgp`
+  Same as Remove Parent, one level up.
+
+**Gated by the *Enable Hide-in-Queue powerups and commands* setting** (default off — see [Utilities → Activation](Utilities#activation) for the standalone-plugin warning):
+
+- **Hide in Queue** — `quick: hiq`
+  Replaces the tagged Rem's content with a "Hidden in queue" placeholder on the front of descendant flashcards.
+- **Remove from Queue** — `quick: rfq`
+  Completely removes the tagged Rem from the queue's visual hierarchy. Used internally by **Extract with Priority** above when available.
+- **No Hierarchy** — `quick: nh`
+  Hides any ancestors on both front and back of the tagged flashcard.
+- **Hide Parent** — `quick: hp`
+  Hides the immediate parent on the front side of the tagged flashcard (revealed on the back).
+- **Hide Grandparent** — `quick: hgp`
+  Hides the grandparent on the front side of the tagged flashcard (revealed on the back).
+
+### Other utilities
 
 - **Text Case Converter** (`Shift+F3`) — `quick: case`
   Cycles through **Title Case** → **UPPERCASE** → **lowercase**.
