@@ -64,7 +64,7 @@ A popup will appear allowing you to tailor the session:
 
 <img width="600" alt="create priority review doc popup" src="https://github.com/user-attachments/assets/e35f166e-79a0-423c-adc2-b38c50773b27" />
 
-> **Keyboard tip:** The popup is fully keyboard-navigable. Focus starts on the Scope buttons; **↑/↓** switches between "Current Document" and "Full Knowledge Base"; **Tab / Shift+Tab** cycles between Scope and the Number of Items field; **Enter** from anywhere triggers "Create Review Document", and **Esc** cancels and closes the widget.
+> **Keyboard tip:** The popup is fully keyboard-navigable. Focus starts on the Scope buttons; **↑/↓** switches between "Current Document" and "Full Knowledge Base" (when "Scope" selection section is focused), and increment/decrement the "Number of Items" (is focused) by 10; **Tab / Shift+Tab** cycles between Scope and the Number of Items field; **Enter** from anywhere triggers "Create Review Document", and **Esc** cancels and closes the widget.
 
 ### 3. Review
 Click (5) **"Create Review Document"**.
