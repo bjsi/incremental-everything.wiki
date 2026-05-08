@@ -329,7 +329,7 @@ While the standard Priority Shield identifies the *single* most important item y
 **Weighted Shield Breakdown Popup:**
 Clicking on the Weighted Shield metric in the queue toolbar will open a detailed breakdown popup. This popup divides your knowledge base into ten percentile buckets (e.g., 0-10%, 10-20%, etc.) and shows you exactly how much of the weighted volume within each bucket is currently due versus processed. This allows you to pinpoint exactly *where* in your priority hierarchy your backlog is accumulating.
 
-<img width="600" alt="Weighted Shield Breakdown" src="./assets/weighted-shield-breakdown.png" />
+<img width="600" alt="Weighted Shield Breakdown" src="./assets/weighted-shield-breakdown2.png" />
 
 The popup table contains two columns that may need explanation:
 
@@ -340,6 +340,19 @@ The popup table contains two columns that may need explanation:
     `W Share = (sum of weights in bucket) / (total weight across all buckets) × 100`
 
     This tells you what fraction of your overall weighted workload lives in each priority tier. For example, a "W Share" of 22% in the 0–10% bucket means that the top 10% of your items — even if they are few in number — collectively account for 22% of your entire priority-weighted workload. This is the core reason why processing high-priority items moves the Weighted Shield so much more than processing low-priority ones.
+
+**Ad-hoc Subset Stats (Threshold Slider):**
+
+Immediately below each bucket table (one for the Knowledge Base scope, one for the Document scope when applicable) there is an interactive **Absolute Priority threshold slider**. Drag it to define an ad-hoc subset composed of *every* item whose absolute priority is **less than or equal to** the chosen value (i.e. all items at least as important as that threshold), and the panel beside it instantly recomputes a row of statistics for that set:
+
+*   **Rel %ile** — the relative percentile rank of the threshold itself (`count of items in subset / total items × 100`). In other words, what fraction of the universe is contained in the subset.
+*   **Items** — total number of items in the subset.
+*   **Due** — number of those items currently due (unprocessed).
+*   **% Done** — degree of processing of the ad-hoc subset: `(items − due) / items × 100`.
+*   **Avg W** — mean exponential weight of items in the subset (using the same $W = e^{-2.3026 \cdot p/100}$ formula as the bucket table, with $p$ being each item's relative percentile across the *full* universe).
+*   **W Share** — sum of weights in the subset as a percentage of the total weight across all items.
+
+This lets you answer questions the fixed deciles can't — e.g. *"How protected is everything I've prioritized at 25 or less (25 or more important)?"* or *"What share of my total weighted workload sits in my top-50 items?"* — without leaving the popup. The slider is fully interactive in both the Flashcard and Incremental Rem Weighted Shield popups, and works for both the KB-wide and Document-scoped sections side by side.
 
 **Why "Weight processed" differs from "Processed %":**
 

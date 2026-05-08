@@ -4,7 +4,19 @@ This page documents the major changes and improvements for each version of the I
 
 ---
 
-## v0.2.215 - May 8th, 2026
+## v0.2.217 - May 8th, 2026
+
+### ✨ New: Weighted Shield Breakdown — Ad-hoc Subset Stats Slider
+
+The [Weighted Shield Breakdown popup](Prioritization-&-Sorting#weighted-shield) now includes an interactive **Absolute Priority threshold slider** directly below each bucket table (KB scope and, when applicable, Document scope). Drag the slider to define an ad-hoc subset of all items with absolute priority ≤ the chosen value, and a stats row instantly recomputes: **Rel %ile**, **Items**, **Due**, **% Done**, **Avg W**, and **W Share** for that subset.
+
+This complements the fixed 10-decile bucket view, letting you answer questions the deciles can't — e.g. *"How protected is everything I've prioritized at 25 or less (25 or more important)?"* or *"What share of my total weighted workload sits in my top-50 items?"* — without leaving the popup. Available in both the Flashcard and Incremental Rem Weighted Shield popups.
+
+<img width="600" alt="Weighted Shield Breakdown" src="./assets/weighted-shield-breakdown2.png" />
+
+---
+
+## v0.2.216 - May 8th, 2026
 
 ### 🐛 Fix: Cloze (Alt+Z) No Longer Hides Sibling Flashcards
 
