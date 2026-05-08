@@ -4,6 +4,19 @@ This page documents the major changes and improvements for each version of the I
 
 ---
 
+## v0.2.215 - May 8th, 2026
+
+### ✨ Improved: Priority Review Document Creator — Keyboard Navigation
+
+The [Create Priority Review Document](Priority-Review-Document#how-to-create-a-priority-review-document) popup now supports full keyboard-only operation:
+
+- **Initial focus** lands on the **Scope** radio buttons when the popup opens — no mouse click needed to start.
+- **↑ / ↓ arrow keys** switch between "Current Document" (↑) and "Full Knowledge Base" (↓).
+- **Tab / Shift+Tab** cycles between the Scope selection and the Number of Items field.
+- **Enter** at any point — regardless of which element has focus — triggers "Create Review Document" immediately.
+
+---
+
 ## v0.2.214 - May 7th, 2026
 
 ### ✨ New: Authoritative Practiced Queues Statistics (Refresh Statistics button)
