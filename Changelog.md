@@ -12,7 +12,7 @@ The [Weighted Shield Breakdown popup](Prioritization-&-Sorting#weighted-shield) 
 
 This complements the fixed 10-decile bucket view, letting you answer questions the deciles can't — e.g. *"How protected is everything I've prioritized at 25 or less (25 or more important)?"* or *"What share of my total weighted workload sits in my top-50 items?"* — without leaving the popup. Available in both the Flashcard and Incremental Rem Weighted Shield popups.
 
-<img width="600" alt="Weighted Shield Breakdown" src="./assets/weighted-shield-breakdown2.png" />
+<img width="600" alt="Weighted Shield Breakdown" src="./assets/weighted-shield-breakdown3.png" />
 
 ---
 

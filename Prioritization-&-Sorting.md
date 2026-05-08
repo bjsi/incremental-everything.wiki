@@ -329,7 +329,7 @@ While the standard Priority Shield identifies the *single* most important item y
 **Weighted Shield Breakdown Popup:**
 Clicking on the Weighted Shield metric in the queue toolbar will open a detailed breakdown popup. This popup divides your knowledge base into ten percentile buckets (e.g., 0-10%, 10-20%, etc.) and shows you exactly how much of the weighted volume within each bucket is currently due versus processed. This allows you to pinpoint exactly *where* in your priority hierarchy your backlog is accumulating.
 
-<img width="600" alt="Weighted Shield Breakdown" src="./assets/weighted-shield-breakdown2.png" />
+<img width="600" alt="Weighted Shield Breakdown" src="./assets/weighted-shield-breakdown3.png" />
 
 The popup table contains two columns that may need explanation:
 
