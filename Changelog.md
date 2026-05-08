@@ -6,6 +6,21 @@ This page documents the major changes and improvements for each version of the I
 
 ## v0.2.215 - May 8th, 2026
 
+### 🐛 Fix: Cloze (Alt+Z) and Extract Creation No Longer Hide Sibling Flashcards
+
+Creating a cloze (`Alt+Z`) or extracting from a Rem (`Alt+Shift+X`) used to apply the **Remove from Queue** tag to the *parent* Rem so the cloze/extract wouldn't show its source redundantly during review. The unintended side effect: any **other** flashcard descendants of that parent (e.g. Descriptor children with their own cards) lost their parent context too — a Descriptor flashcard requires its parent Concept above it to make sense.
+
+The new behavior tags the **cloze rem itself** (or the extract rem itself) with the new **Remove Parent** powerup. The parent is hidden from the queue *only when this specific cloze/extract is the current card*, leaving sibling and descendant flashcards untouched.
+
+### ✨ New: Hide-in-Queue Powerups Incorporated (Optional Integration)
+
+Incremental Everything can now register the powerups and commands originally distributed by the standalone **Hide in Queue** plugin (Hide in Queue, Remove from Queue, No Hierarchy, Hide Parent, Hide Grandparent), plus two new ones: **Remove Parent** and **Remove Grandparent** (which the cloze/extract flows above use internally).
+
+- The incorporated 5 are gated by a new setting, **Enable Hide-in-Queue powerups and commands** (default: **off**). Enable it only after uninstalling the standalone plugin — the powerup codes are identical and RemNote throws a fatal `Duplicated powerup` error if both register the same code.
+- **Remove Parent** and **Remove Grandparent** are always registered regardless of the setting, since the cloze and extract creators depend on them.
+
+See the new [Queue Display Utilities](Utilities#queue-display-utilities) section of the Utilities wiki page for full documentation.
+
 ### ✨ Improved: Priority Review Document Creator — Keyboard Navigation
 
 The [Create Priority Review Document](Priority-Review-Document#how-to-create-a-priority-review-document) popup now supports full keyboard-only operation:
