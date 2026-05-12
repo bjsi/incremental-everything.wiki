@@ -27,6 +27,23 @@ Inc Rems can now have **multiple PDF sources** and you can switch between them o
 - The "PDF Control Panel" document-menu item now respects the IncRem it was triggered from. Previously, when many Inc Rems shared the same PDF (e.g. book chapters under one textbook), the menu sometimes silently routed to the parent PDF document.
 - View vs. pin: **active-reading surfaces** (Reader, Timer, Execute Repetition popup) pin on switch — switching means "I'm reading this one now." **Management surfaces** (PDF Control Panel, Priority Editor) split view from pin so you can inspect any PDF's data without committing to a pin.
 
+### ✨ Improved: Priority Distribution Graphs — Stacked Due / Processed Bars
+
+Both priority distribution graphs — the **KB Priority Distribution Graph** (All Inc Rems main view) and the **Document Priority Distribution Graph** (IncRem Counter badge) — now use **stacked bars** that split each priority bucket into due and processed items.
+
+Previously, each bar showed only the total count for a priority bucket (e.g. 6309 Rems with Cards in the 35–40 range). You now see at a glance how much of that bucket is still outstanding versus already reviewed and scheduled forward:
+
+| Sub-bar | Color | Meaning |
+|---------|-------|---------|
+| **Due** (top, saturated) | 🔵 Blue (IncRems) / 🔴 Red (Cards) | Items currently due for review (`nextRepDate ≤ now` for IncRems; at least one due card for flashcard Rems) |
+| **Processed** (bottom, light) | 🩵 Light blue / 🩷 Light red | Items already reviewed and scheduled forward — not yet due |
+
+The **tooltip** now shows the full breakdown for each series: total count, due count, processed count, and **% processed** (degree of processing within that bucket).
+
+<img src="./assets/priority-graph-KB-2.png" width="600" alt="KB Priority Distribution Graph with stacked due/processed bars" />
+
+<img src="./assets/priority-graph-doc-2.png" width="600" alt="Document Priority Distribution Graph with stacked due/processed bars" />
+
 ---
 
 ## v0.2.217 - May 8th, 2026

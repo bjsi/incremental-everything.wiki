@@ -194,7 +194,16 @@ The **IncRem Counter badge** includes a **📊 button** (to the left of "View Al
 
 This is useful for quickly assessing how priorities are distributed within a specific document or project — for example, to see if you have too many low-priority items that need attention.
 
-<img src="./assets/priority-graph-doc.png" width="600" alt="Document Priority Distribution Graph" />
+Each bar is **stacked** to show the processing status within each priority bucket:
+
+| Sub-bar | Color | Meaning |
+|---------|-------|---------|
+| **Due** (top, saturated) | 🔵 Blue (IncRems) / 🔴 Red (Cards) | Currently due for review |
+| **Processed** (bottom, light) | 🩵 Light blue / 🩷 Light red | Already reviewed and scheduled forward |
+
+Hover over any bar for a tooltip showing total, due, processed counts, and **% processed** for both series.
+
+<img src="./assets/priority-graph-doc-2.png" width="600" alt="Document Priority Distribution Graph with stacked due/processed bars" />
 
 <img src="./assets/priority-graph-doc.gif" width="600" alt="Document Priority Distribution Graph (animated)" />
 
@@ -206,22 +215,27 @@ The **All Inc Rems (Main View)** includes a separate **📊 KB Priority Graph** 
 - **Scope:** Full Knowledge Base — all IncRems and all flashcard-bearing Rems
 - **Display:** Slides open above the table
 
-The KB graph displays two overlaid bar series on a shared x-axis of priority bins (0–5, 5–10, ..., 95–100):
+The KB graph displays two **stacked** bar series on a shared x-axis of priority bins (0–5, 5–10, ..., 95–100). Each bar splits its bucket into due (top, saturated) and processed (bottom, lighter) items:
 
-| Series | Color | Y-Axis | Description |
-|--------|-------|--------|-------------|
-| **Incremental Rems** | 🔵 Blue | Left | Count of IncRems in each priority bin |
-| **Rems with Cards** | 🔴 Red | Right | Count of flashcard-bearing Rems in each priority bin |
+| Series | Y-Axis | Sub-bar | Color | Meaning |
+|--------|--------|---------|-------|---------|
+| **Incremental Rems** | Left | Due | 🔵 Blue | IncRems with `nextRepDate ≤ now` |
+| | | Processed | 🩵 Light blue | IncRems scheduled forward |
+| **Rems with Cards** | Right | Due | 🔴 Red | Rems with at least one due card |
+| | | Processed | 🩷 Light red | Rems with all cards scheduled forward |
 
-<img src="./assets/priority-graph-KB.png" width="600" alt="KB Priority Distribution Graph" />
+Hover over any bar for a tooltip showing the full breakdown: total, due, processed, and **% processed** for both series.
+
+<img src="./assets/priority-graph-KB-2.png" width="600" alt="KB Priority Distribution Graph with stacked due/processed bars" />
 
 <img src="./assets/priority-graph-KB.gif" width="600" alt="KB Priority Distribution Graph (animated)" />
 
 ### Why They're Useful
 
-- **Priority balance**: See at a glance whether your priorities are concentrated too heavily at one end or well-distributed
+- **Processing status at a glance**: The stacked bars immediately reveal how much of each priority bucket is still outstanding vs. already processed — no more guessing from totals alone
+- **Priority balance**: See whether your priorities are concentrated too heavily at one end or well-distributed
 - **Content type comparison** (KB graph): Compare how your reading material (IncRems) and flashcard material (Cards) are distributed across priority levels
 - **Document-level focus** (Document graph): Analyze priority distribution within a specific project or reading scope
 - **Identifying outliers**: Spot priority ranges that are over- or under-represented
-- **Planning**: Use the distribution to decide where to focus your next priority adjustments
+- **Planning**: Use the distribution to decide where to focus your next priority adjustments and reviews
 
