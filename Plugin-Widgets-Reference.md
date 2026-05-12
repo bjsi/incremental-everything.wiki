@@ -7,6 +7,7 @@ This page serves as a comprehensive visual and functional guide to every widget 
   - [1.2. Queue Toolbar Priority](#12-queue-toolbar-priority)
   - [1.3. Answer Buttons Info Bar](#13-answer-buttons-info-bar)
   - [1.4. Document Notes Sidebar](#14-document-notes-sidebar)
+  - [1.5. PDF Switcher](#15-pdf-switcher)
 - [2. History & Progress Tracking](#2-history--progress-tracking)
   - [2.1. Review History popups](#21-review-history-popups-for-individual-itemsbranches)
     - [2.1.1. Flashcard Repetition History](#211-flashcard-repetition-history)
@@ -87,6 +88,18 @@ This dedicated widget allows you to seamlessly view and edit the document's note
 ![PDF Side Notes](./assets/pdf-side-notes.gif)
 
 <img src="./assets/side-notes-highlights.png" width="800" alt="Document Notes Sidebar — Highlight IncRem Selector" />
+
+### 1.5. PDF Switcher
+*(Reader top bar — only when the Inc Rem has 2+ PDF sources)*
+
+A compact PDF dropdown that appears in the Reader's top bar, just to the right of the **📝 Document Notes** icon. It lists every PDF source attached to the current Inc Rem, with `★` marking any source tagged `#preferthispdf`.
+
+**Behaviour:** selecting a different PDF **pins it as the active PDF** for this Inc Rem (synced storage under `active_pdf_for_<remId>`) and re-renders the Reader against the new PDF immediately — the queue card stays put, only the PDF view swaps. Bookmark auto-scroll, page controls, and any subsequent reading-time records all follow the new pin. The pin is persistent across sessions and is honoured by the queue, the Editor Review Timer, the PDF Control Panel, and the Priority Editor.
+
+**When hidden:** for single-PDF Inc Rems (selector is unnecessary), and for `pdf-highlight` / `html-highlight` action types (the highlight is tied to a specific PDF; switching would orphan the queue card).
+
+📖 **Full documentation:** [Multiple PDF Sources](PDF-Incremental-Reading-Workflow#multiple-pdf-sources--active-pdf-switcher-and-preferthispdf) — covers the full resolution chain (pin → `#preferthispdf` → first PDF) and every surface that exposes the switcher (queue Reader, Editor Review Timer, Execute Repetition popup, PDF Control Panel, Priority Editor).
+
 ---
 
 ## 2. History & Progress Tracking

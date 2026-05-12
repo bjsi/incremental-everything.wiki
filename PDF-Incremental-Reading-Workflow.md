@@ -157,25 +157,36 @@ Toggle behavior simply by adding or removing the `extractviewer` tag:
 | No tag | PDF Reader (configured page range) |
 | `#extractviewer` tag | ExtractViewer (notes and children) |
 
-### `#preferthispdf` Tag (Multiple Sources)
+### Multiple PDF Sources — Active PDF, Switcher, and `#preferthispdf`
 
-If an Incremental Rem has **multiple PDF sources**, the plugin uses the `#preferthispdf` tag to decide which one to open — both in the **queue/reader** and in the **PDF Control Panel**.
+An Incremental Rem can now have **as many PDF sources as you like**, and you can switch between them on the fly. The plugin tracks an **active PDF** per Inc Rem (a synced-storage pin under `active_pdf_for_<remId>`) and applies the same resolution chain everywhere a PDF is opened or displayed.
 
-**Resolution logic (applies everywhere):**
+**Resolution chain (applied uniformly across queue Reader, PDF Control Panel, Priority Editor, Editor Review Timer, Execute Repetition popup, bookmark popup, etc.):**
 
-| Situation | Result |
-|-----------|--------|
-| Only one PDF source | Opens that PDF directly |
-| Multiple sources, **one** tagged `#preferthispdf` | Opens that specific PDF |
-| Multiple sources, **more than one** tagged | Shows a conflict warning toast; falls back to ExtractViewer / does not open the panel |
-| Multiple sources, **none** tagged | Falls back to the first PDF found (legacy behaviour) |
-
-**To use it:**
-- Add the tag **`#preferthispdf`** (or `#prefer this pdf` — whitespace is ignored) to **exactly one** of the PDF source rems.
-- The plugin will identify it as the primary PDF consistently across the queue, ExtractViewer, and PDF Control Panel.
+| Step | What's checked | Outcome |
+|------|----------------|---------|
+| 1 | Explicit **active pin** (set via the switcher UIs below) | Wins if the pinned PDF is still a source. Stale pins auto-clear. |
+| 2 | A PDF tagged **`#preferthispdf`** | Used when no pin is set. If multiple PDFs carry the tag, the first one wins (graceful — no blocking toast). |
+| 3 | First PDF source on the rem | Final fallback. |
 
 > [!NOTE]
-> Previously, the **PDF Control Panel** command ignored this tag and always picked the first PDF it found, meaning the control panel and the queue could be operating on different PDFs for the same rem. This is now fixed — both use the same `findPreferredPDFInRem()` logic.
+> Previously, an IncRem with 2+ PDF sources and no `#preferthispdf` tag fell through to the **ExtractViewer** instead of opening any PDF in the Reader. That's no longer the case — the Reader opens on the first PDF and lets you switch from there. (Adding the `#extractviewer` tag remains the explicit way to opt back into ExtractViewer behaviour.)
+
+**Where the switcher appears:**
+
+| Surface | Switcher style | Pin behaviour |
+|---------|---------------|---------------|
+| **Reader** (queue) — next to the 📝 Document Notes icon | Dropdown of all PDFs | Pins on switch (you're reading this one now) |
+| **Editor Review Timer** widget — next to the page controls | Compact dropdown | Pins on switch |
+| **Execute Repetition** popup (`Ctrl+Shift+J` in editor) — above the Page Controls | Dropdown picks the PDF "Start Timer" will open | Pins on switch |
+| **PDF Control Panel** — header row | Full dropdown with **★ #preferthispdf** and **📌 active** markers | Selecting changes the panel's *view only*; a separate **📌 Set as active** button (only visible while inspecting a non-active PDF) commits the pin |
+| **Editor Toolbar** (rem sidebar) — inside the PDF Range section | Same dropdown + markers | Same view/pin split as the PDF Control Panel |
+
+The selector only appears when the Inc Rem has **two or more** PDF sources. Single-PDF Inc Rems look exactly as before.
+
+**Why two flavours of pin behaviour?**
+- In **active-reading surfaces** (Reader, Timer, Execute Repetition popup), switching the dropdown is the same gesture as "I'm reading this PDF now" — so it pins immediately and the rest of the UI re-targets the new PDF.
+- In **management surfaces** (PDF Control Panel, Editor Toolbar), you often want to *inspect* a different PDF's data (range, history, stats) without changing the queue default. The dropdown changes the view only; the **📌 Set as active** button is the explicit commit.
 
 ---
 
@@ -219,7 +230,7 @@ The Priority Editor (shown to the right of every Incremental Rem in the editor) 
 | Assign page ranges | PDF Control Panel (`Command Palette → PDF Control Panel`) or inline via the **Priority Editor** |
 | Read a chapter | Queue the chapter — opens PDF Reader at its configured pages |
 | Process notes | Add `#extractviewer` tag to open in ExtractViewer |
-| Multiple PDF sources | Tag one with `#preferthispdf` to designate the primary |
+| Multiple PDF sources | Use the PDF switcher (Reader / Timer / Execute Rep popup / PDF Control Panel / Editor Toolbar) to switch and pin an active PDF. Optional: tag one source with `#preferthispdf` as the default. |
 | See sub-section hierarchy | Containment tree in the PDF Control Panel (depth-based indentation) |
 | See chapter coverage | Coverage badge (X/Ypp + fill bar) on parent rows in the PDF Control Panel |
 | Record reading position | **📖 Position** button in Priority Editor, or History button in PDF Control Panel |

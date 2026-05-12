@@ -49,6 +49,7 @@ The **Execute Repetition** command (`Ctrl+Shift+J`) lets you register a review o
 
 - **Counts for interval calculation**: Unlike editor reschedules (`Ctrl+J` in editor), the Execute Repetition command **does count** as a real review because you're confirming that you engaged with the content.
 - **PDF Reading History Sync**: If the Incremental Rem is a PDF or has a PDF source, the modal will automatically render the tracking **PDF Page Controls**. You can manipulate your current reading page directly from the popup and any time tracked by the Timer mode will perfectly log into your PDF Reading Analytics!
+- **Multi-PDF support**: If the Inc Rem has **more than one PDF source**, a PDF dropdown appears just above the Page Controls. Selecting a different PDF pins it as active for this Inc Rem (★ marks the `#preferthispdf` one) — Start Timer will then open and scroll to that PDF, and any subsequent reading-time writes target it. See the [[PDF Workflow → Multiple PDF Sources|PDF-Incremental-Reading-Workflow#multiple-pdf-sources--active-pdf-switcher-and-preferthispdf]] section for the resolution chain.
 - **Records review time**: The time you enter is saved in the repetition history.
 - **Schedules next review**: Uses the same exponential algorithm as the queue's "Next" button.
 - **Indicator in history**: Shows with a ⌨️ indicator in the Repetition History widget.
@@ -95,6 +96,16 @@ The timer provides a range of powerful controls to manage your session without t
     * *What happens under the hood*: The plugin instantly records your repetition (logging the time spent and pushing the Next Rep Date forward), saves this reading history to the Incremental Tracker, and instantly teleports you to the editor of the *next* item in your sorted list.
 5.  **Finish the session**: If you want to stop reviewing before the list is empty, simply click **"End Review"** on the green primary button. The destination sub-label ("and Back to IncRem List") confirms where you will land.
 6.  **Cancel Timer**: Discard the current item's timer and stay in the editor.
+
+### Multi-PDF Support in the Timer
+
+When the Inc Rem being reviewed has **more than one PDF source**, a small PDF dropdown appears in the timer's host section, next to the page controls. Switching:
+
+- **Pins the chosen PDF** as the active one for this Inc Rem (★ marks the `#preferthispdf` source),
+- **Re-targets the page controls and the 🔖 Scroll button** to the new PDF immediately,
+- **Re-routes reading-time records** (saved when you click Next / End Review / Dismiss) to the new `(IncRem, PDF)` pair.
+
+The switcher is hidden when the Inc Rem has zero or one PDF sources. See [[PDF Workflow → Multiple PDF Sources|PDF-Incremental-Reading-Workflow#multiple-pdf-sources--active-pdf-switcher-and-preferthispdf]] for the full resolution chain across surfaces.
 
 ### Layout & Responsiveness
 

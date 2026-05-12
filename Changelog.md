@@ -4,6 +4,31 @@ This page documents the major changes and improvements for each version of the I
 
 ---
 
+## v0.2.218 - May 12th, 2026
+
+### ✨ New: Multi-PDF Support — Switch & Pin the Active PDF Per Inc Rem
+
+Inc Rems can now have **multiple PDF sources** and you can switch between them on the fly in every surface that touches a PDF. Previously, a multi-PDF IncRem had to single out one PDF via the `#preferthispdf` tag, and IncRems without that tag fell through to the ExtractViewer — bypassing the Reader entirely. Multi-PDF Inc Rems are now first-class citizens, with a unified **active-PDF pin** persisted per Inc Rem.
+
+**Where the switcher appears:**
+- **Reader (in the queue)** — a PDF dropdown next to the 📝 Document Notes icon. Switching pins the chosen PDF as active for this Inc Rem; the queue re-renders Reader against the new PDF immediately.
+- **Editor Review Timer widget** — a small PDF dropdown next to the page controls. Switching mid-session re-targets the 🔖 Scroll button, the Page Controls, and any subsequent reading-time writes to the new PDF.
+- **Execute Repetition popup** (`Ctrl+Shift+J` in the editor) — a PDF dropdown above the Page Controls picks which PDF "Start Timer" will open and scroll to.
+- **PDF Control Panel** — a PDF dropdown in the header showing every PDF for the current Inc Rem, with `★` marking `#preferthispdf` and `📌` marking the active pin. Selecting changes the panel's *view*; a separate **📌 Set as active** button (only visible while inspecting a non-active PDF) commits the pin.
+- **Editor Toolbar (rem sidebar)** — same dropdown + **📌 Set as active** button inside the PDF Range section. Switching changes which PDF's range, current position, history, and scroll button are shown; the explicit button pins.
+
+**Resolution model (applied uniformly everywhere):**
+1. **Explicit pin** stored under `active_pdf_for_<remId>` (auto-cleared if the referenced PDF is no longer a source).
+2. **`#preferthispdf` tag** — used when no pin is set; if multiple PDFs carry the tag, the first preferred wins gracefully (no more blocking toast).
+3. **First PDF source** — final fallback.
+
+**Behavior changes worth knowing:**
+- A multi-PDF Inc Rem with no `#preferthispdf` tag now opens the **first PDF in the Reader** instead of falling back to the ExtractViewer. From there the new switcher lets you pick a different one and pin it. The `#extractviewer` tag remains the explicit way to opt into the ExtractViewer.
+- The "PDF Control Panel" document-menu item now respects the IncRem it was triggered from. Previously, when many Inc Rems shared the same PDF (e.g. book chapters under one textbook), the menu sometimes silently routed to the parent PDF document.
+- View vs. pin: **active-reading surfaces** (Reader, Timer, Execute Repetition popup) pin on switch — switching means "I'm reading this one now." **Management surfaces** (PDF Control Panel, Priority Editor) split view from pin so you can inspect any PDF's data without committing to a pin.
+
+---
+
 ## v0.2.217 - May 8th, 2026
 
 ### ✨ New: Weighted Shield Breakdown — Ad-hoc Subset Stats Slider
