@@ -4,6 +4,29 @@ This page documents the major changes and improvements for each version of the I
 
 ---
 
+## v0.2.231 - May 13th, 2026
+
+### 🔧 New: PDF Highlight Repair Tool
+
+Added **Debug PDF** and **Repair PDF** buttons to the `/debug` widget for diagnosing and fixing broken PDF highlight pins.
+
+**The Problem:** After manual reorganization, a knowledge-base restore, or a merge, PDF highlight pins can stop navigating to the correct page. The root causes are two independent structural issues that can occur together or separately:
+- Page nodes (`PDFPageNumber`) sitting under the PDF root or a broken `Highlights` container instead of the canonical one (which carries the `PDF Highlight Section` tag applied only by RemNote's PDF engine).
+- The `PdfId` slot on `PDFHighlight` rems pointing to a stale or wrong rem ID — the actual cause of pin navigation failure even when the tree looks correct.
+
+**Debug PDF** scans every descendant of the focused PDF rem and prints an annotated tree to the browser console, showing powerups, tags, and the `PdfId` value for every highlight so both issues are immediately visible.
+
+**Repair PDF** runs three independent checks and lists all detected issues before asking for confirmation:
+- Moves misplaced page nodes (from the PDF root or broken containers) into the canonical `Highlights` container.
+- Fixes every `PdfId` slot that points to the wrong rem.
+- Adds the `Document` powerup to the PDF root if missing.
+
+If no canonical `Highlights` container exists yet, the tool instructs you to create a single highlight through the normal PDF viewer first (RemNote creates the container automatically), then run Repair again.
+
+See the [PDF Highlight Repair Tool](Troubleshooting#-pdf-highlight-repair-tool) guide in Troubleshooting for the full step-by-step workflow.
+
+---
+
 ## v0.2.229 - May 13th, 2026
 
 ### ✨ New: Skip Paused Documents in Priority Review Document

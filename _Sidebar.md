@@ -31,5 +31,6 @@
     * [Jump to Rem by ID](Troubleshooting#-jump-to-rem-by-id---user-guide)
     * [Pre-compute Card Priorities - Error Guide](Troubleshooting#-pre-compute-card-priorities---error-guide)
     * [Rogue CardPriority Tags Sanitization](Troubleshooting#-rogue-cardpriority-tags-sanitization)
+    * [PDF Highlight Repair Tool](Troubleshooting#-pdf-highlight-repair-tool)
 * **8. [Changelog](Changelog)**
 * **9. [Contributing to the Wiki](Contributing-to-the-Wiki)**

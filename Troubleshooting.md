@@ -6,6 +6,7 @@ This page contains guides for troubleshooting common issues and using diagnostic
 - [🚀 Jump to Rem by ID - User Guide](#-jump-to-rem-by-id---user-guide)
 - [🛠 Pre-compute Card Priorities - Error Guide](#-pre-compute-card-priorities---error-guide)
 - [🧹 Rogue CardPriority Tags Sanitization](#-rogue-cardpriority-tags-sanitization)
+- [📄 PDF Highlight Repair Tool](#-pdf-highlight-repair-tool)
 
 ---
 
@@ -369,3 +370,104 @@ These are property nodes from other plugins or external sources that have the `C
 - The sanitizer **never** touches legitimate flashcards (it specifically checks that `getCards()` returns 0 before flagging a rem).
 - Structural rems (like folders or documents used for inheritance) are preserved.
 - The process is entirely read-only during the detection phase, preventing accidental creation of missing property slots.
+
+---
+
+## 📄 PDF Highlight Repair Tool
+
+### Overview
+
+In some cases, clicking a PDF highlight pin in RemNote does not scroll the PDF to the correct page — it either does nothing or jumps to the wrong location. This section explains why that happens and how to use the plugin's built-in **Debug PDF** and **Repair PDF** tools to diagnose and fix it.
+
+### What Causes Broken Highlights?
+
+Every PDF highlight in RemNote is stored as a rem with a **PDFHighlight** powerup and a `PdfId` slot that points back to the PDF document rem. Navigation works by looking up this slot to find the PDF, then reading the highlight's position data.
+
+The structure under a healthy PDF looks like this:
+
+```
+PDF Document [UploadedFile, Document]
+└── Highlights [PDF Highlight Section, Automatically Sort]   ← canonical container
+    └── Page 08 [PDFPageNumber]
+        └── "Some highlighted text..." [PDFHighlight]
+            ├── PDF           ← internal slot rem (PdfId)
+            └── Data          ← internal slot rem (position JSON)
+```
+
+Highlights can break in two ways:
+
+1. **Wrong tree structure** — Page nodes (`PDFPageNumber`) end up directly under the PDF root instead of under the `Highlights` container, or they land under a container that lacks the **PDF Highlight Section** tag (a tag that only RemNote's PDF engine can apply). RemNote cannot resolve the highlight → PDF path in either case.
+
+2. **Wrong `PdfId` slot** — The `PdfId` slot on a `PDFHighlight` rem points to a stale or incorrect rem ID. This is the root cause of pin navigation failures even when the tree structure looks correct.
+
+Both issues can be introduced by manual reorganization of a PDF rem, restoring from a backup, or merging knowledge bases.
+
+### Diagnosing with "Debug PDF"
+
+1. Open the rem you want to inspect in the RemNote editor (the PDF document rem itself, or any rem that has the PDF as a source).
+2. Type `/debug` in the editor to open the **Debug Widget** below the rem.
+3. Scroll to the **PDF Structure Debug** section at the bottom of the widget.
+4. Click **Debug PDF**.
+
+This scans every descendant of the PDF rem and prints a full annotated tree to the browser console (F12 → Console tab). For each **PDFHighlight** rem, it shows:
+
+- Its `PdfId` value — should match the PDF document rem's ID.
+- Its `Data` slot (abbreviated) — contains the page number and position.
+- All powerups and tags — lets you spot misclassified or missing nodes.
+
+```
+• "Highlights" (clhAqggSSLsPnQRPv) #tags:[Automatically Sort]          ← ⚠️ missing Section tag
+  • "Page 13" (R5YpgM…) [PDFPageNumber]
+    • "IV) Ondas com…" (BUOFZ2K2…) [PDFHighlight] PdfId:M2WPKqmgPTsrGYPZH
+• "Highlights" (O2ZLmJU…) #tags:[PDF Highlight Section, Automatically Sort]   ← ✅ canonical
+  • "Page 08" (Ly1DIl…) [PDFPageNumber]
+    • "Esta norma…" (D5tTlvFT…) [PDFHighlight] PdfId:M2WPKqmgPTsrGYPZH
+```
+
+### Repairing with "Repair PDF"
+
+After diagnosing, click **Repair PDF**. The tool runs three independent checks and lists any issues it finds before asking for confirmation:
+
+| Issue | What the tool does |
+|---|---|
+| Page nodes (`PDFPageNumber`) sitting directly under the PDF root | Moves them into the canonical `Highlights` container |
+| Page nodes inside a broken `Highlights` container (no Section tag) | Moves them into the canonical `Highlights` container |
+| `PdfId` slots pointing to the wrong rem | Updates each to the correct PDF rem ID |
+| PDF root missing the `Document` powerup | Adds the `Document` powerup |
+
+> [!IMPORTANT]
+> The **Repair PDF** tool can only move pages into a **canonical** `Highlights` container — one that carries the `PDF Highlight Section` tag, which is applied exclusively by RemNote's own PDF engine and cannot be added programmatically. If no canonical container exists yet (e.g., the PDF has never had a highlight created through the normal PDF viewer), the tool will tell you what to do.
+
+### Step-by-Step: Complete Repair Workflow
+
+**Scenario:** You have a PDF with broken highlight pins.
+
+**Step 1 — Create one new highlight (if no canonical container exists)**
+
+Open the PDF in RemNote's PDF viewer and make **any single highlight** anywhere. This forces RemNote to create the canonical `Highlights` container with the correct `PDF Highlight Section` tag. You can delete this test highlight afterwards if you like.
+
+> [!TIP]
+> Skip this step if the **Debug PDF** output already shows a `Highlights` container tagged with `PDF Highlight Section, Automatically Sort`. The canonical container already exists.
+
+**Step 2 — Run Repair PDF**
+
+1. Navigate to the PDF rem (or any rem that has it as a source).
+2. Type `/debug` → open the **Debug Widget**.
+3. Click **Repair PDF**.
+4. Review the list of detected issues in the confirmation dialog.
+5. Click **OK** to proceed.
+
+The tool moves all misplaced page nodes to the canonical container and fixes any `PdfId` slots in a single pass. A toast reports the result, and the console log shows each move and PdfId fix for auditing.
+
+**Step 3 — Verify**
+
+Click **Debug PDF** again and confirm:
+- All `Highlights` containers now have `#tags:[PDF Highlight Section, Automatically Sort]`.
+- All `PDFHighlight` rems show the correct `PdfId` (matching the PDF document rem ID).
+- Clicking a highlight pin in the PDF viewer navigates to the right page.
+
+### What the Tool Does Not Do
+
+- It does not delete the now-empty broken `Highlights` container (you can delete it manually).
+- It cannot add the `PDF Highlight Section` tag programmatically — that tag is system-managed.
+- It does not alter the position data stored in each highlight's `Data` slot.
