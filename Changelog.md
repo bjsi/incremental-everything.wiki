@@ -16,6 +16,8 @@ The Priority Review Document creator now includes a **"Skip paused documents"** 
 
 **How it works under the hood:** The check is lazy — the ancestor walk that detects the Deck `Status` slot only runs for cards that would actually be selected, so performance scales with the number of items requested, not the size of your knowledge base.
 
+<img width="600" alt="create priority review doc popup" src="./assets/priority-review-doc-creator-2.png" />
+
 ---
 
 ## v0.2.228 - May 12th, 2026
