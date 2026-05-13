@@ -2,6 +2,11 @@
 
 This page contains guides for troubleshooting common issues and using diagnostic tools.
 
+## Table of Contents
+- [🚀 Jump to Rem by ID - User Guide](#-jump-to-rem-by-id---user-guide)
+- [🛠 Pre-compute Card Priorities - Error Guide](#-pre-compute-card-priorities---error-guide)
+- [🧹 Rogue CardPriority Tags Sanitization](#-rogue-cardpriority-tags-sanitization)
+
 ---
 
 ## 🚀 Jump to Rem by ID - User Guide
@@ -325,3 +330,42 @@ After fixing issues:
 - **< 100 errors out of 10,000+ rems:** Normal, likely deleted/orphaned cards
 - **> 1,000 errors:** May indicate a systemic issue, investigate
 - **All errors are "exceptions":** Likely a plugin bug, report it
+
+---
+
+## 🧹 Rogue CardPriority Tags Sanitization
+
+### Overview
+A "rogue" CardPriority tag happens when the plugin's internal property slots (like `History`, `Created`, `Priority Source`, `Last Updated`) or other structural rems accidentally receive a `CardPriority` powerup. This does not affect user flashcards but can inflate the "rems processed" counts and clutter the knowledge base. 
+
+The plugin provides a robust, two-tier sanitization system to find and remove these tags safely, without destroying legitimate flashcard metadata.
+
+### How to run the Sanitizer
+
+#### For the Entire Knowledge Base (Batch)
+Use the global command to scan your entire knowledge base and safely remove rogue tags in bulk:
+1. **Press `Ctrl+/`** (or `Cmd+/` on Mac)
+2. **Type:** `Sanitize Rogue CardPriority Tags`
+3. **Press Enter**
+
+#### For a Specific Rem (Debug Widget)
+If you are investigating a specific rem and want to inspect and sanitize its properties directly:
+1. Navigate to the rem in the editor.
+2. Type `/debug` to open the **Debug Widget** below the rem.
+3. The widget will list all children and properties. If it detects any rogue tags on properties, a **Sanitize** button will appear in the widget.
+4. Click the **Sanitize** button to instantly clean up just that specific rem and its properties.
+
+### The Two-Tier System
+
+#### Tier 1: Guaranteed Rogue Properties
+These are tags tied directly to the plugin's own defined slots. The system safely identifies these by checking RemNote's internal slot definition IDs. 
+- **Action:** You will be prompted with a batch confirmation dialog showing exactly which slots were found. Upon your confirmation, they are safely removed in chunks.
+
+#### Tier 2: Suspicious Properties
+These are property nodes from other plugins or external sources that have the `CardPriority` tag but **0 flashcards**. Since some third-party plugins (like custom dictionaries) legitimately use property nodes to generate flashcards, these cannot be automatically deleted.
+- **Action:** The system will prompt you to review these "suspicious" properties **one by one**. You can manually inspect each rem and decide whether the tag should be kept or removed.
+
+### Safety Guarantees
+- The sanitizer **never** touches legitimate flashcards (it specifically checks that `getCards()` returns 0 before flagging a rem).
+- Structural rems (like folders or documents used for inheritance) are preserved.
+- The process is entirely read-only during the detection phase, preventing accidental creation of missing property slots.

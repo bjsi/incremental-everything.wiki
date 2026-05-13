@@ -4,6 +4,25 @@ This page documents the major changes and improvements for each version of the I
 
 ---
 
+## v0.2.219 - May 12th, 2026
+
+### ✨ New: Rogue CardPriority Sanitization Tool
+
+Added a powerful new diagnostic command, **"Sanitize Rogue CardPriority Tags"**, to help clean up Knowledge Bases that have accumulated "rogue" priority tags on internal property slots.
+
+**The Issue:** Over time, automated background processes could accidentally tag internal property slots (like `History` or `Created`, or property slots from other plugins) with the `cardPriority` powerup, leading to inflated processing times and cluttered databases.
+
+**The Solution:** A robust, two-tier sanitization workflow:
+- **Tier 1 (Guaranteed Rogue):** Safely auto-detects and batch-removes tags from our plugin's own structural slots using precise SDK definition ID matching.
+- **Tier 2 (Suspicious):** Surfaces third-party property nodes that have `CardPriority` but 0 flashcards for a manual, one-by-one review, ensuring no data loss for legitimate external flashcard integrations.
+- **Targeted Sanitization:** You can now also sanitize a specific Rem locally using the `/debug` widget, which will surface a "Sanitize" button if rogue tags are detected on its properties.
+- **Safety First:** The scanner guarantees that any Rem with actual flashcards is completely ignored and protected.
+
+### 🐛 Bug Fix: Crash on Rems with Malformed Text
+Fixed an issue where the background batch processor could crash with a `richText.toString` error when encountering rems with empty or malformed rich-text structures. It now uses a battle-tested safe string converter to gracefully handle these edge cases without interrupting the batch.
+
+---
+
 ## v0.2.218 - May 12th, 2026
 
 ### ✨ New: Multi-PDF Support — Switch & Pin the Active PDF Per Inc Rem

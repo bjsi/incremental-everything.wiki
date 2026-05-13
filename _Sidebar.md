@@ -28,5 +28,8 @@
   * [How the Incremental Queue takes priority and due date in consideration](How-the-Incremental-Queue-takes-priority-and-due-date-in-consideration)
   * [How to hide card priorities?](How-to-hide-card-priorities?)
   * [Troubleshooting](Troubleshooting)
+    * [Jump to Rem by ID](Troubleshooting#-jump-to-rem-by-id---user-guide)
+    * [Pre-compute Card Priorities - Error Guide](Troubleshooting#-pre-compute-card-priorities---error-guide)
+    * [Rogue CardPriority Tags Sanitization](Troubleshooting#-rogue-cardpriority-tags-sanitization)
 * **8. [Changelog](Changelog)**
 * **9. [Contributing to the Wiki](Contributing-to-the-Wiki)**

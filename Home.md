@@ -245,7 +245,10 @@ Happy learning! 📚✨
         * [[How the Incremental Queue takes priority and due date in consideration]]
         * [[Does the plugin prioritize items that are due today over older items?]]
         * [[How to hide card priorities?]]
-        * **[[Troubleshooting]]**: Guides for using "Jump to Rem by ID" and investigating Pre-computation errors.
+        * **[[Troubleshooting]]**: 
+          * [Jump to Rem by ID](Troubleshooting#-jump-to-rem-by-id---user-guide)
+          * [Pre-compute Card Priorities - Error Guide](Troubleshooting#-pre-compute-card-priorities---error-guide)
+          * [Rogue CardPriority Tags Sanitization](Troubleshooting#-rogue-cardpriority-tags-sanitization)
         * Answers to frequently asked questions.
         * Details on the "Known Issues" listed in the README (e.g., PDF scroll position, keyboard conflicts).
         * A place to direct users for further help (e.g., the Discord channel).
