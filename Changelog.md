@@ -4,7 +4,7 @@ This page documents the major changes and improvements for each version of the I
 
 ---
 
-## v0.2.219 - May 12th, 2026
+## v0.2.228 - May 12th, 2026
 
 ### ✨ New: Rogue CardPriority Sanitization Tool
 
