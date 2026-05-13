@@ -4,6 +4,20 @@ This page documents the major changes and improvements for each version of the I
 
 ---
 
+## v0.2.229 - May 13th, 2026
+
+### ✨ New: Skip Paused Documents in Priority Review Document
+
+The Priority Review Document creator now includes a **"Skip paused documents"** option (default: on). When enabled, flashcard rems that live inside a document whose **Deck Status** is "Paused" are excluded from the generated review session, preventing a paused deck from silently consuming priority slots.
+
+**Priority override threshold:** A number input (default **20**) lets you keep items at or above that priority level even when they are inside a paused document — ensuring critically important items are never silently dropped.
+
+**Warning panel:** After creation, if any rems were skipped, the popup shows a warning panel listing each skipped item (name + absolute priority), sorted from most to least important. Items with priority < 20 are highlighted in red as potential high-priority oversight. The "How it works" info box is hidden when the warning panel is visible so the **Close** button is always accessible. The full list (with rem IDs) is also printed to the browser console for easy lookup.
+
+**How it works under the hood:** The check is lazy — the ancestor walk that detects the Deck `Status` slot only runs for cards that would actually be selected, so performance scales with the number of items requested, not the size of your knowledge base.
+
+---
+
 ## v0.2.228 - May 12th, 2026
 
 ### ✨ New: Rogue CardPriority Sanitization Tool
