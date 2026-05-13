@@ -20,6 +20,7 @@ To get the most out of Incremental Everything, it's essential to understand how 
   - [Batch Card Priority (Flashcards)](#batch-card-priority-flashcards)
   - [Other Methods](#other-methods)
 - [Sorting Criteria](#sorting-criteria)
+  - [Saved Presets](#saved-presets)
   - [1) Incremental Rem Randomness](#1-incremental-rem-randomness)
   - [2) Flashcard Randomness](#2-flashcard-randomness)
   - [3) Flashcard Ratio](#3-flashcard-ratio)
@@ -237,6 +238,18 @@ Accessed via the *three-dot menu in the top-right of the queue*, the **"Sorting 
 <img width="350" alt="Screenshot of the 'Sorting Criteria' menu" src="./assets/sorting-criteria.png" />
 
 
+
+### Saved Presets
+
+At the top of the Sorting Criteria popup there is a **Presets** panel. It lets you snapshot your current configuration and restore it in one click:
+
+- **Save:** type a name and press Enter (or click 💾 Save) — saves the three current slider values as a named preset. Saving with an existing name overwrites it.
+- **Load:** select a preset from the dropdown to apply all three settings instantly.
+- **Delete:** select a preset and click Delete.
+
+Presets are scoped to the active Knowledge Base, just like the settings themselves.
+
+---
 
 ###  1) Incremental Rem Randomness
 

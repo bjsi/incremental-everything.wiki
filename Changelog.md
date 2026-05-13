@@ -6,6 +6,10 @@ This page documents the major changes and improvements for each version of the I
 
 ## v0.2.231 - May 13th, 2026
 
+### ✨ New: Sorting Criteria Presets
+
+The Sorting Criteria popup now has a **Presets** panel at the top. Type a name and press Enter (or click 💾 Save) to store your current randomness and flashcard-ratio settings; select a saved preset from the dropdown to restore all three values at once. Presets are KB-scoped.
+
 ### 🔧 New: PDF Highlight Repair Tool
 
 Added **Debug PDF** and **Repair PDF** buttons to the `/debug` widget for diagnosing and fixing broken PDF highlight pins.
