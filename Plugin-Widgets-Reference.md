@@ -150,6 +150,7 @@ A distinct widget that serves as a **chronological log** of all your Incremental
 - Tracks up to 200 items, filtered by the current Knowledge Base.
 - Shows a unified timeline of **review sessions** and **creation events** sorted chronologically (most recent first).
 - Each entry shows a color-coded pill badge: 🟢 **Created** (the Rem was first made Incremental) or 🟣 **Reviewed** (a review session).
+- Each entry also shows a **priority badge** (colored by KB-wide percentile) — click it to edit the IncRem's priority with an inline slider, without leaving the sidebar.
 - Searchable by text content; shows "seen X ago" (reviews) or "created X ago" (creation events).
 - Useful companion to the [History and Final Drill](https://www.remnote.com/plugins/final_drill_and_history) plugin.
 
@@ -180,6 +181,7 @@ Records the chronological history of every flashcard reviewed in the queue (clus
 - Searchable by both front and back text of cards.
 - Click any entry to open the Rem in the Editor.
 - Holds up to 999 entries, filtered by current Knowledge Base.
+- Each entry shows a **priority badge** next to the rating badge — click it to edit the card's priority with an inline slider, without leaving the sidebar.
 
 📖 **Full documentation:** [Flashcard History](History-Queue-Dashboard-and-Mastery-Drill#flashcard-history)
 

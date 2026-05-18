@@ -85,6 +85,8 @@ In IE's *Practiced Queues History* sidebar tab, click the **Import** button and 
 
 **Rating Badges:** Each card in the history displays a colored badge indicating the grade you assigned to it during the review session.
 
+**Priority Badge & inline editing:** Each entry also shows a priority badge, right-aligned in the badge row. Click it to open an inline slider editor directly in the row — adjust with the number field or the drag slider, then Save. No popup is opened, so editing a priority here never conflicts with the queue's target-rem selection. The change is written by the plugin's persistent background tracker, so it is saved reliably and still triggers the priority-inheritance cascade. The Incremental Rem History sidebar has the same badge, showing the IncRem priority (colored by its KB-wide percentile).
+
 **Cluster-aware recording:** Inside [Card Clusters](https://help.remnote.com/en/articles/10104223-card-clusters), each sibling card is recorded individually as it becomes visible — not just the cluster anchor. This ensures your history accurately reflects every card you actually reviewed.
 
 <img src="./assets/flashcard-history-sidebar.png" alt="Flashcard History" width="600">

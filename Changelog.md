@@ -4,6 +4,19 @@ This page documents the major changes and improvements for each version of the I
 
 ---
 
+## v0.2.238 - May 18th, 2026
+
+### ✨ New: Inline Priority Editing in the History Sidebars
+
+The **Flashcard History** and **Incremental Rem History** sidebars now show a **priority badge** on every entry, right-aligned in the badge row next to the existing Rating / Created-Reviewed badge.
+
+- **Flashcard History** displays each card's *card priority*; **Incremental Rem History** displays each rem's *IncRem priority* (colored by its KB-wide percentile).
+- Click a priority badge to open an **inline slider editor** directly in the row — number input plus a drag slider. No popup is opened, so it never conflicts with the queue's target-rem selection.
+- The priority value is pre-selected when the editor opens, so you can just type a new number to replace it.
+- Writes are delegated to the persistent background tracker (the same mechanism the priority popup uses), so the change is saved reliably even if the sidebar is torn down, and the inheritance cascade still runs.
+
+---
+
 ## v0.2.231 - May 13th, 2026
 
 ### ✨ New: Sorting Criteria Presets
