@@ -4,6 +4,30 @@ This page documents the major changes and improvements for each version of the I
 
 ---
 
+## v0.2.239 - May 19th, 2026
+
+### 🐛 Fix: Pin References No Longer Show Raw Text in Lists and Trees
+
+Rem references marked as **pins** (📌) were previously rendered as their full text content, cluttering the IncRem list rows, the Parent Selector tree, and the History sidebars. They now render as a **📌 icon** — hover to see the referenced content as a browser tooltip — keeping each row clean and scannable.
+
+The same fix applies to normal (non-pin) rem references, which previously showed as `[Quote]` in IncRemRow. They now resolve and display their actual text, enclosed in `[brackets]`.
+
+**Affected widgets:** IncRem List / Main View rows, Parent Selector tree nodes, Incremental Rem History sidebar.
+
+### 🐛 Fix: Scroll Position No Longer Resets on Background Refresh
+
+Hovering a pin reference triggers a background data refresh. Previously this reset the scroll position in the IncRem List and Main View widgets (the list briefly replaced itself with a loading placeholder, causing the browser to scroll back to the top). The loading placeholder is now shown **only on the very first load**; background refreshes update data silently without disturbing scroll position.
+
+### ✨ Improvement: IncRem Rows Wrap to 2 Lines
+
+Item titles in the IncRem List, Main View, and Incremental Rem History sidebar now **wrap up to two lines** instead of being hard-truncated at one. This makes longer titles readable at a glance without needing to hover for the tooltip.
+
+### ✨ Improvement: Shield Values Use Subtle Colored Numbers
+
+In the card toolbar (card priority display and answer buttons), the **KB/Doc shield** values previously rendered as full colored badge pills, competing visually with the item's own priority badge. They now render as a **bold number colored by percentile** — same color coding, no background pill — giving the item's priority badge the visual prominence it deserves.
+
+---
+
 ## v0.2.238 - May 18th, 2026
 
 ### ✨ New: Inline Priority Editing in the History Sidebars

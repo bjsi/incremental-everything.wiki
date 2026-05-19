@@ -35,7 +35,7 @@ Both widgets share the same table interface, displaying each Incremental Rem as 
 | Column | Description |
 |--------|-------------|
 | **Type badge** | Color-coded badge indicating the type: PDF, PDF Extract, PDF Note, Web, Rem, etc. |
-| **Title** | The Rem's text content (truncated for display). Hover for breadcrumb tooltip showing the Rem's location in the outline |
+| **Title** | The Rem's text content, wrapping up to two lines. Pin references (📌) appear as an icon — hover to see the referenced content. Hover the title for a breadcrumb tooltip showing the Rem's location in the outline |
 | **Review stats** | Number of reviews, total time spent, and last review date |
 | **Created** | Date the Rem was first made Incremental (shown below the last review date) |
 | **Priority badge** | Clickable priority value (P1–P100) with color gradient. Click to edit inline |
