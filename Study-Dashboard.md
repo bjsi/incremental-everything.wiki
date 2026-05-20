@@ -34,12 +34,8 @@ The popup has two stacked sections:
 ## Opening it
 
 - **Command Palette:** *Open Study Dashboard* (quick code `sdb`)
-- The command auto-detects context:
-  - From an open document or focused rem → opens in **Document** mode with that rem as root.
-  - From inside the queue → uses the current card's rem.
-  - With no rem context → opens in **Global** mode.
-
-You can always switch between Global and Document inside the popup.
+- The dashboard always opens in **Global** mode by default.
+- If a rem is focused in the editor (or you're reviewing a card in the queue), the command passes it along as the Document-mode root — you can switch to **Document** inside the popup at any time. Without a rem context, the *Document* radio is greyed out and Global is the only option.
 
 ---
 
@@ -66,7 +62,7 @@ Twelve presets in a tidy 5×3 grid, plus an **All** button and explicit **Start 
 - Clicking a preset auto-fills both date inputs to the resolved range.
 - Editing either date directly switches the picker to **custom**.
 - **All** clears the inputs (no meaningful start date).
-- Default on first open is **Today**.
+- Default on first open is **This Year**.
 
 ---
 
