@@ -4,6 +4,14 @@ This page documents the major changes and improvements for each version of the I
 
 ---
 
+## v0.2.240 - May 20th, 2026
+
+### ✨ Improvement: Tag Labels Replaced by Emoji Badges in the Editor
+
+The `Incremental` and `pdfextract` tag labels in the editor tag bar are now replaced by compact emoji badges — **🔍** for `Incremental` and **✂️** for `pdfextract`. This reduces horizontal clutter while keeping item types identifiable at a glance.
+
+---
+
 ## v0.2.239 - May 19th, 2026
 
 ### 🐛 Fix: Pin References No Longer Show Raw Text in Lists and Trees
