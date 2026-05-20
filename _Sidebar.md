@@ -14,6 +14,7 @@
   * [Incremental Video](Incremental-Video)
   * [IncRem List & Main View](IncRem-List-and-Main-View)
   * [History, Queue Dashboard & Mastery Drill](History-Queue-Dashboard-and-Mastery-Drill)
+  * [Study Dashboard](Study-Dashboard)
 * **6. Essential References**
   * [Plugin Widgets Reference](Plugin-Widgets-Reference)
   * [Plugin Commands Reference](Plugin-Commands-Reference)

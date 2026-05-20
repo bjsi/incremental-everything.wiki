@@ -23,8 +23,9 @@ This page serves as a comprehensive visual and functional guide to every widget 
   - [3.4. Sorting Criteria Menu](#34-sorting-criteria-menu)
 - [4. Analysis & Visualization](#4-analysis--visualization)
   - [4.1. Practiced Queues History & Live Dashboard](#41-practiced-queues-history--live-dashboard)
-  - [4.2. Priority Distribution Graphs](#42-priority-distribution-graphs)
-  - [4.3. Priority Shield Graph](#43-priority-shield-graph)
+  - [4.2. Study Dashboard](#42-study-dashboard)
+  - [4.3. Priority Distribution Graphs](#43-priority-distribution-graphs)
+  - [4.4. Priority Shield Graph](#44-priority-shield-graph)
 - [5. List & Overview Views](#5-list--overview-views)
   - [5.1. IncRem List & Main View](#51-increm-list--main-view)
 - [6. Utility Popups](#6-utility-popups)
@@ -278,7 +279,29 @@ Tracks every practice session with a real-time live view and a full history tabl
 
 ---
 
-### 4.2. Priority Distribution Graphs
+### 4.2. Study Dashboard
+*(Popup — Command Palette: `Open Study Dashboard`, quick code `sdb`)*
+
+A filterable popup that summarizes your **Incremental, Dismissed, and Flashcard activity** across the whole knowledge base or scoped to a single document, with an expandable hierarchy view showing time, reps, retention, and speed at every level of the rem tree.
+
+**Filters:**
+- **Context:** *Global* (whole KB) or *Document* (rem-rooted).
+- **Scope** (Document only): *Descendants Only* or *Comprehensive* (matches the plugin's standard comprehensive scope — descendants, portals, folder queue, sources recursively, referencing rems, PDF extracts).
+- **Period:** Today / Yesterday / Week / This Week / Last Week / Month / This Month / Last Month / Year / This Year / Last Year / All, plus explicit Start/End date inputs for custom ranges.
+
+**Summary:** Three rows (Incremental / Dismissed / Flashcards) plus a bold Total row, with columns for Items, Items with reps in the period, Reps, Time, and (for Flashcards) average Retention and Speed in cpm.
+
+**Hierarchy:** Lists every top-level rem with activity in the period, sorted by total time descending. Expandable into the full ancestor tree, with structural-only ancestor nodes (italic, no own data) keeping the tree connected when the *Comprehensive* scope pulls rems from outside the document. Each row shows Total Time, Cards (reps + time), Inc. Rems (reps + time, summing Incremental and Dismissed histories), Retention %, and Speed.
+
+**Performance:** Bulk-fetches *Incremental*, *Dismissed*, and *cardPriority* `taggedRem()` sets plus a single `card.getAll()`. Because `cardPriority` typically covers every card-bearing rem, ancestor chain walks need almost no per-rem `findOne` calls. Loaded data is cached per session, so changing the **period** re-aggregates in memory only (instant) — only changing the **context** or **scope** triggers a reload. Global mode pre-builds every top-level rem's subtree at load time, so expanding any top-level row is also instant.
+
+📖 **Full documentation:** [Study Dashboard](Study-Dashboard)
+
+<img src="./assets/study-dashboard.png" alt="Study Dashboard" width="900">
+
+---
+
+### 4.3. Priority Distribution Graphs
 **Access:** 📊 button on the [IncRem Counter widget](#) (document-level) or the [All Inc Rems main view](IncRem-List-and-Main-View) (KB-wide)
 
 Visualize how your items are distributed across the priority scale. Two views are available:
@@ -300,7 +323,7 @@ These graphs are also embedded at the top of generated [Priority Review Document
 
 📖 **Full documentation:** [IncRem List & Main View — Priority Distribution Graphs](IncRem-List-and-Main-View#priority-distribution-graphs)
 
-### 4.3. Priority Shield Graph
+### 4.4. Priority Shield Graph
 **Access:** Three-dot menu in the queue → "Priority Shield History", or the `Open Priority Shield Graph` command
 
 Plots your daily [Priority Shield](Prioritization-&-Sorting#priority-shield) values over time, helping you identify trends in your capacity to process high-priority material.

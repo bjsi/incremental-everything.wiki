@@ -4,6 +4,28 @@ This page documents the major changes and improvements for each version of the I
 
 ---
 
+## v0.2.245 - May 20th, 2026
+
+### ✨ New: Study Dashboard
+
+A new popup, opened via the **`Open Study Dashboard`** command (quick code `sdb`), combines period filters and context selectors with a full hierarchy view of your *Incremental*, *Dismissed*, and *Flashcard* activity.
+
+- **Context:** *Global* (whole KB) or *Document* (rem-rooted, with *Descendants Only* and *Comprehensive* sub-scopes — the latter follows the plugin's standard comprehensive expansion of descendants + portals + folder queue + recursive sources + referencing rems + PDF extracts).
+- **Period:** Today / Yesterday / Week / This Week / Last Week / Month / This Month / Last Month / Year / This Year / Last Year / All, plus explicit Start/End date inputs for custom ranges. Picking a preset auto-fills the date inputs.
+- **Summary table:** three rows (Incremental / Dismissed / Flashcards) plus a bold Total row, with columns for Items, Items-with-reps-in-period, Reps, Time, and (for Flashcards) average Retention and Speed in cards-per-minute.
+- **Hierarchy table:** lists every top-level rem with activity in the period, sorted by total time descending, expandable into the full ancestor tree. Each row shows Total Time, Cards (reps + time), Inc. Rems (reps + time, summed across Incremental and Dismissed histories), Retention, and Speed. Structural-only ancestor nodes (italic) keep the tree connected when Comprehensive expansion pulls rems from outside the document.
+
+**Performance design:**
+- Bulk-fetches `taggedRem()` for *Incremental*, *Dismissed*, and *cardPriority*, plus a single `card.getAll()`. Because *cardPriority* covers ~all card-bearing rems in a healthy KB, ancestor chain walks need almost no per-rem `findOne` calls.
+- The loaded data is cached per session: changing the **period** re-aggregates in memory only (instant) — only changing the **context** or **scope** triggers a reload.
+- In Global mode, every top-level rem's subtree is pre-built at load time, so expanding any top-level row is instant.
+
+📖 **Full documentation:** [Study Dashboard](Study-Dashboard).
+
+<img src="./assets/study-dashboard.png" alt="Study Dashboard" width="900">
+
+---
+
 ## v0.2.240 - May 20th, 2026
 
 ### ✨ Improvement: Tag Labels Replaced by Emoji Badges in the Editor
