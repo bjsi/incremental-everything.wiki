@@ -4,6 +4,21 @@ This page documents the major changes and improvements for each version of the I
 
 ---
 
+## v0.2.248 - May 22nd, 2026
+
+### ✨ New: Dismissals Tracked in the Incremental Rem History Widget
+
+Dismissing an Incremental Rem now appears in the [Incremental Rem History](Plugin-Widgets-Reference#221-incremental-rem-history) sidebar:
+
+- Dismissing during a review (queue **Dismiss** button, editor timer **✓ Dismiss** button, or `Ctrl+D` in the queue) adds a 🔴 **Dismissed** badge next to the existing 🟣 **Reviewed** badge on that entry.
+- Dismissing in the editor with `Ctrl+D` (no prior review) creates a new entry showing only the 🔴 **Dismissed** badge.
+
+### ✨ Improvement: Editor Review Timer — Dismiss Button Always Available
+
+The **✓ Dismiss** button in the [Editor Review Timer](Reviewing-Items-in-the-Editor#the-workflow) is now shown for every flow that starts a timer — including `Ctrl+Shift+J` (Review in Editor) + **Start Timer** — not only Sequential Review from the IncRem List / Main View. When no further items are queued, Dismiss finalizes the current item and ends the timer in place. The button has also been moved to sit right before the cancel (✕) button.
+
+---
+
 ## v0.2.245 - May 20th, 2026
 
 ### ✨ New: Study Dashboard

@@ -147,12 +147,13 @@ The `Ctrl+Shift+H` command **intelligently routes** to the right view: Single fo
 #### 2.2.1. Incremental Rem History
 *(Right Sidebar)*
 
-A distinct widget that serves as a **chronological log** of all your Incremental activity — unlike the popups above which show *per-item review details*, this widget tracks *what you saw and when*, now including creation events.
+A distinct widget that serves as a **chronological log** of all your Incremental activity — unlike the popups above which show *per-item review details*, this widget tracks *what you saw and when*, now including creation and dismissal events.
 - Tracks up to 200 items, filtered by the current Knowledge Base.
-- Shows a unified timeline of **review sessions** and **creation events** sorted chronologically (most recent first).
-- Each entry shows a color-coded pill badge: 🟢 **Created** (the Rem was first made Incremental) or 🟣 **Reviewed** (a review session).
+- Shows a unified timeline of **review sessions**, **creation events**, and **dismissals** sorted chronologically (most recent first).
+- Each entry shows a color-coded pill badge: 🟢 **Created** (the Rem was first made Incremental), 🟣 **Reviewed** (a review session), or 🔴 **Dismissed** (the Rem was dismissed).
+- When a Rem is dismissed *during* a review (queue / editor timer **Dismiss** button, or `Ctrl+D` in the queue), the entry shows **both** the 🟣 **Reviewed** and 🔴 **Dismissed** badges side by side. A standalone dismissal (e.g. `Ctrl+D` in the editor with no review) shows only the 🔴 **Dismissed** badge.
 - Each entry also shows a **priority badge** (colored by KB-wide percentile) — click it to edit the IncRem's priority with an inline slider, without leaving the sidebar.
-- Searchable by text content; shows "seen X ago" (reviews) or "created X ago" (creation events).
+- Searchable by text content; shows "seen X ago" (reviews), "created X ago" (creation events), or "dismissed X ago" (standalone dismissals).
 - Useful companion to the [History and Final Drill](https://www.remnote.com/plugins/final_drill_and_history) plugin.
 
 <img src="./assets/incremental-history-created.png" width="400" alt="Incremental Rem History Widget showing Created and Reviewed badges" />
