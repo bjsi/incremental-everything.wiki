@@ -4,6 +4,25 @@ This page documents the major changes and improvements for each version of the I
 
 ---
 
+## v0.2.252 - May 22nd, 2026
+
+### ✨ Improvement: Isolated Card View Setting Expanded to Cover Highlights
+
+The previous **Show regular Rems in isolated view (Queue)** boolean has been replaced by a dropdown — [**Use Isolated Card View in Queue for**](Plugin-Settings-Reference#queue-display) — letting you pick which item types open in the [Isolated Card Viewer](Plugin-Widgets-Reference) by default in the queue:
+
+- **Highlights (PDF/HTML)** *(default)* — only highlights open in the card view; regular Rems open in their full document context.
+- **Regular Rems** — only regular Rems open in the card view; highlights open in the PDF/HTML reader.
+- **Both** — highlights and regular Rems both open in the card view.
+- **None** — neither type opens in the card view by default; highlights go to the PDF/HTML reader and regular Rems to the full document context.
+
+The toggle button in the queue is now **always** available regardless of the setting — the setting only determines the *initial* view for each item, and you can flip back and forth at any time.
+
+### 🐛 Fix: "Create Incremental Rem" From Isolated Card Viewer No Longer Breaks the Queue
+
+When using the **Create Rem** / **Create Incremental Rem** buttons in the Isolated Card Viewer on a highlight that *is* the current queue item, the queue would advance to a blank page. Removing the *Incremental* powerup from the current queue item tears down the queue widget's sandbox before its own tracker can react and advance the queue. The fix mirrors the existing Dismiss button pattern: when the highlight is the current queue item, the powerup removal and the queue advance are now fired simultaneously so both IPC messages reach RemNote before the widget is destroyed.
+
+---
+
 ## v0.2.248 - May 22nd, 2026
 
 ### ✨ New: Dismissals Tracked in the Incremental Rem History Widget
