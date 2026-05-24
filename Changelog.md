@@ -4,6 +4,14 @@ This page documents the major changes and improvements for each version of the I
 
 ---
 
+## v0.2.254 - May 24th, 2026
+
+### ✨ New: Toggle Ignore Tag (`Ctrl+Shift+I`)
+
+Adds/removes an `#ignore` tag on the focused editor Rem. Ignored rems are visually shrunk and dimmed so they read as archived snippets, and the `#ignore` chip is hidden from the editor tag bar to declutter. Use it during Incremental Reading on snippets you've already read but didn't find important enough to make Incremental — they remain in place for archive or future consultation, and the de-emphasized styling signals that they need not be re-processed.
+
+---
+
 ## v0.2.252 - May 22nd, 2026
 
 ### ✨ Improvement: Isolated Card View Setting Expanded to Cover Highlights

@@ -51,6 +51,7 @@ This table lists all the custom keyboard shortcuts that are unique to the Increm
 | :--- | :--- | :--- | :--- |
 | `Alt` + `Shift` + `I` | Open Incremental Rems Main View | Opens the main view popup showing all Incremental Rems with filtering and sorting. | Global |
 | `Ctrl` + `Shift` + `H` | [Open IncRem Repetition History](Getting-Started#repetition-history-widget) | Opens the **Single History** view for individual items or **Aggregated History** view for folders with incremental descendants. | Editor and Queue |
+| `Ctrl` + `Shift` + `I` | [Toggle Ignore Tag](Plugin-Commands-Reference#other-utilities) | Adds/removes the `#ignore` tag on the focused Rem. Ignored rems are shrunk and dimmed (full opacity on hover/focus) and the tag chip is hidden — used during IR to mark already-read snippets that don't deserve becoming Incremental. | Editor Only |
 
 ---
 ## Important Native RemNote Shortcuts

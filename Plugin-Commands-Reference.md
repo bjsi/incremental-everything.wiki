@@ -168,6 +168,11 @@ These commands tag a Rem with one of the [[Queue Display Utilities|Utilities#que
 
 ### Other utilities
 
+- **Toggle Ignore Tag** (`Ctrl+Shift+I`) — `quick: ign`
+  Adds or removes the `#ignore` tag on the **focused editor Rem**. The plugin registers CSS so ignored rems are rendered smaller and slightly dimmed (full opacity returns on hover/focus), and the `#ignore` chip itself is hidden from the editor tag bar to keep the document clean.
+
+  **Use Case:** During [Incremental Reading](IR-Flow--Reading-Extracting-and-Clozing), use this to signal that a snippet has already been read but wasn't important enough to make Incremental — it stays in place for archive or future consultation, and the de-emphasized styling tells you not to re-process it next time you're exposed to it.
+
 - **Text Case Converter** (`Shift+F3`) — `quick: case`
   Cycles through **Title Case** → **UPPERCASE** → **lowercase**.
   - **Smart Detection:** Automatically detects the current case and moves to the next stage.
