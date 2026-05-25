@@ -190,3 +190,4 @@ Title Case follows **Chicago/APA style**:
 
 - **Formatting preserved / Formatação preservada:** bold, italic, highlight and all other rich-text styles are kept intact through every transformation.
 - **Cross-element word boundaries / Palavras com formatação mista:** words split across formatting runs (e.g. a bold first letter) are handled correctly — only the true first letter of each word is capitalised.
+- **Multi-rem selections / Seleção de múltiplos rems:** select one or more whole rems in the outline (instead of a text range) and `Shift+F3` will cycle the case of each rem's text — and the **back text** of concept/descriptor rems — in a single shot. The current cycle stage is detected from the combined text of the batch so all rems advance together (Title → UPPER → lower), while Title Case is still computed per rem so each one's first/last-word rule is respected.

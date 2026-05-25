@@ -4,6 +4,14 @@ This page documents the major changes and improvements for each version of the I
 
 ---
 
+## v0.2.255 - May 25th, 2026
+
+### ✨ Improvement: Text Case Converter Now Works on Multi-Rem Selections
+
+[**Text Case Converter**](Utilities#text-case-converter) (`Shift+F3`) previously only cycled the text **within a single rem**. It now also detects when one or more **whole rems** are selected in the outline and applies the next case (Title → UPPER → lower) to every selected rem's text — including the **back text** of concept/descriptor rems. The cycle stage is detected from the combined text of the batch so all rems advance together, while Title Case is still computed per rem so each one's first/last-word rule is respected.
+
+---
+
 ## v0.2.254 - May 24th, 2026
 
 ### ✨ New: Toggle Ignore Tag (`Ctrl+Shift+I`)
