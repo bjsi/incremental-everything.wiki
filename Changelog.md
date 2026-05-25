@@ -4,6 +4,14 @@ This page documents the major changes and improvements for each version of the I
 
 ---
 
+## v0.2.257 - May 25th, 2026
+
+### ✨ New: Open Weighted Shield Popup Command (`wsh`)
+
+A new [**Open Weighted Shield Popup**](Plugin-Commands-Reference#special-operations) command (`quick: wsh`) opens the [Weighted Shield breakdown popup](Prioritization-&-Sorting#weighted-shield) directly from the command palette, mirroring the existing [**Open Priority Shield Graph**](Prioritization-&-Sorting#priority-shield) command (`shi`). Context is resolved the same way: when invoked from the queue, the popup uses the current sub-queue; when invoked from the editor, it falls back to the focused rem.
+
+---
+
 ## v0.2.255 - May 25th, 2026
 
 ### ✨ New: Restructure Outline by Headings (`roh`)

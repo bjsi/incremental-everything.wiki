@@ -109,6 +109,9 @@ Both `Alt+Z` and `Alt+Shift+Z` apply **automatic Card Priority graduation**: eac
 - **[Open Priority Shield Graph](Prioritization-&-Sorting#priority-shield)** — `quick: shi`
   Open your dynamic progress tracker graph.
 
+- **[Open Weighted Shield Popup](Prioritization-&-Sorting#weighted-shield)** — `quick: wsh`
+  Open the Weighted Shield breakdown popup for the current scope (sub-queue when in the queue, focused rem when in the editor).
+
 - **[Open Incremental Rems Main View](IncRem-List-and-Main-View)** (`Opt+Shift+I` / `Alt+Shift+I`) — `quick: inc`
   Opens a full-page tracking list of every Incremental Rem in your Knowledge Base.
 
