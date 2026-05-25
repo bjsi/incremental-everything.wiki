@@ -177,11 +177,23 @@ These commands tag a Rem with one of the [[Queue Display Utilities|Utilities#que
   Cycles through **Title Case** → **UPPERCASE** → **lowercase**.
   - **Smart Detection:** Automatically detects the current case and moves to the next stage.
   - **Rich-Text Safe:** Preserves bold, italic, highlights, and other formatting even across element boundaries.
+  - **Multi-Rem:** Select one or more whole rems in the outline and the cycle applies to each rem's text (and the back text of concept/descriptor rems) in one shot.
   - **Inspired by:** This feature was inspired by Toshi's ["Text Case Converter"](https://github.com/hitsu3r/remnote-text-case-converter) plugin.
 
   📖 See [[Utilities]] for more details and Title Case rules.
 
   ![Text Case Converter demo](./assets/text-case-converter.gif)
+
+- **Restructure Outline by Headings** — `quick: roh`
+  Re-nests a flat or mis-pasted document so that paragraphs and lower-level headings sit under their preceding higher-level heading. Opens a side-by-side **Before | After** preview with per-rem **Preserve / Flatten** toggles for non-heading rems with existing children.
+  - **Scope:** single rem selected → operates on its descendants; multi-rem selected → operates on those rems plus their descendants, slotting the result back into the selection's original position so unselected siblings keep their relative order.
+  - **Headings:** supports **H1 through H6**. Heading-level skips (e.g. `H1 → H3` with no `H2` between) are handled — the `H3` nests directly under the `H1`.
+  - **Undo:** after applying, an **Outline Restructured** banner appears in the sidebar with an **Undo Restructure** button; also available as the `Revert Last Outline Restructure` command (below). Single-slot, session-scoped.
+
+  📖 See [[Utilities#restructure-outline-by-headings|Utilities → Restructure Outline by Headings]] for the full algorithm and preview UI details.
+
+- **Revert Last Outline Restructure** — `quick: rolr`
+  Reverts the most recent Restructure Outline by Headings operation in this session. Same effect as the **Undo Restructure** button on the sidebar banner. Restores every moved rem to its exact prior parent and position.
 
 - **Jump to Rem by ID**
   Utility to navigate quickly based on raw IDs.

@@ -237,7 +237,7 @@ Happy learning! 📚✨
         * **[[Plugin Settings Reference]]**: Every configurable option explained, with defaults and context.
         * **[[IncRem Scheduler]]**: How the plugin calculates review intervals — default exponential and beta saturating schedulers explained.
         * **[[Keyboard Shortcuts]]**: Quick cheatsheet mapping essential actions to default keys.
-        * **[[Utilities]]**: Additional tools built into the plugin, such as the Word-like Text Case Converter (Shift+F3).
+        * **[[Utilities]]**: Additional tools built into the plugin, such as the Word-like Text Case Converter (Shift+F3) and Restructure Outline by Headings (`roh`) for fixing flat or mis-pasted documents.
 
 * **7. FAQ & Troubleshooting**
     * **Purpose:** A crucial section to help users solve common problems.

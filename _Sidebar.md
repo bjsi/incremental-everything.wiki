@@ -24,6 +24,8 @@
   * [Utilities](Utilities)
     * [Queue Display Utilities](Utilities#queue-display-utilities)
     * [Text Case Converter](Utilities#text-case-converter)
+    * [Restructure Outline by Headings](Utilities#restructure-outline-by-headings)
+    * [Omnibar Selection Recovery](Utilities#omnibar-selection-recovery)
 * **7. FAQ & Troubleshooting**
   * [Does the plugin prioritize items that are due today over older items?](Does-the-plugin-prioritize-items-that-are-due-today-over-older-items?)
   * [How the Incremental Queue takes priority and due date in consideration](How-the-Incremental-Queue-takes-priority-and-due-date-in-consideration)

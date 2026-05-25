@@ -191,3 +191,87 @@ Title Case follows **Chicago/APA style**:
 - **Formatting preserved / Formatação preservada:** bold, italic, highlight and all other rich-text styles are kept intact through every transformation.
 - **Cross-element word boundaries / Palavras com formatação mista:** words split across formatting runs (e.g. a bold first letter) are handled correctly — only the true first letter of each word is capitalised.
 - **Multi-rem selections / Seleção de múltiplos rems:** select one or more whole rems in the outline (instead of a text range) and `Shift+F3` will cycle the case of each rem's text — and the **back text** of concept/descriptor rems — in a single shot. The current cycle stage is detected from the combined text of the batch so all rems advance together (Title → UPPER → lower), while Title Case is still computed per rem so each one's first/last-word rule is respected.
+
+---
+
+# Restructure Outline by Headings
+
+Re-nests a flat or mis-pasted document so that paragraphs and lower-level headings sit under their preceding higher-level heading. Built for the common case of pasting structured web content (with H1/H2/H3 headers) into RemNote, which often arrives either as a flat list of siblings or with mis-indented nesting (e.g. an H2 ending up under a paragraph instead of under its H1).
+
+## How to invoke
+
+Run **`Restructure Outline by Headings`** (quick code `roh`) with one of the following selections:
+
+- **Single rem selected** → operates on **all descendants** of that rem. The selected rem stays in place as the container root.
+- **Multiple rems selected** (Shift+click in the outline) → operates on the selected rems **plus all their descendants**. The restructured subtree slots back into the selection's original position, preserving unselected sibling rems above and below it.
+- **No selection / cursor inside a rem** → falls back to the focused rem and operates on its descendants (same as single-rem case).
+
+The command is also fully Omnibar-friendly: press `Cmd+/` → search `roh` → Enter, and the selection you had before opening the palette is preserved (see [Omnibar Selection Recovery](#omnibar-selection-recovery) below).
+
+## Preview popup
+
+A side-by-side popup opens before any change is applied:
+
+- **Left panel (Before):** the current state of the selected subtree, exactly as it appears in RemNote.
+- **Right panel (After):** the proposed restructured tree. Each row that would move is marked with an amber left-border and tinted background so you can scan at a glance what's changing.
+
+Each rem row is labelled with a colored heading badge (`H1` through `H6`) or a `¶` paragraph marker. The status bar at the top reports counts: *"N headings · M paragraphs · K would move"*.
+
+### Per-rem Preserve / Flatten toggle
+
+Non-heading rems that already have children (lists, sub-paragraphs, etc.) get an inline button in the **After** panel:
+
+- **⏷ Preserve** *(default)* — the rem keeps its existing children as an opaque subtree; they move with it when re-nested under a heading. Use this for legitimate nested content (e.g. bullet-list items that belong together).
+- **⏵ Flatten** — the rem's children are pulled into the candidate flow as independent items and get re-organized by the heading rules along with everything else. Use this for mis-pasted nesting where children ended up under a non-heading rem by accident.
+
+Toggling this button re-runs the algorithm and re-renders the After tree in place, so you can experiment before committing.
+
+### Apply / Cancel
+
+- **Apply** (bottom-right): runs the reparenting and captures an undo snapshot.
+- **Cancel** (or close the popup): no changes are made.
+
+## Algorithm
+
+The restructure walks the candidate list in document order and tracks a heading stack:
+
+1. The smallest heading level present (e.g. `H2` if there is no `H1`) becomes the implicit "top" — selections that don't start at `H1` are not broken.
+2. Each heading `Hn` pops the stack until the top has a strictly lower level, then becomes a child of that heading (or the container root if the stack is empty), and is pushed onto the stack.
+3. Each paragraph attaches to whatever heading is currently on top of the stack (or the container root if no heading has been seen yet — "orphan paragraphs" before the first heading remain at the top level).
+4. **Heading level skips are handled:** an `H1 → H3` jump (no `H2` between) nests the `H3` directly under the `H1`.
+
+## Heading levels supported
+
+All six RemNote heading levels are recognized: **H1, H2, H3, H4, H5, H6**.
+
+## Undo
+
+After applying, an **Outline Restructured** notification appears in the **sidebar** (left side, in the SidebarEnd region) with the affected scope name, the count of moved rems, and a red **Undo Restructure** button.
+
+- The Undo button restores every moved rem to its exact prior parent and position.
+- The notification stays visible until you click Undo or dismiss it with `✕`.
+- A second invocation is available as a command: **`Revert Last Outline Restructure`** (quick code `rolr`) — identical effect, same single snapshot slot.
+
+The snapshot is session-scoped and **single-slot**: starting a new restructure overwrites the previous undo. (Multi-step undo isn't supported; for that, rely on RemNote's native history.)
+
+## Edge cases
+
+- **No headings in the scope** → the command shows the popup with an explanatory message ("no changes — no headings to anchor on") and disables the Apply button.
+- **Powerup property rems** (e.g. the auto-created `Size` rem RemNote attaches to every heading) are filtered out from both the walk and the preview, so they don't clutter the tree and aren't accidentally moved.
+- **Portals, references, queries** are treated as opaque paragraph candidates: they never get restructured internally and never get flattened.
+
+---
+
+# Omnibar Selection Recovery
+
+Internally, the plugin runs a small editor-selection cache so that commands invoked via the `Cmd+/` Omnibar can still access the multi-rem selection you had before opening the palette. (Without this, RemNote blurs the editor when the Omnibar opens, and a plugin command's `getSelection()` call comes back empty — `Add Tag`-style internal commands sidestep this by capturing the selection synchronously when the palette opens, but plugins have no equivalent hook.)
+
+Commands that benefit from this recovery:
+
+- **Make Incremental (Extract)** / **Extract with Priority** — multi-rem `Make Incremental` works from `Cmd+/`.
+- **Dismiss Incremental Rem** — multi-rem dismissal works from `Cmd+/`.
+- **Paste Rem Sources** — pasting onto multiple target rems works from `Cmd+/`.
+- **Text Case Converter** — multi-rem case cycling works from `Cmd+/`.
+- **Restructure Outline by Headings** — multi-rem restructure works from `Cmd+/`.
+
+The cache has a 30-second TTL and is only written on positive selection events, so opening the Omnibar (which fires a clear-selection event) doesn't wipe what you just selected.

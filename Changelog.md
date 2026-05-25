@@ -6,9 +6,30 @@ This page documents the major changes and improvements for each version of the I
 
 ## v0.2.255 - May 25th, 2026
 
+### ✨ New: Restructure Outline by Headings (`roh`)
+
+A new [**Restructure Outline by Headings**](Utilities#restructure-outline-by-headings) command (`quick: roh`) re-nests a flat or mis-pasted document so paragraphs and lower-level headings sit under their preceding higher-level heading. Built for the common case of pasting structured web content into RemNote — which often arrives as a flat list of siblings, or with `H2`s mis-indented under paragraphs instead of their parent `H1`.
+
+- **Scope-aware:** single rem selected → operates on its descendants; multi-rem → on those rems plus descendants, slotting the restructured subtree back into the selection's original position so unselected siblings keep their relative order around it.
+- **Before | After preview popup:** every row that would move is highlighted; non-heading rems with children get an inline **⏷ Preserve / ⏵ Flatten** toggle so you can opt in/out of pulling each subtree into the candidate flow. Toggle re-runs the algorithm live.
+- **All six heading levels supported:** H1–H6, including heading-level skips (e.g. `H1 → H3` with no `H2` nests the `H3` directly under the `H1`).
+- **Undoable:** after applying, an **Outline Restructured** banner appears in the sidebar with an **Undo Restructure** button; also available as the `Revert Last Outline Restructure` command (`quick: rolr`). Restores every moved rem to its exact prior parent and position.
+
 ### ✨ Improvement: Text Case Converter Now Works on Multi-Rem Selections
 
 [**Text Case Converter**](Utilities#text-case-converter) (`Shift+F3`) previously only cycled the text **within a single rem**. It now also detects when one or more **whole rems** are selected in the outline and applies the next case (Title → UPPER → lower) to every selected rem's text — including the **back text** of concept/descriptor rems. The cycle stage is detected from the combined text of the batch so all rems advance together, while Title Case is still computed per rem so each one's first/last-word rule is respected.
+
+### ✨ Improvement: Multi-Rem Commands Now Work via `Cmd+/` Omnibar
+
+RemNote blurs the editor when the `Cmd+/` Omnibar opens, which caused plugin commands invoked via palette-search to lose access to whatever multi-rem selection the user had — they would silently no-op or fall back to the focused rem only. A new internal selection cache (subscribed to `EditorSelectionChanged`) restores this behavior for every multi-rem-aware command in the plugin:
+
+- **Make Incremental (Extract)** / **Extract with Priority**
+- **Dismiss Incremental Rem**
+- **Paste Rem Sources**
+- **Text Case Converter**
+- **Restructure Outline by Headings**
+
+See [Utilities → Omnibar Selection Recovery](Utilities#omnibar-selection-recovery) for the technical details.
 
 ---
 
