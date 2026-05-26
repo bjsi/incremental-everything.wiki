@@ -7,6 +7,7 @@ This page contains guides for troubleshooting common issues and using diagnostic
 - [🛠 Pre-compute Card Priorities - Error Guide](#-pre-compute-card-priorities---error-guide)
 - [🧹 Rogue CardPriority Tags Sanitization](#-rogue-cardpriority-tags-sanitization)
 - [📄 PDF Highlight Repair Tool](#-pdf-highlight-repair-tool)
+- [📊 Page History Diagnostic & Cleanup (Debug Widget)](#-page-history-diagnostic--cleanup-debug-widget)
 
 ---
 
@@ -471,3 +472,82 @@ Click **Debug PDF** again and confirm:
 - It does not delete the now-empty broken `Highlights` container (you can delete it manually).
 - It cannot add the `PDF Highlight Section` tag programmatically — that tag is system-managed.
 - It does not alter the position data stored in each highlight's `Data` slot.
+
+---
+
+## 📊 Page History Diagnostic & Cleanup (Debug Widget)
+
+### Why These Tools Exist
+
+Up to v0.2.257, `addPageToHistory` — the function that records reading sessions into the per-(IncRem, PDF) page-history storage — had an "auto-compute" code path that read the queue's review start-time anchor (`incremReviewStartTimeKey`) and stamped a duration onto every page-history entry it wrote, even when the caller was a bookmark or highlight event rather than a session boundary. The anchor was set when the queue picked an IncRem and only cleared on manual reschedule, so every subsequent bookmark in the same review compounded a longer and longer duration from the same starting point.
+
+The visible symptom was that the **Total Time** on the [PDF Control panel](PDF-Incremental-Reading-Workflow) drifted away from the authoritative **Total Time** in [Repetition History](IncRem-List-and-Main-View) — in extreme cases by more than 5× (e.g. 9h 58m vs 1h 47m on the same rem). The fix in v0.2.258 stops new entries from being inflated; the tools below let you inspect and clean up the historical data already written under the old behavior.
+
+### When to Use
+
+- **Page History Dump** — anytime you want to inspect the raw per-entry contents of `incremental_page_history_<remId>_<pdfRemId>` storage for a given Incremental (or Dismissed) Rem, e.g. to investigate a discrepancy between PDF Control and Repetition History totals, or to confirm that recent reviews were recorded correctly.
+- **Clean Inflated Page-History Durations** — when the dump (or PDF Control vs Repetition History) shows that this rem has inflated entries to strip.
+- **Clean Inflated Page-History — Global Scan** — once, after upgrading to v0.2.258, to clean up every IncRem and Dismissed rem in the knowledge base in a single pass.
+
+### How to Open the Debug Widget
+
+1. Navigate to the rem you want to inspect (any Incremental or Dismissed rem with PDF sources).
+2. Type `/debug` in the editor to insert the **Debug Widget** below the rem.
+3. Scroll to the relevant section.
+
+### 📥 Page History Dump
+
+Click **Dump Page History**. For every PDF source on the focused rem, the widget will:
+
+- Print the raw storage value and the parsed `PageHistoryEntry[]` to the console (F12 → Console).
+- Render a per-PDF summary card in the widget showing:
+  - **Total entries** vs **entries with `sessionDuration > 0`**.
+  - **Sum of durations** vs **`getReadingStatistics` total** (these should always match; mismatch indicates a parsing bug).
+  - **Min/Max** duration and **count of entries hitting the 4h cap** (14400 s).
+  - The exact storage key (`incremental_page_history_<remId>_<pdfRemId>`).
+- A `<details>` toggle exposes the full raw JSON of every entry.
+
+This is purely diagnostic — nothing is mutated.
+
+### 🧹 Clean Inflated Page-History Durations (per rem)
+
+The detection rule applied to every entry in the focused rem's page-history:
+
+| Entry timestamp | Has matching rep in `incRem.history`? | Action |
+|---|---|---|
+| < 2026-02-04 UTC | — | **Keep** (always) |
+| ≥ 2026-02-04 UTC | yes (±5 s timestamp, ±2 s duration) | **Keep** |
+| ≥ 2026-02-04 UTC | no | **Strip** `sessionDuration` |
+
+> [!IMPORTANT]
+> The **2026-02-04 cutoff** is the date when the Dismissed powerup started preserving `reviewTimeSeconds` on its History slot. Reps recorded *before* that date may have lost their `reviewTimeSeconds` value on dismissal — meaning page-history is sometimes the only surviving record of legitimate review time. Entries with timestamps before the cutoff are therefore always preserved, even if no matching rep can be found.
+
+**Workflow:**
+
+1. Click **Preview**. The widget shows per-PDF before/after totals, count of entries to strip vs keep, and collapsible lists of each entry with its decision reason. The same data is logged to the console.
+2. Verify the proposed changes — pay particular attention to any PDF where the **After total** drops to zero (this is correct when the rem only has bookmark-event entries with no actual reps recorded).
+3. Click **Apply**. The widget rewrites the affected `incremental_page_history_*` keys, leaving every other field on each entry (`page`, `timestamp`, `highlightId`) intact so bookmark navigation continues to work.
+
+Only `sessionDuration` is modified. The IncRem/Dismissed History slot — which is authoritative for review time — is never touched.
+
+### 🌐 Clean Inflated Page-History — Global Scan
+
+This variant enumerates every IncRem and Dismissed rem in the knowledge base via the powerup tag lookup and runs the same per-rem analysis on each. Designed to be run once, immediately after upgrading.
+
+**Workflow:**
+
+1. Click **Scan All**. Progress is shown in the widget; the console prints a full per-rem breakdown of detected inflation. For a knowledge base with a few thousand IncRems the scan typically takes 30–90 seconds.
+2. Review the summary card: scanned rems, affected rems, total entries to strip, total inflated time. Each affected rem expands to show its PDFs and per-PDF before/after totals.
+3. (Recommended) Spot-check one or two affected rems by opening Debug on them individually and running the per-rem **Preview** — confirm the global scan's numbers match.
+4. Click **Apply to All**. A confirmation dialog summarizes the total impact before any writes happen.
+
+### What the Cleanup Does Not Touch
+
+- The `IncrementalRep[]` History slot on the Incremental or Dismissed powerup — Repetition History continues to display the same `reviewTimeSeconds` it always did.
+- `highlightId`, `page`, or `timestamp` fields on page-history entries — bookmark pin navigation and the Reading History list view are unaffected.
+- Entries with timestamps before the 2026-02-04 cutoff.
+- Entries whose `sessionDuration` matches a rep's `reviewTimeSeconds` (within ±2 s) at a matching timestamp (within ±5 s) — these are legitimate end-of-session records written by the queue **Next** button or the Editor Review Timer.
+
+### Verifying After Cleanup
+
+For a given rem, the **Total Time** in PDF Control and the **Total Time** in Repetition History should now agree (or PDF Control should be a strict subset, in cases where some legitimate sessions were recorded against a different PDF source on the same IncRem). If they still diverge significantly, run **Page History Dump** on the rem and inspect the remaining entries against the History slot to identify the discrepancy.

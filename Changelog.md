@@ -4,6 +4,33 @@ This page documents the major changes and improvements for each version of the I
 
 ---
 
+## v0.2.258 - May 26th, 2026
+
+### 🐛 Fix: PDF Control Reading-Time Inflation from Bookmark/Highlight Events
+
+The "Total Time" stat shown on the [PDF Control panel](PDF-Incremental-Reading-Workflow) for an Incremental Rem could be massively inflated relative to the authoritative review time shown in [Repetition History](IncRem-List-and-Main-View) — in some cases by more than 5× (e.g. **9h 58m** in PDF Control vs **1h 47m** in Repetition History for the same rem on the same PDF).
+
+**Root cause:** `addPageToHistory` had an auto-compute path that, whenever no explicit `sessionDurationOverride` was passed, read `incremReviewStartTimeKey` from session storage and recorded `Date.now() − startTime` as the entry's `sessionDuration`. This anchor was set when the queue picked an IncRem and only cleared on manual reschedule — it was never advanced. Any bookmark / highlight / "Make Incremental from Highlight" event firing during the same review session would re-read the same anchor and write an increasingly large duration, so a chapter with N intermediate highlights ended up with N inflated cumulative durations stacked on top of the legitimate end-session duration.
+
+**Fix:**
+- `addPageToHistory` no longer auto-computes a duration. It records `sessionDuration` **only** when an explicit override is passed by a session-boundary caller.
+- The queue **Next** button (`answer_buttons.tsx`) now computes `reviewTimeSeconds` at the call site from `incremReviewStartTimeKey` and passes it as the override — mirroring how the [Editor Review Timer](Reviewing-Items-in-the-Editor) already worked.
+- All other callers (highlight-toolbar "Toggle Incremental", "Save Bookmark" in the bookmark popup, "Make Incremental from Highlight", manual PDF Control page saves, Priority Editor page saves) no longer accidentally write a duration.
+
+Repetition History was already authoritative and unaffected; this fix only stops the PDF-Control duplicate record from drifting away from it.
+
+### 🛠 New: Page History Diagnostic & Cleanup Tools (Debug Widget)
+
+Three new sections were added to the [Debug Widget](Troubleshooting#-page-history-diagnostic--cleanup-debug-widget) to investigate and remediate the inflation described above:
+
+- **Page History Dump** — for the focused IncRem (or dismissed rem), dumps every page-history entry stored under `incremental_page_history_<remId>_<pdfRemId>` to the console and the UI, with per-entry summary (count of durations, sum vs `getReadingStatistics` total, min/max, entries hitting the 4h cap).
+- **Clean Inflated Page-History Durations** — per-rem Preview / Apply. Strips `sessionDuration` from entries that don't match a rep in the IncRem/Dismissed history slot. Cutoff is **2026-02-04 UTC** (the date the Dismissed powerup started preserving `reviewTimeSeconds`); entries before that are always preserved.
+- **Clean Inflated Page-History — Global Scan** — enumerates every IncRem and Dismissed rem in the KB and applies the same logic across all PDFs. Shows aggregated stats and a per-rem collapsible breakdown before Apply.
+
+All three tools are non-destructive in preview mode and only mutate storage on explicit confirmation.
+
+---
+
 ## v0.2.257 - May 25th, 2026
 
 ### ✨ New: Open Weighted Shield Popup Command (`wsh`)

@@ -250,9 +250,7 @@ Happy learning! 📚✨
           * [Pre-compute Card Priorities - Error Guide](Troubleshooting#-pre-compute-card-priorities---error-guide)
           * [Rogue CardPriority Tags Sanitization](Troubleshooting#-rogue-cardpriority-tags-sanitization)
           * [PDF Highlight Repair Tool](Troubleshooting#-pdf-highlight-repair-tool)
-        * Answers to frequently asked questions.
-        * Details on the "Known Issues" listed in the README (e.g., PDF scroll position, keyboard conflicts).
-        * A place to direct users for further help (e.g., the Discord channel).
+          * [Page History Diagnostic & Cleanup](Troubleshooting#-page-history-diagnostic--cleanup-debug-widget)
 
 * **8. [[Changelog]]**
     * **Purpose:** Detail the history of updates.
