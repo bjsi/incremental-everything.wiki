@@ -41,7 +41,11 @@ The **Execute Repetition** command (`Ctrl+Shift+J`) lets you register a review o
 
 1. Focus on an Incremental Rem in the editor.
 2. Press `Ctrl+Shift+J` (or use the slash command "Execute Incremental Rem Repetition").
-3. A popup appears with two options:
+3. A modernized popup appears (matching the design language of the priority and page-range widgets, with card sections, custom styling, and a keyboard shortcut hint bar):
+
+   <img src="./assets/review-in-editor.png" width="500" alt="Execute Repetition popup" />
+
+4. Choose from the available options:
    - **Manual time entry**: Enter the time you spent (in seconds) and click Submit.
    - **Timer mode**: Start a timer, review the content, then stop and submit.
 
@@ -53,6 +57,19 @@ The **Execute Repetition** command (`Ctrl+Shift+J`) lets you register a review o
 - **Records review time**: The time you enter is saved in the repetition history.
 - **Schedules next review**: Uses the same exponential algorithm as the queue's "Next" button.
 - **Indicator in history**: Shows with a ⌨️ indicator in the Repetition History widget.
+- **Ahead-of-Schedule Warning Banner**: If you review an Incremental Rem before its scheduled due date, an amber warning banner will appear at the top of the popup informing you how many days early you are:
+
+  <img src="./assets/review-in-editor-warning.png" width="500" alt="Ahead-of-Schedule warning banner" />
+
+- **Scheduling Conflict (Next-Rep-Date Regression)**: When confirming a review (via Confirm Review or Start Timer) would calculate a new due date earlier than the currently scheduled one (e.g. if you previously rescheduled it far in the future), a Scheduling Conflict dialog is shown before proceeding:
+
+  <img src="./assets/review-in-editor-scheduling-resolution.png" width="500" alt="Scheduling Conflict dialog" />
+
+  You can resolve the conflict using the following options (which also support keyboard shortcuts):
+  - **Keep Current Date** (`Enter` or `1`): Log the review and time in history but preserve the existing future due date. (Note: once you start typing a custom interval, `Enter` confirms the typed interval instead).
+  - **Use New Date** (`2`): Proceed with the calculated shorter interval.
+  - **Custom Interval** (`3`): Reveals an inline input to set a custom review interval in days.
+  - **Go Back** (`←` or `Esc`): Return to the main popup.
 
 ### Execute Repetition vs. Reschedule in Editor
 

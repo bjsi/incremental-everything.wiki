@@ -166,7 +166,7 @@ The plugin differentiates how repetition/reschedule events are tracked based on 
 | `rescheduledInQueue` | Ctrl+J / Reschedule button in queue | ✅ Yes | Row with "📅" indicator |
 | `rescheduledInEditor` | Ctrl+J in editor | ❌ No | Event marker (purple) |
 | `manualDateReset` | User manually edits Next Rep Date slot | ❌ No | Event marker (gray) |
-| `executeRepetition` | [Execute Repetition command](#execute-repetition-command-editor-review) | ✅ Yes | Row with "⌨️" indicator |
+| `executeRepetition` | [Execute Repetition command](Reviewing-Items-in-the-Editor#1-execute-repetition-command) | ✅ Yes | Row with "⌨️" indicator |
 | `madeIncremental` | Making rem incremental | ❌ No (boundary only) | Event marker (green) |
 | `dismissed` | [Dismiss](#Dismiss) button / tag removal | ❌ No | Event marker (orange) |
 

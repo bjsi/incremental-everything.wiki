@@ -41,7 +41,7 @@ Both `Alt+Z` and `Alt+Shift+Z` apply **automatic Card Priority graduation**: eac
 - **[Open Study Dashboard](Study-Dashboard)** — `quick: sdb`
   Opens the [Study Dashboard](Study-Dashboard): a filterable summary of Incremental, Dismissed, and Flashcard activity (Global or Document scope, with multiple period presets and a custom date range), plus an expandable hierarchy of every rem with activity showing total time, reps, retention, and speed. Auto-detects the focused rem in the editor or the current card in the queue to use as the Document-mode root; falls back to Global mode otherwise.
 
-- **[Execute Incremental Rem Repetition (Review in Editor)](Reviewing-Items-in-the-Queue#execute-repetition-command-editor-review)** (`Ctrl+Shift+J`) — `quick: er`
+- **[Execute Incremental Rem Repetition (Review in Editor)](Reviewing-Items-in-the-Editor#1-execute-repetition-command)** (`Ctrl+Shift+J`) — `quick: er`
   Open the Editor Review Timer to log a spaced-repetition event directly from your document, without needing to enter the queue.
 
 - **[Next Item in Queue](Reviewing-Items-in-the-Queue#next)** (`Cmd+Right` / `Ctrl+Right`) — `quick: next`

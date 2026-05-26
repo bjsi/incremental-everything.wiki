@@ -2,6 +2,22 @@
 
 This page documents the major changes and improvements for each version of the Incremental Everything (Plus) plugin.
 
+## v0.2.259 - May 26th, 2026
+
+### ✨ New: Modernized Execute Repetition Popup & Safety Guards
+
+The **Execute Repetition** popup (`Ctrl+Shift+J` in the editor) has been completely redesigned and upgraded with two new safety guards to prevent accidental scheduling mistakes:
+
+- **Aesthetic Overhaul**: Designed to match the priority and page-range widgets. Features a clean card-based layout with a header bar showing the document name and a footer bar displaying keyboard shortcut tips. It integrates the shared priority slider and ancestor badges.
+- **Ahead-of-Schedule Info Banner**: If you review an Incremental Rem before its scheduled due date, an amber warning banner appears at the top of the popup informing you how many days early you are.
+- **Scheduling Conflict Warning**: Shows a dialog if confirming would schedule a date earlier than currently planned (regression warning), with options to Keep Current Date (record review and time in history but preserve the existing scheduled date), Use New Date, or Custom Interval. Supports quick keyboard navigation (arrows, numbers, Enter, Esc).
+
+<img src="./assets/review-in-editor.png" width="600" alt="Modernized Execute Repetition Popup" />
+
+<img src="./assets/review-in-editor-warning.png" width="600" alt="Ahead-of-Schedule Warning Banner" />
+
+<img src="./assets/review-in-editor-scheduling-resolution.png" width="600" alt="Scheduling Conflict Resolution modal" />
+
 ---
 
 ## v0.2.258 - May 26th, 2026

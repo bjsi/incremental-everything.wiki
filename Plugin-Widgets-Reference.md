@@ -31,6 +31,7 @@ This page serves as a comprehensive visual and functional guide to every widget 
 - [6. Utility Popups](#6-utility-popups)
   - [6.1. Reschedule Widget](#61-reschedule-widget)
   - [6.2. Parent Selector](#62-parent-selector)
+  - [6.3. Execute Repetition Popup](#63-execute-repetition-popup)
 - [7. Mastery Drill](#7-mastery-drill)
   - [7.1. Mastery Drill Popup](#71-mastery-drill-popup)
   - [7.2. Mastery Drill Notification](#72-mastery-drill-notification)
@@ -394,6 +395,21 @@ A hierarchical tree selector that lets you choose where to place a new extract. 
 ![Creat Inc Rem parent selection](https://github.com/user-attachments/assets/9cbcdd80-b782-4dcc-b033-cda82fc91be8)
 
 📖 **Full documentation:** [Create Incremental Rem from PDF Highlights](Create-Incremental-Rem-from-PDF-Highlights)
+
+### 6.3. Execute Repetition Popup
+**Shortcut:** `Ctrl+Shift+J` (or slash command `Execute Incremental Rem Repetition`, quick code `er`)
+
+Allows you to register a review of an Incremental Rem directly from the editor, featuring manual time tracking or timer mode, integrated PDF page controls, priority sliders, and safety warning overlays.
+
+<img src="./assets/review-in-editor.png" width="500" alt="Execute Repetition Popup" />
+
+**Features:**
+- **Modernized Interface**: Features a clean card-based layout with a header bar showing the document name and a footer bar displaying keyboard shortcut tips. It integrates the shared priority slider and ancestor badges.
+- **Ahead-of-Schedule Info Banner**: Displays an amber warning banner if you review an item before its due date.
+- **Scheduling Conflict Warning**: Shows a dialog if confirming would schedule a date earlier than currently planned, with options to Keep Current Date, Use New Date, or Custom Interval.
+- **Timer Integration**: Start the timer directly from the popup. The conflict resolution selected is preserved for the timer session.
+
+📖 **Full documentation:** [Reviewing Items in the Editor](Reviewing-Items-in-the-Editor#1-execute-repetition-command)
 
 ## 7. Mastery Drill
 
