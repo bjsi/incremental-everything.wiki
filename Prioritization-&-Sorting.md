@@ -382,6 +382,30 @@ In this example, the 22.3% of items you've processed happen to be disproportiona
 
 The **Weighted Shield value** (⚖️ %) shown in the shield header is precisely this "Weight processed" figure — making it a far more meaningful measure of your learning efficiency than a simple count of items reviewed.
 
+**Card Priority × Memory Analytics Tab:**
+
+When both Incremental Rems and Cards groups are present, the wide popup exposes a second tab — **Card Priority × Memory Analytics** — that replays FSRS over every card in your knowledge base and aggregates per priority-percentile bucket. Each bucket holds an equal number of cards (deciles by inherited Rem priority, so a Rem with multiple cards contributes one entry per card), plus a consolidated **All KB** row at the bottom for comparison.
+
+<img width="1000" alt="Card Priority × Memory Analytics" src="./assets/weighted-shield-memory-analytics.png" />
+
+20 columns are organized into four groups, with hover tooltips explaining each one:
+
+*   **Identity** — bucket label and the raw priority range it covers.
+*   **Population** *(always-current — not affected by the period filter)* — `Items` (cards in the bucket), `Due` (cards with `nextRepetitionTime ≤ now`), `Done`, `%New` (cards never graded), `%Stale` (cards overdue by > 2× their last interval).
+*   **Throughput** *(period-filtered)* — total / avg `Reps`, total / avg `Time`, `CPM`, `t/rep`, and per-card `Cost`. `Cost` is lifetime-coverage `totalMinutes / coverageYears` when the period is "All", and annualized `time-in-period / period-length` when the period is finite.
+*   **Outcome** *(period-filtered)* — `Lapses` (per non-new card), `Retention` = `(gradeable − Again) / gradeable`, `Avg pR`, `R-dev = Retention − Avg pR` in percentage points (positive ⇒ you remember better than FSRS expected; negative ⇒ you forget more), and average `Grade` (1 = Again, 4 = Easy).
+*   **FSRS today** *(always-current)* — average current FSRS Difficulty `D`, Retrievability `R` (as of today), and Stability `S` across all cards reviewed at least once.
+
+`Avg pR` is the average FSRS-predicted retrievability at the moment of every gradeable rep in the period, except the first rep of each card / each post-RESET lifetime (the model has no prior state to predict from). For learning and relearning reps where FSRS leaves *r* undefined, the forgetting curve is computed locally from the previous gradeable rep's stability — so `Avg pR` and `Retention` share the same denominator and `R-dev` is meaningful.
+
+To stay aligned with the [Study Dashboard](Study-Dashboard) and Practiced Queues conventions: each rep's `responseTime` is capped at the user's `flashcard_response_time_limit` setting (default 180s), only gradeable scores (Again / Hard / Good / Easy) are counted, and the full history is iterated unless the user opts in to the toggle described below.
+
+**Time-period filter (default: This Year)** — a row of preset buttons (Today, Yesterday, Last 7d, This Week, Last Week, Last 30d, This Month, Last Month, Last 365d, This Year, Last Year, **All**, **Since…**, **Custom**) lives just above the table. Custom accepts flexible date input (DD/MM/YYYY, YYYY-MM-DD, DDMMYYYY, DDMMYY, plus a calendar picker). The current selection persists in device-local storage and is restored on next open. The same persistence and **Since…** preset were also added to the [Study Dashboard](Study-Dashboard) for parity.
+
+**Ignore reps before last RESET toggle** — a checkbox in the status bar that, when enabled, drops every repetition up to and including the last RESET on each card. Useful after importing documents whose foreign repetition history would otherwise skew retention, time, and CPM. The same toggle was added to the [Study Dashboard](Study-Dashboard).
+
+Results are session-cached so reopening the popup in the same session is instant; flipping the toggle or the period re-runs the aggregation (typically a few seconds for tens of thousands of cards) and updates the cache. A "Computed N seconds ago over X cards — Recompute" pill at the top of the tab lets you force a fresh run.
+
 > **Important Note on Cards vs. Rems:**
 > When viewing the Weighted Shield metrics for Flashcards, you will see a count of **"Rems with Cards"**. It is critical to understand that this metric tracks *Rems*, not individual flashcards! Since a single Rem can generate multiple individual flashcards, the number of "Rems with cards" will always be smaller than the total flashcard count displayed in RemNote's native UI. A "due/unprocessed" Rem in this context means a prioritized Rem that currently possesses at least one active, due flashcard in the queue.
 

@@ -2,6 +2,34 @@
 
 This page documents the major changes and improvements for each version of the Incremental Everything (Plus) plugin.
 
+## v0.2.260 - May 27th, 2026
+
+### ✨ New: Card Priority × Memory Analytics Tab in the Weighted Shield Popup
+
+The [Weighted Shield Breakdown popup](Prioritization-&-Sorting#weighted-shield) (`wsh` command) now exposes a second tab — **Card Priority × Memory Analytics** — that replays FSRS over every card in your knowledge base and aggregates per priority-percentile bucket. Each bucket holds an equal number of cards (deciles by inherited Rem priority), plus a consolidated **All KB** row.
+
+<img src="./assets/weighted-shield-memory-analytics.png" width="1000" alt="Card Priority × Memory Analytics" />
+
+20 columns across four groups, with hover tooltips on every header:
+
+- **Identity** — bucket, raw priority range.
+- **Population** *(always-current)* — `Items`, `Due`, `Done`, `%New`, `%Stale`.
+- **Throughput** *(period-filtered, responseTime capped like the Study Dashboard)* — total / avg `Reps`, total / avg `Time`, `CPM`, `t/rep`, per-card `Cost` (annualized for finite periods, lifetime-coverage for "All").
+- **Outcome** *(period-filtered)* — `Lapses` (per non-new card), `Retention`, `Avg pR`, `R-dev` (Retention − Avg pR in pp), average `Grade`.
+- **FSRS today** *(always-current)* — average `D`, `R`, `S` across reviewed cards.
+
+`Avg pR` is computed for every gradeable rep in the period except the first rep of each card / each post-RESET lifetime: for learning and relearning reps where FSRS leaves *r* undefined, the forgetting curve is computed locally from the previous gradeable rep's stability — so `Avg pR` and `Retention` share the same denominator.
+
+**Time-period filter:** Today, Yesterday, Last 7d / 30d / 365d, This/Last Week, Month, Year, All, **Since…** (from a picked date onwards), and a Custom date range. The selected period persists in device-local storage and is restored on next open.
+
+**Ignore reps before last RESET toggle:** also added to the Study Dashboard for parity. Useful after importing documents whose foreign repetition history would otherwise pollute the metrics. The aggregate caps each rep's `responseTime` at the `flashcard_response_time_limit` setting, iterates the full history filtered to gradeable scores, and bucketed cards inherit their owning Rem's priority — matching the Study Dashboard / Practiced Queues conventions exactly.
+
+### ✨ Improvement: Study Dashboard — "Since…" Period + Persisted Selection
+
+The [Study Dashboard](Study-Dashboard) period picker gained a **Since…** preset that filters from a chosen day through today. The last-selected period (preset + custom dates) is now persisted in device-local storage and restored on next open instead of always defaulting to "This Year".
+
+---
+
 ## v0.2.259 - May 26th, 2026
 
 ### ✨ New: Modernized Execute Repetition Popup & Safety Guards
