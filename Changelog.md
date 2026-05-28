@@ -32,6 +32,13 @@ The [Study Dashboard](Study-Dashboard) period picker gained a **Since…** prese
 
 The [Weighted Shield of Cards](Prioritization-&-Sorting#weighted-shield) (the ⚖️ value in the queue toolbar, in the in-queue popup, and in the `wsh` popup's main tab) is now bucketed **per card** instead of per "Rem with Cards". Each card is one item, inherits its owning Rem's priority, and its own `nextRepetitionTime` decides whether it counts as due. This aligns the shield with how RemNote actually schedules and reviews — and with the per-card buckets used by the new Card Priority × Memory Analytics tab. The headline ⚖️ % will shift for users with multi-card rems (e.g. cloze cards, concept/descriptor pairs); row counts now reflect the actual flashcard population. The IncRem shield is unchanged.
 
+### ✨ Improvement: Card Percentile — Unified Per-Card Universe
+
+The relative percentile shown for cards (the "X% of KB" badge next to a card's priority, the standard Priority Shield's `% Done`, the document-scope percentile, the priority distribution graphs, and the Priority Review Document's per-portal percentile) is now computed over the same **per-card universe** as the Weighted Shield. A rem's percentile is the mean rank of its cards within the sorted card population — so a rem with 5 cards spans 5 adjacent ranks and lands at their midpoint. Effect: all card-related percentile values are now derived from a single ranking, eliminating the drift between the shield, the percentile badge, and the PRD that previously came from a per-rem-with-cards ranking. The Priority Review Document still produces **one portal per due rem** (deduplicated); only the percentile metadata it attaches changes. IncRem percentile is unchanged.
+
+> ⚠️ **Expected step on the [Priority Shield Graph](Plugin-Widgets-Reference#44-priority-shield-graph) on 2026-05-27.**
+> Card-shield history points recorded from today onward use the new per-card universe (for both **Weighted Shield**, **Relative Priority %**, and the **Universe Size** line on the Card shield charts), while points before this date used the per-rem-with-cards universe. Expect a visible discontinuity on this date in the **Document Card Shield** and **Knowledge Base Card Shield** charts — typically a step in the Universe Size line (from the rem count to the larger card count) and small adjustments to the Relative Priority % and Weighted Shield lines. The IncRem charts are unaffected. The discontinuity is a one-time effect of the universe change; the trend resumes normally from this date forward.
+
 ---
 
 ## v0.2.259 - May 26th, 2026
