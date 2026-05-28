@@ -406,8 +406,8 @@ To stay aligned with the [Study Dashboard](Study-Dashboard) and Practiced Queues
 
 Results are session-cached so reopening the popup in the same session is instant; flipping the toggle or the period re-runs the aggregation (typically a few seconds for tens of thousands of cards) and updates the cache. A "Computed N seconds ago over X cards — Recompute" pill at the top of the tab lets you force a fresh run.
 
-> **Important Note on Cards vs. Rems:**
-> When viewing the Weighted Shield metrics for Flashcards, you will see a count of **"Rems with Cards"**. It is critical to understand that this metric tracks *Rems*, not individual flashcards! Since a single Rem can generate multiple individual flashcards, the number of "Rems with cards" will always be smaller than the total flashcard count displayed in RemNote's native UI. A "due/unprocessed" Rem in this context means a prioritized Rem that currently possesses at least one active, due flashcard in the queue.
+> **Note on Cards bucketing:**
+> The Weighted Shield of Flashcards is bucketed **per card** (matching the Card Priority × Memory Analytics tab): each card is one item, inherits its owning Rem's priority, and its own `nextRepetitionTime` decides whether it counts as due. A Rem that owns 5 cards contributes 5 items at the same priority — so the deciles, the headline ⚖️ % value, and the due counts reflect the actual flashcard population rather than the smaller "Rems with cards" count. Earlier versions of the plugin bucketed by Rem (any due card → the Rem counted as due); switching to per-card aligns the shield with how RemNote actually schedules and reviews.
 
 > [!NOTE]
 > Both **Shields** can be toggled on and off the queue toolbar in the plugins [Settings](Plugin-Settings-Reference#queue-display).

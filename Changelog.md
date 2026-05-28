@@ -28,6 +28,10 @@ The [Weighted Shield Breakdown popup](Prioritization-&-Sorting#weighted-shield) 
 
 The [Study Dashboard](Study-Dashboard) period picker gained a **Since…** preset that filters from a chosen day through today. The last-selected period (preset + custom dates) is now persisted in device-local storage and restored on next open instead of always defaulting to "This Year".
 
+### ✨ Improvement: Weighted Shield of Cards — Per-Card Bucketing
+
+The [Weighted Shield of Cards](Prioritization-&-Sorting#weighted-shield) (the ⚖️ value in the queue toolbar, in the in-queue popup, and in the `wsh` popup's main tab) is now bucketed **per card** instead of per "Rem with Cards". Each card is one item, inherits its owning Rem's priority, and its own `nextRepetitionTime` decides whether it counts as due. This aligns the shield with how RemNote actually schedules and reviews — and with the per-card buckets used by the new Card Priority × Memory Analytics tab. The headline ⚖️ % will shift for users with multi-card rems (e.g. cloze cards, concept/descriptor pairs); row counts now reflect the actual flashcard population. The IncRem shield is unchanged.
+
 ---
 
 ## v0.2.259 - May 26th, 2026
