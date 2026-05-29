@@ -369,6 +369,20 @@ Immediately below each bucket table (one for the Knowledge Base scope, one for t
 
 This lets you answer questions the fixed deciles can't — e.g. *"How protected is everything I've prioritized at 25 or less (25 or more important)?"* or *"What share of my total weighted workload sits in my top-50 items?"* — without leaving the popup. The slider is fully interactive in both the Flashcard and Incremental Rem Weighted Shield popups, and works for both the KB-wide and Document-scoped sections side by side.
 
+**Default position — the Monthly Higher Shield:**
+
+Rather than opening at the bottom of the priority axis, the slider auto-positions to the **highest absolute-priority shield value reached in the last 30 days** for that scope (KB or Document) and item type (Flashcards or Incremental Rems) — read from the same per-day records that drive the [Priority Shield Graph](Plugin-Widgets-Reference#44-priority-shield-graph). A small caption directly under the slider explains the gap:
+
+> 📈 **Monthly higher shield:** priority ≤ **N** → **X** due to catch up
+
+When the current scope already covers everything up to that cutoff (no due items at-or-above the historical high), the caption switches to:
+
+> ✓ **At monthly higher priority shield (≤ N)**
+
+The catch-up count is anchored to the historical cutoff and does not change as you drag the slider — so the message keeps its meaning while you use the slider to explore other thresholds. If the lookup finds no history for the last 30 days (fresh KB, never-seen document), the slider falls back to the bottom-of-axis default and the caption is hidden. Cards and Incremental Rems are looked up independently against their respective shield-history keys, so each section shows its own historical high.
+
+The same `priority ≤ N → X due to catch up` summary, computed live for both scopes (KB / Doc) and both item kinds (IncRem / Cards), is also surfaced in the [Practiced Queues live dashboard](History-Queue-Dashboard-and-Mastery-Drill#monthly-higher-shield-catch-up) in the right sidebar — so you can keep an eye on it without opening the popup.
+
 **Why "Weight processed" differs from "Processed %":**
 
 The popup header shows two separate figures that often diverge significantly, and understanding the difference is the key to reading this metric correctly:

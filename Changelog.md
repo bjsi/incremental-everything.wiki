@@ -2,6 +2,36 @@
 
 This page documents the major changes and improvements for each version of the Incremental Everything (Plus) plugin.
 
+## v0.2.267 - May 29th, 2026
+
+### ✨ New: Threshold Slider Opens at the Monthly Higher Shield + Catch-Up Hint
+
+The interactive **Absolute Priority threshold slider** in the [Weighted Shield Breakdown popup](Prioritization-&-Sorting#weighted-shield) (under each KB and Document section) no longer opens at the bottom of the priority axis. It now opens at the **highest absolute-priority shield value reached in the last 30 days** for that scope and item type — the historical-high cutoff recorded on the [Priority Shield Graph](Plugin-Widgets-Reference#44-priority-shield-graph).
+
+A small caption appears directly under the slider summarizing the catch-up gap:
+
+> 📈 **Monthly higher shield:** priority ≤ **N** → **X** due to catch up
+
+…or, when you're already past the historical high:
+
+> ✓ **At monthly higher priority shield (≤ N)**
+
+The catch-up count is fixed to the historical cutoff (not the slider's current position), so it remains meaningful while you drag the slider to explore other thresholds. Lookups are per scope and per item type — KB-IncRem, KB-Card, Doc-IncRem, Doc-Card — each reading from its matching shield-history storage key with the same KB-partition fallbacks the shield graph uses.
+
+### ✨ New: Monthly Higher Shield Panel in the Live Session Dashboard
+
+The [Practiced Queues live dashboard](History-Queue-Dashboard-and-Mastery-Drill#practiced-queues-history--live-dashboard) (right sidebar) now shows a compact **📈 Monthly Higher Shield** block at the bottom of the active session card, listing up to four rows — KB-IncRem, KB-Card, Doc-IncRem, Doc-Card — each with the same `priority ≤ N → X due to catch up` / `✓ at monthly higher priority shield` message used in the Weighted Shield popup.
+
+The due counts are computed from the same in-memory session caches (`allIncrementalRemKey`, `allCardPriorityInfoKey`, the scope set, and the seen-in-session lists) used by the in-queue tooltip, so the numbers **drain live** as you review items in the current session.
+
+### ✨ Improvement: Practiced Queues Dashboard Auto-Focus — Handshake Retry
+
+The `Auto focus Queue Dashboard` setting opens the Practiced Queues tab in the right sidebar automatically when you enter a queue. Previously, when the sidebar wasn't already open, RemNote's own AI Tutor tab would steal focus during the same `QueueEnter` event and the Practiced Queues tab wouldn't surface without a manual click. A single 600 ms retry helped only some of the time.
+
+The opener now uses a **handshake**: the widget writes a session-storage flag on mount, and the QueueEnter focus call polls for that flag, re-issuing `openWidgetInRightSidebar('practiced_queues')` until the widget acknowledges or a 3-second deadline is hit. In practice the second attempt wins reliably.
+
+---
+
 ## v0.2.260 - May 27th, 2026
 
 ### ✨ New: Card Priority × Memory Analytics Tab in the Weighted Shield Popup
