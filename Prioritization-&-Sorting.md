@@ -24,6 +24,7 @@ To get the most out of Incremental Everything, it's essential to understand how 
   - [1) Incremental Rem Randomness](#1-incremental-rem-randomness)
   - [2) Flashcard Randomness](#2-flashcard-randomness)
   - [3) Flashcard Ratio](#3-flashcard-ratio)
+  - [How Randomness Works: The Priority-Weighted Lottery](#how-randomness-works-the-priority-weighted-lottery)
 - [Priority Shield](#priority-shield)
   - [What it Measures](#what-it-measures)
   - [How to Interpret It](#how-to-interpret-it)
@@ -255,8 +256,11 @@ Presets are scoped to the active Knowledge Base, just like the settings themselv
 
   *  This slider adjusts how strictly the queue follows your priority settings.
   *  **`0%` (Default):** The queue is sorted strictly by priority. Your highest-priority (lowest number) items will always appear first.
-  *  **`100%` (Max):** Priority is completely ignored, and all due incremental items are presented in a random order.
-  *  Increasing randomness can be useful for discovering older, lower-priority items you might otherwise not see.
+  *  **`100%` (Max):** Every due incremental item is eligible to be reshuffled — but **not uniformly**. Higher-priority items remain far more likely to surface first, following the [Priority-Weighted Lottery](#how-randomness-works-the-priority-weighted-lottery) described below.
+  *  Increasing randomness can be useful for discovering older, lower-priority items you might otherwise not see — without letting them crowd out the items closest to your [Priority Shield](#priority-shield).
+
+> [!NOTE]
+> Randomness is no longer a blind shuffle. The portion of the queue it randomizes is filled by a **priority-weighted draw**, so the items it pulls forward are still biased toward higher priority. See [How Randomness Works: The Priority-Weighted Lottery](#how-randomness-works-the-priority-weighted-lottery).
 
 **💡 Pro-Tip for an Efficient Learning:**
 
@@ -266,6 +270,7 @@ The default is set to "0" (strict priority ordering) only to avoid confusion to 
 ###  2) Flashcard Randomness
 
 - Similar purposes of the Incremental Rem Randomness, but this setting is used solely to the creation of [[Priority Review Document]]s. It does not affect the regular RemNote flashcard queue (it cannot be managed by a plugin). If you want review your high priority flashcards first, you MUST create a [[Priority Review Document]] and enter the queue in that document.
+- Like the Incremental Rem slider, the randomness it adds is **priority-weighted**, not uniform — see [How Randomness Works: The Priority-Weighted Lottery](#how-randomness-works-the-priority-weighted-lottery). The new weighting takes effect on **newly generated** Priority Review Documents.
 
 
 ### 3) Flashcard Ratio
@@ -287,6 +292,54 @@ Use the Flashcard Ratio slider to tailor each study session to your goals.
 *  **To manage a large flashcard backlog:** Set the slider to a higher ratio, like **8-10 cards** per incremental rem. This dedicates more time to your existing reviews, ensuring you don't fall behind while still introducing new material to keep sessions engaging, while at the same time avoids boredom for not seeing new material.
 
 *  **To focus on new content:** If your flashcard queue is manageable, set the slider to a lower ratio, like **4-6 cards** per incremental rem. This prioritizes your incremental reading and learning, allowing you to make faster progress through your articles, books, and videos, while ensures your review material will not be forgotten.
+
+---
+
+### How Randomness Works: The Priority-Weighted Lottery
+
+Both randomness sliders above — [Incremental Rem Randomness](#1-incremental-rem-randomness) and [Flashcard Randomness](#2-flashcard-randomness) — share the same engine. Understanding it helps you reason about *what* you'll actually see when you turn randomness up.
+
+#### The goal
+
+Prioritization should guarantee two things at once:
+
+1. **Higher-priority items get reviewed more.** The closer an item is to your [Priority Shield](#priority-shield), the more often it should appear.
+2. **Lower-priority items still get a real chance.** Setting a flashcard to priority 80 should make it *rare* — never *invisible*. You should still stumble on the occasional "golden nugget" buried deep in your collection.
+
+#### Why the old behavior fell short
+
+Randomness used to be applied as **blind uniform swaps**: a number of swaps proportional to your slider value, each one exchanging two items picked *completely at random* from anywhere in the queue. The trouble is that a uniform swap has **no sense of distance**. An item one rank below your cutoff and an item in the very *last* quartile had the **exact same** chance of being pulled forward into your session.
+
+The practical consequence: as soon as you raised randomness, the "random" part of your reviews was spread **flat** across every priority level. You'd spend about as much effort on your lowest-priority material as on the items just past your shield — which defeats the purpose of prioritizing in the first place.
+
+#### What it does now
+
+The slider still randomizes the **same amount** of the queue (so your saved [presets](#saved-presets) behave exactly as before, and `0%` is still strict priority order). The difference is *how* the randomized slots are filled: instead of a uniform draw, the items competing for the **earlier** positions are drawn with probability proportional to their **Weighted-Shield weight**:
+
+```
+W = e^(−2.3026 × p/100)
+```
+
+…where `p` is the item's priority percentile. This is the **same curve** used by the [Weighted Shield Breakdown](#weighted-shield), where a top-priority item (`p = 0`) weighs about **10×** a bottom-priority one (`p = 100`). The randomness is now a **lottery with weighted tickets**: high-priority items hold far more tickets, but every item holds at least one.
+
+#### What you can expect
+
+The flat tail becomes a **smooth, decaying gradient**. With the default settings:
+
+| Comparison | Old (uniform) | New (weighted) |
+| :--- | :---: | :---: |
+| 2nd quartile vs. **last** quartile | 1× (equal) | **~3× more likely** |
+| Each 10-percentile step down in priority | no change | **~1.26× less likely** |
+| Top decile vs. bottom decile (per item) | 1× (equal) | **~8× more likely** |
+| Chance of the lowest-priority items | same as everything else | small but **never zero** |
+
+So a 2nd-quartile item now genuinely outdraws a 3rd-quartile item, which outdraws a 4th — exactly the decreasing-effort profile prioritization is meant to produce — while your deep, low-priority material still resurfaces now and then.
+
+> [!NOTE]
+> **Where it applies:** the live queue's Incremental Rem injection (Incremental Rem Randomness) **and** the [[Priority Review Document]] for both IncRems and flashcards (Flashcard Randomness). In-order review mode is left untouched, since it follows document order rather than priority. Priority Review Documents adopt the new weighting on **newly generated** documents.
+
+> [!TIP]
+> **Advanced — tuning the steepness.** The decay constant `k` (default `2.3026 = ln 10`, the 10× curve) is configurable in synced storage under `weightSelectionK`. A **larger** `k` favors high priority more aggressively (low-priority items appear more rarely); a **smaller** `k` flattens the curve toward the old uniform behavior. Most users never need to touch it — the default mirrors the Weighted Shield exactly, so the analytics and the queue tell one consistent story.
 
 ---
 

@@ -8,6 +8,7 @@
 * **4. Mastering the Queue: [Prioritization & Sorting](Prioritization-&-Sorting)**
   * [Priorities for Flashcards](Priorities-for-Flashcards)
   * [Priority Review Document](Priority-Review-Document)
+  * [Priority-Weighted Randomness (Lottery)](Prioritization-&-Sorting#how-randomness-works-the-priority-weighted-lottery)
 * **5. Advanced Workflows & Use Cases**
   * [PDF Incremental Reading Workflow](PDF-Incremental-Reading-Workflow)
   * [Create Incremental Rem from PDF Highlights](Create-Incremental-Rem-from-PDF-Highlights)

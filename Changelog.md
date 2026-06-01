@@ -2,6 +2,26 @@
 
 This page documents the major changes and improvements for each version of the Incremental Everything (Plus) plugin.
 
+## v0.2.269 - June 1st, 2026
+
+### ✨ Improvement: Priority-Weighted Randomness (the "Sorting Criteria" lottery)
+
+The **[Incremental Rem Randomness](Prioritization-&-Sorting#1-incremental-rem-randomness)** and **[Flashcard Randomness](Prioritization-&-Sorting#2-flashcard-randomness)** sliders now distribute their randomness by **priority weight** instead of uniformly. See the new section: **[How Randomness Works: The Priority-Weighted Lottery](Prioritization-&-Sorting#how-randomness-works-the-priority-weighted-lottery)**.
+
+**The problem it fixes.** Previously, randomness was applied as blind uniform swaps: `randomness × N` swaps that each picked *both* endpoints uniformly at random. A side effect was that the randomized "tail" was **flat** — an item one rank below your priority cutoff and an item in the *last* quartile were pulled forward with **equal** probability. So once you turned randomness up, you spent roughly the same effort on near-cutoff items as on the lowest-priority items in your collection — the opposite of what prioritization is supposed to guarantee.
+
+**What's new.** The same number of items is still randomized (so your slider values and saved presets behave identically, and `0%` is still strict priority order), but the items competing for the *earlier* of those randomized slots are now drawn with probability proportional to the **Weighted-Shield weight** `W = e^(−2.3026 × p/100)` — the very same curve shown in the [Weighted Shield Breakdown](Prioritization-&-Sorting#weighted-shield), where a top-priority item weighs ~**10×** a bottom-priority one. The result is a **smooth gradient** instead of a flat tail:
+
+- A **2nd-quartile** item is now ~**3×** more likely to surface than a **last-quartile** item (they used to be equally likely).
+- Each 10-percentile step down in priority is ~**1.26×** less likely to appear.
+- Yet **every** item keeps a real, non-zero chance — a priority-80 card is rarer, but never permanently invisible.
+
+**Where it applies.** Both the **live queue's Incremental Rem injection** *and* the **[Priority Review Document](Priority-Review-Document)** (IncRems and flashcards). `in-order` review mode is left untouched (it follows document order, not priority). Priority Review Documents pick up the new behavior on **newly generated** documents.
+
+**Advanced.** The decay steepness `k` (default `2.3026 = ln 10`, i.e. the 10× curve) is configurable via synced storage (`weightSelectionK`): larger `k` favors high priority more steeply (low-priority items appear more rarely); smaller `k` flattens toward uniform.
+
+---
+
 ## v0.2.267 - May 29th, 2026
 
 ### ✨ New: Threshold Slider Opens at the Monthly Higher Shield + Catch-Up Hint
