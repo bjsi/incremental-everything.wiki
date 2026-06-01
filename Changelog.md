@@ -20,6 +20,14 @@ The **[Incremental Rem Randomness](Prioritization-&-Sorting#1-incremental-rem-ra
 
 **Advanced.** The decay steepness `k` (default `2.3026 = ln 10`, i.e. the 10× curve) is configurable via synced storage (`weightSelectionK`): larger `k` favors high priority more steeply (low-priority items appear more rarely); smaller `k` flattens toward uniform.
 
+### ✨ Improvement: Randomness Default Raised to 10% + Gentler Slider Curve
+
+Now that randomness is priority-safe (above), the [Sorting Criteria](Prioritization-&-Sorting#sorting-criteria) sliders were retuned to encourage healthy exploration:
+
+- **Default Incremental Rem Randomness raised from 0% → 10%.** A small slice of every session now surfaces lower-priority "golden nuggets" out of the box, while the queue stays strongly biased toward high-priority items. (Flashcard Randomness was already 10%.) This only affects users who have never set a value; saved [presets](Prioritization-&-Sorting#saved-presets) and any value you've chosen are untouched.
+- **Slider curve softened from cubic to quadratic.** The randomness sliders are still non-linear (fine control over small values near the left), but the middle of the slider now reaches a meaningful **~25%** instead of a timid ~12.5%, making moderate randomness easier to dial in. The displayed percentage remains the *actual* fraction randomized. No data migration — only the slider's rendered position changes, so existing values keep working.
+- **Labels updated.** The old "*% of Items Swapped*" caption (there are no swaps anymore) now reads "*% randomized (priority-weighted)*", with a hint that higher values stay priority-safe.
+
 ---
 
 ## v0.2.267 - May 29th, 2026

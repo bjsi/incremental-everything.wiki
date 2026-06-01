@@ -255,16 +255,20 @@ Presets are scoped to the active Knowledge Base, just like the settings themselv
 ###  1) Incremental Rem Randomness
 
   *  This slider adjusts how strictly the queue follows your priority settings.
-  *  **`0%` (Default):** The queue is sorted strictly by priority. Your highest-priority (lowest number) items will always appear first.
+  *  **`10%` (Default):** Most of the queue follows strict priority order, while a small slice is randomized via the priority-weighted lottery — dedicating a little of every session to surfacing lower-priority "golden nuggets" without disturbing your high-priority core.
+  *  **`0%`:** The queue is sorted strictly by priority. Your highest-priority (lowest number) items will always appear first.
   *  **`100%` (Max):** Every due incremental item is eligible to be reshuffled — but **not uniformly**. Higher-priority items remain far more likely to surface first, following the [Priority-Weighted Lottery](#how-randomness-works-the-priority-weighted-lottery) described below.
   *  Increasing randomness can be useful for discovering older, lower-priority items you might otherwise not see — without letting them crowd out the items closest to your [Priority Shield](#priority-shield).
 
 > [!NOTE]
-> Randomness is no longer a blind shuffle. The portion of the queue it randomizes is filled by a **priority-weighted draw**, so the items it pulls forward are still biased toward higher priority. See [How Randomness Works: The Priority-Weighted Lottery](#how-randomness-works-the-priority-weighted-lottery).
+> Randomness is no longer a blind shuffle. The portion of the queue it randomizes is filled by a **priority-weighted draw**, so the items it pulls forward are still biased toward higher priority. See [How Randomness Works: The Priority-Weighted Lottery](#how-randomness-works-the-priority-weighted-lottery). Because of this, **higher slider values are now safe** — they explore deeper into your collection while keeping the priority gradient intact.
+
+> [!NOTE]
+> **Slider feel:** the slider is intentionally non-linear (the displayed percentage is the *actual* fraction randomized). It eases in so you get fine control over small values near the left, while the middle of the slider reaches a meaningful ~25%. Drag further right for more aggressive exploration.
 
 **💡 Pro-Tip for an Efficient Learning:**
 
-The default is set to "0" (strict priority ordering) only to avoid confusion to new users. As soon as you get used to Incremental Reading, set a degree of randomness to ensure you will dedicate a small amount of your study time to dive into material that can bring you valuable insights and "golden nuggets"!
+The default is **10%** — a gentle amount of randomness now that it's priority-safe. Feel free to raise it as you get comfortable with Incremental Reading: a higher degree of randomness dedicates more of your study time to diving into material that can bring you valuable insights and "golden nuggets", and thanks to the priority-weighted lottery your high-priority items still come first.
 
 
 ###  2) Flashcard Randomness

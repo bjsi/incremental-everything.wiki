@@ -13,10 +13,10 @@ Here is a complete breakdown of how the plugin decides which incremental item to
 2.  **Filters for Due Items**
     Next, the plugin takes this priority-sorted list and filters it down, keeping only the items that are currently ready for review. It does this by checking if an item's `nextRepDate` is today or any day in the past. The result is a perfectly ordered list of all your due items, with the highest-priority ones at the top.
 
-3.  **Applies Controlled Randomness (The "Shuffle")**
-    This is where the "[Sorting Randomness](Prioritization-&-Sorting#sorting-criteria)" setting comes into play. After creating the perfectly sorted list of due items, the plugin applies a degree of "shuffling".
-    * **At 0% randomness (the default):** No shuffling occurs. The list remains perfectly sorted by priority, and the plugin will deterministically show you the highest-priority due item.
-    * **At >0% randomness:** The plugin performs a series of random swaps on the items in the sorted list. A higher randomness setting results in more shuffling. This introduces a controlled chance for a lower-priority (but still due) item to appear before a higher-priority one, achieving the aim of preservation of strict priorities with a tiny bit of serendipity. *Note: The randomness slider is built on an exponential curve—reserving the first 50% of the slider dial specifically for safely fine-tuning low amounts of randomness.*
+3.  **Applies Controlled Randomness (The Priority-Weighted Lottery)**
+    This is where the "[Sorting Randomness](Prioritization-&-Sorting#sorting-criteria)" setting comes into play. After creating the perfectly sorted list of due items, the plugin randomizes a portion of it.
+    * **At 0% randomness:** No shuffling occurs. The list remains perfectly sorted by priority, and the plugin will deterministically show you the highest-priority due item.
+    * **At 10% (the default) and above:** The plugin randomizes a slice of the list via a **[priority-weighted lottery](Prioritization-&-Sorting#how-randomness-works-the-priority-weighted-lottery)**. Rather than blind swaps, the items pulled forward are drawn with probability proportional to their priority weight, so a higher-priority (but lower-ranked) item is far more likely to surface than a deep, low-priority one — while every item keeps a real, non-zero chance. This preserves strict priorities with a controlled bit of serendipity, and because it is priority-weighted, **higher settings stay safe**. *Note: the slider is non-linear (eases in), so the left portion finely tunes small amounts while the middle reaches a meaningful ~25%.*
 
 4.  **Selects the Top Card**
     Finally, the plugin picks the item at the very top of this final, potentially shuffled list and presents it to you in the queue.
