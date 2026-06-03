@@ -42,6 +42,8 @@ If you need a destination that doesn't exist yet (e.g., "Section D" under "Chapt
 4. Press `Enter` to create it
 5. The new Rem is now selected — press `Enter` again to use it as destination
 
+**Automatic heading level:** new child Rems are styled as a heading one level deeper than their parent, so your structure stays visually nested. An `H1` parent yields an `H2` child, `H2` → `H3`, `H3` → `H4`, `H4` → `H5`, and `H5` → `H6` (the deepest level RemNote supports; `H6` parents keep `H6` children). If the parent isn't a heading, the child defaults to `H4`.
+
 ## What Happens Automatically
 
 - **New Rem**: Created under your chosen parent with the highlight text + a pinned reference to the source

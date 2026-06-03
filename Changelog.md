@@ -2,6 +2,14 @@
 
 This page documents the major changes and improvements for each version of the Incremental Everything (Plus) plugin.
 
+## v0.2.270 - June 3rd, 2026
+
+### ✨ Improvement: Deeper Heading Levels for Inline Child Rems
+
+When you [create a child Rem inline](Create-Incremental-Rem-from-PDF-Highlights#creating-children-inline) in the Parent Selector, its heading level now follows the parent's full hierarchy down to `H6`. Previously only `H1`→`H2` was handled (everything else fell back to `H3`); now `H3`→`H4`, `H4`→`H5`, and `H5`→`H6` nest correctly, with non-heading parents defaulting to `H4`. Because the SDK's `setFontSize` only accepts `H1`–`H3`, levels `H4`–`H6` are applied via the Header powerup's `Size` slot, and a styling failure can no longer abort child creation.
+
+---
+
 ## v0.2.269 - June 1st, 2026
 
 ### ✨ Improvement: Priority-Weighted Randomness (the "Sorting Criteria" lottery)
