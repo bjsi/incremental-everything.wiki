@@ -338,39 +338,45 @@ After fixing issues:
 ## 🧹 Rogue CardPriority Tags Sanitization
 
 ### Overview
-A "rogue" CardPriority tag happens when the plugin's internal property slots (like `History`, `Created`, `Priority Source`, `Last Updated`) or other structural rems accidentally receive a `CardPriority` powerup. This does not affect user flashcards but can inflate the "rems processed" counts and clutter the knowledge base. 
+A "rogue" `CardPriority` tag is the powerup sitting on a rem that is **not** a flashcard — a tag slot (`Subtítulo`, `Autor`, …), a property value, a reading-log entry, a chapter heading, or a plain list item. Rogue tags don't affect your real flashcards, but they clutter the knowledge base and inflate the "rems processed" counts.
 
-The plugin provides a robust, two-tier sanitization system to find and remove these tags safely, without destroying legitimate flashcard metadata.
+**Where they came from (fixed in v0.2.272).** The inheritance cascade used to walk *every* descendant of a rem whose priority changed and tag all of them, regardless of whether they had cards. As of v0.2.272 the cascade only touches descendants that genuinely own flashcards, so **no new rogue tags are created**. The sanitizer below cleans up tags created by older versions.
 
 ### How to run the Sanitizer
 
 #### For the Entire Knowledge Base (Batch)
-Use the global command to scan your entire knowledge base and safely remove rogue tags in bulk:
+Use the global command to scan your entire knowledge base and remove rogue tags in bulk:
 1. **Press `Ctrl+/`** (or `Cmd+/` on Mac)
 2. **Type:** `Sanitize Rogue CardPriority Tags`
 3. **Press Enter**
 
+You'll get a batch confirmation dialog (in chunks of 20) listing the rems about to be cleaned, then a summary toast — including how many legitimate anchors were **preserved**.
+
 #### For a Specific Rem (Debug Widget)
-If you are investigating a specific rem and want to inspect and sanitize its properties directly:
+To inspect and clean a single rem and its descendants:
 1. Navigate to the rem in the editor.
 2. Type `/debug` to open the **Debug Widget** below the rem.
-3. The widget will list all children and properties. If it detects any rogue tags on properties, a **Sanitize** button will appear in the widget.
-4. Click the **Sanitize** button to instantly clean up just that specific rem and its properties.
+3. Under **Card Priority Powerup**, click **Sanitize Rogue Tags**. This runs the *same* authoritative scan as the global command, scoped to this rem's subtree.
 
-### The Two-Tier System
+> [!TIP]
+> Before cleaning, click **Dump Slot Structure** (same section of the Debug Widget) to print a `console.table` of every node carrying `CardPriority` and/or cards — with card counts, source, and a per-node classification (`ok-card` / `inheritance-anchor` / `rogue-no-card`). This lets you confirm exactly what will be removed and what will be kept.
 
-#### Tier 1: Guaranteed Rogue Properties
-These are tags tied directly to the plugin's own defined slots. The system safely identifies these by checking RemNote's internal slot definition IDs. 
-- **Action:** You will be prompted with a batch confirmation dialog showing exactly which slots were found. Upon your confirmation, they are safely removed in chunks.
+### How a tag is classified
 
-#### Tier 2: Suspicious Properties
-These are property nodes from other plugins or external sources that have the `CardPriority` tag but **0 flashcards**. Since some third-party plugins (like custom dictionaries) legitimately use property nodes to generate flashcards, these cannot be automatically deleted.
-- **Action:** The system will prompt you to review these "suspicious" properties **one by one**. You can manually inspect each rem and decide whether the tag should be kept or removed.
+Detection is **authoritative**: it uses the global card index (`plugin.card.getAll()`) — not `rem.getCards()`, which under-reports cards on paused/disabled rems — to decide whether a tagged rem owns any flashcards. A rem with cards is always left alone. A rem with **no cards** is then classified by the powerup's **source**:
+
+| Source | Meaning | Action |
+|---|---|---|
+| `inherited` / `default` / *(empty)* | A cascade artifact — the tag was propagated/defaulted, not set on purpose. | **Rogue** → offered for bulk removal. |
+| `manual` | You set this priority yourself (e.g. a priority anchor on a folder/document). | **Preserved** — never offered for deletion. |
+| `incremental` | Left behind when an IncRem was dismissed, so its descendants keep inheriting its priority (second only to `manual` in importance). | **Preserved** — never offered for deletion. |
+
+Card-less `manual` and `incremental` tags are legitimate **inheritance anchors**. The sanitizer reports how many it preserved (and lists them in the console) but **never deletes them**. To remove one deliberately, use the **Clear Card Priority** button in the [Priority widget](Priorities-for-Flashcards#setting--managing-priorities).
 
 ### Safety Guarantees
-- The sanitizer **never** touches legitimate flashcards (it specifically checks that `getCards()` returns 0 before flagging a rem).
-- Structural rems (like folders or documents used for inheritance) are preserved.
-- The process is entirely read-only during the detection phase, preventing accidental creation of missing property slots.
+- The sanitizer **never** touches a rem that owns flashcards (verified against the global card index, which counts cards on paused and disabled rems too).
+- Legitimate inheritance anchors (`manual` / `incremental` source, no cards) are preserved and are not offered for deletion.
+- Detection is read-only; nothing is written until you confirm a removal batch.
 
 ---
 

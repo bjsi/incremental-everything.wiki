@@ -200,6 +200,7 @@ In **Full Mode**, the plugin **automatically cascades inheritance** whenever you
 
 *   The cascade runs silently in the background — the popup closes immediately with no delay.
 *   Descendants with `inherited` card priority (that haven't been manually overridden) update automatically.
+*   The cascade only touches descendants that **actually own flashcards** (and existing inheritance anchors). Non-flashcard nodes — tag slots, property values, list items — are never tagged; they still inherit the priority dynamically without a physical `cardPriority` tag. (Earlier versions tagged the whole subtree indiscriminately, which produced [rogue CardPriority tags](Troubleshooting#-rogue-cardpriority-tags-sanitization); fixed in v0.2.272.)
 *   This covers both **Flashcard priority** saves and **Incremental Rem priority** saves (for descendants whose inherited card priority traces back to that IncRem).
 *   **5-second debounce:** Rapid consecutive saves within a 5-second window are consolidated — all changed Rems accumulate and cascade together after 5 seconds of quiet. Same-Rem duplicate requests are deduplicated automatically.
 

@@ -2,6 +2,32 @@
 
 This page documents the major changes and improvements for each version of the Incremental Everything (Plus) plugin.
 
+## v0.2.272 - June 9th, 2026
+
+### 🐛 Fix: Rogue CardPriority Tags — Root-Cause Prevention + Rebuilt Sanitizer
+
+Fixed the source of "rogue" `CardPriority` powerups — tags that appeared on rems that are **not** flashcards (tag slots, property values, reading-log entries, chapter headers, list items), cluttering the knowledge base and inflating processed-rem counts. See the rewritten **[Rogue CardPriority Tags Sanitization](Troubleshooting#-rogue-cardpriority-tags-sanitization)** guide.
+
+**Root cause (now fixed).** The inheritance cascade (`recalculateTreeInheritance`) walked **every** descendant of a rem whose priority changed and stamped `CardPriority` on all of them — slots and list items included — because the priority lookup never returns "no priority" (it synthesizes an `inherited`/`default` value). It now **only touches descendants that genuinely own flashcards**, using the authoritative global card index (`plugin.card.getAll()`) as the source of truth. Tagless descendants still inherit dynamically, so nothing is lost; non-flashcard nodes are simply never tagged again.
+
+**Authoritative detection.** Both the global command and the per-rem Debug button now share one card-index + source-based classifier (the previous heuristic matched internal slot-definition references and missed almost everything). A `CardPriority` tag on a rem with **no cards** is classified by its **source**:
+- `inherited` / `default` / empty → **rogue** (a cascade artifact) — offered for bulk removal.
+- `manual` / `incremental` → **legitimate inheritance anchor** — **preserved and never offered for deletion**. (`incremental` anchors are left behind when a dismissed IncRem hands its priority to descendants; they rank second only to `manual`.) To remove one deliberately, use the per-rem **Clear Card Priority** control.
+
+The card check correctly counts cards on **paused** and **disabled** rems too (it uses `plugin.card.getAll()`, which `rem.getCards()` under-reports), so a real flashcard inside a paused deck is never mistaken for rogue.
+
+**Per-rem "Sanitize Rogue Tags" button now works.** The Debug Widget button previously used the old reference-based heuristic and couldn't cure these rems; it now runs the same authoritative scan over the rem and its descendants.
+
+### ✨ New: "Dump Slot Structure" Diagnostic (Debug Widget)
+
+The [Debug Widget](Plugin-Widgets-Reference) gains a **Dump Slot Structure** button under the Card Priority section. It walks the focused rem and all descendants and prints a `console.table` of every node carrying `CardPriority` and/or cards — showing card counts (both APIs), source, structural flags, and a classification (`ok-card` / `inheritance-anchor` / `rogue-no-card`) — so you can confirm exactly which nodes are rogue before cleaning.
+
+### ✨ Improvement: Reference Text Resolved in Rem Labels
+
+`safeRemTextToString` (used across sanitize dialogs, the structure dump, PDF source names, tag lists, and more) now resolves **rem references** to the referenced rem's text. Previously a value whose text was just a reference (e.g. a `Decks In — [Vocabulary]` slot) displayed as "Untitled"; it now shows the referenced text. Only reference-bearing text pays the lookup cost — plain text keeps the fast path, and corrupt rich text still falls back to the robust extraction path.
+
+---
+
 ## v0.2.270 - June 3rd, 2026
 
 ### ✨ Improvement: Deeper Heading Levels for Inline Child Rems

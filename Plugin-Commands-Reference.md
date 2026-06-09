@@ -221,6 +221,9 @@ These commands tag a Rem with one of the [[Queue Display Utilities|Utilities#que
 - **Remove All CardPriority Tags**
   Bulk maintenance to wipe priorities across a scope. Use with caution.
 
+- **Sanitize Rogue CardPriority Tags**
+  Scans the whole knowledge base and removes "rogue" `cardPriority` tags — the powerup sitting on rems that own **no flashcards** with an `inherited`/`default` source (cascade artifacts on tag slots, property values, list items, etc.). Legitimate inheritance anchors (`manual`/`incremental` source, no cards) are preserved and never offered for deletion. Removals are confirmed in batches. 📖 See [[Troubleshooting#-rogue-cardpriority-tags-sanitization|Troubleshooting]].
+
 - **Cancel No Inc Rem Timer**
   Stops system checks when queues are temporarily empty.
 
