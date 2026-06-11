@@ -262,6 +262,60 @@ The snapshot is session-scoped and **single-slot**: starting a new restructure o
 
 ---
 
+# Bulletize Inline Selected Text
+
+Toggles a `• ` (bullet glyph + space) prefix at the start of each line **within a single rem**, across a multi-line selection. Built for the common case where a **PDF highlight flattens a real bullet list into soft-wrapped text** — RemNote keeps the visual lines inside one rem (joined by `Shift+Enter` soft line breaks) but drops the original bullet markers. Re-adding `• ` by hand at every line start is tedious, especially when you're prepping a highlight to become an [Incremental Rem](Create-Incremental-Rem-from-PDF-Highlights).
+
+![](https://i.imgur.com/06IHTFp.png)
+<!-- Replace the placeholder above with a real before/after screenshot when available. -->
+
+## How to invoke
+
+Run **`Bulletize Inline Selected Text`** (quick code `bul`) or press **`Opt+Shift+8` / `Alt+Shift+8`**.
+
+> The default binding is `Opt+Shift+8` because `Opt+8` already types the `•` glyph itself, and `Ctrl/Cmd+Shift+8` is the "bulleted list" shortcut in Google Docs and Word — so `Opt+Shift+8` is the natural analog. You can rebind it in RemNote's keyboard-shortcut settings.
+
+## What it does
+
+It is a **toggle**, evaluated over the lines your selection touches:
+
+- If **every non-empty selected line already starts with `• `**, the prefix is **stripped** from all of them.
+- Otherwise, `• ` is **added** to the selected lines that don't already have it (lines already bulleted are left as-is, so you never get a double bullet).
+
+Empty lines (e.g. the blank line a `\n\n` produces between a heading and its list) are skipped.
+
+### Selection modes
+
+- **Multi-line text selection** → operates on every line the selection intersects. A partial selection still bulletizes whole lines: the start is expanded back to the beginning of its line, so you don't have to select from the exact line start.
+- **Collapsed cursor (no selection) or a whole-rem selection** → bulletizes the rem's **entire front text** in one shot. Handy for "bulletize this whole rem" — click into it and hit the shortcut.
+
+### Example
+
+Before (one rem, soft line breaks; the first four lines were bulleted manually, the rest weren't):
+
+```
+a. Engine characteristics
+
+• Type of engine and its BHP.
+• Type of propeller – RH, LH or CPP.
+• Critical RPM,
+• Minimum number of consecutive start,
+Astern power is %age of ahead power
+Emergency full ahead to full astern time
+...
+RPM indicators in the bridge and outside bridge.
+```
+
+Select the list and press `Opt+Shift+8` → the un-bulleted lines gain `• `, so the whole list is uniform. Press it again on the same selection → all bullets are stripped.
+
+## Notes
+
+- **Formatting preserved.** The toggle rebuilds the rem's rich text by character offset, so highlights, colors, bold/italic, references and other inline nodes are left intact. The bullet itself is inserted as a **plain** node, so on a PDF-highlight rem (where the line text is highlighted yellow) the `•` glyph is *not* highlighted. If you'd prefer the bullet to match the line's highlight/color, that's a small change — open an issue.
+- **Front text only for the whole-rem gesture.** A multi-line selection works in either the front or the back text (the plugin detects which contains the selection), but the collapsed-cursor "bulletize the whole rem" path acts on the front text.
+- **Why `• ` and not a native bullet:** native RemNote bullets require *separate rems*. Inside a single rem (which is what a PDF highlight produces), the only way to simulate a list is the literal `• ` prefix on each soft-wrapped line — which is exactly what this command automates.
+
+---
+
 # Omnibar Selection Recovery
 
 Internally, the plugin runs a small editor-selection cache so that commands invoked via the `Cmd+/` Omnibar can still access the multi-rem selection you had before opening the palette. (Without this, RemNote blurs the editor when the Omnibar opens, and a plugin command's `getSelection()` call comes back empty — `Add Tag`-style internal commands sidestep this by capturing the selection synchronously when the palette opens, but plugins have no equivalent hook.)

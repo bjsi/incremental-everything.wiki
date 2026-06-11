@@ -176,6 +176,14 @@ These commands tag a Rem with one of the [[Queue Display Utilities|Utilities#que
 
   **Use Case:** During [Incremental Reading](IR-Flow--Reading-Extracting-and-Clozing), use this to signal that a snippet has already been read but wasn't important enough to make Incremental — it stays in place for archive or future consultation, and the de-emphasized styling tells you not to re-process it next time you're exposed to it.
 
+- **Bulletize Inline Selected Text** (`Opt+Shift+8` / `Alt+Shift+8`) — `quick: bul`
+  Toggles a `• ` prefix at the start of each line **within a single rem**, across a multi-line selection. Built for restoring bullets that a **PDF highlight flattened** into soft-wrapped text (lines joined by `Shift+Enter`) before turning the highlight into an IncRem.
+  - **Toggle:** if every non-empty selected line already starts with `• `, all are stripped; otherwise the prefix is added only to the lines that lack it (no double bullets).
+  - **Selection modes:** a multi-line text selection acts on every line it touches (partial selections expand back to each line's start); a collapsed cursor bulletizes the rem's entire front text.
+  - **Formatting-safe:** preserves highlights, colors, references and other inline nodes; empty lines are skipped; the bullet is inserted as a plain node.
+
+  📖 See [[Utilities#bulletize-inline-selected-text|Utilities → Bulletize Inline Selected Text]] for full behavior and examples.
+
 - **Text Case Converter** (`Shift+F3`) — `quick: case`
   Cycles through **Title Case** → **UPPERCASE** → **lowercase**.
   - **Smart Detection:** Automatically detects the current case and moves to the next stage.

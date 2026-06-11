@@ -2,6 +2,20 @@
 
 This page documents the major changes and improvements for each version of the Incremental Everything (Plus) plugin.
 
+## v0.2.274 - June 10th, 2026
+
+### ✨ New: "Bulletize Inline Selected Text" Utility
+
+A new command — **Bulletize Inline Selected Text** (`Opt+Shift+8` / `Alt+Shift+8`, quick code `bul`) — toggles a `• ` prefix at the start of each line **within a single rem**. It's built for the frequent case where a **PDF highlight flattens a real bullet list into soft-wrapped text**: RemNote keeps the lines inside one rem (joined by `Shift+Enter` soft line breaks) but drops the bullets, and re-typing `• ` on every line before turning the highlight into an [IncRem](Create-Incremental-Rem-from-PDF-Highlights) is tedious.
+
+- **Toggle:** if every non-empty selected line already starts with `• `, all are stripped; otherwise the prefix is added only to the lines that lack it (no double bullets).
+- **Selection modes:** a multi-line text selection acts on every line it touches (partial selections expand back to each line's start so whole lines bulletize); a collapsed cursor bulletizes the rem's entire front text in one shot.
+- **Formatting-safe:** rebuilds the rich text by character offset, preserving highlights, colors, references and other inline nodes. Empty lines are skipped. The bullet is inserted as a plain node (so it doesn't inherit a highlight's color).
+
+📖 See **[Bulletize Inline Selected Text](Utilities#bulletize-inline-selected-text)** in Utilities.
+
+---
+
 ## v0.2.272 - June 9th, 2026
 
 ### 🐛 Fix: Rogue CardPriority Tags — Root-Cause Prevention + Rebuilt Sanitizer

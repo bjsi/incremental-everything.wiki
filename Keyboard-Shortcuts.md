@@ -53,6 +53,13 @@ This table lists all the custom keyboard shortcuts that are unique to the Increm
 | `Ctrl` + `Shift` + `H` | [Open IncRem Repetition History](Getting-Started#repetition-history-widget) | Opens the **Single History** view for individual items or **Aggregated History** view for folders with incremental descendants. | Editor and Queue |
 | `Ctrl` + `Shift` + `I` | [Toggle Ignore Tag](Plugin-Commands-Reference#other-utilities) | Adds/removes the `#ignore` tag on the focused Rem. Ignored rems are shrunk and dimmed (full opacity on hover/focus) and the tag chip is hidden — used during IR to mark already-read snippets that don't deserve becoming Incremental. | Editor Only |
 
+### Editing Utilities
+
+| Shortcut | Command Name | Function | Context |
+| :--- | :--- | :--- | :--- |
+| `Alt` + `Shift` + `8` | [Bulletize Inline Selected Text](Utilities#bulletize-inline-selected-text) | Toggles a `• ` prefix on each line of a multi-line selection **within a single rem**. Restores bullets that a PDF highlight flattened into soft-wrapped text; a collapsed cursor bulletizes the whole rem. | Editor Only |
+| `Shift` + `F3` | [Text Case Converter](Utilities#text-case-converter) | Cycles the selection through **Title Case** → **UPPERCASE** → **lowercase**, auto-detecting the current case. Rich-text safe; also works on multi-rem selections. | Editor Only |
+
 ---
 ## Important Native RemNote Shortcuts
 
