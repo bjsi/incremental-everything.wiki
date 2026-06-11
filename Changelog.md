@@ -12,6 +12,8 @@ A new command — **Bulletize Inline Selected Text** (`Opt+Shift+8` / `Alt+Shift
 - **Selection modes:** a multi-line text selection acts on every line it touches (partial selections expand back to each line's start so whole lines bulletize); a collapsed cursor bulletizes the rem's entire front text in one shot.
 - **Formatting-safe:** rebuilds the rich text by character offset, preserving highlights, colors, references and other inline nodes. Empty lines are skipped. The bullet is inserted as a plain node (so it doesn't inherit a highlight's color).
 
+![Bulletize Inline Selected Text demo](./assets/bulletize-text.gif)
+
 📖 See **[Bulletize Inline Selected Text](Utilities#bulletize-inline-selected-text)** in Utilities.
 
 ---

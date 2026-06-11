@@ -266,8 +266,7 @@ The snapshot is session-scoped and **single-slot**: starting a new restructure o
 
 Toggles a `• ` (bullet glyph + space) prefix at the start of each line **within a single rem**, across a multi-line selection. Built for the common case where a **PDF highlight flattens a real bullet list into soft-wrapped text** — RemNote keeps the visual lines inside one rem (joined by `Shift+Enter` soft line breaks) but drops the original bullet markers. Re-adding `• ` by hand at every line start is tedious, especially when you're prepping a highlight to become an [Incremental Rem](Create-Incremental-Rem-from-PDF-Highlights).
 
-![](https://i.imgur.com/06IHTFp.png)
-<!-- Replace the placeholder above with a real before/after screenshot when available. -->
+![Bulletize Inline Selected Text demo](./assets/bulletize-text.gif)
 
 ## How to invoke
 
