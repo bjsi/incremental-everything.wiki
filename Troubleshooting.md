@@ -8,6 +8,7 @@ This page contains guides for troubleshooting common issues and using diagnostic
 - [🧹 Rogue CardPriority Tags Sanitization](#-rogue-cardpriority-tags-sanitization)
 - [📄 PDF Highlight Repair Tool](#-pdf-highlight-repair-tool)
 - [📊 Page History Diagnostic & Cleanup (Debug Widget)](#-page-history-diagnostic--cleanup-debug-widget)
+- [🔎 Search / Linkage Diagnostics (Debug Widget)](#-search--linkage-diagnostics-debug-widget)
 
 ---
 
@@ -557,3 +558,38 @@ This variant enumerates every IncRem and Dismissed rem in the knowledge base via
 ### Verifying After Cleanup
 
 For a given rem, the **Total Time** in PDF Control and the **Total Time** in Repetition History should now agree (or PDF Control should be a strict subset, in cases where some legitimate sessions were recorded against a different PDF source on the same IncRem). If they still diverge significantly, run **Page History Dump** on the rem and inspect the remaining entries against the History slot to identify the discrepancy.
+
+---
+
+## 🔎 Search / Linkage Diagnostics (Debug Widget)
+
+### The Problem
+
+Sometimes a perfectly normal Rem — even a **Concept** referenced dozens of times — **cannot be found by typing its name** in RemNote's `[[` reference search. You end up opening its source document to copy/paste it every time you want to reference it. The most common trigger is a name made entirely of **high-frequency words** (e.g. `Navegação Interior`, `mar territorial`): RemNote's search builds its candidate list **per token, with a cap**, so when no word in the name is distinctive enough, the exact-name Rem never makes any token's candidate cut and is buried under a flood of partial matches.
+
+This is a property of the **search ranking**, not a corruption of the Rem — which is why **"Reload Search Cache", retyping the name, toggling the Rem's type, or deleting an alias do _not_ fix it.**
+
+### How to Open the Debug Widget
+
+The Debug Widget now opens on **any** focused Rem (not just IncRem/CardPriority/Dismissed ones):
+
+1. Focus the Rem you want to inspect.
+2. Run **`Debug Incremental Everything`** from the command palette.
+3. Scroll to the **Search / Linkage Diagnostics** section (at the bottom of the widget) and click **Probe Searchability**.
+
+### What It Reports
+
+The probe reproduces the editor's search via `plugin.search.search()` and dumps a full report to the widget and the console (F12 → Console), including:
+
+- **Verdict** — a plain-language summary of the likely cause.
+- **Own-text search rank** (top 50) and **Deep search rank** (top 1000) — whether the Rem appears in its *own* name search and at what position. "NOT FOUND" with many partial matches above it is the signature of common-token saturation.
+- **Found under alias? / Found under prefix?** — whether a distinctive word *does* surface the Rem (it usually does — which is exactly what the [Find Rem picker](Utilities#find-rem--reference-or-open) exploits).
+- **Type & flags** (Concept/Descriptor, isProperty/isSlot/isPowerup…), **literal character count**, **Unicode normalization** (NFC vs NFD), **hidden/zero-width characters**, **leading/trailing whitespace** — rarer causes of invisibility, each ruled in or out.
+- **Aliases**, **duplicate same-name Rems**, and the **ancestor chain** (flagging search-excluding powerups such as `SuperPrivate`, `SearchPortal`, `ImportedDocument`, `RestoredFromTrash`).
+- **`timesSelectedInSearch`** and reference counts.
+
+Run it on a Rem that *works* and one that *doesn't* to compare — the difference (e.g. a distinctive vs. all-common-word name) makes the cause obvious.
+
+### The Fix
+
+There is **no API to boost a Rem's search ranking**, and the Rem itself is healthy — so the solution is to bypass RemNote's ranking. Use the **[Find Rem — Reference or Open](Utilities#find-rem--reference-or-open)** picker (`Opt+Shift+F`): it searches each word separately and floats the exact-name match to the top, so you can insert a reference or open the otherwise-invisible Rem.

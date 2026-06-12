@@ -32,6 +32,7 @@ This page serves as a comprehensive visual and functional guide to every widget 
   - [6.1. Reschedule Widget](#61-reschedule-widget)
   - [6.2. Parent Selector](#62-parent-selector)
   - [6.3. Execute Repetition Popup](#63-execute-repetition-popup)
+  - [6.4. Find Rem (Reference or Open)](#64-find-rem--reference-or-open)
 - [7. Mastery Drill](#7-mastery-drill)
   - [7.1. Mastery Drill Popup](#71-mastery-drill-popup)
   - [7.2. Mastery Drill Notification](#72-mastery-drill-notification)
@@ -410,6 +411,19 @@ Allows you to register a review of an Incremental Rem directly from the editor, 
 - **Timer Integration**: Start the timer directly from the popup. The conflict resolution selected is preserved for the timer session.
 
 📖 **Full documentation:** [Reviewing Items in the Editor](Reviewing-Items-in-the-Editor#1-execute-repetition-command)
+
+### 6.4. Find Rem (Reference or Open)
+**Shortcut:** `Opt+Shift+F` / `Alt+Shift+F` (command: `Find Rem (insert reference / open in pane)`, quick code `fir`)
+
+A **floating** picker (it doesn't cover the editor like a popup) that finds Rems by name **even when RemNote's `[[` reference search can't surface them** — the case where every word in a Rem's name is high-frequency, so the exact-name Concept gets out-ranked off the candidate list. It opens at your cursor and searches each word separately, then floats exact-name matches to the top.
+
+**Features:**
+- **Insert a reference** (Enter / click) at the cursor, or **open the Rem in a new pane** (Shift+Enter / Shift+click) — the practical way to reach Rems the normal search buries.
+- **Cloze-aware insertion:** a reference inserted while the cursor/selection is inside a cloze stays *inside* the cloze instead of breaking it.
+- **Accent-insensitive** (`navegacao interior` → `Navegação Interior`) and **selection-aware** (selected text seeds the box and is replaced by the reference on insert, like native `[[`).
+- Each result row shows a **type badge**, the Rem's **back text**, and a short **`root / … / parent` breadcrumb**; a **Concepts only** toggle narrows the list.
+
+📖 **Full documentation:** [Find Rem — Reference or Open](Utilities#find-rem--reference-or-open) · root-cause explainer: [Search / Linkage Diagnostics](Troubleshooting#-search--linkage-diagnostics-debug-widget)
 
 ## 7. Mastery Drill
 

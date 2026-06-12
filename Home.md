@@ -237,7 +237,7 @@ Happy learning! 📚✨
         * **[[Plugin Settings Reference]]**: Every configurable option explained, with defaults and context.
         * **[[IncRem Scheduler]]**: How the plugin calculates review intervals — default exponential and beta saturating schedulers explained.
         * **[[Keyboard Shortcuts]]**: Quick cheatsheet mapping essential actions to default keys.
-        * **[[Utilities]]**: Additional tools built into the plugin, such as the Word-like Text Case Converter (Shift+F3) and Restructure Outline by Headings (`roh`) for fixing flat or mis-pasted documents.
+        * **[[Utilities]]**: Additional tools built into the plugin, such as the Word-like Text Case Converter (Shift+F3), Restructure Outline by Headings (`roh`) for fixing flat or mis-pasted documents, and **Find Rem — Reference or Open** (`Opt+Shift+F`) for referencing/opening Rems that RemNote's own search can't find.
 
 * **7. FAQ & Troubleshooting**
     * **Purpose:** A crucial section to help users solve common problems.
@@ -251,6 +251,7 @@ Happy learning! 📚✨
           * [Rogue CardPriority Tags Sanitization](Troubleshooting#-rogue-cardpriority-tags-sanitization)
           * [PDF Highlight Repair Tool](Troubleshooting#-pdf-highlight-repair-tool)
           * [Page History Diagnostic & Cleanup](Troubleshooting#-page-history-diagnostic--cleanup-debug-widget)
+          * [Search / Linkage Diagnostics](Troubleshooting#-search--linkage-diagnostics-debug-widget)
 
 * **8. [[Changelog]]**
     * **Purpose:** Detail the history of updates.

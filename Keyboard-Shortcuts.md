@@ -58,6 +58,7 @@ This table lists all the custom keyboard shortcuts that are unique to the Increm
 | Shortcut | Command Name | Function | Context |
 | :--- | :--- | :--- | :--- |
 | `Alt` + `Shift` + `8` | [Bulletize Inline Selected Text](Utilities#bulletize-inline-selected-text) | Toggles a `• ` prefix on each line of a multi-line selection **within a single rem**. Restores bullets that a PDF highlight flattened into soft-wrapped text; a collapsed cursor bulletizes the whole rem. | Editor Only |
+| `Alt` + `Shift` + `F` | [Find Rem — Reference or Open](Utilities#find-rem--reference-or-open) | Floating picker that finds Rems RemNote's `[[` search can't surface (all-common-word names). Enter/click inserts a reference at the cursor (cloze-aware, accent-insensitive); Shift+Enter/Shift+click opens the Rem in a new pane. | Editor Only |
 | `Shift` + `F3` | [Text Case Converter](Utilities#text-case-converter) | Cycles the selection through **Title Case** → **UPPERCASE** → **lowercase**, auto-detecting the current case. Rich-text safe; also works on multi-rem selections. | Editor Only |
 
 ---

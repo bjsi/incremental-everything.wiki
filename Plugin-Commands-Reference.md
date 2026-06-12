@@ -206,6 +206,14 @@ These commands tag a Rem with one of the [[Queue Display Utilities|Utilities#que
 - **Revert Last Outline Restructure** — `quick: rolr`
   Reverts the most recent Restructure Outline by Headings operation in this session. Same effect as the **Undo Restructure** button on the sidebar banner. Restores every moved rem to its exact prior parent and position.
 
+- **Find Rem (insert reference / open in pane)** (`Opt+Shift+F` / `Alt+Shift+F`) — `quick: fir`
+  Opens a floating picker that finds Rems **RemNote's `[[` reference search can't surface** — Rems whose name is made entirely of high-frequency words (e.g. `Navegação Interior`) get out-ranked off RemNote's per-token candidate list, so typing the name never returns them. The picker searches each word separately, unions the results, keeps Rems containing all words, and floats exact-name matches to the top.
+  - **Enter / click** inserts a reference at the cursor; **Shift+Enter / Shift+click** opens the Rem in a new pane (to reach "invisible" Rems).
+  - **Cloze-aware:** inserting inside a cloze keeps the reference inside it instead of breaking it.
+  - **Accent-insensitive** (`navegacao interior` → `Navegação Interior`); **selection-aware** (selected text seeds the search and is replaced by the reference on insert).
+
+  📖 See [[Utilities#find-rem--reference-or-open|Utilities → Find Rem — Reference or Open]].
+
 - **Jump to Rem by ID**
   Utility to navigate quickly based on raw IDs.
 
@@ -236,7 +244,7 @@ These commands tag a Rem with one of the [[Queue Display Utilities|Utilities#que
   Stops system checks when queues are temporarily empty.
 
 - **Debug Incremental Everything** / **Debug Video Detection**
-  Outputs specialized state logs to your developer console to diagnose edge cases.
+  Opens the Debug Widget popup for the focused Rem (now on **any** Rem, not just IncRem/CardPriority/Dismissed ones) and outputs specialized state logs to your developer console to diagnose edge cases. The Debug Widget includes the **[Search / Linkage Diagnostics](Troubleshooting#-search--linkage-diagnostics-debug-widget)** section for investigating why a Rem is invisible in reference search.
 
 - **Debug: Clear Flashcard History**
   Clears all entries from the Flashcard History sidebar widget. Use this if you encounter sync errors with the flashcard history data (e.g., after a corrupted sync). A confirmation toast is shown on completion.

@@ -27,6 +27,7 @@
     * [Text Case Converter](Utilities#text-case-converter)
     * [Restructure Outline by Headings](Utilities#restructure-outline-by-headings)
     * [Bulletize Inline Selected Text](Utilities#bulletize-inline-selected-text)
+    * [Find Rem — Reference or Open](Utilities#find-rem--reference-or-open)
     * [Omnibar Selection Recovery](Utilities#omnibar-selection-recovery)
 * **7. FAQ & Troubleshooting**
   * [Does the plugin prioritize items that are due today over older items?](Does-the-plugin-prioritize-items-that-are-due-today-over-older-items?)
@@ -38,5 +39,6 @@
     * [Rogue CardPriority Tags Sanitization](Troubleshooting#-rogue-cardpriority-tags-sanitization)
     * [PDF Highlight Repair Tool](Troubleshooting#-pdf-highlight-repair-tool)
     * [Page History Diagnostic & Cleanup](Troubleshooting#-page-history-diagnostic--cleanup-debug-widget)
+    * [Search / Linkage Diagnostics](Troubleshooting#-search--linkage-diagnostics-debug-widget)
 * **8. [Changelog](Changelog)**
 * **9. [Contributing to the Wiki](Contributing-to-the-Wiki)**

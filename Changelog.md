@@ -2,6 +2,29 @@
 
 This page documents the major changes and improvements for each version of the Incremental Everything (Plus) plugin.
 
+## v0.2.276 - June 12th, 2026
+
+### ✨ New: "Find Rem — Reference or Open" Picker
+
+A new command — **Find Rem (insert reference / open in pane)** (`Opt+Shift+F` / `Alt+Shift+F`, quick code `fir`) — opens a floating picker that finds Rems **RemNote's own reference search can't surface**, then inserts a reference at your cursor or opens the Rem in a new pane.
+
+- **The problem it solves.** RemNote's `[[` reference search builds candidates per token with a cap. When *every* word in a Rem's name is high-frequency (e.g. `Navegação Interior`, `mar territorial`), the exact-name Concept never makes any token's cut — so typing its name returns a flood of partial matches but not the Rem itself. This is a ranking property, not a corrupted Rem, so "Reload Search Cache", retyping, or changing the Rem's type don't fix it.
+- **How the picker fixes it.** It searches each word of your query separately, unions the results, keeps Rems whose name contains all words, and floats exact-name matches to the top — so a distinctive word surfaces the Rem and ranking puts the exact match first.
+- **Insert or open.** Enter / click inserts a reference; **Shift+Enter / Shift+click** opens the Rem in a new pane (the practical way to reach these "invisible" Rems).
+- **Cloze-aware.** Inserting a reference while your cursor/selection is inside a cloze keeps the reference **inside** the cloze instead of breaking it.
+- **Accent-insensitive & selection-aware.** `navegacao interior` matches `Navegação Interior`; selected text seeds the box and is **replaced** by the reference on insert (like native `[[`).
+- Each result shows a type badge, the Rem's back text, and a short `root / … / parent` breadcrumb to disambiguate.
+
+📖 See **[Find Rem — Reference or Open](Utilities#find-rem--reference-or-open)** in Utilities.
+
+### ✨ New: "Search / Linkage Diagnostics" (Debug Widget)
+
+The [Debug Widget](Plugin-Widgets-Reference) gains a **Search / Linkage Diagnostics** section (and now opens on **any** focused Rem, not just IncRem/CardPriority/Dismissed ones). Its **Probe Searchability** button reproduces the editor's search via `plugin.search.search()` and reports why a Rem may be invisible: own literal text, Unicode normalization (NFC/NFD), hidden/zero-width characters, type/flags, aliases, duplicates, ancestor chain (flagging search-excluding powerups), and the Rem's rank in its own-text search (top 50 and top 1000), alias search, and prefix search. Use it to confirm the common-token saturation behaviour described above.
+
+📖 See **[Search / Linkage Diagnostics](Troubleshooting#-search--linkage-diagnostics-debug-widget)** in Troubleshooting.
+
+---
+
 ## v0.2.274 - June 10th, 2026
 
 ### ✨ New: "Bulletize Inline Selected Text" Utility
