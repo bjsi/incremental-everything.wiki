@@ -418,7 +418,7 @@ Allows you to register a review of an Incremental Rem directly from the editor, 
 A **floating** picker (it doesn't cover the editor like a popup) that finds Rems by name **even when RemNote's `[[` reference search can't surface them** — the case where every word in a Rem's name is high-frequency, so the exact-name Concept gets out-ranked off the candidate list. It opens at your cursor and searches each word separately, then floats exact-name matches to the top.
 
 **Features:**
-- **Insert a reference** (Enter / click) at the cursor, or **open the Rem in a new pane** (Shift+Enter / Shift+click) — the practical way to reach Rems the normal search buries.
+- **Insert a reference** (Enter / click) at the cursor, **insert it as a pin** — link chip without text — (Ctrl/Cmd+Enter or Ctrl/Cmd+click), or **open the Rem in a new pane** (Shift+Enter / Shift+click) to reach Rems the normal search buries.
 - **Cloze-aware insertion:** a reference inserted while the cursor/selection is inside a cloze stays *inside* the cloze instead of breaking it.
 - **Accent-insensitive** (`navegacao interior` → `Navegação Interior`) and **selection-aware** (selected text seeds the box and is replaced by the reference on insert, like native `[[`).
 - Each result row shows a **type badge**, the Rem's **back text**, and a short **`root / … / parent` breadcrumb**; a **Concepts only** toggle narrows the list.

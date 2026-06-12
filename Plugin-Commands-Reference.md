@@ -208,7 +208,7 @@ These commands tag a Rem with one of the [[Queue Display Utilities|Utilities#que
 
 - **Find Rem (insert reference / open in pane)** (`Opt+Shift+F` / `Alt+Shift+F`) — `quick: fir`
   Opens a floating picker that finds Rems **RemNote's `[[` reference search can't surface** — Rems whose name is made entirely of high-frequency words (e.g. `Navegação Interior`) get out-ranked off RemNote's per-token candidate list, so typing the name never returns them. The picker searches each word separately, unions the results, keeps Rems containing all words, and floats exact-name matches to the top.
-  - **Enter / click** inserts a reference at the cursor; **Shift+Enter / Shift+click** opens the Rem in a new pane (to reach "invisible" Rems).
+  - **Enter / click** inserts a reference at the cursor; **Ctrl/Cmd+Enter** (or Ctrl/Cmd+click) inserts it as a **pin** (link chip without text — one keystroke vs. RemNote's right-click → Edit Alias → clear-text trick); **Shift+Enter / Shift+click** opens the Rem in a new pane (to reach "invisible" Rems).
   - **Cloze-aware:** inserting inside a cloze keeps the reference inside it instead of breaking it.
   - **Accent-insensitive** (`navegacao interior` → `Navegação Interior`); **selection-aware** (selected text seeds the search and is replaced by the reference on insert).
 
