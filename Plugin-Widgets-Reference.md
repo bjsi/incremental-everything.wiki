@@ -33,6 +33,7 @@ This page serves as a comprehensive visual and functional guide to every widget 
   - [6.2. Parent Selector](#62-parent-selector)
   - [6.3. Execute Repetition Popup](#63-execute-repetition-popup)
   - [6.4. Find Rem (Reference or Open)](#64-find-rem--reference-or-open)
+  - [6.5. Source Popup (Queue-safe PDF/HTML viewer)](#65-source-popup-queue-safe-pdfhtml-viewer)
 - [7. Mastery Drill](#7-mastery-drill)
   - [7.1. Mastery Drill Popup](#71-mastery-drill-popup)
   - [7.2. Mastery Drill Notification](#72-mastery-drill-notification)
@@ -424,6 +425,19 @@ A **floating** picker (it doesn't cover the editor like a popup) that finds Rems
 - Each result row shows a **type badge**, the Rem's **back text**, and a short **`root / … / parent` breadcrumb**; a **Concepts only** toggle narrows the list.
 
 📖 **Full documentation:** [Find Rem — Reference or Open](Utilities#find-rem--reference-or-open) · root-cause explainer: [Search / Linkage Diagnostics](Troubleshooting#-search--linkage-diagnostics-debug-widget)
+
+### 6.5. Source Popup (Queue-safe PDF/HTML viewer)
+**Trigger:** **Hover** a reference pin → press `Opt+O` / `Alt+O` (command: `Open Hovered Source in Popup`)
+
+A centered popup that renders the **PDF or web article behind a hovered reference pin** inside RemNote's own reader — *without navigating away*. It's built for review: clicking a pin directly opens the source in the editor and **kills the queue** (losing your position and rating ability), whereas this popup floats the source on top of the live queue. Close it (`✕`) to return exactly where you were.
+
+**Features:**
+- **Source-aware:** only opens for **PDF/HTML highlights**, **PDF source documents**, and **HTML article sources**. Hovering a plain Rem and pressing the key does nothing (just a toast), so it's always safe to trigger.
+- **Auto-scroll to highlight:** for highlights, the embedded reader scrolls to the highlighted passage once it mounts (retried a few times while the PDF engine initializes).
+- **🔖 Scroll to Highlight button** in the header re-centers on the highlight after you've scrolled around the document.
+- **Queue-safe:** uses a modal overlay (not a pane), so the queue, your position, and the rating buttons stay intact underneath.
+
+📖 **Full documentation:** [Open Source in Popup](Utilities#open-source-in-popup)
 
 ## 7. Mastery Drill
 

@@ -2,6 +2,21 @@
 
 This page documents the major changes and improvements for each version of the Incremental Everything (Plus) plugin.
 
+## v0.2.277 - June 12th, 2026
+
+### ✨ New: "Open Source in Popup" — Queue-safe PDF/HTML viewer
+
+A new command — **Open Hovered Source in Popup** (`Opt+O` / `Alt+O`) — opens the **PDF or web article behind a reference pin in a centered popup, without leaving the queue**. In review, clicking a pin directly navigates away and **tears down the queue** — you lose your position and the ability to rate the card. This shows the source *on top* of the live queue instead, so you can glance at the surrounding context and close it without interrupting the session.
+
+- **Hover, then shortcut.** Hover the reference pin and press `Opt+O`. RemNote exposes a *hover* event for references but **no right-click/context-menu event**, and the navigating left-click can't be intercepted — so the queue-safe path is hover-to-identify plus a shortcut you own. The plugin tracks only the last-hovered reference and resolves it when you press the key.
+- **Source-only, always safe.** Acts on **PDF/HTML highlights** (auto-scrolls to the highlight), **PDF source documents**, and **HTML article sources**. Hovering a plain Rem and pressing the key does nothing but show a toast — default behavior is left untouched.
+- **Auto-scroll + manual button.** For highlights, the embedded reader scrolls to the highlighted passage once it mounts (retried while the PDF engine initializes); a **🔖 Scroll to Highlight** button in the popup header re-centers on it after you scroll around.
+- **Queue-safe by construction.** Renders inside a modal overlay (not a pane), so the queue, your position, and the rating buttons stay intact underneath.
+
+📖 See **[Open Source in Popup](Utilities#open-source-in-popup)** in Utilities, the **[Source Popup widget](Plugin-Widgets-Reference#65-source-popup-queue-safe-pdfhtml-viewer)**, and the **[command reference](Plugin-Commands-Reference)**.
+
+---
+
 ## v0.2.276 - June 12th, 2026
 
 ### ✨ New: "Find Rem — Reference or Open" Picker

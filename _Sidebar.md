@@ -28,6 +28,7 @@
     * [Restructure Outline by Headings](Utilities#restructure-outline-by-headings)
     * [Bulletize Inline Selected Text](Utilities#bulletize-inline-selected-text)
     * [Find Rem — Reference or Open](Utilities#find-rem--reference-or-open)
+    * [Open Source in Popup](Utilities#open-source-in-popup)
     * [Omnibar Selection Recovery](Utilities#omnibar-selection-recovery)
 * **7. FAQ & Troubleshooting**
   * [Does the plugin prioritize items that are due today over older items?](Does-the-plugin-prioritize-items-that-are-due-today-over-older-items?)

@@ -361,6 +361,46 @@ Both RemNote's native `[[` and this picker would normally **break a cloze deleti
 
 ---
 
+# Open Source in Popup
+
+Opens the **PDF or web article behind a reference pin in a centered popup**, *without leaving the queue*. Built for the moment in review when a flashcard (or any Rem) carries a pin to a PDF highlight and you want to glance at the surrounding source — clicking the pin directly **navigates away and tears down the queue** (you lose your position and the ability to rate the card). This command shows the source on top of the queue instead, so you read it and close it without interrupting the session.
+
+## How to invoke
+
+1. **Hover** the reference pin (the link chip) you want to open. *Hovering* is the signal the plugin listens to — no click needed.
+2. With the pin still hovered, press **`Opt+O` / `Alt+O`** (command: **`Open Hovered Source in Popup`**).
+3. A centered popup opens with the source rendered inside RemNote's own PDF/web reader. The queue stays live underneath; close the popup (`✕`) to return exactly where you were.
+
+> **Why hover + a shortcut, instead of right-click?** RemNote exposes a *hover* event for references to plugins but **no right-click/context-menu event**, and the plain left-click navigation can't be intercepted. So the queue-safe path is: hover to identify the reference, then a shortcut you own to open it. The plugin tracks only the last-hovered reference and resolves it when you press the key.
+
+## What it opens
+
+The command inspects the hovered reference's target and only acts on **Reader sources**:
+
+| Hovered reference points to… | Popup behavior |
+| --- | --- |
+| **PDF highlight** | Opens the host PDF and auto-scrolls to the highlight |
+| **HTML / web-article highlight** | Opens the article (Reader Mode) at the highlight |
+| **PDF source document** (the uploaded file Rem) | Opens the PDF at the top |
+| **HTML source** (a non-YouTube Link Rem) | Opens the article |
+| **A plain Rem** (no PDF/HTML source) | **Nothing happens** — you get a toast and default behavior is left untouched |
+
+So you can hover *any* pin and press the shortcut safely; only genuine sources open a popup.
+
+## Scroll to Highlight
+
+For PDF/HTML **highlights**, the popup auto-scrolls to the highlighted passage once the reader finishes mounting (the embedded PDF engine takes a few seconds to initialize, so the scroll is retried a few times). If you then scroll around the document and want to jump back, click the **🔖 Scroll to Highlight** button in the popup header to re-center on the highlight at any time.
+
+## Recommended use cases
+
+- **Mid-review context check.** While rating a flashcard that references a PDF highlight, pop the source to re-read the paragraph it came from — then close and rate, without losing your queue position.
+- **Reviewing extracts and clozes** that carry a [bridging pin back to the original PDF source](Create-Incremental-Rem-from-PDF-Highlights) — see the figure or surrounding text without navigating into the document.
+- **Any pin to a long source** where the inline hover-preview is too small but opening the full document in a pane is too disruptive.
+
+> Implemented as the **[Source Popup widget](Plugin-Widgets-Reference#65-source-popup-queue-safe-pdfhtml-viewer)** triggered by the **Open Hovered Source in Popup** command. The default shortcut `Opt+O` can be rebound in RemNote's keyboard settings.
+
+---
+
 # Omnibar Selection Recovery
 
 Internally, the plugin runs a small editor-selection cache so that commands invoked via the `Cmd+/` Omnibar can still access the multi-rem selection you had before opening the palette. (Without this, RemNote blurs the editor when the Omnibar opens, and a plugin command's `getSelection()` call comes back empty — `Add Tag`-style internal commands sidestep this by capturing the selection synchronously when the palette opens, but plugins have no equivalent hook.)
