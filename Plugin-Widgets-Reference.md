@@ -35,6 +35,7 @@ This page serves as a comprehensive visual and functional guide to every widget 
   - [6.4. Find Rem (Reference or Open)](#64-find-rem--reference-or-open)
   - [6.5. Source Popup (modal, queue-safe PDF/HTML viewer)](#65-source-popup-modal-queue-safe-pdfhtml-viewer)
   - [6.6. Source Popup (floating, non-blocking)](#66-source-popup-floating-non-blocking)
+  - [6.7. Restructure Outline Preview Popup](#67-restructure-outline-preview-popup)
 - [7. Mastery Drill](#7-mastery-drill)
   - [7.1. Mastery Drill Popup](#71-mastery-drill-popup)
   - [7.2. Mastery Drill Notification](#72-mastery-drill-notification)
@@ -454,6 +455,20 @@ The **non-blocking** sibling of 6.5: the *same* reader, but opened as a **floati
 Shares the source-detection and 🔖 Scroll to Highlight behaviors with 6.5.
 
 📖 **Full documentation:** [Open Source in Popup → Floating window](Utilities#floating-window--interaction--closing)
+
+### 6.7. Restructure Outline Preview Popup
+**Command:** `Restructure Outline by Headings` (quick code `roh`)
+
+A side-by-side popup that opens before any restructure change is applied. It re-nests a flat or mis-pasted document so that paragraphs and lower-level headings sit under their preceding higher-level heading.
+
+![Restructure Outline by Headings demo](./assets/restructure-outline-by-headings.png)
+
+**Features:**
+- **Left panel (Before):** the current state of the selected subtree.
+- **Right panel (After):** the proposed restructured tree. Rows that would move are highlighted.
+- **⏷ Preserve / ⏵ Flatten toggle:** opt in/out of pulling each non-heading subtree into the candidate flow.
+
+📖 **Full documentation:** [Restructure Outline by Headings](Utilities#restructure-outline-by-headings)
 
 ## 7. Mastery Drill
 

@@ -198,6 +198,8 @@ Title Case follows **Chicago/APA style**:
 
 Re-nests a flat or mis-pasted document so that paragraphs and lower-level headings sit under their preceding higher-level heading. Built for the common case of pasting structured web content (with H1/H2/H3 headers) into RemNote, which often arrives either as a flat list of siblings or with mis-indented nesting (e.g. an H2 ending up under a paragraph instead of under its H1).
 
+![Restructure Outline by Headings demo](./assets/restructure-outline-by-headings.png)
+
 ## How to invoke
 
 Run **`Restructure Outline by Headings`** (quick code `roh`) with one of the following selections:

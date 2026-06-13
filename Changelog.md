@@ -246,6 +246,8 @@ A new [**Open Weighted Shield Popup**](Plugin-Commands-Reference#special-operati
 
 A new [**Restructure Outline by Headings**](Utilities#restructure-outline-by-headings) command (`quick: roh`) re-nests a flat or mis-pasted document so paragraphs and lower-level headings sit under their preceding higher-level heading. Built for the common case of pasting structured web content into RemNote — which often arrives as a flat list of siblings, or with `H2`s mis-indented under paragraphs instead of their parent `H1`.
 
+![Restructure Outline by Headings demo](./assets/restructure-outline-by-headings.png)
+
 - **Scope-aware:** single rem selected → operates on its descendants; multi-rem → on those rems plus descendants, slotting the restructured subtree back into the selection's original position so unselected siblings keep their relative order around it.
 - **Before | After preview popup:** every row that would move is highlighted; non-heading rems with children get an inline **⏷ Preserve / ⏵ Flatten** toggle so you can opt in/out of pulling each subtree into the candidate flow. Toggle re-runs the algorithm live.
 - **All six heading levels supported:** H1–H6, including heading-level skips (e.g. `H1 → H3` with no `H2` nests the `H3` directly under the `H1`).
