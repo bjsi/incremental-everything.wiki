@@ -33,7 +33,8 @@ This page serves as a comprehensive visual and functional guide to every widget 
   - [6.2. Parent Selector](#62-parent-selector)
   - [6.3. Execute Repetition Popup](#63-execute-repetition-popup)
   - [6.4. Find Rem (Reference or Open)](#64-find-rem--reference-or-open)
-  - [6.5. Source Popup (Queue-safe PDF/HTML viewer)](#65-source-popup-queue-safe-pdfhtml-viewer)
+  - [6.5. Source Popup (modal, queue-safe PDF/HTML viewer)](#65-source-popup-modal-queue-safe-pdfhtml-viewer)
+  - [6.6. Source Popup (floating, non-blocking)](#66-source-popup-floating-non-blocking)
 - [7. Mastery Drill](#7-mastery-drill)
   - [7.1. Mastery Drill Popup](#71-mastery-drill-popup)
   - [7.2. Mastery Drill Notification](#72-mastery-drill-notification)
@@ -426,10 +427,10 @@ A **floating** picker (it doesn't cover the editor like a popup) that finds Rems
 
 📖 **Full documentation:** [Find Rem — Reference or Open](Utilities#find-rem--reference-or-open) · root-cause explainer: [Search / Linkage Diagnostics](Troubleshooting#-search--linkage-diagnostics-debug-widget)
 
-### 6.5. Source Popup (Queue-safe PDF/HTML viewer)
+### 6.5. Source Popup (modal, queue-safe PDF/HTML viewer)
 **Trigger:** **Hover** a reference pin → press `Opt+O` / `Alt+O` (command: `Open Hovered Source in Popup`)
 
-A centered popup that renders the **PDF or web article behind a hovered reference pin** inside RemNote's own reader — *without navigating away*. It's built for review: clicking a pin directly opens the source in the editor and **kills the queue** (losing your position and rating ability), whereas this popup floats the source on top of the live queue. Close it (`✕`) to return exactly where you were.
+A centered **modal** popup that renders the **PDF or web article behind a hovered reference pin** inside RemNote's own reader — *without navigating away*. It's built for review: clicking a pin directly opens the source in the editor and **kills the queue** (losing your position and rating ability), whereas this popup floats the source on top of the live queue. Close it (`✕` / Esc / click outside) to return exactly where you were.
 
 **Features:**
 - **Source-aware:** only opens for **PDF/HTML highlights**, **PDF source documents**, and **HTML article sources**. Hovering a plain Rem and pressing the key does nothing (just a toast), so it's always safe to trigger.
@@ -438,6 +439,21 @@ A centered popup that renders the **PDF or web article behind a hovered referenc
 - **Queue-safe:** uses a modal overlay (not a pane), so the queue, your position, and the rating buttons stay intact underneath.
 
 📖 **Full documentation:** [Open Source in Popup](Utilities#open-source-in-popup)
+
+### 6.6. Source Popup (floating, non-blocking)
+**Trigger:** **Hover** a reference pin → press `Opt+Shift+O` / `Alt+Shift+O` (command: `Open Hovered Source in Floating Window`)
+
+The **non-blocking** sibling of 6.5: the *same* reader, but opened as a **floating window on the right portion of the screen (≈48% width)** instead of a centered modal. Because it has no backdrop, the **card/editor stays visible beside it** — built for the case where you want to glance back and forth between the source and the card without the close/reopen churn a modal forces.
+
+**Differences from the modal (6.5):**
+- **Stays open while you use the PDF:** clicking into the reader to **highlight, select text, or click existing highlights** does **not** dismiss it (the click-outside-to-close behavior is disabled — clicks land in the reader's iframe).
+- **Auto-closes on card advance:** when the queue loads the next card, the floating window closes itself so a previous source never lingers.
+- **Esc closes it without closing the queue:** the plugin "steals" the Esc key while the float is open, so RemNote's queue doesn't act on it. (When focus is inside the PDF iframe, the reader handles Esc itself; use `✕` there.)
+- **Fixed size:** RemNote floating widgets aren't user-resizable; the window opens at ≈48% viewport width, anchored top-right.
+
+Shares the source-detection and 🔖 Scroll to Highlight behaviors with 6.5.
+
+📖 **Full documentation:** [Open Source in Popup → Floating window](Utilities#floating-window--interaction--closing)
 
 ## 7. Mastery Drill
 

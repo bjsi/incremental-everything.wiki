@@ -4,16 +4,16 @@ This page documents the major changes and improvements for each version of the I
 
 ## v0.2.277 - June 12th, 2026
 
-### ✨ New: "Open Source in Popup" — Queue-safe PDF/HTML viewer
+### ✨ New: "Open Source in Popup / Floating Window" — Queue-safe PDF/HTML viewer
 
-A new command — **Open Hovered Source in Popup** (`Opt+O` / `Alt+O`) — opens the **PDF or web article behind a reference pin in a centered popup, without leaving the queue**. In review, clicking a pin directly navigates away and **tears down the queue** — you lose your position and the ability to rate the card. This shows the source *on top* of the live queue instead, so you can glance at the surrounding context and close it without interrupting the session.
+Two new commands open the **PDF or web article behind a reference pin without leaving the queue** — one as a centered **modal popup** (**Open Hovered Source in Popup**, `Opt+O` / `Alt+O`), one as a non-blocking **floating window** beside the card (**Open Hovered Source in Floating Window**, `Opt+Shift+O` / `Alt+Shift+O`). In review, clicking a pin directly navigates away and **tears down the queue** — you lose your position and the ability to rate the card. These show the source on top of (or beside) the live queue instead, so you can glance at the surrounding context without interrupting the session.
 
-- **Hover, then shortcut.** Hover the reference pin and press `Opt+O`. RemNote exposes a *hover* event for references but **no right-click/context-menu event**, and the navigating left-click can't be intercepted — so the queue-safe path is hover-to-identify plus a shortcut you own. The plugin tracks only the last-hovered reference and resolves it when you press the key.
+- **Hover, then shortcut.** Hover the reference pin and press the shortcut. RemNote exposes a *hover* event for references but **no right-click/context-menu event**, and the navigating left-click can't be intercepted — so the queue-safe path is hover-to-identify plus a shortcut you own. The plugin tracks only the last-hovered reference and resolves it when you press the key.
 - **Source-only, always safe.** Acts on **PDF/HTML highlights** (auto-scrolls to the highlight), **PDF source documents**, and **HTML article sources**. Hovering a plain Rem and pressing the key does nothing but show a toast — default behavior is left untouched.
-- **Auto-scroll + manual button.** For highlights, the embedded reader scrolls to the highlighted passage once it mounts (retried while the PDF engine initializes); a **🔖 Scroll to Highlight** button in the popup header re-centers on it after you scroll around.
-- **Queue-safe by construction.** Renders inside a modal overlay (not a pane), so the queue, your position, and the rating buttons stay intact underneath.
+- **Auto-scroll + manual button.** For highlights, the embedded reader scrolls to the highlighted passage once it mounts (retried while the PDF engine initializes); a **🔖 Scroll to Highlight** button in the header re-centers on it after you scroll around.
+- **Two variants for two flows.** The **modal** (`Opt+O`) is ideal for a single focused "open → read → close → rate" glance. The **floating** window (`Opt+Shift+O`) opens on the right (~48% width) and **stays beside the card** so you can peek back and forth: it doesn't close when you click into the PDF (you can highlight/select there), **auto-closes when you advance the card**, and **Esc closes it without closing the queue** (it "steals" the Esc key while open).
 
-📖 See **[Open Source in Popup](Utilities#open-source-in-popup)** in Utilities, the **[Source Popup widget](Plugin-Widgets-Reference#65-source-popup-queue-safe-pdfhtml-viewer)**, and the **[command reference](Plugin-Commands-Reference)**.
+📖 See **[Open Source in Popup](Utilities#open-source-in-popup)** in Utilities, the Source Popup widgets ([modal](Plugin-Widgets-Reference#65-source-popup-modal-queue-safe-pdfhtml-viewer) · [floating](Plugin-Widgets-Reference#66-source-popup-floating-non-blocking)), and the **[command reference](Plugin-Commands-Reference)**.
 
 ---
 

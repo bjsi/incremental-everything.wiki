@@ -363,21 +363,36 @@ Both RemNote's native `[[` and this picker would normally **break a cloze deleti
 
 # Open Source in Popup
 
-Opens the **PDF or web article behind a reference pin in a centered popup**, *without leaving the queue*. Built for the moment in review when a flashcard (or any Rem) carries a pin to a PDF highlight and you want to glance at the surrounding source — clicking the pin directly **navigates away and tears down the queue** (you lose your position and the ability to rate the card). This command shows the source on top of the queue instead, so you read it and close it without interrupting the session.
+Opens the **PDF or web article behind a reference pin** *without leaving the queue*. Built for the moment in review when a flashcard (or any Rem) carries a pin to a PDF highlight and you want to glance at the surrounding source — clicking the pin directly **navigates away and tears down the queue** (you lose your position and the ability to rate the card). This shows the source on top of (or beside) the queue instead, so you read it and dismiss it without interrupting the session.
+
+It comes in **two variants** — a centered **modal popup** and a non-blocking **floating window** — that share the same reader; pick whichever fits the moment.
+
+## Two ways to open it
+
+Both are triggered the same way — **hover** the reference pin, then press a shortcut — and both only act on genuine **Reader sources** (see [What it opens](#what-it-opens)).
+
+| | **Modal popup** | **Floating window** |
+| --- | --- | --- |
+| Command | `Open Hovered Source in Popup` | `Open Hovered Source in Floating Window` |
+| Shortcut | **`Opt+O` / `Alt+O`** | **`Opt+Shift+O` / `Alt+Shift+O`** |
+| Placement | Centered, large | Right portion of the screen (≈48% width) |
+| Blocks the UI behind it | **Yes** — a backdrop covers/dims the card | **No** — the card/editor stays visible beside it |
+| Best for | "Open → read → close → rate" in one focused glance | **Peeking back and forth** between source and card without close/reopen |
+| Closes on | `✕`, Esc, or clicking outside | `✕`, Esc, or advancing to the next card (does **not** close on outside click, so you can highlight/select in the PDF) |
+
+**Why hover + a shortcut, instead of right-click?** RemNote exposes a *hover* event for references to plugins but **no right-click/context-menu event**, and the plain left-click navigation can't be intercepted. So the queue-safe path is: hover to identify the reference, then a shortcut you own to open it. The plugin tracks only the last-hovered reference and resolves it when you press the key.
 
 ## How to invoke
 
 1. **Hover** the reference pin (the link chip) you want to open. *Hovering* is the signal the plugin listens to — no click needed.
-2. With the pin still hovered, press **`Opt+O` / `Alt+O`** (command: **`Open Hovered Source in Popup`**).
-3. A centered popup opens with the source rendered inside RemNote's own PDF/web reader. The queue stays live underneath; close the popup (`✕`) to return exactly where you were.
-
-> **Why hover + a shortcut, instead of right-click?** RemNote exposes a *hover* event for references to plugins but **no right-click/context-menu event**, and the plain left-click navigation can't be intercepted. So the queue-safe path is: hover to identify the reference, then a shortcut you own to open it. The plugin tracks only the last-hovered reference and resolves it when you press the key.
+2. With the pin still hovered, press **`Opt+O`** for the modal popup, or **`Opt+Shift+O`** for the floating window.
+3. The source renders inside RemNote's own PDF/web reader. The queue stays live; close it to return exactly where you were.
 
 ## What it opens
 
-The command inspects the hovered reference's target and only acts on **Reader sources**:
+The command inspects the hovered reference's target and only acts on **Reader sources** (identical for both variants):
 
-| Hovered reference points to… | Popup behavior |
+| Hovered reference points to… | Behavior |
 | --- | --- |
 | **PDF highlight** | Opens the host PDF and auto-scrolls to the highlight |
 | **HTML / web-article highlight** | Opens the article (Reader Mode) at the highlight |
@@ -385,19 +400,29 @@ The command inspects the hovered reference's target and only acts on **Reader so
 | **HTML source** (a non-YouTube Link Rem) | Opens the article |
 | **A plain Rem** (no PDF/HTML source) | **Nothing happens** — you get a toast and default behavior is left untouched |
 
-So you can hover *any* pin and press the shortcut safely; only genuine sources open a popup.
+So you can hover *any* pin and press the shortcut safely; only genuine sources open a viewer.
 
 ## Scroll to Highlight
 
-For PDF/HTML **highlights**, the popup auto-scrolls to the highlighted passage once the reader finishes mounting (the embedded PDF engine takes a few seconds to initialize, so the scroll is retried a few times). If you then scroll around the document and want to jump back, click the **🔖 Scroll to Highlight** button in the popup header to re-center on the highlight at any time.
+For PDF/HTML **highlights**, the viewer auto-scrolls to the highlighted passage once the reader finishes mounting (the embedded PDF engine takes a few seconds to initialize, so the scroll is retried a few times). If you then scroll around the document and want to jump back, click the **🔖 Scroll to Highlight** button in the header to re-center on the highlight at any time.
+
+## Floating window — interaction & closing
+
+The floating variant is designed so the source sits **beside** your card while you study, which is why it behaves a little differently from the modal:
+
+- **Stays open while you use the PDF.** Unlike a modal, clicking into the reader to highlight, select text, or click existing highlights will **not** dismiss it.
+- **Closes itself when you advance the card,** so a previous card's source never lingers over the next one.
+- **Esc closes it** — without closing the queue. The plugin "steals" the Esc key while the float is open, so RemNote's queue doesn't act on it; Esc closes the float instead. (When focus is inside the PDF itself, the browser handles Esc within the reader; use the `✕` button there.)
+- **Not user-resizable.** RemNote floating widgets have a fixed registered size; the window opens at ≈48% of the screen width on the right.
 
 ## Recommended use cases
 
-- **Mid-review context check.** While rating a flashcard that references a PDF highlight, pop the source to re-read the paragraph it came from — then close and rate, without losing your queue position.
+- **Mid-review context check.** While rating a flashcard that references a PDF highlight, open the source to re-read the paragraph it came from — then close and rate, without losing your queue position. *(Modal is ideal for a quick look; floating if you need to glance repeatedly.)*
+- **"What was I trying to recall?"** Keep the **floating** window open beside the card so you can look from the source back to the card and forth, without the close/reopen churn a modal forces.
 - **Reviewing extracts and clozes** that carry a [bridging pin back to the original PDF source](Create-Incremental-Rem-from-PDF-Highlights) — see the figure or surrounding text without navigating into the document.
 - **Any pin to a long source** where the inline hover-preview is too small but opening the full document in a pane is too disruptive.
 
-> Implemented as the **[Source Popup widget](Plugin-Widgets-Reference#65-source-popup-queue-safe-pdfhtml-viewer)** triggered by the **Open Hovered Source in Popup** command. The default shortcut `Opt+O` can be rebound in RemNote's keyboard settings.
+> Implemented as the Source Popup widgets — [modal](Plugin-Widgets-Reference#65-source-popup-modal-queue-safe-pdfhtml-viewer) and [floating](Plugin-Widgets-Reference#66-source-popup-floating-non-blocking) — triggered by the **Open Hovered Source in Popup / Floating Window** commands. The default shortcuts `Opt+O` and `Opt+Shift+O` can be rebound in RemNote's keyboard settings.
 
 ---
 

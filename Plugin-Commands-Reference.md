@@ -215,10 +215,19 @@ These commands tag a Rem with one of the [[Queue Display Utilities|Utilities#que
   📖 See [[Utilities#find-rem--reference-or-open|Utilities → Find Rem — Reference or Open]].
 
 - **Open Hovered Source in Popup** (`Opt+O` / `Alt+O`)
-  Opens the **PDF or web article behind a hovered reference pin in a centered popup — without leaving the queue.** Clicking a pin directly navigates away and tears down the queue (losing your position and rating ability); this command shows the source on top of the queue instead. **Hover** the pin, then press the shortcut.
+  Opens the **PDF or web article behind a hovered reference pin in a centered modal popup — without leaving the queue.** Clicking a pin directly navigates away and tears down the queue (losing your position and rating ability); this command shows the source on top of the queue instead. **Hover** the pin, then press the shortcut.
   - **Source-only:** acts on PDF/HTML **highlights** (auto-scrolls to the highlight), **PDF source docs**, and **HTML sources**. A plain Rem with no PDF/HTML source does nothing (just a toast) — default behavior is untouched.
   - **Why hover, not right-click:** RemNote exposes a *hover* event for references but **no right-click event**, and the navigating left-click can't be intercepted — so the queue-safe path is hover-to-identify + a shortcut you own.
-  - **Scroll to Highlight:** the popup header has a **🔖 Scroll to Highlight** button to re-center on the highlight after scrolling around.
+  - **Scroll to Highlight:** the header has a **🔖 Scroll to Highlight** button to re-center on the highlight after scrolling around.
+
+  📖 See [[Utilities#open-source-in-popup|Utilities → Open Source in Popup]].
+
+- **Open Hovered Source in Floating Window** (`Opt+Shift+O` / `Alt+Shift+O`)
+  Same source viewer as above, but opened as a **non-blocking floating window on the right (~48% width)** instead of a centered modal — so the **card/editor stays visible beside it** for peeking back and forth without close/reopen. **Hover** the pin, then press the shortcut.
+  - **Stays open while you use the PDF:** highlighting, selecting, or clicking highlights in the reader does **not** dismiss it (outside-click-to-close is disabled).
+  - **Auto-closes on card advance**, so a previous card's source never lingers over the next.
+  - **Esc closes it without closing the queue:** the float "steals" the Esc key while open. (Inside the PDF iframe, use `✕`.)
+  - Same source-detection and 🔖 Scroll to Highlight behavior as the modal variant.
 
   📖 See [[Utilities#open-source-in-popup|Utilities → Open Source in Popup]].
 
