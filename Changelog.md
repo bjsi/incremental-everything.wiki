@@ -2,6 +2,27 @@
 
 This page documents the major changes and improvements for each version of the Incremental Everything (Plus) plugin.
 
+## v0.2.281 - June 15th, 2026
+
+### ♻️ Changed: Rem-type Incremental Rems are now reviewed read-only in the queue, and edited in the sidebar
+
+Reviewing a plain **Incremental Rem** (a *Rem-type* extract — text/notes, as opposed to a PDF, HTML or video source) in the queue now shows a **read-only preview** of the Rem and its children, with a prominent **"✎ Edit in sidebar →"** button. Editing happens in the **Document Notes sidebar**, which now opens automatically when the item loads.
+
+- **Why the change.** The queue card previously embedded RemNote's *editable* editor for the Rem directly. Inside the queue (Flashcard) pane that embedded editor could not reliably hold keyboard focus — the plugin runs in a sandboxed frame while the editor lives in the main window, and the queue kept reclaiming the keyboard. In practice the text-selection toolbar flickered shut, typed characters were dropped, and stray keys (arrows, space, digits) could fall through to the queue and **rate or advance the card by accident**. A separate pane (the Right Sidebar) does not have this conflict, so all rem editing is routed there.
+- **Read-only, focus-safe preview.** The in-queue view renders the Rem plus its immediate children **read-only** (it never captures the keyboard, so there are no collapsed selections and no accidental ratings). The breadcrumb path now **auto-fits its font to the available width**, only shrinking when the full path is too long to fit.
+- **Auto-opened notes sidebar.** When a Rem-type IncRem loads, the **Document Notes** sidebar opens automatically on that Rem so you can edit immediately — selecting text, formatting, and typing all work normally there. (This sidebar previously appeared only for PDF/HTML IncRems.)
+
+### ✨ New: Return to the Queue Dashboard after advancing past an Incremental Rem
+
+When you press **Next** on any Incremental Rem (any type), the **Practiced Queues** dashboard is restored in the Right Sidebar — so after the sidebar was taken over for editing (or RemNote auto-focused its own Summary pane for a PDF/HTML), you land back on your live session metrics for the next item.
+
+- **Reliable across the queue transition.** Pressing Next tears down the card's widget the moment it advances, so the refocus can't be issued from there (an earlier attempt hung for ~40s). Instead the "Next" action drops a short-lived flag *before* advancing, and a persistent listener restores the dashboard once the next card has loaded.
+- Gated by the existing **Auto focus Queue Dashboard** setting (off by default); only the Incremental "Next" paths trigger it, so plain flashcard ratings never change your sidebar tab.
+
+📖 See **[Reviewing Items in the Queue](Reviewing-Items-in-the-Queue)** and the **[Auto focus Queue Dashboard setting](Plugin-Settings-Reference)**.
+
+---
+
 ## v0.2.277 - June 12th, 2026
 
 ### ✨ New: "Open Source in Popup / Floating Window" — Queue-safe PDF/HTML viewer

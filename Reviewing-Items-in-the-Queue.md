@@ -93,6 +93,11 @@ Clicking this button instantly opens the full source document in a new browser t
 * **Document Notes (Sidebar):**
 When reviewing PDF or HTML Incremental Rems (including **PDF Highlights** and **HTML Highlights**), a **📝 Document Notes** icon appears in the top bar. Clicking this opens the current document in a right-sidebar widget, allowing you to view and make notes and capture thoughts side-by-side with your reading material without leaving the queue. The sidebar syncs with the active queue item automatically. For highlight IncRems, the sidebar discovers all Incremental Rems sharing the same source document and lets you pick which one's notes to view (auto-selects if there is only one).
 
+  The same sidebar is also the **editing surface for plain Rem-type Incremental Rems** (text/note extracts). For these, the in-queue card is a **read-only preview** (see *Editing a Rem-type IncRem* below) and the Document Notes sidebar **opens automatically** when the item loads, so you can edit it there immediately — selecting text, formatting, and typing all behave normally in the sidebar pane.
+
+* **Editing a Rem-type IncRem (read-only card + "✎ Edit in sidebar"):**
+When the current Incremental Rem is a plain **Rem** (a text/note extract, not a PDF/HTML/video source), the queue card shows a **read-only preview** of the Rem and its children, with an **"✎ Edit in sidebar →"** button. This is deliberate: the embedded editor cannot reliably hold the keyboard *inside the queue card* — the text-selection toolbar would flicker shut, typed characters could be dropped, and stray keys could even rate or advance the card by accident. Editing therefore happens in the **Document Notes sidebar** (auto-opened on load, or via the button), which is a separate pane that holds focus correctly. The card's **breadcrumb path auto-sizes** to use the available width, shrinking only when the path is too long. When you press **Next**, the [[Practiced Queues dashboard|History-Queue-Dashboard-and-Mastery-Drill#practiced-queues-history--live-dashboard]] is restored in the sidebar (if the *Auto focus Queue Dashboard* setting is on), returning you to your live session metrics for the next item.
+
 * **PDF Switcher (multi-PDF Inc Rems):**
 When the current Inc Rem has **more than one PDF source**, a small PDF dropdown appears in the top bar next to the 📝 Document Notes icon. Selecting a different PDF:
   - **Pins it as active** for this Inc Rem (stored in synced storage as the new default for future queue opens, the Editor Review Timer, the PDF Control Panel, etc.),
@@ -102,7 +107,7 @@ When the current Inc Rem has **more than one PDF source**, a small PDF dropdown 
   *See the [[PDF Workflow → Multiple PDF Sources|PDF-Incremental-Reading-Workflow#multiple-pdf-sources--active-pdf-switcher-and-preferthispdf]] section for the full resolution chain (pin → `#preferthispdf` → first PDF) and how it applies across every surface.*
 
 * **Press 'P' to Edit:**
-This is a non-clickable hint that appears **only for certain card types** (like regular Rem or PDFs). It reminds you that you can press the "P" key to open the Rem in the pop-up "previewer" for quick edits. This is the recommended way to edit, as typing directly in the queue can sometimes cause keyboard shortcut conflicts.
+This is a non-clickable hint that appears **only for certain card types** (like regular Rem or PDFs). It reminds you that you can press the "P" key to open the Rem in the pop-up "previewer" for quick edits — a fast alternative when you don't want to use the sidebar. (For Rem-type IncRems the primary editing path is the auto-opened **Document Notes sidebar**, since typing directly in the queue card is unreliable — which is exactly why that card is read-only; see *Editing a Rem-type IncRem* above.)
 
 <img src="./assets/queue-shortcuts.png" width="900" alt="Queue Shortcuts" />
 
