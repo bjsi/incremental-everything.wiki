@@ -19,6 +19,7 @@ Each button is designed for a specific action to manage your learning flow effic
 ## Table of Contents
 
 - [The Answer Buttons](#the-answer-buttons)
+- [Editing a Rem-type Incremental Rem](#editing-a-rem-type-incremental-rem)
 - [A Strategic Guide to the Answer Buttons](#a-strategic-guide-to-the-answer-buttons)
   - [Next](#next)
     - [The Scheduling Algorithm](#the-scheduling-algorithm)
@@ -96,7 +97,7 @@ When reviewing PDF or HTML Incremental Rems (including **PDF Highlights** and **
   The same sidebar is also the **editing surface for plain Rem-type Incremental Rems** (text/note extracts). For these, the in-queue card is a **read-only preview** (see *Editing a Rem-type IncRem* below) and the Document Notes sidebar **opens automatically** when the item loads, so you can edit it there immediately — selecting text, formatting, and typing all behave normally in the sidebar pane.
 
 * **Editing a Rem-type IncRem (read-only card + "✎ Edit in sidebar"):**
-When the current Incremental Rem is a plain **Rem** (a text/note extract, not a PDF/HTML/video source), the queue card shows a **read-only preview** of the Rem and its children, with an **"✎ Edit in sidebar →"** button. This is deliberate: the embedded editor cannot reliably hold the keyboard *inside the queue card* — the text-selection toolbar would flicker shut, typed characters could be dropped, and stray keys could even rate or advance the card by accident. Editing therefore happens in the **Document Notes sidebar** (auto-opened on load, or via the button), which is a separate pane that holds focus correctly. The card's **breadcrumb path auto-sizes** to use the available width, shrinking only when the path is too long. When you press **Next**, the [[Practiced Queues dashboard|History-Queue-Dashboard-and-Mastery-Drill#practiced-queues-history--live-dashboard]] is restored in the sidebar (if the *Auto focus Queue Dashboard* setting is on), returning you to your live session metrics for the next item.
+When the current Incremental Rem is a plain **Rem** (a text/note extract, not a PDF/HTML/video source), the queue card is a **read-only preview** of the Rem and its descendants, with an **"✎ Edit in sidebar →"** button; editing is done in the auto-opened **Document Notes sidebar**. See **[Editing a Rem-type Incremental Rem](#editing-a-rem-type-incremental-rem)** below for why the card is read-only and how the editing flow works.
 
 * **PDF Switcher (multi-PDF Inc Rems):**
 When the current Inc Rem has **more than one PDF source**, a small PDF dropdown appears in the top bar next to the 📝 Document Notes icon. Selecting a different PDF:
@@ -107,7 +108,7 @@ When the current Inc Rem has **more than one PDF source**, a small PDF dropdown 
   *See the [[PDF Workflow → Multiple PDF Sources|PDF-Incremental-Reading-Workflow#multiple-pdf-sources--active-pdf-switcher-and-preferthispdf]] section for the full resolution chain (pin → `#preferthispdf` → first PDF) and how it applies across every surface.*
 
 * **Press 'P' to Edit:**
-This is a non-clickable hint that appears **only for certain card types** (like regular Rem or PDFs). It reminds you that you can press the "P" key to open the Rem in the pop-up "previewer" for quick edits — a fast alternative when you don't want to use the sidebar. (For Rem-type IncRems the primary editing path is the auto-opened **Document Notes sidebar**, since typing directly in the queue card is unreliable — which is exactly why that card is read-only; see *Editing a Rem-type IncRem* above.)
+This is a non-clickable hint that appears **only for certain card types** (like regular Rem or PDFs). It reminds you that you can press the "P" key to open the Rem in the pop-up "previewer" for quick edits — a fast alternative when you don't want to use the sidebar. (For Rem-type IncRems the primary editing path is the auto-opened **Document Notes sidebar**, since typing directly in the queue card is unreliable — which is exactly why that card is read-only; see [Editing a Rem-type Incremental Rem](#editing-a-rem-type-incremental-rem) below.)
 
 <img src="./assets/queue-shortcuts.png" width="900" alt="Queue Shortcuts" />
 
@@ -115,6 +116,29 @@ This is a non-clickable hint that appears **only for certain card types** (like 
 <img width="900" alt="answer buttons bar" src="https://github.com/user-attachments/assets/94b5bfab-4860-46f3-8997-bea085d8f595" />
 
 
+
+___
+
+## Editing a Rem-type Incremental Rem
+
+When the current Incremental Rem is a plain **Rem** (a text/note extract, not a PDF, HTML, or video source), the queue card shows a **read-only preview** of the Rem and its descendant subtree, with an **"✎ Edit in sidebar →"** button. All actual editing is done in the **Document Notes sidebar**, which opens automatically when the item loads.
+
+### Why the card is read-only (the keyboard-conflict problem)
+
+Earlier versions embedded RemNote's **editable** editor for the Rem directly in the queue card. That turned out to be unreliable: the plugin runs in a sandboxed frame while the editor is a "fake embed" rendered in RemNote's *main* window, and the queue (Flashcard) pane keeps reclaiming the keyboard. In practice this meant:
+
+- the **text-selection toolbar flickered shut** as soon as you selected text;
+- **typed characters were dropped** (the editor couldn't hold focus); and
+- **stray keys** (arrows, space, digits) fell through to the queue and could **rate or advance the card by accident**.
+
+A plugin cannot fully capture keyboard input inside the queue pane, so this could not be fixed there. The solution is to keep the in-queue card **read-only** (it never captures the keyboard — no collapsed selections, no accidental ratings) and route editing to a **separate pane** that holds focus correctly.
+
+### The editing flow
+
+- **Read-only preview.** The card renders the Rem and its descendants (reactively — it updates live as you edit them elsewhere). Descendants are shown indented under a guide line, separated from the Rem by a horizontal divider.
+- **Edit in the sidebar.** The **Document Notes sidebar** auto-opens on the Rem when the item loads (or click **"✎ Edit in sidebar →"**). It is a normal editor pane — selecting text, formatting, typing, and editing children/descendants all work as usual, and the changes flow back into the read-only preview.
+- **Back to the dashboard on Next.** When you press **Next**, the [[Practiced Queues dashboard|History-Queue-Dashboard-and-Mastery-Drill#practiced-queues-history--live-dashboard]] is restored in the Right Sidebar (if the **Auto focus Queue Dashboard** setting is on), so you return to your live session metrics for the next item.
+- **Heavier-duty alternatives.** For more space or a full editor you can also use **[Review in Editor](#review-in-editor)** or **[Open Editor in New Tab](#open-editor-in-new-tab)**, or press **`P`** for the pop-up previewer.
 
 ___
 
@@ -238,6 +262,8 @@ This button is a direct response to a recent RemNote UI change and serves as an 
 ####  The Problem It Solves
 
 RemNote recently removed the ability to open an editor pane on the left side of the screen when reviewing a PDF highlight in the queue (PDFWebViewer). This made it impossible to take notes and paste extracts without exiting the queue entirely, breaking the review flow (not always the *Previewer* - pressing "P" - is sufficient to this flow, nor does it allow having the PDF and editor side by side).
+
+> ℹ️ This is the same family of limitation that makes the in-queue card for Rem-type Incremental Rems **read-only** — a plugin can't reliably hold the keyboard inside the queue pane. For plain Rems the editing surface is the Document Notes sidebar; see [Editing a Rem-type Incremental Rem](#editing-a-rem-type-incremental-rem).
 
 ####  How It Works & When to Use It
 
