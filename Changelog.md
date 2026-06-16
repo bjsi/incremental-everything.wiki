@@ -2,6 +2,14 @@
 
 This page documents the major changes and improvements for each version of the Incremental Everything (Plus) plugin.
 
+## v0.2.282 - June 16th, 2026
+
+### ♻️ Changed: Breadcrumbs no longer expand reference pins into full text
+
+Breadcrumbs (and ancestor/scope labels) now collapse a **reference pin** in an ancestor's title to a small 📌 marker instead of dumping the whole referenced Rem's text into the path. This stops a single pinned ancestor from producing an unhelpfully long breadcrumb. Applies to the in-queue extract view, the isolated card viewer, the PDF/HTML reader, and the priority scope labels.
+
+---
+
 ## v0.2.281 - June 15th, 2026
 
 ### ♻️ Changed: Rem-type Incremental Rems are now reviewed read-only in the queue, and edited in the sidebar
