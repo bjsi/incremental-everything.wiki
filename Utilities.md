@@ -21,6 +21,12 @@
   - [Heading levels supported](#heading-levels-supported)
   - [Undo](#undo)
   - [Edge cases](#edge-cases)
+- [Set Next Heading Level](#set-next-heading-level)
+  - [Invocation](#invocation)
+  - [Behavior](#behavior)
+  - [Grandparent fallback](#grandparent-fallback)
+  - [Multi-rem selections](#multi-rem-selections)
+  - [Notes & edge cases](#notes--edge-cases)
 - [Bulletize Inline Selected Text](#bulletize-inline-selected-text)
   - [How to invoke](#how-to-invoke-1)
   - [What it does](#what-it-does)
@@ -306,6 +312,54 @@ The snapshot is session-scoped and **single-slot**: starting a new restructure o
 - **No headings in the scope** → the command shows the popup with an explanatory message ("no changes — no headings to anchor on") and disables the Apply button.
 - **Powerup property rems** (e.g. the auto-created `Size` rem RemNote attaches to every heading) are filtered out from both the walk and the preview, so they don't clutter the tree and aren't accidentally moved.
 - **Portals, references, queries** are treated as opaque paragraph candidates: they never get restructured internally and never get flattened.
+
+---
+
+# Set Next Heading Level
+
+Styles the selected rem(s) as **one heading level deeper than their parent** — a quick way to keep an outline's heading hierarchy consistent as you add content under an existing heading, without manually picking H1…H6 each time. If the parent is an `H3`, the selected rem becomes an `H4`; under an `H4` it becomes `H5`, and so on, clamped at the deepest level RemNote supports.
+
+It reuses the same heading detection and application logic as [Restructure Outline by Headings](#restructure-outline-by-headings), so it understands the **full H1–H6 range** — including H4/H5/H6, which RemNote stores in the Header powerup's `Size` slot rather than the H1–H3 font-size API.
+
+## Invocation
+
+Run **`Set Next Heading Level`** (quick code `hn`) with one of the following:
+
+- **One or more whole rems selected** in the outline (Shift+click) → each selected rem is styled relative to **its own** parent.
+- **Cursor inside a rem** (text selection or collapsed caret) → operates on that rem.
+- **No selection** → falls back to the focused rem.
+
+Like the other outline commands, it's Omnibar-friendly: `Cmd+/` → search `hn` → Enter preserves the multi-rem selection you had before opening the palette (see [Omnibar Selection Recovery](#omnibar-selection-recovery)).
+
+## Behavior
+
+For each target rem, the command looks at its **parent's** heading level:
+
+- **Parent is a heading `Hn`** → the rem is set to `H(n+1)`. (An `H6` parent keeps the child at `H6` — there's no `H7`.)
+- **Parent is *not* a heading** → see [Grandparent fallback](#grandparent-fallback) below.
+- **Neither parent nor grandparent is a heading** (or the rem is top-level with no parent) → the rem is skipped, and a toast reports how many were skipped for lack of an ancestor heading.
+
+## Grandparent fallback
+
+If the immediate parent isn't a heading but the **grandparent is**, the command can't simply nest one level under a non-heading. Instead it offers to fix both levels at once via a **confirmation dialog**:
+
+- **Cancel** → nothing changes.
+- **OK** → the **parent** is promoted to `H(n+1)` and the **selected rem** to `H(n+2)`, where `Hn` is the grandparent's level.
+
+> **Example.** Grandparent is `H2`, parent is plain text, selected rem is plain text → on confirm, the parent becomes `H3` and the selected rem becomes `H4`.
+
+## Multi-rem selections
+
+When several rems are selected at once:
+
+- Each rem with a heading parent is styled immediately (direct case).
+- All grandparent-fallback cases are gathered and covered by a **single** confirmation dialog (not one prompt per rem). On confirm, every affected rem and its parent is styled; a parent shared by several selected siblings is promoted **only once**.
+
+## Notes & edge cases
+
+- **H4–H6 are fully supported** on both detection and application — the command writes the deeper levels through the Header powerup's `Size` slot, exactly as RemNote does internally.
+- **Heading styling never aborts on a single failure:** if applying a level throws, the command logs a warning and continues with the rest of the batch.
+- A toast summarizes the result, e.g. *"Set heading on 3 rem(s). 1 skipped (no ancestor heading)."*
 
 ---
 

@@ -26,6 +26,7 @@
     * [Queue Display Utilities](Utilities#queue-display-utilities)
     * [Text Case Converter](Utilities#text-case-converter)
     * [Restructure Outline by Headings](Utilities#restructure-outline-by-headings)
+    * [Set Next Heading Level](Utilities#set-next-heading-level)
     * [Bulletize Inline Selected Text](Utilities#bulletize-inline-selected-text)
     * [Find Rem — Reference or Open](Utilities#find-rem--reference-or-open)
     * [Open Source (Popup / Floating)](Utilities#open-source-in-popup)

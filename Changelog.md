@@ -2,6 +2,21 @@
 
 This page documents the major changes and improvements for each version of the Incremental Everything (Plus) plugin.
 
+## v0.2.283 - June 16th, 2026
+
+### ✨ New: "Set Next Heading Level" command
+
+A new command — **Set Next Heading Level** (quick code `hn`) — styles the selected rem(s) as **one heading level deeper than their parent**, so adding content under an existing heading keeps the outline hierarchy consistent without manually picking H1…H6. Under an `H3` parent the selected rem becomes `H4`; under `H4` it becomes `H5`, clamped at `H6`.
+
+- **Full H1–H6 support.** It reuses the same heading detection/application as [Restructure Outline by Headings](Utilities#restructure-outline-by-headings), so it handles H4/H5/H6 too (which RemNote stores in the Header powerup's `Size` slot rather than the H1–H3 font-size API).
+- **Grandparent fallback.** If the immediate parent isn't a heading but the **grandparent** is `Hn`, a confirmation dialog offers to set the **parent** to `H(n+1)` and the **selected rem** to `H(n+2)` (e.g. grandparent `H2` → parent `H3`, rem `H4`) — Cancel leaves both unchanged.
+- **Multi-rem.** Select several rems and each is styled relative to its own parent; all grandparent-fallback cases are covered by a **single** confirmation, and a parent shared by several selected siblings is promoted only once. Rems with no ancestor heading are skipped, reported in a summary toast.
+- Omnibar-friendly (`Cmd+/` → `hn`), preserving the multi-rem selection.
+
+📖 See **[Set Next Heading Level](Utilities#set-next-heading-level)** in Utilities and the **[command reference](Plugin-Commands-Reference)**.
+
+---
+
 ## v0.2.282 - June 16th, 2026
 
 ### ♻️ Changed: Breadcrumbs no longer expand reference pins into full text
