@@ -214,6 +214,24 @@ These commands tag a Rem with one of the [[Queue Display Utilities|Utilities#que
 
   📖 See [[Utilities#set-next-heading-level|Utilities → Set Next Heading Level]].
 
+- **Apply Heading Levels by Hierarchy (Table of Contents)** — `quick: htoc`
+  Assigns heading levels (H1–H6) to the selected outline **by each rem's depth in the hierarchy**, to a level range you choose — a one-shot "table of contents". Never moves rems; only changes their level. Reuses the same H1–H6 detection/application as Restructure Outline by Headings.
+  - **Selection → forest:** the selection is reduced to its topmost rems (forest roots) = the top level; everything beneath is leveled by depth. Selecting a parent and its descendants together is fine (no double-counting).
+  - **Mapping:** pick a **Top level** and **Deepest level** in the preview. Top rems get the Top level, each level deeper adds one up to the Deepest level; rems deeper than the range **keep their current level** (left unchanged).
+  - **Preview & undo:** opens a Before | After popup with live Top/Deepest dropdowns and `old → new` badges; after Apply a sidebar **Heading Levels Applied** banner offers undo (own snapshot slot, separate from the restructure banner).
+  - Quick code is `htoc`, not `toc` (RemNote's built-in Table-of-Contents reference owns `toc`).
+
+  📖 See [[Utilities#apply-heading-levels-by-hierarchy-table-of-contents|Utilities → Apply Heading Levels by Hierarchy]].
+
+- **Demote Heading Level (one level deeper)** — `quick: hdmt`
+  Shifts the **selected subtree's** existing headings one level deeper (`H2 → H3`). RemNote's outline selection reports only the top-level rems, so this walks the whole selected subtree (like the ToC command) and shifts every heading within it; non-heading rems are left untouched. Clamped at `H6`. Opens the same Before | After preview as the ToC command and is undoable via the same banner.
+
+- **Promote Heading Level (one level shallower)** — `quick: hpmt`
+  Mirror of Demote: shifts the selected rems' headings one level shallower (`H2 → H1`), clamped at `H1`.
+
+- **Revert Last Heading Level Change** — `quick: rlh`
+  Reverts the most recent heading-level change (ToC or promote/demote) in this session, restoring each rem's prior level (including back to a plain paragraph). Same effect as the **Undo Heading Changes** button on the sidebar banner. Single-slot, session-scoped.
+
 - **Find Rem (insert reference / open in pane)** (`Opt+Shift+F` / `Alt+Shift+F`) — `quick: fir`
   Opens a floating picker that finds Rems **RemNote's `[[` reference search can't surface** — Rems whose name is made entirely of high-frequency words (e.g. `Navegação Interior`) get out-ranked off RemNote's per-token candidate list, so typing the name never returns them. The picker searches each word separately, unions the results, keeps Rems containing all words, and floats exact-name matches to the top.
   - **Enter / click** inserts a reference at the cursor; **Ctrl/Cmd+Enter** (or Ctrl/Cmd+click) inserts it as a **pin** (link chip without text — one keystroke vs. RemNote's right-click → Edit Alias → clear-text trick); **Shift+Enter / Shift+click** opens the Rem in a new pane (to reach "invisible" Rems).

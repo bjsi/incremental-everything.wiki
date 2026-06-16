@@ -27,6 +27,7 @@
     * [Text Case Converter](Utilities#text-case-converter)
     * [Restructure Outline by Headings](Utilities#restructure-outline-by-headings)
     * [Set Next Heading Level](Utilities#set-next-heading-level)
+    * [Apply Heading Levels (Table of Contents)](Utilities#apply-heading-levels-by-hierarchy-table-of-contents)
     * [Bulletize Inline Selected Text](Utilities#bulletize-inline-selected-text)
     * [Find Rem — Reference or Open](Utilities#find-rem--reference-or-open)
     * [Open Source (Popup / Floating)](Utilities#open-source-in-popup)

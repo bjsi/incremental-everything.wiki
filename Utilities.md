@@ -27,6 +27,13 @@
   - [Grandparent fallback](#grandparent-fallback)
   - [Multi-rem selections](#multi-rem-selections)
   - [Notes & edge cases](#notes--edge-cases)
+- [Apply Heading Levels by Hierarchy (Table of Contents)](#apply-heading-levels-by-hierarchy-table-of-contents)
+  - [Invoking the ToC command](#invoking-the-toc-command)
+  - [Depth → level mapping](#depth--level-mapping)
+  - [Promote / Demote (shift one level)](#promote--demote-shift-one-level)
+  - [Preview & apply](#preview--apply)
+  - [Undo](#undo-heading-levels)
+  - [Notes](#notes-heading-levels)
 - [Bulletize Inline Selected Text](#bulletize-inline-selected-text)
   - [How to invoke](#how-to-invoke-1)
   - [What it does](#what-it-does)
@@ -360,6 +367,60 @@ When several rems are selected at once:
 - **H4–H6 are fully supported** on both detection and application — the command writes the deeper levels through the Header powerup's `Size` slot, exactly as RemNote does internally.
 - **Heading styling never aborts on a single failure:** if applying a level throws, the command logs a warning and continues with the rest of the batch.
 - A toast summarizes the result, e.g. *"Set heading on 3 rem(s). 1 skipped (no ancestor heading)."*
+
+---
+
+# Apply Heading Levels by Hierarchy (Table of Contents)
+
+Turns a ready-made outline into a properly-leveled **table of contents in one shot**: select the rems and the command assigns heading levels (H1–H6) according to each rem's **depth in the hierarchy**, to a level range you choose (e.g. H1–H3, or H2–H4). Built for the moment when you've drafted the structure of a document as plain bullets and want it to *look* like a structured document without setting every heading by hand.
+
+It shares its heading detection/application (and so the **full H1–H6 range**, including the H4/H5/H6 levels RemNote keeps in the Header powerup's `Size` slot) with [Restructure Outline by Headings](#restructure-outline-by-headings) and [Set Next Heading Level](#set-next-heading-level). Unlike *Restructure*, it **never moves rems** — it only changes their heading level.
+
+## Invoking the ToC command
+
+Run **`Apply Heading Levels by Hierarchy (Table of Contents)`** (quick code `htoc`) with the outline rems selected:
+
+- **Select the outline's rems** (Shift+click) — typically the whole subtree you want leveled. The selection is reduced to its **forest roots** (the topmost selected rems), which become the top level; everything beneath them is leveled by depth. Selecting a parent *and* its descendants is fine — the descendants aren't double-counted.
+- **Single rem / cursor inside a rem** — that rem becomes the top level and its descendants are leveled beneath it.
+- Omnibar-friendly (`Cmd+/` → `htoc`), preserving the multi-rem selection (see [Omnibar Selection Recovery](#omnibar-selection-recovery)).
+
+## Depth → level mapping
+
+You pick two bounds in the preview: a **Top level** and a **Deepest level**.
+
+- The topmost selected rems get the **Top level** (e.g. `H1`).
+- Each level deeper adds one (`H2`, `H3`, …), up to the **Deepest level**.
+- Rems nested **deeper than the range keep their current level** — they're left untouched, not forced into a heading or stripped.
+
+> **Example (Top = H1, Deepest = H3).** `CAPÍTULO 1` → `H1`, its `1.1` child → `H2`, the `1.1.1` grandchild → `H3`. Anything below that depth is left as-is.
+
+## Promote / Demote (shift one level)
+
+Two companion commands shift the heading level of the **selected subtree** by one step. Because RemNote's outline selection reports only the top-level rems of a subtree, these (like the ToC command) walk the **whole selected subtree** and shift every heading within it; non-heading rems inside the subtree are left untouched (there's nothing to shift):
+
+- **`Demote Heading Level (one level deeper)`** (quick `hdmt`) — `H2 → H3` (bigger H number, visually smaller).
+- **`Promote Heading Level (one level shallower)`** (quick `hpmt`) — `H2 → H1`.
+
+Levels are clamped to H1–H6. These open the **same preview** as the ToC command.
+
+## Preview & apply
+
+Both flows open a side-by-side **Before | After** popup before anything changes:
+
+- **Before** shows each rem with its current level badge (`H1`–`H6`, or `¶` for a paragraph).
+- **After** shows the proposed result; rows whose level changes are marked with an amber border and an `old → new` badge transition.
+- The ToC variant adds **Top level** / **Deepest level** dropdowns that re-derive the preview live. The status bar reports *"N of M rems would change"*.
+- **Apply** commits the level changes; **Cancel** (or closing the popup) makes none. Apply is disabled when nothing would change.
+
+## Undo (heading levels)
+
+After applying, a **Heading Levels Applied** banner appears in the **sidebar** (SidebarEnd) with the count of changed rems and a red **Undo Heading Changes** button that restores every rem's prior level (including reverting rems back to plain paragraphs). It uses its **own** snapshot slot, separate from the [Restructure undo](#undo), so the two banners never clobber each other. The same revert is available as the **`Revert Last Heading Level Change`** command (quick code `rlh`). Single-slot and session-scoped: a new apply overwrites the previous undo.
+
+## Notes (heading levels)
+
+- **Full H1–H6**, on both detection and application — deeper levels are written through the Header powerup's `Size` slot, exactly as RemNote does internally.
+- **Never reparents.** Only the heading level changes; the outline's structure (parents, positions) is untouched.
+- The quick code is `htoc` (not `toc`, which is RemNote's built-in *Table of Contents* reference).
 
 ---
 
