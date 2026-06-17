@@ -45,18 +45,18 @@ Breadcrumbs (and ancestor/scope labels) now collapse a **reference pin** in an a
 
 ### ♻️ Changed: Rem-type Incremental Rems are now reviewed read-only in the queue, and edited in the sidebar
 
-Reviewing a plain **Incremental Rem** (a *Rem-type* extract — text/notes, as opposed to a PDF, HTML or video source) in the queue now shows a **read-only preview** of the Rem and its children, with a prominent **"✎ Edit in sidebar →"** button. Editing happens in the **Document Notes sidebar**, which now opens automatically when the item loads.
+Reviewing a plain **Incremental Rem** (a *Rem-type* extract — text/notes, as opposed to a PDF, HTML or video source) in the queue now shows a **read-only preview** of the Rem and its descendant subtree, in a card frame with a prominent **"✎ Edit in sidebar →"** button. Editing happens in the **Document Notes sidebar**, which now opens automatically when the item loads.
 
 - **Why the change.** The queue card previously embedded RemNote's *editable* editor for the Rem directly. Inside the queue (Flashcard) pane that embedded editor could not reliably hold keyboard focus — the plugin runs in a sandboxed frame while the editor lives in the main window, and the queue kept reclaiming the keyboard. In practice the text-selection toolbar flickered shut, typed characters were dropped, and stray keys (arrows, space, digits) could fall through to the queue and **rate or advance the card by accident**. A separate pane (the Right Sidebar) does not have this conflict, so all rem editing is routed there.
-- **Read-only, focus-safe preview.** The in-queue view renders the Rem plus its immediate children **read-only** (it never captures the keyboard, so there are no collapsed selections and no accidental ratings). The breadcrumb path now **auto-fits its font to the available width**, only shrinking when the full path is too long to fit.
+- **Read-only, focus-safe preview.** The in-queue card renders the Rem plus its **descendant subtree read-only** (it never captures the keyboard — no collapsed selections, no accidental ratings), and updates **reactively** as you edit those descendants in the sidebar. Descendants are indented under guide lines; the breadcrumb path **wraps onto multiple lines** when long.
 - **Auto-opened notes sidebar.** When a Rem-type IncRem loads, the **Document Notes** sidebar opens automatically on that Rem so you can edit immediately — selecting text, formatting, and typing all work normally there. (This sidebar previously appeared only for PDF/HTML IncRems.)
 
-### ✨ New: Return to the Queue Dashboard after advancing past an Incremental Rem
+### ✨ New: Return to the Queue Dashboard after leaving an Incremental Rem
 
-When you press **Next** on any Incremental Rem (any type), the **Practiced Queues** dashboard is restored in the Right Sidebar — so after the sidebar was taken over for editing (or RemNote auto-focused its own Summary pane for a PDF/HTML), you land back on your live session metrics for the next item.
+When you press **Next** or **Dismiss** on any Incremental Rem (any type), the **Practiced Queues** dashboard is restored in the Right Sidebar — so after the sidebar was taken over for editing (or RemNote auto-focused its own Summary pane for a PDF/HTML), you land back on your live session metrics for the next item.
 
-- **Reliable across the queue transition.** Pressing Next tears down the card's widget the moment it advances, so the refocus can't be issued from there (an earlier attempt hung for ~40s). Instead the "Next" action drops a short-lived flag *before* advancing, and a persistent listener restores the dashboard once the next card has loaded.
-- Gated by the existing **Auto focus Queue Dashboard** setting (off by default); only the Incremental "Next" paths trigger it, so plain flashcard ratings never change your sidebar tab.
+- **Reliable across the queue transition.** Next/Dismiss tears down the card's widget the moment it advances, so the refocus can't be issued from there (an earlier attempt hung for ~40s). Instead the Next/Dismiss action drops a short-lived flag *before* advancing, and a persistent listener restores the dashboard once the next card has loaded.
+- Gated by the existing **Auto focus Queue Dashboard** setting (off by default); only the Incremental Next/Dismiss paths trigger it, so plain flashcard ratings never change your sidebar tab.
 
 📖 See **[Reviewing Items in the Queue](Reviewing-Items-in-the-Queue)** and the **[Auto focus Queue Dashboard setting](Plugin-Settings-Reference)**.
 

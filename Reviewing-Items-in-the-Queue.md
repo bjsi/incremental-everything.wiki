@@ -137,7 +137,7 @@ A plugin cannot fully capture keyboard input inside the queue pane, so this coul
 
 - **Read-only preview.** The card renders the Rem and its descendants (reactively — it updates live as you edit them elsewhere). Descendants are shown indented under a guide line, separated from the Rem by a horizontal divider.
 - **Edit in the sidebar.** The **Document Notes sidebar** auto-opens on the Rem when the item loads (or click **"✎ Edit in sidebar →"**). It is a normal editor pane — selecting text, formatting, typing, and editing children/descendants all work as usual, and the changes flow back into the read-only preview.
-- **Back to the dashboard on Next.** When you press **Next**, the [[Practiced Queues dashboard|History-Queue-Dashboard-and-Mastery-Drill#practiced-queues-history--live-dashboard]] is restored in the Right Sidebar (if the **Auto focus Queue Dashboard** setting is on), so you return to your live session metrics for the next item.
+- **Back to the dashboard on Next/Dismiss.** When you press **Next** or **Dismiss** (leaving the rem), the [[Practiced Queues dashboard|History-Queue-Dashboard-and-Mastery-Drill#practiced-queues-history--live-dashboard]] is restored in the Right Sidebar (if the **Auto focus Queue Dashboard** setting is on), so you return to your live session metrics for the next item.
 - **Heavier-duty alternatives.** For more space or a full editor you can also use **[Review in Editor](#review-in-editor)** or **[Open Editor in New Tab](#open-editor-in-new-tab)**, or press **`P`** for the pop-up previewer.
 
 ___
