@@ -36,6 +36,7 @@ This page serves as a comprehensive visual and functional guide to every widget 
   - [6.5. Source Popup (modal, queue-safe PDF/HTML viewer)](#65-source-popup-modal-queue-safe-pdfhtml-viewer)
   - [6.6. Source Popup (floating, non-blocking)](#66-source-popup-floating-non-blocking)
   - [6.7. Restructure Outline Preview Popup](#67-restructure-outline-preview-popup)
+  - [6.8. Read Points Popup](#68-read-points-popup)
 - [7. Mastery Drill](#7-mastery-drill)
   - [7.1. Mastery Drill Popup](#71-mastery-drill-popup)
   - [7.2. Mastery Drill Notification](#72-mastery-drill-notification)
@@ -469,6 +470,19 @@ A side-by-side popup that opens before any restructure change is applied. It re-
 - **⏷ Preserve / ⏵ Flatten toggle:** opt in/out of pulling each non-heading subtree into the candidate flow.
 
 📖 **Full documentation:** [Restructure Outline by Headings](Utilities#restructure-outline-by-headings)
+
+### 6.8. Read Points Popup
+**Trigger:** `View Read Points (History)` command (`Ctrl+Shift+F7`, quick code `vrp`)
+
+The Rem-type analogue of the PDF/HTML Bookmark popup. It lists the **read-point history** of a Rem-type Incremental Rem — each saved reading position (a descendant rem of the outline), most recent first. The owning IncRem's name is shown under the title (resolved with the pin-aware breadcrumb resolver, so a reference *pin* collapses to 📌 instead of expanding to the full referenced text).
+
+- Click any entry to **navigate to that descendant** rem.
+- The top entry is the **current reading position** — also reachable via the **🔖 Go to Read Point** button on the [Editor Review Timer](Reviewing-Items-in-the-Editor#jumping-to-the-read-point) and emphasized (blue box + auto-scroll) in the [in-queue read-only card](Reviewing-Items-in-the-Queue#read-point-and-status-emphasis-in-rem-type-cards).
+- Read points are created with the **Set Read Point (Bookmark)** command (`Ctrl+F7`, `srp`).
+
+> The same underlying popup, opened on a PDF/HTML highlight, is the **Bookmark popup**; it now also shows the owning Incremental Rem's name under its title.
+
+📖 **Full documentation:** [Read Points for Rem-type Incremental Rems](Reviewing-Items-in-the-Editor#read-points-for-rem-type-incremental-rems)
 
 ## 7. Mastery Drill
 

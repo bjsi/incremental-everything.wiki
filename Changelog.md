@@ -2,6 +2,25 @@
 
 This page documents the major changes and improvements for each version of the Incremental Everything (Plus) plugin.
 
+## v0.2.286 - June 19th, 2026
+
+### ✨ New: Read Points (reading-position bookmarks) for Rem-type Incremental Rems
+
+PDF and HTML Incremental Rems already remember your reading position with highlight bookmarks. **Rem-type** Incremental Rems — outline *headers* whose reading content lives in their **descendants** — now get the equivalent: a **read point** marks one descendant rem as the IncRem's current reading position, so you can jump back to where you stopped instead of re-scanning a long note from the top.
+
+- **Set Read Point (Bookmark)** command (`Ctrl+F7`, `srp`): marks the **focused descendant** as the current reading position. The owning IncRem is resolved from the active review session (Editor Review Timer or queue) when its outline contains the focused rem, otherwise from the **nearest ancestor** tagged Incremental. Stored in the same reading-history infrastructure as PDF/HTML bookmarks, so each save is kept in a read-point history.
+- **View Read Points (History)** command (`Ctrl+Shift+F7`, `vrp`): opens the **Read Points popup** with the full read-point history (most recent = current position); click any entry to jump to that descendant.
+- **🔖 Go to Read Point** on the Editor Review Timer: when reviewing a Rem-type IncRem with a read point, a button appears (parallel to the PDF/HTML 🔖 Scroll button) that navigates to the bookmarked descendant.
+- **In-queue emphasis.** The read-only card of a Rem-type IncRem now highlights nodes with colored **emphasis boxes**: a strong green **🎯 Target Incremental Rem** box on the root, a blue **🔖 Read point** box on the bookmarked descendant (the card **auto-scrolls to center it**, with a top banner + **Scroll to it** button), green boxes on incremental descendants, and amber on dismissed ones — mirroring the editor's incremental/dismissed left borders.
+
+📖 See **[Read Points for Rem-type Incremental Rems](Reviewing-Items-in-the-Editor#read-points-for-rem-type-incremental-rems)**, the in-queue **[status emphasis](Reviewing-Items-in-the-Queue#read-point-and-status-emphasis-in-rem-type-cards)**, the **[Read Points popup](Plugin-Widgets-Reference#68-read-points-popup)**, and the new entries in the **[command reference](Plugin-Commands-Reference)**.
+
+### ♻️ Changed: Bookmark popups now show the owning Incremental Rem's name
+
+The Bookmark popup (PDF/HTML) and the new Read Points popup now display the **name of the Incremental Rem** the bookmarks belong to, just under the title. Names are resolved with the **pin-aware breadcrumb resolver**, so a reference *pin* in the title collapses to a 📌 marker instead of expanding into the full referenced rem's text. The same pin-aware resolver was also applied to the **Reschedule**, **Priority**, and **Light Priority** popups' rem-name displays (and the Reschedule popup now shows the IncRem name under its title).
+
+---
+
 ## v0.2.284 - June 16th, 2026
 
 ### ✨ New: "Apply Heading Levels by Hierarchy (Table of Contents)" + Promote/Demote

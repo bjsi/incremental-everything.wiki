@@ -17,6 +17,8 @@ This table lists all the custom keyboard shortcuts that are unique to the Increm
 | `Alt` + `Shift` + `Z` | Create Cloze Deletion with Priority | Same as above, then opens the **[[Light Priority popup|Prioritization-&-Sorting#set-priority-popup]]** to set a Card Priority for the new cloze Rem. | Editor Only |
 | `Ctrl` + `J` | [Reschedule Incremental Rem](Reviewing-Items-in-the-Queue#reschedule) | Opens the Reschedule popup to set a custom next review date and priority. *(On macOS: also `Ctrl+J`, not `Cmd+J`)* | Editor and Queue |
 | `Ctrl` + `Shift` + `J` | [Execute Incremental Rem Repetition](Reviewing-Items-in-the-Editor#1-execute-repetition-command) | Opens a popup to register a review directly in the Editor (with manual time entry or timer mode). When in the queue, it opens the IncRem in the Editor (greater flexibility and editing power), and starts the Editor Review Timer; when the processing is finished, it open the queue document again, so the user can continue the queue. | Editor and Queue |
+| `Ctrl` + `F7` | [Set Read Point (Bookmark)](Reviewing-Items-in-the-Editor#read-points-for-rem-type-incremental-rems) | Marks the focused descendant rem as the current **reading position** of a Rem-type Incremental Rem (resolved from the active review session or nearest ancestor IncRem). The rem-type analogue of a PDF/HTML highlight bookmark. | Editor and Queue |
+| `Ctrl` + `Shift` + `F7` | [View Read Points (History)](Reviewing-Items-in-the-Editor#read-points-for-rem-type-incremental-rems) | Opens the **Read Points** popup with the read-point history for the current Rem-type IncRem; click an entry to jump to that descendant. | Editor and Queue |
 
 ### Queue Navigation
 

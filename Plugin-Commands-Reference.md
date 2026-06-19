@@ -24,6 +24,12 @@ See the [[Keyboard Shortcuts]] page for default bindings.
 - **[Reschedule Incremental Rem](Reviewing-Items-in-the-Queue#reschedule)** (`Ctrl+J`) — `quick: res`
   Manually pick a new target date interval, overriding the standard scheduler algorithm.
 
+- **[Set Read Point (Bookmark)](Reviewing-Items-in-the-Editor#read-points-for-rem-type-incremental-rems)** (`Ctrl+F7`) — `quick: srp`
+  Marks the **focused rem** — a descendant of a **Rem-type** Incremental Rem's outline — as that IncRem's current **reading position** (the rem-type analogue of a PDF/HTML highlight bookmark). The owning IncRem is resolved from the active review session (Editor Review Timer or queue) when its outline contains the focused rem; otherwise from the **nearest ancestor** tagged Incremental. Use it while reading a long note/outline extract to remember where you stopped. Saved positions are kept in a read-point history.
+
+- **[View Read Points (History)](Reviewing-Items-in-the-Editor#read-points-for-rem-type-incremental-rems)** (`Ctrl+Shift+F7`) — `quick: vrp`
+  Opens the **[Read Points popup](Plugin-Widgets-Reference#68-read-points-popup)** listing the read-point history for the current Rem-type IncRem (resolved from the focused rem or the active session). The most recent entry is the current reading position; click any entry to jump to that descendant.
+
 - **Create Cloze Deletion** (`Opt+Z` / `Alt+Z`)
   Applies the native RemNote **Cloze Deletion** formatting to the selected text. Mimics the SuperMemo workflow for rapid creation of flashcards during incremental reading. Requires a text selection. The new cloze child is automatically tagged with the **Remove Parent** powerup, so the source Rem is hidden from queue display *only* while reviewing this specific cloze — sibling and descendant flashcards are unaffected. See [Remove Parent](Utilities#remove-parent-rp--new) in Queue Display Utilities.
 

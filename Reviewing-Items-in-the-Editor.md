@@ -20,6 +20,9 @@ This page covers the two main alternative workflows for reviewing items outside 
   - [Layout & Responsiveness](#layout--responsiveness)
   - [Reviewing PDF Items](#reviewing-pdf-items)
   - [Jumping Back to Your Last Bookmark](#jumping-back-to-your-last-bookmark)
+- [Read Points for Rem-type Incremental Rems](#read-points-for-rem-type-incremental-rems)
+  - [Setting a Read Point](#setting-a-read-point)
+  - [Jumping to the Read Point](#jumping-to-the-read-point)
 - [3. Incremental Reading: Extracts & Clozes](#3-incremental-reading-extracts--clozes)
   - [Extracting Text](#extracting-text)
   - [Creating Clozes](#creating-clozes)
@@ -171,6 +174,31 @@ In all three cases the PDF mounts **to the right of your current layout** — th
 > **Note:** The **🔖 Scroll** button on the timer bar and the **🔖 Scroll to Position** button in the Priority Editor only appear when the last entry in your reading history carries a saved highlight bookmark (i.e. you previously clicked the 🔖 toolbar button on a highlight). A manually recorded page position (set via the Position button in the Priority Editor) does not show the scroll button, since there is no specific highlight to jump to.
 
 ![Scroll button on the Editor Review Timer toolbar](./assets/scroll-from-editor-toolbar.gif)
+
+---
+
+## Read Points for Rem-type Incremental Rems
+
+PDF and HTML Incremental Rems track your reading position with highlight **bookmarks** (see [Jumping Back to Your Last Bookmark](#jumping-back-to-your-last-bookmark) above). **Rem-type** Incremental Rems — outline *headers* whose reading content lives in their **descendants** (e.g. a chapter title holding paragraphs and sub-items beneath it) — get the equivalent feature: a **read point**.
+
+A read point associates one **descendant rem** of the IncRem's outline as its current **reading position**, so when you return to a long note/outline you can jump straight to where you stopped instead of re-scanning from the top. Read points reuse the same reading-history infrastructure as PDF/HTML bookmarks, so every save is also kept in a read-point **history** (most recent = current position).
+
+### Setting a Read Point
+
+1. While reviewing (or simply editing) the outline, **place your cursor in the descendant rem** where you stopped reading.
+2. Run **Set Read Point (Bookmark)** (`Ctrl+F7`, quick code `srp`).
+3. The plugin resolves which Incremental Rem the read point belongs to:
+   - the **active review session** (Editor Review Timer or queue) when its outline contains the focused rem; otherwise
+   - the **nearest ancestor** tagged Incremental.
+
+   A toast confirms the saved position (e.g. `🔖 Read point set: "…"`). The focused rem must be a *descendant* of an Incremental outline — you can't bookmark the outline header against itself.
+
+### Jumping to the Read Point
+
+- **Editor Review Timer — 🔖 Go to Read Point.** When you review a Rem-type IncRem that has a read point set, a **🔖 Go to Read Point** button appears in the [Editor Review Timer](#2-sequential-review-via-increm-lists) bar (it parallels the PDF/HTML **🔖 Scroll** button). Clicking it navigates the current pane to the bookmarked descendant.
+- **View Read Points (History)** (`Ctrl+Shift+F7`, quick code `vrp`) opens the **[Read Points popup](Plugin-Widgets-Reference#68-read-points-popup)** — the read-point history for the current IncRem (resolved from the focused rem or the active session). Each entry shows the descendant's text and date; click one to jump there, and the IncRem's name is shown under the title.
+
+> Read points are also surfaced **in the queue**: the in-queue read-only card emphasizes the bookmarked descendant and auto-scrolls to center it. See [Read-point and status emphasis in Rem-type cards](Reviewing-Items-in-the-Queue#read-point-and-status-emphasis-in-rem-type-cards).
 
 ---
 

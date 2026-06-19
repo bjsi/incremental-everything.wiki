@@ -20,6 +20,7 @@ Each button is designed for a specific action to manage your learning flow effic
 
 - [The Answer Buttons](#the-answer-buttons)
 - [Editing a Rem-type Incremental Rem](#editing-a-rem-type-incremental-rem)
+  - [Read-point and status emphasis in Rem-type cards](#read-point-and-status-emphasis-in-rem-type-cards)
 - [A Strategic Guide to the Answer Buttons](#a-strategic-guide-to-the-answer-buttons)
   - [Next](#next)
     - [The Scheduling Algorithm](#the-scheduling-algorithm)
@@ -139,6 +140,19 @@ A plugin cannot fully capture keyboard input inside the queue pane, so this coul
 - **Edit in the sidebar.** The **Document Notes sidebar** auto-opens on the Rem when the item loads (or click **"✎ Edit in sidebar →"**). It is a normal editor pane — selecting text, formatting, typing, and editing children/descendants all work as usual, and the changes flow back into the read-only preview.
 - **Back to the dashboard on Next/Dismiss.** When you press **Next** or **Dismiss** (leaving the rem), the [[Practiced Queues dashboard|History-Queue-Dashboard-and-Mastery-Drill#practiced-queues-history--live-dashboard]] is restored in the Right Sidebar (if the **Auto focus Queue Dashboard** setting is on), so you return to your live session metrics for the next item.
 - **Heavier-duty alternatives.** For more space or a full editor you can also use **[Review in Editor](#review-in-editor)** or **[Open Editor in New Tab](#open-editor-in-new-tab)**, or press **`P`** for the pop-up previewer.
+
+### Read-point and status emphasis in Rem-type cards
+
+The read-only preview highlights important nodes with colored **emphasis boxes** (a left border + background tint — the same visual language as the editor's incremental/dismissed left borders), so you can orient yourself at a glance:
+
+- **🎯 Target Incremental Rem** — the **root** rem being reviewed gets the strongest box (thick green border) plus a badge, making it unmistakable which rem is the actual queue item.
+- **🔖 Read point** — if a [read point](Reviewing-Items-in-the-Editor#read-points-for-rem-type-incremental-rems) is set, the bookmarked descendant gets a **blue box + "🔖 Read point" badge**, and the card **auto-scrolls to center it** when the item loads. A blue banner at the top of the card — **🔖 Read point: "…"** with a **Scroll to it** button — lets you re-center on demand (and is the fallback indicator when the read point sits deeper than the preview renders).
+- **Incremental descendants** — green box (mirrors the editor's incremental left border).
+- **Dismissed descendants** — amber box (mirrors the editor's dismissed indicator).
+
+Read points are **set** with the **Set Read Point (Bookmark)** command (`Ctrl+F7`, `srp`) — place your cursor in the descendant and run it — and managed from the **[Read Points popup](Plugin-Widgets-Reference#68-read-points-popup)** (`Ctrl+Shift+F7`, `vrp`). See **[Read Points for Rem-type Incremental Rems](Reviewing-Items-in-the-Editor#read-points-for-rem-type-incremental-rems)** for the full workflow.
+
+> **Tip:** the in-queue preview can only emphasize/scroll to a read point that is actually rendered. If a descendant displays *flat* (un-nested) in the read-only card, check that the document's **"Hide Bullets"** option is **off** — with Hide Bullets on, RemNote renders the embed without its nested structure.
 
 ___
 
