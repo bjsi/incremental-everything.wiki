@@ -2,6 +2,19 @@
 
 This page documents the major changes and improvements for each version of the Incremental Everything (Plus) plugin.
 
+## v0.2.287 - June 19th, 2026
+
+### ♻️ Changed: Default queue randomness raised from 10% to 20%
+
+The default **[Incremental Rem Randomness](Prioritization-&-Sorting#1-incremental-rem-randomness)** is now **20%** (was 10%). Since randomness became a **[priority-weighted lottery](Prioritization-&-Sorting#how-randomness-works-the-priority-weighted-lottery)** — the slice it shuffles is refilled in proportion to each item's priority weight, not uniformly — a slightly larger default is safe: it surfaces more lower-priority "golden nuggets" each session while your high-priority items still come first. Existing knowledge bases that already set a randomness value are unaffected; this only changes the default for KBs that never touched the slider.
+
+
+### ♻️ Changed: "Bulletize Inline Selected Text" default shortcut rebound (macOS degree-symbol conflict)
+
+The default binding for **[Bulletize Inline Selected Text](Utilities#bulletize-inline-selected-text)** changed from `Opt+Shift+8` to **`Ctrl+Opt+Shift+8`** (`Ctrl+Alt+Shift+8` on Windows/Linux). On macOS `Opt+Shift+8` types the degree symbol (`°`), so the old binding conflicted with typing it. If you rebound the command manually, your custom binding is unaffected.
+
+---
+
 ## v0.2.286 - June 19th, 2026
 
 ### ✨ New: Read Points (reading-position bookmarks) for Rem-type Incremental Rems
@@ -18,10 +31,6 @@ PDF and HTML Incremental Rems already remember your reading position with highli
 ### ♻️ Changed: Bookmark popups now show the owning Incremental Rem's name
 
 The Bookmark popup (PDF/HTML) and the new Read Points popup now display the **name of the Incremental Rem** the bookmarks belong to, just under the title. Names are resolved with the **pin-aware breadcrumb resolver**, so a reference *pin* in the title collapses to a 📌 marker instead of expanding into the full referenced rem's text. The same pin-aware resolver was also applied to the **Reschedule**, **Priority**, and **Light Priority** popups' rem-name displays (and the Reschedule popup now shows the IncRem name under its title).
-
-### 🐛 Fixed: "Bulletize Inline Selected Text" default shortcut rebound (macOS degree-symbol conflict)
-
-The default binding for **[Bulletize Inline Selected Text](Utilities#bulletize-inline-selected-text)** changed from `Opt+Shift+8` to **`Ctrl+Opt+Shift+8`** (`Ctrl+Alt+Shift+8` on Windows/Linux). On macOS `Opt+Shift+8` types the degree symbol (`°`), so the old binding conflicted with typing it. If you rebound the command manually, your custom binding is unaffected.
 
 ---
 

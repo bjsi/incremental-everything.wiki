@@ -140,7 +140,7 @@ Among all items that pass the due-date filter, the queue sorts them strictly by 
 After sorting by priority, the [Sorting Randomness](Prioritization-&-Sorting#sorting-criteria) setting introduces a configurable degree of shuffling:
 
 - **0% randomness**: The queue is fully deterministic — always the highest-priority due item first.
-- **10% randomness** (default) **and above**: A slice of the sorted list is randomized via a [priority-weighted lottery](Prioritization-&-Sorting#how-randomness-works-the-priority-weighted-lottery) — lower-priority items get a chance to surface, but the items pulled forward are drawn in proportion to their priority weight (not uniformly). This prevents the queue from becoming too rigid while keeping the priority gradient intact, so **higher settings stay safe**. *(Note: the slider is non-linear and eases in, so the left portion finely tunes small amounts while the middle reaches a meaningful ~25%.)*
+- **20% randomness** (default) **and above**: A slice of the sorted list is randomized via a [priority-weighted lottery](Prioritization-&-Sorting#how-randomness-works-the-priority-weighted-lottery) — lower-priority items get a chance to surface, but the items pulled forward are drawn in proportion to their priority weight (not uniformly). This prevents the queue from becoming too rigid while keeping the priority gradient intact, so **higher settings stay safe**. *(Note: the slider is non-linear and eases in, so the left portion finely tunes small amounts while the middle reaches a meaningful ~25%.)*
 
 ### See Also
 

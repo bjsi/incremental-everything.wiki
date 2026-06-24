@@ -255,7 +255,7 @@ Presets are scoped to the active Knowledge Base, just like the settings themselv
 ###  1) Incremental Rem Randomness
 
   *  This slider adjusts how strictly the queue follows your priority settings.
-  *  **`10%` (Default):** Most of the queue follows strict priority order, while a small slice is randomized via the priority-weighted lottery — dedicating a little of every session to surfacing lower-priority "golden nuggets" without disturbing your high-priority core.
+  *  **`20%` (Default):** Most of the queue follows strict priority order, while a slice is randomized via the priority-weighted lottery — dedicating part of every session to surfacing lower-priority "golden nuggets" without disturbing your high-priority core.
   *  **`0%`:** The queue is sorted strictly by priority. Your highest-priority (lowest number) items will always appear first.
   *  **`100%` (Max):** Every due incremental item is eligible to be reshuffled — but **not uniformly**. Higher-priority items remain far more likely to surface first, following the [Priority-Weighted Lottery](#how-randomness-works-the-priority-weighted-lottery) described below.
   *  Increasing randomness can be useful for discovering older, lower-priority items you might otherwise not see — without letting them crowd out the items closest to your [Priority Shield](#priority-shield).
@@ -268,7 +268,7 @@ Presets are scoped to the active Knowledge Base, just like the settings themselv
 
 **💡 Pro-Tip for an Efficient Learning:**
 
-The default is **10%** — a gentle amount of randomness now that it's priority-safe. Feel free to raise it as you get comfortable with Incremental Reading: a higher degree of randomness dedicates more of your study time to diving into material that can bring you valuable insights and "golden nuggets", and thanks to the priority-weighted lottery your high-priority items still come first.
+The default is **20%** — a moderate amount of randomness now that it's priority-safe. Feel free to raise it as you get comfortable with Incremental Reading: a higher degree of randomness dedicates more of your study time to diving into material that can bring you valuable insights and "golden nuggets", and thanks to the priority-weighted lottery your high-priority items still come first.
 
 
 ###  2) Flashcard Randomness
@@ -541,7 +541,7 @@ Here is a complete breakdown of how the plugin decides which incremental item to
 
 3.  **Applies Controlled Randomness (The "Shuffle")**
     This is where the "Sorting Randomness" setting comes into play. After creating the perfectly sorted list of due items, the plugin applies a degree of "shuffling".
-    * **At 0% randomness (the default):** No shuffling occurs. The list remains perfectly sorted by priority, and the plugin will deterministically show you the highest-priority due item.
+    * **At 0% randomness:** No shuffling occurs. The list remains perfectly sorted by priority, and the plugin will deterministically show you the highest-priority due item. *(The default is **20%**, not 0% — see [Incremental Rem Randomness](#1-incremental-rem-randomness) above.)*
     * **At >0% randomness:** The plugin performs a series of random swaps on the items in the sorted list. A higher randomness setting results in more shuffling. This introduces a controlled chance for a lower-priority (but still due) item to appear before a higher-priority one, achieving the aim of preservation of strict priorities with a tiny bit of serendipity. *Note: The randomness slider is built on an exponential curve—reserving the first 50% of the slider dial specifically for safely fine-tuning low amounts of randomness.*
 
     Finally, the plugin picks the item at the very top of this final, potentially shuffled list and presents it to you in the queue.
