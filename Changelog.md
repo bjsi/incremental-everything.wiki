@@ -19,6 +19,10 @@ PDF and HTML Incremental Rems already remember your reading position with highli
 
 The Bookmark popup (PDF/HTML) and the new Read Points popup now display the **name of the Incremental Rem** the bookmarks belong to, just under the title. Names are resolved with the **pin-aware breadcrumb resolver**, so a reference *pin* in the title collapses to a 📌 marker instead of expanding into the full referenced rem's text. The same pin-aware resolver was also applied to the **Reschedule**, **Priority**, and **Light Priority** popups' rem-name displays (and the Reschedule popup now shows the IncRem name under its title).
 
+### 🐛 Fixed: "Bulletize Inline Selected Text" default shortcut rebound (macOS degree-symbol conflict)
+
+The default binding for **[Bulletize Inline Selected Text](Utilities#bulletize-inline-selected-text)** changed from `Opt+Shift+8` to **`Ctrl+Opt+Shift+8`** (`Ctrl+Alt+Shift+8` on Windows/Linux). On macOS `Opt+Shift+8` types the degree symbol (`°`), so the old binding conflicted with typing it. If you rebound the command manually, your custom binding is unaffected.
+
 ---
 
 ## v0.2.284 - June 16th, 2026
