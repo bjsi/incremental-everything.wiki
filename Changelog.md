@@ -8,6 +8,10 @@ This page documents the major changes and improvements for each version of the I
 
 The default **[Incremental Rem Randomness](Prioritization-&-Sorting#1-incremental-rem-randomness)** is now **20%** (was 10%). Since randomness became a **[priority-weighted lottery](Prioritization-&-Sorting#how-randomness-works-the-priority-weighted-lottery)** — the slice it shuffles is refilled in proportion to each item's priority weight, not uniformly — a slightly larger default is safe: it surfaces more lower-priority "golden nuggets" each session while your high-priority items still come first. Existing knowledge bases that already set a randomness value are unaffected; this only changes the default for KBs that never touched the slider.
 
+### ♻️ Changed: "Toggle Ignore Tag" now accepts a multi-rem selection
+
+The **[Toggle Ignore Tag](Plugin-Commands-Reference#other-utilities)** command (`Ctrl+Shift+I`, `ign`) now applies to a **multi-rem outline selection**, not just the single focused rem — select several rems and run it from the Omnibar. If **every** selected rem is already tagged, `#ignore` is **removed** from all; otherwise it is **added** to those that lack it, so a mixed selection becomes uniformly tagged. Single-rem behavior is unchanged. (Selection is resolved through the Omnibar-resilient selection cache, matching commands like Text Case Converter.)
+
 
 ### ♻️ Changed: "Bulletize Inline Selected Text" default shortcut rebound (macOS degree-symbol conflict)
 
