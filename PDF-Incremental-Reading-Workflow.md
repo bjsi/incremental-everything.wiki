@@ -157,6 +157,9 @@ Toggle behavior simply by adding or removing the `extractviewer` tag:
 | No tag | PDF Reader (configured page range) |
 | `#extractviewer` tag | ExtractViewer (notes and children) |
 
+> [!TIP]
+> If the chapter has a **[read point](Reviewing-Items-in-the-Editor#read-points-for-rem-type-incremental-rems)** set on a descendant, you don't need the tag to peek at the outline: a **📑 View outline / 📄 Read document** toggle appears in the top-right of the queue card, letting you flip between the PDF reader and the outline view **per session** without re-tagging. The `#extractviewer` tag is for making the outline the **permanent default** for that chapter. See [[Reviewing in the Queue → hybrid toggle|Reviewing-Items-in-the-Queue#the-answer-buttons]].
+
 ### Multiple PDF Sources — Active PDF, Switcher, and `#preferthispdf`
 
 An Incremental Rem can now have **as many PDF sources as you like**, and you can switch between them on the fly. The plugin tracks an **active PDF** per Inc Rem (a synced-storage pin under `active_pdf_for_<remId>`) and applies the same resolution chain everywhere a PDF is opened or displayed.
