@@ -87,6 +87,9 @@ This button appears for **PDF highlights, HTML highlights, and Incremental Rems 
   * *See the [[PDF Incremental Reading Workflow|PDF-Incremental-Reading-Workflow#4-pdf-highlight-toolbar-utilities]] guide to learn how bookmark positions are automatically tracked when extracting highlights.*
   * *See also: **[[Create-Incremental-Rem-from-PDF-Highlights]]** for how to turn highlights into active learning material.*
 
+* **🔖 Read point (hybrid PDF/HTML IncRems):**
+This button appears when a **PDF/HTML IncRem also has a [read point](Reviewing-Items-in-the-Editor#read-points-for-rem-type-incremental-rems)** set on one of its own descendant rems (a "hybrid" — a reading source *and* its own outline content). Because the in-queue reader can't jump into the outline without leaving the queue, clicking it shows a **confirmation dialog** with the read point's rem name; on confirm it behaves like **[Review in Editor](#review-in-editor)** — it records a review for the current IncRem and starts its timer — but opens the **read-point descendant** in the editor so you can resume reading there. A small **`• latest`** marker appears on whichever of *Scroll to Bookmark* / *Read point* was saved most recently. (Pure Rem-type cards don't need this button — their read point is shown directly in the [read-only card](#read-point-and-status-emphasis-in-rem-type-cards).)
+
 * **[Open Editor in New Tab](#Open-Editor-in-New-Tab)**:
 Clicking this button instantly opens the full source document in a new browser tab, right at the location of your highlight/PDF document/Rem. Use it to take notes of what you are reading in a PDF section, to paste highlighted extracts right there (tagging it "incremental" in the editor note rather than in the PDF highlight itself, for easier manipulation and future flashcard creation), to have access to all of RemNote's formatting tools, and to link to other ideas.
 

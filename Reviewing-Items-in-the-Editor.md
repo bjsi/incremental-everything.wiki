@@ -198,7 +198,11 @@ A read point associates one **descendant rem** of the IncRem's outline as its cu
 - **Editor Review Timer — 🔖 Go to Read Point.** When you review a Rem-type IncRem that has a read point set, a **🔖 Go to Read Point** button appears in the [Editor Review Timer](#2-sequential-review-via-increm-lists) bar (it parallels the PDF/HTML **🔖 Scroll** button). Clicking it navigates the current pane to the bookmarked descendant.
 - **View Read Points (History)** (`Ctrl+Shift+F7`, quick code `vrp`) opens the **[Read Points popup](Plugin-Widgets-Reference#68-read-points-popup)** — the read-point history for the current IncRem (resolved from the focused rem or the active session). Each entry shows the descendant's text and date; click one to jump there, and the IncRem's name is shown under the title.
 
-> Read points are also surfaced **in the queue**: the in-queue read-only card emphasizes the bookmarked descendant and auto-scrolls to center it. See [Read-point and status emphasis in Rem-type cards](Reviewing-Items-in-the-Queue#read-point-and-status-emphasis-in-rem-type-cards).
+#### Hybrid IncRems (a PDF/HTML source *and* their own descendant content)
+
+An IncRem can be **both** a reading source (PDF/HTML) **and** an outline with its own descendants. Read points and the document's highlight bookmark are stored independently, so such an IncRem can carry both — they point at genuinely different places (a node in the outline vs. a spot in the document) and jump differently. When both exist, the Editor Review Timer shows **both buttons** — **🔖 Scroll** (to the PDF/HTML highlight) and **🔖 Go to Read Point** (to the descendant) — and tags whichever was saved most recently with a small green **`latest`** badge so you know which reflects your last reading action.
+
+> Read points are also surfaced **in the queue**: see [Read-point and status emphasis in Rem-type cards](Reviewing-Items-in-the-Queue#read-point-and-status-emphasis-in-rem-type-cards).
 
 ---
 

@@ -2,6 +2,19 @@
 
 This page documents the major changes and improvements for each version of the Incremental Everything (Plus) plugin.
 
+## v0.2.288 - June 25th, 2026
+
+### ✨ New: Read points on "hybrid" IncRems (a PDF/HTML source *and* their own outline)
+
+An Incremental Rem can be **both** a reading source (PDF/HTML) **and** an outline with its own descendant content. Previously the **🔖 Go to Read Point** button never appeared for such an IncRem, because the read-point check bailed out as soon as a PDF/HTML source was detected. Read points and the document's highlight bookmark are actually stored independently, so a hybrid IncRem can carry **both** — they point at different places (a node in the outline vs. a spot in the document) and jump differently.
+
+- **Editor Review Timer — both buttons, with a "latest" marker.** A hybrid IncRem now shows **🔖 Scroll** (to the PDF/HTML highlight) *and* **🔖 Go to Read Point** (to the descendant). Whichever was saved most recently gets a small green **`latest`** badge so you know which reflects your last reading action.
+- **Queue — a 🔖 Read point button.** When a PDF/HTML card also has a read point, the answer bar shows a **🔖 Read point** button (with the same `• latest` marking). Since the in-queue reader can't jump into the outline without leaving the queue, clicking it pops a **confirmation dialog** (showing the read point's rem name); on confirm it reuses the **[Review in Editor](Reviewing-Items-in-the-Queue#review-in-editor)** flow — recording a review for the current IncRem and starting its timer — but opens the **read-point descendant** in the editor so you can resume reading there. Pure Rem-type cards are unaffected (their read point is already shown in the read-only card body).
+
+📖 See **[Read Points → Hybrid IncRems](Reviewing-Items-in-the-Editor#hybrid-increms-a-pdfhtml-source-and-their-own-descendant-content)** and the queue **[🔖 Read point button](Reviewing-Items-in-the-Queue#the-answer-buttons)**.
+
+---
+
 ## v0.2.287 - June 19th, 2026
 
 ### ♻️ Changed: Default queue randomness raised from 10% to 20%
