@@ -2,6 +2,26 @@
 
 This page documents the major changes and improvements for each version of the Incremental Everything (Plus) plugin.
 
+## v0.2.291 - June 26th, 2026
+
+### ✨ New: "Find Rem — Reference or Open" now matches Rems by their aliases
+
+The **[Find Rem](Utilities#find-rem--reference-or-open)** picker (`Opt+Shift+F` / `Alt+Shift+F`, quick code `fir`) now finds Rems by their **aliases** — the alternate names you add via *Edit or Add Alias* (RemNote's built-in **Aliases** powerup) — just like RemNote's native `[[` search does. Previously the picker only matched a Rem's *primary* name, so a Rem named **Via navegável** with an alias **vias navegáveis** wouldn't appear when you typed the alias.
+
+- **Alias-aware matching.** When a result's primary name doesn't contain every word you typed, the picker now consults that Rem's aliases (via `getAliases()`) and matches against them too. The extra lookup only runs for the non-matching results, so per-keystroke responsiveness is unchanged.
+- **Clear in the list.** An alias match shows the **alias text** as the row title, an **`ALIAS`** badge, and the Rem's real name underneath (`↳ Via navegável`) so you can see which Concept it links to.
+- **Inserts a true alias reference.** Picking an alias match inserts a reference to the **owning Rem** that **renders the alias text** — the same shape RemNote uses for its own alias references (the reference's `aliasId` points at the matched alias). It works with every insertion mode: normal reference, **pin**, and **cloze-aware** insertion.
+
+![Find Rem — inserting a reference via a Rem's alias](./assets/find-rem-alias-insertion.gif)
+
+The picker's existing **cloze-aware** insertion (a reference dropped inside a cloze stays *inside* it instead of breaking it):
+
+![Find Rem — cloze-aware reference insertion (reference stays inside the cloze)](./assets/find-rem-cloze-aware-insertion.gif)
+
+📖 See **[Find by alias](Utilities#find-by-alias)** and **[Cloze-aware insertion](Utilities#cloze-aware-insertion)** in Utilities.
+
+---
+
 ## v0.2.288 - June 25th, 2026
 
 ### ✨ New: Read points on "hybrid" IncRems (a PDF/HTML source *and* their own outline)

@@ -41,6 +41,7 @@
 - [Find Rem — Reference or Open](#find-rem--reference-or-open)
   - [How to invoke](#how-to-invoke-2)
   - [Why it finds Rems the normal search can't](#why-it-finds-rems-the-normal-search-cant)
+  - [Find by alias](#find-by-alias)
   - [Recommended use cases](#recommended-use-cases)
   - [Insert as a pin](#insert-as-a-pin)
   - [Cloze-aware insertion](#cloze-aware-insertion)
@@ -485,7 +486,7 @@ A floating picker that finds a Rem **by name even when RemNote's own reference s
 
 Run **`Find Rem (insert reference / open in pane)`** (quick code `fir`) or press **`Opt+Shift+F` / `Alt+Shift+F`**. A compact box opens **at your cursor**.
 
-- **Type a name** → results appear as you type, with the best matches floated to the top (an `EXACT` badge marks an exact-name match). Each row shows the Rem's **type badge**, its **back text** (the definition side of a Concept↔definition card), and a short **breadcrumb** (`root / … / parent`) so you can tell which document it lives in when names collide.
+- **Type a name** → results appear as you type, with the best matches floated to the top (an `EXACT` badge marks an exact-name match; an `ALIAS` badge marks a match found through one of the Rem's [aliases](#find-by-alias)). Each row shows the Rem's **type badge**, its **back text** (the definition side of a Concept↔definition card), and a short **breadcrumb** (`root / … / parent`) so you can tell which document it lives in when names collide.
 - **Enter** or **click** → inserts a reference to the selected Rem at your cursor.
 - **Ctrl+Enter / Cmd+Enter** or **Ctrl/Cmd+click** → inserts the reference as a **pin** (the link chip *without* the referenced text). See [Insert as a pin](#insert-as-a-pin) below.
 - **Shift+Enter** or **Shift+click** → opens the selected Rem in a **new pane** beside your current one (without inserting anything).
@@ -497,6 +498,16 @@ Run **`Find Rem (insert reference / open in pane)`** (quick code `fir`) or press
 RemNote's reference search builds its candidate list **per token, with a cap**. When *every* word in a Rem's name is high-frequency in your knowledge base (e.g. `Navegação Interior`, `mar territorial` — where both `navegação`/`interior` and `mar`/`territorial` appear in hundreds of Rems), the exact-name Concept never makes any token's candidate cut, so typing its full name returns a flood of partial matches but **not the Rem itself**. This is a property of the search ranking — not a corruption of the Rem — so "Reload Search Cache", retyping the name, or changing its type do **not** fix it. (You can confirm all of this on a specific Rem with the **[Search / Linkage Diagnostics](Troubleshooting#-search--linkage-diagnostics-debug-widget)** tool in the Debug Widget.)
 
 This picker sidesteps the limitation: it searches **each word of your query separately**, unions the results, keeps only the Rems whose name contains **all** your words, and floats exact-name matches to the top. Because a distinctive word (e.g. `interior`) *does* return the Rem, it reliably surfaces — then ranking puts the exact match first.
+
+## Find by alias
+
+Like RemNote's native `[[` search, this picker also matches a Rem by its **aliases** (the built-in **Aliases** powerup — the alternate names you add via *Edit or Add Alias*). Earlier versions only matched the Rem's *primary* name, so a Rem named **Via navegável** with an alias **vias navegáveis** would not appear when you typed the alias.
+
+When a result's primary name doesn't contain every word you typed, the picker consults that Rem's aliases and matches against them too. An alias match is shown with the **alias text** as the row's title, an **`ALIAS`** badge, and the Rem's real name underneath (`↳ Via navegável`) so you know which Concept it links to.
+
+Picking an alias match inserts a reference to the **owning Rem** that **renders the alias text** — exactly the shape RemNote uses for its own alias references (the reference's `aliasId` points at the matched alias). So inserting the **vias navegáveis** result links to the **Via navegável** Concept while displaying "vias navegáveis". Alias matches work with every insertion mode — normal reference, [pin](#insert-as-a-pin), and [cloze-aware](#cloze-aware-insertion) insertion.
+
+![Find Rem — inserting a reference via a Rem's alias](./assets/find-rem-alias-insertion.gif)
 
 ## Recommended use cases
 
@@ -513,6 +524,8 @@ Pins are cloze-aware and selection-aware just like normal references: inside a c
 ## Cloze-aware insertion
 
 Both RemNote's native `[[` and this picker would normally **break a cloze deletion** if you inserted a reference inside it — the new reference would land *outside* the cloze. This picker is **cloze-aware**: when your cursor (or selected text) sits inside a cloze, the inserted reference is stamped with that cloze's id, so it stays **inside** the cloze instead of splitting it.
+
+![Find Rem — cloze-aware reference insertion (reference stays inside the cloze)](./assets/find-rem-cloze-aware-insertion.gif)
 
 ## Accent-insensitive & selection-aware
 
