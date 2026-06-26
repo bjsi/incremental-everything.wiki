@@ -482,6 +482,8 @@ Select the list and press `Ctrl+Opt+Shift+8` → the un-bulleted lines gain `•
 
 A floating picker that finds a Rem **by name even when RemNote's own reference search can't**, then either inserts a reference to it at your cursor or opens it in a new pane. Built for the frustrating case where a perfectly normal Rem — even a Concept referenced dozens of times — simply never appears when you type its name in the `[[` reference search.
 
+![The Find Rem — Reference or Open picker](./assets/find-rem-widget.png)
+
 ## How to invoke
 
 Run **`Find Rem (insert reference / open in pane)`** (quick code `fir`) or press **`Opt+Shift+F` / `Alt+Shift+F`**. A compact box opens **at your cursor**.
@@ -498,6 +500,8 @@ Run **`Find Rem (insert reference / open in pane)`** (quick code `fir`) or press
 RemNote's reference search builds its candidate list **per token, with a cap**. When *every* word in a Rem's name is high-frequency in your knowledge base (e.g. `Navegação Interior`, `mar territorial` — where both `navegação`/`interior` and `mar`/`territorial` appear in hundreds of Rems), the exact-name Concept never makes any token's candidate cut, so typing its full name returns a flood of partial matches but **not the Rem itself**. This is a property of the search ranking — not a corruption of the Rem — so "Reload Search Cache", retyping the name, or changing its type do **not** fix it. (You can confirm all of this on a specific Rem with the **[Search / Linkage Diagnostics](Troubleshooting#-search--linkage-diagnostics-debug-widget)** tool in the Debug Widget.)
 
 This picker sidesteps the limitation: it searches **each word of your query separately**, unions the results, keeps only the Rems whose name contains **all** your words, and floats exact-name matches to the top. Because a distinctive word (e.g. `interior`) *does* return the Rem, it reliably surfaces — then ranking puts the exact match first.
+
+![Find Rem — surfacing a Rem that RemNote's own `[[` reference search can't find](./assets/find-rem-finds-rems-normal-search-cannot.gif)
 
 ## Find by alias
 

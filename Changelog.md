@@ -8,6 +8,10 @@ This page documents the major changes and improvements for each version of the I
 
 The **[Find Rem](Utilities#find-rem--reference-or-open)** picker (`Opt+Shift+F` / `Alt+Shift+F`, quick code `fir`) now finds Rems by their **aliases** — the alternate names you add via *Edit or Add Alias* (RemNote's built-in **Aliases** powerup) — just like RemNote's native `[[` search does. Previously the picker only matched a Rem's *primary* name, so a Rem named **Via navegável** with an alias **vias navegáveis** wouldn't appear when you typed the alias.
 
+As a reminder, the picker's core purpose is to surface Rems that RemNote's own `[[` reference search can't find (names made entirely of high-frequency words get out-ranked off the candidate list):
+
+![Find Rem — surfacing a Rem that RemNote's own `[[` reference search can't find](./assets/find-rem-finds-rems-normal-search-cannot.gif)
+
 - **Alias-aware matching.** When a result's primary name doesn't contain every word you typed, the picker now consults that Rem's aliases (via `getAliases()`) and matches against them too. The extra lookup only runs for the non-matching results, so per-keystroke responsiveness is unchanged.
 - **Clear in the list.** An alias match shows the **alias text** as the row title, an **`ALIAS`** badge, and the Rem's real name underneath (`↳ Via navegável`) so you can see which Concept it links to.
 - **Inserts a true alias reference.** Picking an alias match inserts a reference to the **owning Rem** that **renders the alias text** — the same shape RemNote uses for its own alias references (the reference's `aliasId` points at the matched alias). It works with every insertion mode: normal reference, **pin**, and **cloze-aware** insertion.
@@ -159,6 +163,8 @@ A new command — **Find Rem (insert reference / open in pane)** (`Opt+Shift+F` 
 - **Cloze-aware.** Inserting a reference while your cursor/selection is inside a cloze keeps the reference **inside** the cloze instead of breaking it.
 - **Accent-insensitive & selection-aware.** `navegacao interior` matches `Navegação Interior`; selected text seeds the box and is **replaced** by the reference on insert (like native `[[`).
 - Each result shows a type badge, the Rem's back text, and a short `root / … / parent` breadcrumb to disambiguate.
+
+![Find Rem — surfacing a Rem that RemNote's own `[[` reference search can't find](./assets/find-rem-finds-rems-normal-search-cannot.gif)
 
 📖 See **[Find Rem — Reference or Open](Utilities#find-rem--reference-or-open)** in Utilities.
 
