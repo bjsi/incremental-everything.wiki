@@ -6,7 +6,7 @@
 
 _by Hugo Marins_
 
-**Reading** is where everything begins. When someone discovers the pleasure of learning, he soon thanks God for this wonderful blessing we have been bewtowed with: the ability to read. Though there are several sources of information and knowledge transmission, like speaking, listening, speeches, discipleship, and so one, humanity soon realized that writing what is most important let us postpone the necessary steps to internalize that content later. Inscriptions, scrolls and later books became the primary tool to preserve knowledge across time and space.
+**Reading** is where everything begins. When someone discovers the pleasure of learning, he soon thanks God for this wonderful blessing we have been bestowed with: the ability to read. Though there are several sources of information and knowledge transmission, like speaking, listening, speeches, discipleship, and so one, humanity soon realized that writing what is most important let us postpone the necessary steps to internalize that content later. Inscriptions, scrolls and later books became the primary tool to preserve knowledge across time and space.
 
 But having knowledge fossilized in books and not having it in our minds isn't that helpful, is it? While books allow us to preserve knowledge and postpone the ingraining processes, they must necessarily follow, otherwise the knowledge will die anyway.
 
@@ -34,7 +34,7 @@ The use of flashcards with computional algorithms scheduling reviews has proven 
 
 As a bonus, these systems facilitate **Interleaving** by shuffling diverse subjects into a single study session, which forces the brain to actively differentiate between concepts and results in far more durable long-term retention than traditional, repetitive "blocked" study.
 
-Everything appears perfect now, right? Well, not exactly. The problem is that these learning systems may "collapse" under **large volumes of knowledge**. 
+Everything appears perfect now, right? Well, not exactly. The problem is that these learning systems may "collapse" under **large volumes of knowledge**. Even though the mechanisms so far mentioned make your learning effective, they charge their price: **huge time investment**. Paraphrasing Saint Teresa of Ávila, "it is fair that much cost what is much worth". But when learning demands pile up on you, those mechanisms may fall short of your needs. This is exactly the problem that **Incremental Reading** (IR) was created to solve. It brings to you tools that allow you to effectively apply a couple of other principles needed to make learning sustainable: **prioritization** and **incremental processing**. Instead of trying to "Ankify" everything you want to learn (that is, enter things in Anki or other SRS app, making flashcards out of it), you'll need to find the balance between aquisition and retention; intermingle review and reading; skim & scan your learning sources and intentionally approach what is more important first, postponing details for later (or never!); and continuosly reassess the importance and relevance of each piece of knowledge to your needs and goals.
 
 (...)
 
