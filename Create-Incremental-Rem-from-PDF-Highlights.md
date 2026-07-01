@@ -48,7 +48,7 @@ If you need a destination that doesn't exist yet (e.g., "Section D" under "Chapt
 
 - **New Rem**: Created under your chosen parent with the highlight text + a pinned reference to the source
 - **Incremental status**: The new Rem is tagged as Incremental and scheduled for review
-- **Original highlight**: Its Incremental tag is removed (if any) and it is tagged with `pdfextract` (which handles its visual styling via CSS). In the editor tag bar, the full `pdfextract` label is replaced by a compact **✂️** badge to save horizontal space — this is purely cosmetic and does not affect functionality.
+- **Original highlight**: Its Incremental tag is removed (if any) and it is tagged with `pdfextract` (which handles its visual styling via CSS). `pdfextract` highlights render **blue** and still-`incremental` highlights render **green**, so the two kinds are told apart by hue alone; selecting text *inside* a highlight uses a high-contrast (dark background, white text) selection so it stays readable, and in the editor's dark mode the backgrounds darken to keep light text legible. In the editor tag bar, the full `pdfextract` label is replaced by a compact **✂️** badge to save horizontal space — this is purely cosmetic and does not affect functionality.
 - **Deep Reference Pinning**: Any future sub-extracts made from this new Rem (using the `Opt+X` or `Opt+Shift+X` shortcuts) will automatically inherit the reference pin bridged to the original highlight!
 - **Auto-Bookmark**: If you are in the Queue, your current reading position is automatically updated to the location of this highlight, and an entry is added to your reading history.
 

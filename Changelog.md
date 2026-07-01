@@ -2,6 +2,39 @@
 
 This page documents the major changes and improvements for each version of the Incremental Everything (Plus) plugin.
 
+## v0.2.294 - July 1st, 2026
+
+### 🐛 Fixed: "Create Cloze Deletion" now works on selections containing Rem references
+
+The **[Create Cloze Deletion](Plugin-Commands-Reference#core-incremental-commands)** commands (`Opt+Z` / `Alt+Z`, and the `Opt+Shift+Z` priority variant) previously only clozed **plain text** — if your selection was a **Rem reference** (`[[...]]`), the reference was silently dropped: the cloze child was created with the right priority but **without** the reference clozed, and the source Rem got **no** highlight on the selected span. This is now fixed for every selection shape:
+
+- **A reference on its own.** Selecting just a reference and pressing `Opt+Z` now clozes it. RemNote clozes a reference by tagging the `{ i: 'q' }` node itself (not surrounding text), which the old text-position matching couldn't reach — references are zero-width in plain-text space, so there was nothing to "select."
+- **A reference at the edge of a mixed selection.** Selecting *text + a reference* (e.g. `a [[Z-tech tug]]`) now clozes **both** — previously a reference sitting exactly on the start/end boundary of the selection fell through the range check and was left out of the cloze and the styling.
+- **Front or back of the card.** Reference clozing works whether the reference is on the front or the **back** of a two-sided card, reusing the same section-resolution logic the text path already used.
+
+In all cases the source Rem's selected span is now marked (yellow highlight + red font, matching text clozes), so you can see what became a cloze extract.
+
+### ♻️ Changed: Clearer PDF/HTML highlight colors and readable text selection
+
+The editor styling for **PDF/HTML highlight** Rems was reworked so the two highlight kinds read apart at a glance and text stays legible while selecting inside them:
+
+- **Distinct hues.** `#pdfextract` highlights use a cornflower-blue and `#incremental` highlights a green, so they're told apart **by hue alone** — no inline borders needed.
+- **High-contrast text selection.** Selecting text *inside* a highlight now uses a dark navy/green selection with white text (instead of the default selection colour washing out against the highlight), so you can actually see what you're selecting to extract or cloze.
+- **Dark-mode aware.** In the editor's dark mode the highlight backgrounds are darkened (and the selection lightened) so light text stays readable. The **PDF viewer** deliberately keeps the light-mode backgrounds, since there the highlight is a translucent overlay blended over the (still-light) page.
+
+### ✨ New: Cloze-extract and #ignore badges in the read-only outline (ExtractViewer)
+
+The read-only outline view (**[ExtractViewer](PDF-Incremental-Reading-Workflow#extractviewer-mode)** / in-queue Rem-type card body) now flags two more kinds of child Rem, since the `RemViewer` overlay renders outside this view's CSS and can't show their normal styling:
+
+- **⬆️ Cloze extract** — children tagged `#cloze-extract` (created via *Create Cloze Deletion*) get a violet badge, mirroring the queue's cloze identifier.
+- **🚫 Ignored** — children tagged `#ignore` get a deliberately understated treatment (a thin *dashed* grey rule and faint tint, italic label) so they read as muted/archived without the emphasis the incremental/dismissed boxes carry.
+
+### 🐛 Fixed: "Find Rem" no longer suggests the Rem you're editing
+
+The **[Find Rem](Utilities#find-rem--reference-or-open)** picker now excludes the **source Rem** it was triggered from — a Rem can't reference itself, so it's no longer offered as a result.
+
+---
+
 ## v0.2.291 - June 26th, 2026
 
 ### ✨ New: "Find Rem — Reference or Open" now matches Rems by their aliases

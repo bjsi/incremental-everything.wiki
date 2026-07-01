@@ -495,6 +495,8 @@ Run **`Find Rem (insert reference / open in pane)`** (quick code `fir`) or press
 - **↑/↓** navigate · **Esc** closes.
 - **Concepts only** checkbox narrows results to Concept-type Rems.
 
+The Rem you triggered the picker from is **excluded from results** — a Rem can't reference itself.
+
 ## Why it finds Rems the normal search can't
 
 RemNote's reference search builds its candidate list **per token, with a cap**. When *every* word in a Rem's name is high-frequency in your knowledge base (e.g. `Navegação Interior`, `mar territorial` — where both `navegação`/`interior` and `mar`/`territorial` appear in hundreds of Rems), the exact-name Concept never makes any token's candidate cut, so typing its full name returns a flood of partial matches but **not the Rem itself**. This is a property of the search ranking — not a corruption of the Rem — so "Reload Search Cache", retyping the name, or changing its type do **not** fix it. (You can confirm all of this on a specific Rem with the **[Search / Linkage Diagnostics](Troubleshooting#-search--linkage-diagnostics-debug-widget)** tool in the Debug Widget.)

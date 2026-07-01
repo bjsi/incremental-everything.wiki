@@ -155,6 +155,10 @@ The read-only preview highlights important nodes with colored **emphasis boxes**
 - **🔖 Read point** — if a [read point](Reviewing-Items-in-the-Editor#read-points-for-rem-type-incremental-rems) is set, the bookmarked descendant gets a **blue box + "🔖 Read point" badge**, and the card **auto-scrolls to center it** when the item loads. A blue banner at the top of the card — **🔖 Read point: "…"** with a **Scroll to it** button — lets you re-center on demand (and is the fallback indicator when the read point sits deeper than the preview renders).
 - **Incremental descendants** — green box (mirrors the editor's incremental left border).
 - **Dismissed descendants** — amber box (mirrors the editor's dismissed indicator).
+- **⬆️ Cloze extract** — descendants tagged `#cloze-extract` (children created via [Create Cloze Deletion](Plugin-Commands-Reference#core-incremental-commands)) get a **violet "⬆️ Cloze extract" badge**, mirroring the queue's cloze identifier.
+- **🚫 Ignored** — descendants tagged `#ignore` get a deliberately understated treatment (a thin *dashed* grey rule + faint tint and an italic "🚫 Ignored" label), so they read as muted/archived without competing with the emphasis boxes above.
+
+> These last two are badged **here** because the embedded `RemViewer` renders outside this preview's stylesheet, so a child's normal cloze/ignore styling wouldn't otherwise show through.
 
 Read points are **set** with the **Set Read Point (Bookmark)** command (`Ctrl+F7`, `srp`) — place your cursor in the descendant and run it — and managed from the **[Read Points popup](Plugin-Widgets-Reference#68-read-points-popup)** (`Ctrl+Shift+F7`, `vrp`). See **[Read Points for Rem-type Incremental Rems](Reviewing-Items-in-the-Editor#read-points-for-rem-type-incremental-rems)** for the full workflow.
 
