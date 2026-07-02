@@ -124,7 +124,7 @@ The original background is preserved (the markers sit over it), so recognition n
 
 <img width="800" alt="PDF highlight visual recognition markers" src="./assets/pdf-highlights-recognition.png" />
 
-<img width="360" alt="PDF marker borders peek toggle button" src="./assets/pdf-borders-toggle-button.png" />
+<img width="800" alt="PDF marker borders peek toggle button" src="./assets/pdf-borders-toggle-button.png" />
 
 ### Automatic Position Tracking
 A major benefit of using the **Create Incremental Rem** or **Toggle Incremental Rem** tools while you are reviewing a chapter in the Queue is that the plugin **automatically assumes you have read up to that highlight's page**.

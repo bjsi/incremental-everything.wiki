@@ -23,7 +23,7 @@ If the markers ever get in the way, you can hide them all at once (and bring the
 - Or run the **Toggle PDF Highlight Marker Borders** command (quick code `tb`) — assign it a keyboard shortcut for an instant peek if you forget the button.
 - Your choice is remembered **per device** (default: markers **on**).
 
-<img width="360" alt="PDF marker borders peek toggle button" src="./assets/pdf-borders-toggle-button.png" />
+<img width="800" alt="PDF marker borders peek toggle button" src="./assets/pdf-borders-toggle-button.png" />
 
 *(Why markers instead of a background tint in the PDF viewer? The PDF-viewer highlight is a translucent overlay blended over the page, so recolouring its background muddies the text — especially in dark mode. Keeping the original background and adding a marker on top reads cleanly in both themes.)*
 
