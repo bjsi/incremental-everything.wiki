@@ -100,15 +100,31 @@ This is useful when you split a chapter into sub-sections during incremental rea
 
 ## 4. PDF Highlight Toolbar Utilities
 
-When you select text in the PDF Reader and create a highlight, the native RemNote popup toolbar appears. The plugin injects three powerful widgets into this toolbar to help you process and organize information on the fly:
+When you select text in the PDF Reader and create a highlight, the native RemNote popup toolbar appears. The plugin injects four widgets into this toolbar to help you process and organize information on the fly:
 
 | Icon | Tool | Description |
 |------|------|-------------|
 | 🔖 | **Set Bookmark Position** | Manually records your current reading position at this highlight's exact page. *(Note: Using the extraction tools below will also do this automatically).* |
 | <img src="https://cdn-icons-png.flaticon.com/512/8365/8365483.png" width="16" /> | **Create Incremental Rem** | Extracts the highlight into a standalone Incremental Rem and lets you choose precisely where it should live in your Knowledge Base hierarchy. See the [[dedicated guide here|Create-Incremental-Rem-from-PDF-Highlights]] for full details. |
 | <img src="https://cdn-icons-png.flaticon.com/512/1504/1504044.png" width="16" /> | **Toggle Incremental Rem** | Quick-tags the highlight itself as an Incremental Rem without moving it. The button background turns blue to indicate the highlight is now actively tracked in your queue. |
+| 👁️ / 🙈 | **Toggle Marker Borders (Peek)** | Shows/hides the extract & incremental **marker borders** (see below) over all PDF highlights, so you can read a busy page cleanly. Turns amber while markers are hidden. Also available as the **Toggle PDF Highlight Marker Borders** command (quick code `tb`), and remembered per device (default: on). |
 
 <img width="700" alt="Pdf highlight menu buttons" src="./assets/pdfhighlight-toolbar.png" />
+
+### Visual Recognition: Extract & Incremental Markers
+
+Once you've processed a highlight, it's marked **directly in the PDF** so you can recognize its state at a glance — **without changing the highlight's original color**. Each processed highlight gets a subtle **dashed underline + a thin colored right bar** drawn on top of it, in the tag's colour:
+
+- 🔵 **Blue** — the highlight has been **extracted** into a standalone Incremental Rem (via **Create Incremental Rem**).
+- 🟢 **Green** — the highlight has been **toggled incremental** in-place (via **Toggle Incremental Rem**).
+
+The original background is preserved (the markers sit over it), so recognition never fights with RemNote's own highlight colors. The right bar sits in the free right margin as the reliable block marker; the dashed underline reinforces it at block edges.
+
+> **Peek to read cleanly.** If the markers ever get in the way, use the **👁️ / 🙈 button** in the toolbar (or the *Toggle PDF Highlight Marker Borders* command, quick code `tb`) to hide them all at once, then toggle back. The setting is remembered per device.
+
+<img width="800" alt="PDF highlight visual recognition markers" src="./assets/pdf-highlights-recognition.png" />
+
+<img width="360" alt="PDF marker borders peek toggle button" src="./assets/pdf-borders-toggle-button.png" />
 
 ### Automatic Position Tracking
 A major benefit of using the **Create Incremental Rem** or **Toggle Incremental Rem** tools while you are reviewing a chapter in the Queue is that the plugin **automatically assumes you have read up to that highlight's page**.

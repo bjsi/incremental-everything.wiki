@@ -2,6 +2,33 @@
 
 This page documents the major changes and improvements for each version of the Incremental Everything (Plus) plugin.
 
+## v0.2.295 - July 2nd, 2026
+
+### 🎨 Improved PDF Highlighting Visual Recognition and Experience
+
+Following the [clearer editor highlight colors](#v02294---july-1st-2026), the **PDF viewer** now lets you recognize which highlights you've already processed **without changing the highlight's original color**. Each processed highlight carries a subtle marker drawn *on top* of it, in the tag's colour:
+
+- **Dashed underline + a thin colored right bar**, so a glance tells you the state:
+  - 🔵 **Blue** — `#pdfextract`: already **extracted** into a standalone Incremental Rem (recommended workflow).
+  - 🟢 **Green** — `#incremental`: **toggled incremental** in-place (tracked in your queue, not extracted yet).
+- The highlight keeps its **original background** — the markers sit over it, so recognition never fights with RemNote's own highlight colors. The right bar (in the free right margin) is the reliable block marker; the dashed underline reinforces it at block edges.
+
+<img width="800" alt="PDF highlight visual recognition" src="./assets/pdf-highlights-recognition.png" />
+
+#### 👁️ Peek toggle — hide the markers to read cleanly
+
+If the markers ever get in the way, you can hide them all at once (and bring them back) with a single action:
+
+- A new **👁️ / 🙈 button in the PDF highlight toolbar** (appears whenever you select a highlight) toggles the markers for both `#pdfextract` and `#incremental` highlights. It turns amber while "peeking" (markers hidden).
+- Or run the **Toggle PDF Highlight Marker Borders** command (quick code `tb`) — assign it a keyboard shortcut for an instant peek if you forget the button.
+- Your choice is remembered **per device** (default: markers **on**).
+
+<img width="360" alt="PDF marker borders peek toggle button" src="./assets/pdf-borders-toggle-button.png" />
+
+*(Why markers instead of a background tint in the PDF viewer? The PDF-viewer highlight is a translucent overlay blended over the page, so recolouring its background muddies the text — especially in dark mode. Keeping the original background and adding a marker on top reads cleanly in both themes.)*
+
+---
+
 ## v0.2.294 - July 1st, 2026
 
 ### 🐛 Fixed: "Create Cloze Deletion" now works on selections containing Rem references
