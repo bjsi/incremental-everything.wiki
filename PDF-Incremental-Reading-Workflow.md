@@ -109,7 +109,7 @@ When you select text in the PDF Reader and create a highlight, the native RemNot
 | <img src="https://cdn-icons-png.flaticon.com/512/1504/1504044.png" width="16" /> | **Toggle Incremental Rem** | Quick-tags the highlight itself as an Incremental Rem without moving it. The button background turns blue to indicate the highlight is now actively tracked in your queue. |
 | 👁️ / 🙈 | **Toggle Marker Borders (Peek)** | Shows/hides the extract & incremental **marker borders** (see below) over all PDF highlights, so you can read a busy page cleanly. Turns amber while markers are hidden. Also available as the **Toggle PDF Highlight Marker Borders** command (quick code `tb`), and remembered per device (default: on). |
 
-<img width="700" alt="Pdf highlight menu buttons" src="./assets/pdfhighlight-toolbar.png" />
+<img width="700" alt="Pdf highlight menu buttons" src="./assets/pdfhighlight-toolbar-2.png" />
 
 ### Visual Recognition: Extract & Incremental Markers
 
