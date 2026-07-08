@@ -4,9 +4,14 @@ This page documents the major changes and improvements for each version of the I
 
 ## v0.2.296 - July 8th, 2026
 
-### 🐛 Fixed: Restored compatibility after RemNote's storage/sync update (`getPowerupSlotByCode`)
+### 🐛 Fixed: Restored compatibility after RemNote's storage/sync update (`getPowerupSlotByCode`, `isPowerupProperty`)
 
-A recent RemNote desktop update **deprecated the internal `getPowerupSlotByCode` API at runtime** (calls now throw `Internal API Error: getPowerupSlotByCode is deprecated`), even though it is still listed in the plugin SDK. This broke priority/scheduling internals and stopped the Debug widget from opening. The plugin now goes through a **compatibility shim**: it still tries the native call first, and when that fails it resolves the powerup slot by walking the powerup's own slots — so everything works again, and it **self-heals** automatically if RemNote restores the method.
+A recent RemNote desktop update **deprecated several internal plugin-API methods at runtime** — calls now throw `Internal API Error: … is deprecated`, even though the methods are still listed in the plugin SDK. Two of these were used throughout the plugin:
+
+- **`getPowerupSlotByCode`** — broke priority/scheduling internals and stopped the Debug widget from opening.
+- **`isPowerupProperty`** — surfaced next (once the first was fixed) and still blocked the Debug widget on any Rem with card-priority property children.
+
+Both now go through **compatibility shims**: each tries the native call first and, when it fails, falls back to a safe equivalent (resolving powerup slots by walking the powerup's own slots; detecting property children by their slot-definition tag). Everything works again, and the shims **self-heal** automatically if RemNote restores the methods.
 
 ### 🛠️ New: Edit and safely restore Incremental history from the Debug widget
 
