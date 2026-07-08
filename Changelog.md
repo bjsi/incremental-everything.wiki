@@ -2,6 +2,18 @@
 
 This page documents the major changes and improvements for each version of the Incremental Everything (Plus) plugin.
 
+## v0.2.296 - July 8th, 2026
+
+### 🐛 Fixed: Restored compatibility after RemNote's storage/sync update (`getPowerupSlotByCode`)
+
+A recent RemNote desktop update **deprecated the internal `getPowerupSlotByCode` API at runtime** (calls now throw `Internal API Error: getPowerupSlotByCode is deprecated`), even though it is still listed in the plugin SDK. This broke priority/scheduling internals and stopped the Debug widget from opening. The plugin now goes through a **compatibility shim**: it still tries the native call first, and when that fails it resolves the powerup slot by walking the powerup's own slots — so everything works again, and it **self-heals** automatically if RemNote restores the method.
+
+### 🛠️ New: Edit and safely restore Incremental history from the Debug widget
+
+The Debug popup's **History** section is now **editable** — press **Edit** to correct a `reviewTimeSeconds`, add or delete entries, and **Save** (the JSON is validated against the history schema before it is written; the Next Rep date is left untouched). A **restore point** is captured before each edit, and if the stored history ever becomes invalid the widget flags it and offers **Restore original** to roll back.
+
+---
+
 ## v0.2.295 - July 2nd, 2026
 
 ### 🎨 Improved PDF Highlighting Visual Recognition and Experience
