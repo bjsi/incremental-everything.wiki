@@ -2,6 +2,29 @@
 
 This page documents the major changes and improvements for each version of the Incremental Everything (Plus) plugin.
 
+## v1.0.1 - July 9th, 2026
+
+### ✨ New: "Text with Pin" insertion in the Find Rem picker (`Opt/Alt+Enter`)
+
+The **[Find Rem](Utilities#find-rem--reference-or-open)** picker gains a third insertion mode alongside *reference* (`Enter`) and *pin* (`Ctrl/Cmd+Enter`): press **`Opt+Enter` / `Alt+Enter`** (or **`Opt/Alt+click`** a result) to insert the Rem's **text followed by a pin** — the same result as RemNote's paste dialog option **"Text with Pin"**, but in one keystroke and without copying first.
+
+It brings across the source's **full rich text**, not a plain label:
+
+- **Formatting and images are preserved** — bold, italic, colours, LaTeX, embedded images, etc.
+- **Front/back cards bring the back too**, joined by a **practice-direction arrow** (`⇒` / `⇐` / `⇔`) instead of RemNote's card delimiter.
+- **The source's clozes are marked, not re-clozed** — they're inserted as **highlighted text (yellow background + reference-coloured font)**, the same mark the `Opt+Z` cloze command leaves, so they still read as clozes without becoming functional ones in your target.
+
+### 🎯 Improved: Find Rem picker stays on-screen near the window edges
+
+The picker still opens at your cursor, but it no longer gets **clipped by the window edge**:
+
+- **Near the right edge** it flips to open to the **left** of the cursor.
+- **Past the vertical midpoint** it flips to open **above** the cursor (like RemNote's selection search), with the results list capped to the space available on the chosen side so a long list **scrolls** instead of spilling off-screen.
+
+The correction happens before the box is shown, so there's no visible jump. (RemNote doesn't expose the window size to plugins and blocks cross-origin reads, so the picker measures the viewport itself via the one host-coordinate API available.)
+
+---
+
 ## v0.2.299 - July 9th, 2026
 
 ### 🐛 Fixed: Duplicate 🔍 badge and stray badges on other powerups after RemNote's tag-bar change

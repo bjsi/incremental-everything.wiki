@@ -44,8 +44,10 @@
   - [Find by alias](#find-by-alias)
   - [Recommended use cases](#recommended-use-cases)
   - [Insert as a pin](#insert-as-a-pin)
+  - [Insert text with a pin](#insert-text-with-a-pin)
   - [Cloze-aware insertion](#cloze-aware-insertion)
   - [Accent-insensitive & selection-aware](#accent-insensitive--selection-aware)
+  - [Stays on-screen near the edges](#stays-on-screen-near-the-edges)
 - [Open Source in Popup](#open-source-in-popup)
   - [Two ways to open it](#two-ways-to-open-it)
   - [How to invoke](#how-to-invoke-3)
@@ -491,6 +493,7 @@ Run **`Find Rem (insert reference / open in pane)`** (quick code `fir`) or press
 - **Type a name** → results appear as you type, with the best matches floated to the top (an `EXACT` badge marks an exact-name match; an `ALIAS` badge marks a match found through one of the Rem's [aliases](#find-by-alias)). Each row shows the Rem's **type badge**, its **back text** (the definition side of a Concept↔definition card), and a short **breadcrumb** (`root / … / parent`) so you can tell which document it lives in when names collide.
 - **Enter** or **click** → inserts a reference to the selected Rem at your cursor.
 - **Ctrl+Enter / Cmd+Enter** or **Ctrl/Cmd+click** → inserts the reference as a **pin** (the link chip *without* the referenced text). See [Insert as a pin](#insert-as-a-pin) below.
+- **Opt+Enter / Alt+Enter** or **Opt/Alt+click** → inserts the Rem's **text followed by a pin** — the readable text plus a link chip (RemNote's paste "Text with Pin"). See [Insert text with a pin](#insert-text-with-a-pin) below.
 - **Shift+Enter** or **Shift+click** → opens the selected Rem in a **new pane** beside your current one (without inserting anything).
 - **↑/↓** navigate · **Esc** closes.
 - **Concepts only** checkbox narrows results to Concept-type Rems.
@@ -527,6 +530,18 @@ A **pin** is a Rem reference that renders as just the link chip **without** the 
 
 Pins are cloze-aware and selection-aware just like normal references: inside a cloze the pin stays inside the cloze, and a pin can replace selected text.
 
+## Insert text with a pin
+
+Press **Opt+Enter / Alt+Enter** (or **Opt/Alt+click** a result) to insert the Rem's **text spelled out, followed by a pin** — the same result as RemNote's paste dialog option **"Text with Pin"**, but in one keystroke and without copying first. Use it when you want the reference to read as normal prose *and* carry a link back to the source — a flow that's handy when you're weaving a referenced Rem into a sentence.
+
+It brings across the source's **full rich text**, not just a plain label:
+
+- **Formatting and images are preserved** — bold, italic, inline colours, LaTeX, embedded images, and so on come along exactly as they appear in the source Rem.
+- **Front/back cards bring the back too.** If the source is a Concept↔definition (or any front/back) card, the back text is included after the front, joined by a **practice-direction arrow** (`⇒`, `⇐`, or `⇔`) instead of RemNote's card delimiter.
+- **The source's clozes are marked, not re-clozed.** Any cloze deletions in the source are inserted as **highlighted text (yellow background + reference-coloured font)** — the same visual mark the plugin's cloze command (`Opt+Z`) leaves behind — so they still *read* as clozes without becoming functional clozes in your target (no "clozes out of clozes").
+
+Alias matches use the alias Rem's text; the trailing pin still links to the owning Rem.
+
 ## Cloze-aware insertion
 
 Both RemNote's native `[[` and this picker would normally **break a cloze deletion** if you inserted a reference inside it — the new reference would land *outside* the cloze. This picker is **cloze-aware**: when your cursor (or selected text) sits inside a cloze, the inserted reference is stamped with that cloze's id, so it stays **inside** the cloze instead of splitting it.
@@ -539,6 +554,15 @@ Both RemNote's native `[[` and this picker would normally **break a cloze deleti
 - **Selected text seeds the search:** if you select text before invoking, the box opens pre-filled with it (and selected, so you can refine or overwrite). On insert, the selected text is **replaced** by the reference — exactly like RemNote's `[[` behaviour where selected text becomes the link.
 
 > The reference is inserted into the editor that was focused when you opened the picker. In the rare case RemNote has no active editor caret at insertion time, the picker copies the reference to your clipboard instead and tells you to paste it.
+
+## Stays on-screen near the edges
+
+The picker opens **at your cursor**, but it now keeps itself fully visible instead of being clipped by the window edge:
+
+- **Near the right edge** it flips to open to the **left** of the cursor.
+- **Past the vertical midpoint** it flips to open **above** the cursor (like RemNote's own selection search), and the results list is capped to the space available on whichever side it opens, so a long list **scrolls** rather than running off-screen.
+
+This all happens before the box appears, so you never see it jump.
 
 ---
 
