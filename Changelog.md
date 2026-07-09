@@ -23,6 +23,8 @@ The picker still opens at your cursor, but it no longer gets **clipped by the wi
 
 The correction happens before the box is shown, so there's no visible jump. (RemNote doesn't expose the window size to plugins and blocks cross-origin reads, so the picker measures the viewport itself via the one host-coordinate API available.)
 
+![The Find Rem — Reference or Open picker](./assets/find-rem-widget-2.png)
+
 ---
 
 ## v0.2.299 - July 9th, 2026

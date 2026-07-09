@@ -484,7 +484,7 @@ Select the list and press `Ctrl+Opt+Shift+8` → the un-bulleted lines gain `•
 
 A floating picker that finds a Rem **by name even when RemNote's own reference search can't**, then either inserts a reference to it at your cursor or opens it in a new pane. Built for the frustrating case where a perfectly normal Rem — even a Concept referenced dozens of times — simply never appears when you type its name in the `[[` reference search.
 
-![The Find Rem — Reference or Open picker](./assets/find-rem-widget.png)
+![The Find Rem — Reference or Open picker](./assets/find-rem-widget-2.png)
 
 ## How to invoke
 
