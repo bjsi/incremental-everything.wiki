@@ -2,6 +2,19 @@
 
 This page documents the major changes and improvements for each version of the Incremental Everything (Plus) plugin.
 
+## v0.2.299 - July 9th, 2026
+
+### 🐛 Fixed: Duplicate 🔍 badge and stray badges on other powerups after RemNote's tag-bar change
+
+A RemNote update changed how applied powerups are rendered in the editor: every applied powerup now shows up as an **"Applied Powerup Pill"** *in addition to* the tag pill that already existed inside the Rem's Tag Bar — and both carry the same CSS class the plugin used to turn the **Incremental** tag into a 🔍 badge. The result was two visible glitches:
+
+- The 🔍 badge appeared **twice** on incremental Rems (once on the new pill, once on the Tag Bar duplicate).
+- On Rems with **multiple powerups** (e.g. `Incremental` + `CardPriority`), the badge **leaked onto the other powerups' pills**, replacing their names with a 🔍 too.
+
+The badge rule is now pinned to the **Incremental** pill specifically (matched by its stable identifier), and the redundant powerup duplicate RemNote adds inside the Tag Bar is hidden — so each incremental Rem shows **exactly one** 🔍, and other powerups keep their own labels. The `#pdfextract` ✂️ badge was unaffected (it's a plain tag, not a powerup, so it never gained a duplicate).
+
+---
+
 ## v0.2.296 - July 8th, 2026
 
 ### 🐛 Fixed: Restored compatibility after RemNote's storage/sync update (`getPowerupSlotByCode`, `isPowerupProperty`)
