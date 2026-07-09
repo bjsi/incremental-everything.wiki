@@ -183,7 +183,7 @@ These commands tag a Rem with one of the [[Queue Display Utilities|Utilities#que
 
   **Use Case:** During [Incremental Reading](IR-Flow--Reading-Extracting-and-Clozing), use this to signal that a snippet has already been read but wasn't important enough to make Incremental — it stays in place for archive or future consultation, and the de-emphasized styling tells you not to re-process it next time you're exposed to it.
 
-- **Bulletize Inline Selected Text** (`Ctrl+Opt+Shift+8` / `Ctrl+Alt+Shift+8`) — `quick: bul`
+- **Bulletize Inline Selected Text** (`Shift+F8`) — `quick: bul`
   Toggles a `• ` prefix at the start of each line **within a single rem**, across a multi-line selection. Built for restoring bullets that a **PDF highlight flattened** into soft-wrapped text (lines joined by `Shift+Enter`) before turning the highlight into an IncRem.
   - **Toggle:** if every non-empty selected line already starts with `• `, all are stripped; otherwise the prefix is added only to the lines that lack it (no double bullets).
   - **Selection modes:** a multi-line text selection acts on every line it touches (partial selections expand back to each line's start); a collapsed cursor bulletizes the rem's entire front text.

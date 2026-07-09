@@ -435,9 +435,9 @@ Toggles a `• ` (bullet glyph + space) prefix at the start of each line **withi
 
 ## How to invoke
 
-Run **`Bulletize Inline Selected Text`** (quick code `bul`) or press **`Ctrl+Opt+Shift+8` / `Ctrl+Alt+Shift+8`**.
+Run **`Bulletize Inline Selected Text`** (quick code `bul`) or press **`Shift+F8`**.
 
-> The default binding is `Ctrl+Opt+Shift+8` because plainer combos collide with glyphs on macOS — `Opt+8` types the `•` glyph itself and `Opt+Shift+8` types the degree symbol (`°`) — while `Ctrl/Cmd+Shift+8` is the "bulleted list" shortcut in Google Docs and Word, so this is the natural analog that avoids both. You can rebind it in RemNote's keyboard-shortcut settings.
+> The default binding is `Shift+F8` because the plainer combos are all taken: on macOS `Opt+8` types the `•` glyph itself and `Opt+Shift+8` types the degree symbol (`°`), and `Ctrl+Opt+Shift+8` (the previous default) is used by RemNote to apply the **blue highlight** to inline text. `Shift+F8` avoids all of these and is identical across macOS/Windows/Linux. You can rebind it in RemNote's keyboard-shortcut settings.
 
 ## What it does
 
@@ -470,7 +470,7 @@ Emergency full ahead to full astern time
 RPM indicators in the bridge and outside bridge.
 ```
 
-Select the list and press `Ctrl+Opt+Shift+8` → the un-bulleted lines gain `• `, so the whole list is uniform. Press it again on the same selection → all bullets are stripped.
+Select the list and press `Shift+F8` → the un-bulleted lines gain `• `, so the whole list is uniform. Press it again on the same selection → all bullets are stripped.
 
 ## Notes
 

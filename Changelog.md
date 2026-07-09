@@ -25,6 +25,10 @@ The correction happens before the box is shown, so there's no visible jump. (Rem
 
 ![The Find Rem — Reference or Open picker](./assets/find-rem-widget-2.png)
 
+### ♻️ Changed: "Bulletize Inline Selected Text" default shortcut rebound to `Shift+F8`
+
+The default binding for **[Bulletize Inline Selected Text](Utilities#bulletize-inline-selected-text)** changed from `Ctrl+Opt+Shift+8` to **`Shift+F8`** — a recent RemNote build uses `Ctrl+Opt+Shift+8` to apply the **blue highlight** to inline text, so the old binding collided with it. `Shift+F8` sidesteps every conflict (`Opt+8` types `•`, `Opt+Shift+8` types `°`, `Ctrl+Opt+Shift+8` is RemNote's blue highlight) and is identical across macOS/Windows/Linux. If you rebound the command manually, your custom binding is unaffected.
+
 ---
 
 ## v0.2.299 - July 9th, 2026
