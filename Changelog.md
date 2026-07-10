@@ -2,6 +2,16 @@
 
 This page documents the major changes and improvements for each version of the Incremental Everything (Plus) plugin.
 
+## v1.0.3 - July 10th, 2026
+
+### ✨ New: PDF reading-progress footer in the IncRem Repetition History popup
+
+When a Rem reads from a **PDF with a page range** set, the **[IncRem Repetition History](Plugin-Widgets-Reference#212-increm-repetition-history--aggregated-view)** popup now shows a footer with the PDF name, the **page range**, your **current page**, and the **degree of processing** (`% read`, with a progress bar). It also adds an **estimated remaining time**, extrapolated from the total time spent so far and the progress achieved. The footer works for **dismissed Rems** too, and the percentage/estimate are omitted for open-ended ranges (`start–∞`).
+
+<img src="./assets/repetition-history-popup-pdf.png" width="400" alt="IncRem Repetition History Popup PDF Progress section" />
+
+---
+
 ## v1.0.1 - July 9th, 2026
 
 ### ✨ New: "Text with Pin" insertion in the Find Rem picker (`Opt/Alt+Enter`)
