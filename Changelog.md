@@ -24,6 +24,8 @@ It brings across the source's **full rich text**, not a plain label:
 - **Front/back cards bring the back too**, joined by a **practice-direction arrow** (`⇒` / `⇐` / `⇔`) instead of RemNote's card delimiter.
 - **The source's clozes are marked, not re-clozed** — they're inserted as **highlighted text (yellow background + reference-coloured font)**, the same mark the `Opt+Z` cloze command leaves, so they still read as clozes without becoming functional ones in your target.
 
+![The Find Rem — Reference or Open picker](./assets/find-rem-widget-2.png)
+
 ### 🎯 Improved: Find Rem picker stays on-screen near the window edges
 
 The picker still opens at your cursor, but it no longer gets **clipped by the window edge**:
@@ -33,7 +35,6 @@ The picker still opens at your cursor, but it no longer gets **clipped by the wi
 
 The correction happens before the box is shown, so there's no visible jump. (RemNote doesn't expose the window size to plugins and blocks cross-origin reads, so the picker measures the viewport itself via the one host-coordinate API available.)
 
-![The Find Rem — Reference or Open picker](./assets/find-rem-widget-2.png)
 
 ### ♻️ Changed: "Bulletize Inline Selected Text" default shortcut rebound to `Shift+F8`
 
