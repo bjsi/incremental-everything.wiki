@@ -652,6 +652,8 @@ The **Flashcard History** and **Incremental Rem History** sidebars now show a **
 
 The Sorting Criteria popup now has a **Presets** panel at the top. Type a name and press Enter (or click 💾 Save) to store your current randomness and flashcard-ratio settings; select a saved preset from the dropdown to restore all three values at once. Presets are KB-scoped.
 
+<img width="350" alt="Screenshot of the 'Sorting Criteria' menu" src="./assets/sorting-criteria-preset.png" />
+
 ### 🔧 New: PDF Highlight Repair Tool
 
 Added **Debug PDF** and **Repair PDF** buttons to the `/debug` widget for diagnosing and fixing broken PDF highlight pins.

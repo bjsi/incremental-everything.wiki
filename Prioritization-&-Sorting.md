@@ -236,7 +236,7 @@ Accessed via the *three-dot menu in the top-right of the queue*, the **"Sorting 
 > [!NOTE]
 > **Knowledge Base Scope:** Your Sorting Criteria configurations are scoped to your active Knowledge Base. If you use multiple Knowledge Bases, you can maintain completely different sorting priorities and ratios for each one without interference. The name of the currently active Knowledge Base is displayed at the top of the popup as a reminder.
 
-<img width="350" alt="Screenshot of the 'Sorting Criteria' menu" src="./assets/sorting-criteria.png" />
+<img width="350" alt="Screenshot of the 'Sorting Criteria' menu" src="./assets/sorting-criteria-preset.png" />
 
 
 
