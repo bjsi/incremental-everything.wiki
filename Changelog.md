@@ -2,6 +2,24 @@
 
 This page documents the major changes and improvements for each version of the Incremental Everything (Plus) plugin.
 
+## v1.0.9 - July 11th, 2026
+
+### 🐛 Fixed: "Text with Pin" now works on rems containing images
+
+Find Rem's **`Opt/Alt+Enter`** (Text with Pin) failed on rems with images — `insertRichText` rejected the image node (out-of-range `percent`). The source text is now sanitized before insertion, so figures and other images insert correctly.
+
+## v1.0.8 - July 11th, 2026
+
+### 🐛 Fixed: images preserved when extracting PDF highlights
+
+Copying a highlight that contains an image into an IncRem now keeps the image's crop/aspect ratio and drops invalid `percent` values that RemNote's `setText` validator rejected.
+
+## v1.0.7 - July 11th, 2026
+
+### ✨ New: estimated total time in Repetition History
+
+The IncRem Repetition History popup now shows an estimated total review time.
+
 ## v1.0.3 - July 10th, 2026
 
 ### ✨ New: PDF reading-progress footer in the IncRem Repetition History popup
