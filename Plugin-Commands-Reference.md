@@ -197,6 +197,7 @@ These commands tag a Rem with one of the [[Queue Display Utilities|Utilities#que
 
 - **Break Inline List Into Children** — `quick: brl`
   Splits an inline-bulletized list rem into child rems: the caput/title stays on the parent, each `• ` line becomes a child (order preserved, `• ` prefix stripped).
+  - **PDF-highlight pin follows the caput:** if the rem has a pin to a PDF highlight (toolbar-created *or* pasted as text + pin; the `#pdfextract` tag is optional), it's moved to the end of the caput instead of the last item.
   - **Undoable:** snapshots the original text + created child IDs to synced storage first, so **Restore List Rem** can reverse it exactly.
   - **Flashcard-safe:** refuses rems that have back text (to avoid scrambling a card). Run **Inlinize Detected List** first.
 
