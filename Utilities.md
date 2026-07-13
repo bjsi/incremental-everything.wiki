@@ -497,7 +497,7 @@ circunstâncias, o número de pessoal qualificado… 2 Deixar claro em que situa
 "chamar o Comandante ao passadiço". 3 O Oficial de quarto… 11 Garantir que…
 ```
 
-There are no line breaks to bulletize — the only structure is in the **enumerators** (`1`, `2`, `3`… / `a)` `b)` / `i.` `ii.`). These commands detect that chain and rebuild the list, first inline (for review) and then as proper child rems, with a full undo.
+There are no line breaks to bulletize — the only structure is in the **markers**: either **enumerators** (`1`, `2`, `3`… / `a)` `b)` / `i.` `ii.`) or **inline bullet/dash glyphs** (`•`, `-`, `*`) that a highlight ran together onto one line. These commands detect that structure and rebuild the list, first inline (for review) and then as proper child rems, with a full undo.
 
 Unlike Bulletize, all three act on the **focused rem** — just click into the rem, no text selection required.
 
@@ -510,7 +510,7 @@ Unlike Bulletize, all three act on the **focused rem** — just click into the r
 
 ## Inlinize Detected List (`inl`)
 
-Detects the enumerator chain and inserts `\n• ` before each marker, **keeping the original number**, so the flattened text becomes:
+Detects the list and inserts a line break + `• ` before each item, so the flattened text becomes soft-wrapped bulleted lines:
 
 ```
 As seguintes medidas podem contribuir para evitá-las:
@@ -519,6 +519,9 @@ As seguintes medidas podem contribuir para evitá-las:
 • 3 O Oficial de quarto…
 • 11 Garantir que…
 ```
+
+- **Enumerated lists keep their number:** `1 Aumentar` → `• 1 Aumentar`.
+- **Bullet/dash lists have their marker normalized:** an existing `•`, `-` or `*` is **replaced** by a single `• ` (so `- calado` and `* item` both become `• …`) — no duplicate bullet is added.
 
 The text before the first marker becomes the **caput** (title line); the whitespace before each marker is collapsed into the `• ` prefix. This stays a **single rem** and is fully `Ctrl+Z`-able — it's the review checkpoint before the destructive step. If no list is detected, a toast says so and nothing changes.
 
@@ -536,21 +539,29 @@ Reads the snapshot saved by the break, **deletes exactly the children it created
 
 ## How detection works
 
-The core problem is disambiguation: a lone `2` in prose (*"reduzir para 2 nós"*) is **not** a marker, but `1 … 2 … 3` in order almost certainly is. So detection doesn't split on every number — it **follows an ascending chain**:
+Detection runs two paths and takes whichever finds the longer list (enumerated wins ties).
+
+**Enumerated lists — an ascending chain.** The core problem is disambiguation: a lone `2` in prose (*"reduzir para 2 nós"*) is **not** a marker, but `1 … 2 … 3` in order almost certainly is. So it doesn't split on every number:
 
 - It finds a start marker (`1` / `a` / `i`), then searches forward for the **next expected value** (`prev + 1`) at a word boundary, allowing arbitrary text (which may itself contain other numbers) in between.
 - When the expected value appears more than once, it **prefers the occurrence that sits after sentence punctuation** (`.`, `;`, `:`, `)`, `"`). This is what stops *"reduzir de 3 para **2** nós"* inside item 1 from being mistaken for marker `2` — the real `. 2 Manter…` wins.
 - Plain prose with scattered numbers forms no chain, so nothing is detected.
 
-**Supported marker styles:** **decimal** (`1`, `1.`, `1-`, `1)`), **lettered** (`a)`, `b.`) and **roman** (`i.`, `ii.`). Bare decimals like `1 Aumentar` work with no delimiter; **letters and roman numerals require a delimiter** (`.`, `)`, `-`) because bare `a`/`i`/`o`/`v` collide with common words.
+Supported enumerator styles: **decimal** (`1`, `1.`, `1-`, `1)`), **lettered** (`a)`, `b.`) and **roman** (`i.`, `ii.`). Bare decimals like `1 Aumentar` work with no delimiter; **letters and roman numerals require a delimiter** (`.`, `)`, `-`) because bare `a`/`i`/`o`/`v` collide with common words.
+
+**Bullet/dash lists — a consistent standalone marker.** When there's no enumeration, it looks for one repeated marker glyph (`•`, `▪`, `◦`, `*`, `-`, `–`, `—`) that stands alone — preceded by a separator and followed by a space + a letter (so `bem-vindo`, `10-20` and `*bold*` are rejected). At least two such markers are needed.
+
+- **Glyph bullets** (`•`, `*`, …) are safe and used as-is.
+- **Dashes** also appear in prose (parenthetical *"o navio – já antigo – foi rebocado"*), so a dash list is only recognized when the **first item opens after a clause boundary** (`:`, `;`, `.`, or the start of the text) — as in *"Requisitos: - calado…; - reboque…"*. Later items may be dash-separated freely. A dash used mid-sentence with no such boundary is left alone.
 
 **Formatting is preserved** throughout — the rewrite operates by character offset, and the `• ` bullet is inserted as a plain node (same approach as Bulletize).
 
 ## Known limitations
 
-- **The chain must start at `1` / `a` / `i`.** A highlight that begins *mid-list* isn't detected (much riskier to guess).
-- **A gap stops the chain.** If the PDF extraction dropped an item (e.g. the `7` is missing), detection stops at `6`. This is deliberate — safe over clever.
-- **"Already-delimited" inline lists** (items separated only by `-`/`–`/`*`, with no numbers) are **not** handled yet — that's a different split.
+- **Enumerated chains must start at `1` / `a` / `i`.** A highlight that begins *mid-list* isn't detected (much riskier to guess).
+- **A gap stops an enumerated chain.** If the PDF extraction dropped an item (e.g. the `7` is missing), detection stops at `6`. This is deliberate — safe over clever.
+- **Dash lists need a clause boundary before the first item** (`:`, `;`, `.`, or start). A dash list buried mid-sentence with no such cue is skipped, to avoid mistaking parenthetical dashes for a list. Glyph bullets (`•`, `*`) have no such restriction.
+- **The last item runs to the end of the text.** If prose follows the final list item in the same highlight, it stays attached to that item — there's no reliable signal for where the list ends.
 - **No default keyboard shortcut** is bound (quick codes `inl` / `brl` / `rlr` only), to avoid clashing with existing bindings. You can add your own in RemNote's settings.
 
 ---

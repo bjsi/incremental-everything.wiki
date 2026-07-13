@@ -192,8 +192,8 @@ These commands tag a Rem with one of the [[Queue Display Utilities|Utilities#que
   📖 See [[Utilities#bulletize-inline-selected-text|Utilities → Bulletize Inline Selected Text]] for full behavior and examples.
 
 - **Inlinize Detected List** — `quick: inl`
-  Detects an enumerated list flattened onto one line by a PDF highlight (`… evitá-las: 1 Aumentar… 2 Deixar… 3 O Oficial…`) and inserts `\n• ` before each marker (keeping the original number), turning it into soft-wrapped bulleted lines **in the same rem**. Acts on the **focused rem** (no selection needed) and is `Ctrl+Z`-able — the review checkpoint before breaking to children.
-  - **Detection:** follows an **ascending chain** (accepts only the next expected value at a word boundary, preferring markers after sentence punctuation), so stray numbers in prose aren't mistaken for markers. Supports decimal (`1`, `1.`, `1)`), lettered (`a)`, `b.`) and roman (`i.`, `ii.`) markers.
+  Detects a list flattened onto one line by a PDF highlight (`… evitá-las: 1 Aumentar… 2 Deixar… 3 O Oficial…`, or bullets run together like `… reconhecidas: • alvos…; • ocorrem…`) and inserts a line break + `• ` before each item, turning it into soft-wrapped bulleted lines **in the same rem**. Enumerated items keep their number; existing `•`/`-`/`*` markers are normalized to `• `. Acts on the **focused rem** (no selection needed) and is `Ctrl+Z`-able — the review checkpoint before breaking to children.
+  - **Detection:** enumerated lists follow an **ascending chain** (accepts only the next expected value at a word boundary, preferring markers after sentence punctuation), so stray numbers in prose aren't mistaken for markers. Supports decimal (`1`, `1.`, `1)`), lettered (`a)`, `b.`) and roman (`i.`, `ii.`) enumerators, plus **bullet/dash lists** (`•`, `-`, `*`) — a marker must stand alone, and dash lists need a clause boundary (`:`, `;`, `.`) before the first item to rule out parenthetical dashes.
 
 - **Break Inline List Into Children** — `quick: brl`
   Splits an inline-bulletized list rem into child rems: the caput/title stays on the parent, each `• ` line becomes a child (order preserved, `• ` prefix stripped).
