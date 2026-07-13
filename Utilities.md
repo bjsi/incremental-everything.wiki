@@ -497,7 +497,7 @@ circunstâncias, o número de pessoal qualificado… 2 Deixar claro em que situa
 "chamar o Comandante ao passadiço". 3 O Oficial de quarto… 11 Garantir que…
 ```
 
-There are no line breaks to bulletize — the only structure is in the **markers**: either **enumerators** (`1`, `2`, `3`… / `a)` `b)` / `i.` `ii.`) or **inline bullet/dash glyphs** (`•`, `-`, `*`) that a highlight ran together onto one line. These commands detect that structure and rebuild the list, first inline (for review) and then as proper child rems, with a full undo.
+There are no line breaks to bulletize — the only structure is in the **markers**: **enumerators** (`1`, `2`, `3`… / `a)` `b)` / `i.` `ii.`), **depth/compound numbers** (`1.1`, `1.2`… or mixed `1.a`, `1.b`…), or **inline bullet/dash glyphs** (`•`, `-`, `*`) that a highlight ran together onto one line. These commands detect that structure and rebuild the list, first inline (for review) and then as proper child rems, with a full undo.
 
 Unlike Bulletize, all three act on the **focused rem** — just click into the rem, no text selection required.
 
@@ -549,6 +549,8 @@ Detection runs two paths and takes whichever finds the longer list (enumerated w
 
 Supported enumerator styles: **decimal** (`1`, `1.`, `1-`, `1)`), **lettered** (`a)`, `b.`) and **roman** (`i.`, `ii.`). Bare decimals like `1 Aumentar` work with no delimiter; **letters and roman numerals require a delimiter** (`.`, `)`, `-`) because bare `a`/`i`/`o`/`v` collide with common words.
 
+**Depth / compound markers — a fixed prefix with an ascending tail.** Dotted markers where a constant prefix identifies the group and the **last component ascends** are detected too: `1.1`, `1.2`, `1.3…` (numeric tail) and mixed `1.a`, `1.b`, `1.c…` (letter tail), as well as sub-lists under any prefix (`3.1`, `3.2…`). The full label is kept (`1.1 Falha…` → `• 1.1 Falha…`). Because bare `1.1`/`5.2` also read as version numbers or ratios in prose, a compound list is only recognized when the **first item opens after a clause boundary** (`:`, `;`, `.`, or the start) — so *"atualize para 2.1 e depois 2.2"* is left alone. Items become **flat siblings** (see limitations); the compound path does not (yet) build a nested outline from `1`, `1.1`, `1.2`, `2`, `2.1…`.
+
 **Bullet/dash lists — a consistent standalone marker.** When there's no enumeration, it looks for one repeated marker glyph (`•`, `▪`, `◦`, `*`, `-`, `–`, `—`) that stands alone — preceded by a separator and followed by a space + a letter (so `bem-vindo`, `10-20` and `*bold*` are rejected). At least two such markers are needed.
 
 - **Glyph bullets** (`•`, `*`, …) are safe and used as-is.
@@ -558,8 +560,9 @@ Supported enumerator styles: **decimal** (`1`, `1.`, `1-`, `1)`), **lettered** (
 
 ## Known limitations
 
-- **Enumerated chains must start at `1` / `a` / `i`.** A highlight that begins *mid-list* isn't detected (much riskier to guess).
-- **A gap stops an enumerated chain.** If the PDF extraction dropped an item (e.g. the `7` is missing), detection stops at `6`. This is deliberate — safe over clever.
+- **Chains must start at `1` / `a` / `i`** (and, for compound markers, the ascending tail must start at `.1` / `.a`). A highlight that begins *mid-list* isn't detected (much riskier to guess).
+- **A gap stops the chain.** If the PDF extraction dropped an item (e.g. the `7` is missing), detection stops at `6`. This is deliberate — safe over clever.
+- **Compound markers produce flat siblings, not a nested outline.** `1.1`, `1.2`, `1.3` all become siblings under the caput; a full multi-level hierarchy (`1` → `1.1`/`1.2` → `2` → `2.1`…) isn't nested, and only one prefix group is captured per run.
 - **Dash lists need a clause boundary before the first item** (`:`, `;`, `.`, or start). A dash list buried mid-sentence with no such cue is skipped, to avoid mistaking parenthetical dashes for a list. Glyph bullets (`•`, `*`) have no such restriction.
 - **The last item runs to the end of the text.** If prose follows the final list item in the same highlight, it stays attached to that item — there's no reliable signal for where the list ends.
 - **No default keyboard shortcut** is bound (quick codes `inl` / `brl` / `rlr` only), to avoid clashing with existing bindings. You can add your own in RemNote's settings.
