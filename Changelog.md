@@ -4,6 +4,14 @@ This page documents the major changes and improvements for each version of the I
 
 ## v1.0.10 - July 13th, 2026
 
+### ⚡ Faster "Create IncRem" from PDF/HTML highlights
+
+Picking a parent in the **Create IncRem** flow now opens the priority popup in roughly **1.5 s instead of ~5 s**. The popup only waits for the essentials — creating the rem, tagging it Incremental, and inheriting its priority. Everything else (the `pdfextract` tag, the reading-position bookmark, cache updates, and cleaning up the original highlight) is handed to a background job that runs *after* the popup is already on screen, so it no longer makes you wait. The priority-inheritance lookup was also made lighter — it now reads just each ancestor's priority instead of rebuilding the ancestor's full record.
+
+### 🐛 Fixed: saving priority hung for ~30 s in Light Mode
+
+Saving the priority/interval popup fired a full priority-inheritance cascade even in **Light Mode**, where the card-priority system is disabled — a pure no-op that still loaded the entire card database and could freeze for ~30 s on large libraries. It's now skipped in Light Mode (matching the other priority-save paths), and even in full mode it exits immediately for a freshly-created leaf rem instead of scanning every card.
+
 ### ✨ New: detect & break flattened PDF-highlight lists into an outline
 
 A PDF highlight often captures a whole enumerated list as **one rem**, flattened onto a single line with the numbers left inline and the line breaks dropped (`… evitá-las: 1 Aumentar… 2 Deixar… 3 O Oficial…`). [Bulletize Inline Selected Text](Utilities#bulletize-inline-selected-text) can only re-bullet lines that *already* exist — here there are none. Three new commands rebuild the structure in a reviewable, undoable flow:
