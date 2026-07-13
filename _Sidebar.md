@@ -29,6 +29,7 @@
     * [Set Next Heading Level](Utilities#set-next-heading-level)
     * [Apply Heading Levels (Table of Contents)](Utilities#apply-heading-levels-by-hierarchy-table-of-contents)
     * [Bulletize Inline Selected Text](Utilities#bulletize-inline-selected-text)
+    * [Inlinize & Break Lists (from PDF Highlights)](Utilities#inlinize--break-lists-from-pdf-highlights)
     * [Find Rem — Reference or Open](Utilities#find-rem--reference-or-open)
     * [Open Source (Popup / Floating)](Utilities#open-source-in-popup)
     * [Omnibar Selection Recovery](Utilities#omnibar-selection-recovery)

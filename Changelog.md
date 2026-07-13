@@ -2,6 +2,22 @@
 
 This page documents the major changes and improvements for each version of the Incremental Everything (Plus) plugin.
 
+## v1.1.0 - July 13th, 2026
+
+### ✨ New: detect & break flattened PDF-highlight lists into an outline
+
+A PDF highlight often captures a whole enumerated list as **one rem**, flattened onto a single line with the numbers left inline and the line breaks dropped (`… evitá-las: 1 Aumentar… 2 Deixar… 3 O Oficial…`). [Bulletize Inline Selected Text](Utilities#bulletize-inline-selected-text) can only re-bullet lines that *already* exist — here there are none. Three new commands rebuild the structure in a reviewable, undoable flow:
+
+- **`Inlinize Detected List`** (`quick: inl`) — detects the enumerator chain and inserts `\n• ` before each marker (keeping the original number), so the list becomes soft-wrapped bulleted lines in the **same rem**. This is your review checkpoint — eyeball the split and `Ctrl+Z` if the heuristic got it wrong before anything destructive happens.
+- **`Break Inline List Into Children`** (`quick: brl`) — turns each `• ` line into a **child rem**, with the caput/title staying on the parent. It **snapshots** the original text + created child IDs first, so the split is fully reversible. Refuses rems that have **back text** (flashcards) to avoid scrambling a card.
+- **`Restore List Rem (undo break)`** (`quick: rlr`) — deletes exactly the children the break created and rewrites the original front text from the snapshot.
+
+**How detection avoids false positives:** rather than splitting on every number, it follows an **ascending chain**, accepting only the next expected value (`prev + 1`) at a word boundary and preferring markers that sit after sentence punctuation. So a stray `2` inside *"reduzir de 3 para 2 nós"* isn't mistaken for a list marker, and plain prose with scattered numbers detects nothing. Supports **decimal** (`1`, `1.`, `1-`, `1)`), **lettered** (`a)`, `b.`) and **roman** (`i.`, `ii.`) markers; letters/romans require a delimiter to avoid colliding with real words.
+
+Unlike Bulletize (which works on a text selection), all three commands act on the **focused rem** — no selection needed. Known v1 limits: the chain must start at `1`/`a`/`i`, and a gap in the numbering stops the chain (safe over clever). No default shortcut is bound (quick codes only) to avoid conflicts.
+
+📖 See [Utilities → Inlinize & Break Lists](Utilities#inlinize--break-lists-from-pdf-highlights).
+
 ## v1.0.9 - July 11th, 2026
 
 ### 🐛 Fixed: "Text with Pin" now works on rems containing images

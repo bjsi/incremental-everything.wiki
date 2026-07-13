@@ -38,6 +38,13 @@
   - [How to invoke](#how-to-invoke-1)
   - [What it does](#what-it-does)
   - [Notes](#notes)
+- [Inlinize & Break Lists (from PDF Highlights)](#inlinize--break-lists-from-pdf-highlights)
+  - [The workflow](#the-workflow)
+  - [Inlinize Detected List (`inl`)](#inlinize-detected-list-inl)
+  - [Break Inline List Into Children (`brl`)](#break-inline-list-into-children-brl)
+  - [Restore List Rem (`rlr`)](#restore-list-rem-rlr)
+  - [How detection works](#how-detection-works)
+  - [Known limitations](#known-limitations)
 - [Find Rem — Reference or Open](#find-rem--reference-or-open)
   - [How to invoke](#how-to-invoke-2)
   - [Why it finds Rems the normal search can't](#why-it-finds-rems-the-normal-search-cant)
@@ -477,6 +484,74 @@ Select the list and press `Shift+F8` → the un-bulleted lines gain `• `, so t
 - **Formatting preserved.** The toggle rebuilds the rem's rich text by character offset, so highlights, colors, bold/italic, references and other inline nodes are left intact. The bullet itself is inserted as a **plain** node, so on a PDF-highlight rem (where the line text is highlighted yellow) the `•` glyph is *not* highlighted. If you'd prefer the bullet to match the line's highlight/color, that's a small change — open an issue.
 - **Front text only for the whole-rem gesture.** A multi-line selection works in either the front or the back text (the plugin detects which contains the selection), but the collapsed-cursor "bulletize the whole rem" path acts on the front text.
 - **Why `• ` and not a native bullet:** native RemNote bullets require *separate rems*. Inside a single rem (which is what a PDF highlight produces), the only way to simulate a list is the literal `• ` prefix on each soft-wrapped line — which is exactly what this command automates.
+
+---
+
+# Inlinize & Break Lists (from PDF Highlights)
+
+Where [Bulletize Inline Selected Text](#bulletize-inline-selected-text) re-bullets lines that **already exist**, these commands handle the harder case: a PDF highlight that captured a whole enumerated list as **one rem, flattened onto a single line** with the numbers left inline and every line break dropped:
+
+```
+As seguintes medidas podem contribuir para evitá-las: 1 Aumentar, em certas
+circunstâncias, o número de pessoal qualificado… 2 Deixar claro em que situações
+"chamar o Comandante ao passadiço". 3 O Oficial de quarto… 11 Garantir que…
+```
+
+There are no line breaks to bulletize — the only structure is in the **enumerators** (`1`, `2`, `3`… / `a)` `b)` / `i.` `ii.`). These commands detect that chain and rebuild the list, first inline (for review) and then as proper child rems, with a full undo.
+
+Unlike Bulletize, all three act on the **focused rem** — just click into the rem, no text selection required.
+
+## The workflow
+
+1. Highlight the list in the PDF and **Create IncRem** from it (one rem, flattened).
+2. Run **`Inlinize Detected List`** — the numbers become soft-wrapped `• ` lines in the same rem. **Review the split**; if it's wrong, `Ctrl+Z` and you're back to the original.
+3. Run **`Break Inline List Into Children`** — the caput/title stays on the parent, each item becomes a child rem.
+4. If the break went wrong, run **`Restore List Rem`** to undo it exactly.
+
+## Inlinize Detected List (`inl`)
+
+Detects the enumerator chain and inserts `\n• ` before each marker, **keeping the original number**, so the flattened text becomes:
+
+```
+As seguintes medidas podem contribuir para evitá-las:
+• 1 Aumentar, em certas circunstâncias, o número de pessoal qualificado…
+• 2 Deixar claro em que situações "chamar o Comandante ao passadiço".
+• 3 O Oficial de quarto…
+• 11 Garantir que…
+```
+
+The text before the first marker becomes the **caput** (title line); the whitespace before each marker is collapsed into the `• ` prefix. This stays a **single rem** and is fully `Ctrl+Z`-able — it's the review checkpoint before the destructive step. If no list is detected, a toast says so and nothing changes.
+
+## Break Inline List Into Children (`brl`)
+
+Splits the inline-bulletized rem on its `\n` lines: the **first line (caput) stays on the parent**, and each `• ` line becomes a **child rem** (order preserved). The `• ` prefix is stripped from each child.
+
+- **Snapshot first.** Before mutating, it saves the original front text **and the IDs of the children it creates** to synced storage, keyed by the rem — so [Restore List Rem](#restore-list-rem-rlr) can reverse it exactly.
+- **Won't touch flashcards.** If the rem has **back text** (i.e. it's a flashcard), the command refuses with a toast rather than risk scrambling the card.
+- **Prerequisite.** Run [Inlinize Detected List](#inlinize-detected-list-inl) first — if there are no `• ` item lines, a toast tells you.
+
+## Restore List Rem (`rlr`)
+
+Reads the snapshot saved by the break, **deletes exactly the children it created** (skipping any you've since re-parented away), rewrites the original front text, and clears the snapshot. Use it whenever a break didn't split the way you wanted.
+
+## How detection works
+
+The core problem is disambiguation: a lone `2` in prose (*"reduzir para 2 nós"*) is **not** a marker, but `1 … 2 … 3` in order almost certainly is. So detection doesn't split on every number — it **follows an ascending chain**:
+
+- It finds a start marker (`1` / `a` / `i`), then searches forward for the **next expected value** (`prev + 1`) at a word boundary, allowing arbitrary text (which may itself contain other numbers) in between.
+- When the expected value appears more than once, it **prefers the occurrence that sits after sentence punctuation** (`.`, `;`, `:`, `)`, `"`). This is what stops *"reduzir de 3 para **2** nós"* inside item 1 from being mistaken for marker `2` — the real `. 2 Manter…` wins.
+- Plain prose with scattered numbers forms no chain, so nothing is detected.
+
+**Supported marker styles:** **decimal** (`1`, `1.`, `1-`, `1)`), **lettered** (`a)`, `b.`) and **roman** (`i.`, `ii.`). Bare decimals like `1 Aumentar` work with no delimiter; **letters and roman numerals require a delimiter** (`.`, `)`, `-`) because bare `a`/`i`/`o`/`v` collide with common words.
+
+**Formatting is preserved** throughout — the rewrite operates by character offset, and the `• ` bullet is inserted as a plain node (same approach as Bulletize).
+
+## Known limitations
+
+- **The chain must start at `1` / `a` / `i`.** A highlight that begins *mid-list* isn't detected (much riskier to guess).
+- **A gap stops the chain.** If the PDF extraction dropped an item (e.g. the `7` is missing), detection stops at `6`. This is deliberate — safe over clever.
+- **"Already-delimited" inline lists** (items separated only by `-`/`–`/`*`, with no numbers) are **not** handled yet — that's a different split.
+- **No default keyboard shortcut** is bound (quick codes `inl` / `brl` / `rlr` only), to avoid clashing with existing bindings. You can add your own in RemNote's settings.
 
 ---
 

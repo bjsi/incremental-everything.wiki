@@ -191,6 +191,20 @@ These commands tag a Rem with one of the [[Queue Display Utilities|Utilities#que
 
   📖 See [[Utilities#bulletize-inline-selected-text|Utilities → Bulletize Inline Selected Text]] for full behavior and examples.
 
+- **Inlinize Detected List** — `quick: inl`
+  Detects an enumerated list flattened onto one line by a PDF highlight (`… evitá-las: 1 Aumentar… 2 Deixar… 3 O Oficial…`) and inserts `\n• ` before each marker (keeping the original number), turning it into soft-wrapped bulleted lines **in the same rem**. Acts on the **focused rem** (no selection needed) and is `Ctrl+Z`-able — the review checkpoint before breaking to children.
+  - **Detection:** follows an **ascending chain** (accepts only the next expected value at a word boundary, preferring markers after sentence punctuation), so stray numbers in prose aren't mistaken for markers. Supports decimal (`1`, `1.`, `1)`), lettered (`a)`, `b.`) and roman (`i.`, `ii.`) markers.
+
+- **Break Inline List Into Children** — `quick: brl`
+  Splits an inline-bulletized list rem into child rems: the caput/title stays on the parent, each `• ` line becomes a child (order preserved, `• ` prefix stripped).
+  - **Undoable:** snapshots the original text + created child IDs to synced storage first, so **Restore List Rem** can reverse it exactly.
+  - **Flashcard-safe:** refuses rems that have back text (to avoid scrambling a card). Run **Inlinize Detected List** first.
+
+- **Restore List Rem** — `quick: rlr`
+  Reverses the most recent **Break Inline List Into Children** on the focused rem: deletes exactly the children it created (skipping any you re-parented), rewrites the original front text from the snapshot, and clears the snapshot.
+
+  📖 See [[Utilities#inlinize--break-lists-from-pdf-highlights|Utilities → Inlinize & Break Lists]] for the detection algorithm, the full workflow, and limitations.
+
 - **Text Case Converter** (`Shift+F3`) — `quick: case`
   Cycles through **Title Case** → **UPPERCASE** → **lowercase**.
   - **Smart Detection:** Automatically detects the current case and moves to the next stage.
