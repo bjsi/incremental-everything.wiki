@@ -2,6 +2,12 @@
 
 This page documents the major changes and improvements for each version of the Incremental Everything (Plus) plugin.
 
+## v1.0.11 - July 14th, 2026
+
+### 🐛 Fixed: "Timer" didn't auto-scroll to your last bookmark when the source was already open
+
+Starting an editor review with the **Timer** button is meant to open the PDF/HTML source and jump to your last reading bookmark. When the source was **already open** (the common case), the jump silently failed and you had to press **🔖 Scroll** manually. Two issues were at play: the scroll was being fired from the review popup that closes itself an instant later — so its scheduled scroll died with the popup and focus bounced off the reader — and the bookmark hand-off was being written *after* the timer widget had already looked for it (a race). The scroll is now performed by the persistent timer widget, and the bookmark is handed to it *before* the widget starts, so **Timer** reliably lands on your last position whether the source was already open or not.
+
 ## v1.0.10 - July 13th, 2026
 
 ### ⚡ Faster "Create IncRem" from PDF/HTML highlights
