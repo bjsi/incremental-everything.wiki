@@ -26,6 +26,10 @@ Unlike Bulletize (which works on a text selection), all three commands act on th
 
 📖 See [Utilities → Inlinize & Break Lists](Utilities#inlinize--break-lists-from-pdf-highlights).
 
+### 🐛 Fixed: red priority badge on inheritance-only card rems
+
+A rem tagged for card-priority inheritance but with no cards of its own (its priority only feeds descendants) showed a misleading dark-red badge, even for mid/low priorities — the priority popup showed the correct color. Such rems had no place in the per-card ranking, so their percentile defaulted to 0. They now get a percentile based on where their priority sits in the card population, so the badge color matches the popup.
+
 ## v1.0.9 - July 11th, 2026
 
 ### 🐛 Fixed: "Text with Pin" now works on rems containing images
