@@ -427,38 +427,40 @@ This scans every descendant of the PDF rem and prints a full annotated tree to t
 - All powerups and tags — lets you spot misclassified or missing nodes.
 
 ```
-• "Highlights" (clhAqggSSLsPnQRPv) #tags:[Automatically Sort]          ← ⚠️ missing Section tag
-  • "Page 13" (R5YpgM…) [PDFPageNumber]
-    • "IV) Ondas com…" (BUOFZ2K2…) [PDFHighlight] PdfId:M2WPKqmgPTsrGYPZH
-• "Highlights" (O2ZLmJU…) #tags:[PDF Highlight Section, Automatically Sort]   ← ✅ canonical
-  • "Page 08" (Ly1DIl…) [PDFPageNumber]
-    • "Esta norma…" (D5tTlvFT…) [PDFHighlight] PdfId:M2WPKqmgPTsrGYPZH
+• "IMO AIS PDF" (6BAhWRZ…) [AutoSort, Document, UploadedFile]
+  • "Page 05" (82oKTS…) [PDFPageNumber]          ← ⚠️ orphaned directly under the PDF root
+    • "10 The AIS is able to detect…" (gQpiEc…) [PDFHighlight] PdfId:6BAhWRZ…
+  • "Highlights" (vxiCdI…) [AutoSort]              ← ✅ canonical container (name + direct child of PDF)
+    • "Page 05" (QXN8ZE…) [PDFPageNumber]
+      • "10 The AIS is able to detect…" (2XXvJB…) [PDFHighlight] PdfId:6BAhWRZ…
 ```
 
 ### Repairing with "Repair PDF"
 
-After diagnosing, click **Repair PDF**. The tool runs three independent checks and lists any issues it finds before asking for confirmation:
+After diagnosing, click **Repair PDF**. The tool runs several independent checks and lists any issues it finds before asking for confirmation:
 
 | Issue | What the tool does |
 |---|---|
-| Page nodes (`PDFPageNumber`) sitting directly under the PDF root | Moves them into the canonical `Highlights` container |
-| Page nodes inside a broken `Highlights` container (no Section tag) | Moves them into the canonical `Highlights` container |
+| Page nodes (`PDFPageNumber`) sitting directly under the PDF root | Merges/moves them into the `Highlights` container (see merge note below) |
+| Duplicate `Highlights` containers | Folds their pages into the main container and removes the emptied duplicates |
 | `PdfId` slots pointing to the wrong rem | Updates each to the correct PDF rem ID |
 | PDF root missing the `Document` powerup | Adds the `Document` powerup |
 
+**Merge, not just move:** when an orphaned page has the same page number as a page already inside the `Highlights` container (e.g. both have a `Page 05`), the tool moves the orphan's highlights into the existing page and **deletes the emptied orphan**, so you never end up with two `Page 05` nodes side by side.
+
 > [!IMPORTANT]
-> The **Repair PDF** tool can only move pages into a **canonical** `Highlights` container — one that carries the `PDF Highlight Section` tag, which is applied exclusively by RemNote's own PDF engine and cannot be added programmatically. If no canonical container exists yet (e.g., the PDF has never had a highlight created through the normal PDF viewer), the tool will tell you what to do.
+> The **Repair PDF** tool needs a `Highlights` container to move pages into. RemNote creates this container automatically the first time you highlight anything in the PDF viewer. If the PDF has never had a highlight (no `Highlights` child at all in the Debug output), the tool will tell you to create one first.
 
 ### Step-by-Step: Complete Repair Workflow
 
 **Scenario:** You have a PDF with broken highlight pins.
 
-**Step 1 — Create one new highlight (if no canonical container exists)**
+**Step 1 — Create one new highlight (only if there is no `Highlights` container yet)**
 
-Open the PDF in RemNote's PDF viewer and make **any single highlight** anywhere. This forces RemNote to create the canonical `Highlights` container with the correct `PDF Highlight Section` tag. You can delete this test highlight afterwards if you like.
+Open the PDF in RemNote's PDF viewer and make **any single highlight** anywhere. This forces RemNote to create the `Highlights` container. You can delete this test highlight afterwards if you like.
 
 > [!TIP]
-> Skip this step if the **Debug PDF** output already shows a `Highlights` container tagged with `PDF Highlight Section, Automatically Sort`. The canonical container already exists.
+> Skip this step if the **Debug PDF** output already shows a `Highlights` container (any child literally named `Highlights` directly under the PDF). The container already exists.
 
 **Step 2 — Run Repair PDF**
 
@@ -468,20 +470,20 @@ Open the PDF in RemNote's PDF viewer and make **any single highlight** anywhere.
 4. Review the list of detected issues in the confirmation dialog.
 5. Click **OK** to proceed.
 
-The tool moves all misplaced page nodes to the canonical container and fixes any `PdfId` slots in a single pass. A toast reports the result, and the console log shows each move and PdfId fix for auditing.
+The tool merges/moves all misplaced page nodes into the `Highlights` container and fixes any `PdfId` slots in a single pass. A toast reports the result (pages re-parented, duplicates merged, highlights folded in, PdfIds fixed), and the console log shows each move, merge, and PdfId fix for auditing.
 
 **Step 3 — Verify**
 
 Click **Debug PDF** again and confirm:
-- All `Highlights` containers now have `#tags:[PDF Highlight Section, Automatically Sort]`.
+- All page nodes now sit **under** the `Highlights` container, with one page per page number (no duplicates).
 - All `PDFHighlight` rems show the correct `PdfId` (matching the PDF document rem ID).
 - Clicking a highlight pin in the PDF viewer navigates to the right page.
 
 ### What the Tool Does Not Do
 
-- It does not delete the now-empty broken `Highlights` container (you can delete it manually).
-- It cannot add the `PDF Highlight Section` tag programmatically — that tag is system-managed.
 - It does not alter the position data stored in each highlight's `Data` slot.
+- It does not touch unrelated children of the PDF root (e.g. search-portal rems).
+- Detection is by the container's **name** (`Highlights`); if you run RemNote in a non-English UI where the container is localized, the tool may not recognize it.
 
 ---
 
