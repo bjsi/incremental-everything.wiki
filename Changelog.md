@@ -2,6 +2,16 @@
 
 This page documents the major changes and improvements for each version of the Incremental Everything (Plus) plugin.
 
+## v1.0.12 - July 15th, 2026
+
+### 🐛 Fixed: "Repair PDF" couldn't find the Highlights container after RemNote's storage overhaul
+
+**Repair PDF** (in the `/debug` widget) refused to run on PDFs with misplaced highlights, reporting *"there is no canonical Highlights container"* even when one plainly existed. The tool identified RemNote's managed `Highlights` container by a `PDF Highlight Section` tag — but RemNote's storage/sync overhaul stripped that tag (along with every other tag, property, and slot marker) from the container, so the genuine container was misfiled as "broken" and the repair aborted. Probing **all** built-in powerups confirmed the container now carries only `Automatically Sort` — the very same powerup the PDF root has — so no unique marker is left to key off.
+
+Detection now identifies the container the only way that survives the overhaul: a child named `Highlights` sitting directly under the PDF. The repair also **merges** page nodes by page number instead of blindly re-parenting them — a `Page 05` moved in from the root now folds into the existing `Page 05` rather than creating a duplicate — deletes the emptied leftovers, and no longer strips `Automatically Sort` from the PDF root (which is RemNote's normal state now). **Debug PDF** was also extended to probe every built-in powerup, so future PDF-structure diagnosis starts from complete data.
+
+📖 See [Troubleshooting → PDF Highlight Repair Tool](Troubleshooting#-pdf-highlight-repair-tool).
+
 ## v1.0.11 - July 14th, 2026
 
 ### 🐛 Fixed: "Timer" didn't auto-scroll to your last bookmark when the source was already open

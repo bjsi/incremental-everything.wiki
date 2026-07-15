@@ -394,21 +394,24 @@ Every PDF highlight in RemNote is stored as a rem with a **PDFHighlight** poweru
 The structure under a healthy PDF looks like this:
 
 ```
-PDF Document [UploadedFile, Document]
-└── Highlights [PDF Highlight Section, Automatically Sort]   ← canonical container
+PDF Document [UploadedFile, Document, Automatically Sort]
+└── Highlights [Automatically Sort]          ← canonical container
     └── Page 08 [PDFPageNumber]
         └── "Some highlighted text..." [PDFHighlight]
             ├── PDF           ← internal slot rem (PdfId)
             └── Data          ← internal slot rem (position JSON)
 ```
 
+> [!NOTE]
+> After RemNote's mid-2026 storage/sync overhaul, the `Highlights` container is no longer marked by a `PDF Highlight Section` tag (or any other tag, property, or slot). It is now identifiable **only by its name** (`Highlights`) and its **position** — a direct child of the PDF/`UploadedFile` rem. It carries just the `Automatically Sort` powerup, the same one the PDF root has, so there is no unique powerup to key off either.
+
 Highlights can break in two ways:
 
-1. **Wrong tree structure** — Page nodes (`PDFPageNumber`) end up directly under the PDF root instead of under the `Highlights` container, or they land under a container that lacks the **PDF Highlight Section** tag (a tag that only RemNote's PDF engine can apply). RemNote cannot resolve the highlight → PDF path in either case.
+1. **Wrong tree structure** — Page nodes (`PDFPageNumber`) end up directly under the PDF root instead of under the `Highlights` container. RemNote cannot resolve the highlight → PDF path when pages sit outside the container.
 
 2. **Wrong `PdfId` slot** — The `PdfId` slot on a `PDFHighlight` rem points to a stale or incorrect rem ID. This is the root cause of pin navigation failures even when the tree structure looks correct.
 
-Both issues can be introduced by manual reorganization of a PDF rem, restoring from a backup, or merging knowledge bases.
+Both issues can be introduced by manual reorganization of a PDF rem, restoring from a backup, merging knowledge bases, or the storage/sync overhaul leaving older highlights stranded under the PDF root while new ones go into the `Highlights` container.
 
 ### Diagnosing with "Debug PDF"
 
