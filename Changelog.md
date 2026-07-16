@@ -2,6 +2,22 @@
 
 This page documents the major changes and improvements for each version of the Incremental Everything (Plus) plugin.
 
+## v1.0.13 - July 16th, 2026
+
+### 🐛 Fixed: "Break Inline List Into Children" silently erased trailing images and non-highlight pins
+
+An IncRem extracted from a PDF highlight often ends with a soft line break followed by the **figure image** and one or more **pin references**. Running **`Break Inline List Into Children`** on such a rem erased the image and any pin that was *not* a PDF-highlight pin (e.g. a pin to a regular rem). The cause: the split works on plain-character offsets, and **zero-width nodes** (images, references) sitting exactly on a line boundary — at the very end of the text, or right before a line break — fell into the crack *between* two adjacent line segments and were claimed by neither; a second filter then discarded any line whose plain text was empty, killing image-only lines too. The PDF-highlight pin survived only because it's lifted onto the caput before the split ever runs.
+
+Now nothing is lost:
+
+- A **trailing image** becomes its own **child rem, appended as the last item** — so the figure that illustrated the list stays in the outline.
+- **Trailing non-highlight pins** (and any other trailing references) are **moved onto the caput**, joining the PDF-highlight pin next to the title.
+- A **mid-text image** right before a line break now stays attached to the item it ends, and an image-only line survives as its own item instead of being filtered away.
+
+If a break already ate an image or pin: **`Restore List Rem`** recovers it — the pre-break snapshot always stored the complete original text, so nothing already broken is truly lost.
+
+📖 See [Utilities → Break Inline List Into Children](Utilities#break-inline-list-into-children-brl).
+
 ## v1.0.12 - July 15th, 2026
 
 ### 🐛 Fixed: "Repair PDF" couldn't find the Highlights container after RemNote's storage overhaul
