@@ -137,13 +137,14 @@ A detailed popup for regular flashcards, enriched with FSRS analytics. Open it v
 Two interconnected popups for Incremental Rems, both accessed via `Ctrl+Shift+H`:
 
 - **Single History** — triggered on an individual IncRem (in the queue via the 📊 button, or in the editor via `Ctrl+Shift+H`). Shows the Rem's full repetition log: date, time spent, scheduled interval, priority at the time of review, and event type markers (📅 reschedule, ⌨️ editor review, etc.).
+  - **📝 Notes & context sub-lines** — entries carrying a [review note](Reviewing-Items-in-the-Queue#the-answer-buttons) show it under the row (📝, full text); entries with an automatic **reading-context snapshot** show a compact line like `p.57 of 40–80 · Book.pdf · 🔖 "bookmark…"` — the page you were on **at that rep**, so your reading trajectory across sessions is visible. Event banners (Dismissed, Rescheduled in Editor, …) show their note the same way — a dismissal reason lives right on the dismissal marker.
   - **PDF reading-progress footer** — when the Rem (active *or* dismissed) reads from a PDF with a **page range** set, a footer shows the PDF name, the page range, your current page, the **degree of processing** (`% read`, with a progress bar), and an **estimated remaining time** (extrapolated from the total time spent and the degree of processing reached). The percentage and estimate are omitted for open-ended ranges (`start–∞`), where there's no finite end to measure against.
 
 <img src="./assets/repetition-history-popup.png" width="400" alt="IncRem Repetition History Popup" />
 
 <img src="./assets/repetition-history-popup-pdf.png" width="400" alt="IncRem Repetition History Popup PDF Progress section" />
 
-- **Aggregated History** — triggered on a Document or Folder that contains incremental descendants. Displays a hierarchical tree of all child IncRems with aggregated metrics (total reps, total time, item count) for each node and its subtree. A toggle button in the header lets you switch between Single and Aggregated views.
+- **Aggregated History** — triggered on a Document or Folder that contains incremental descendants. Displays a hierarchical tree of all child IncRems with aggregated metrics (total reps, total time, item count) for each node and its subtree. Nodes whose history carries review notes show a **📝 indicator** (with a count when more than one) — hover to read them, dated, newest first. A toggle button in the header lets you switch between Single and Aggregated views.
 
 <img src="./assets/aggregated-repetition-history.gif" width="600" alt="Aggregated Repetition History" />
 

@@ -51,6 +51,7 @@ The **Execute Repetition** command (`Ctrl+Shift+J`) lets you register a review o
 4. Choose from the available options:
    - **Manual time entry**: Enter the time you spent (in seconds) and click Submit.
    - **Timer mode**: Start a timer, review the content, then stop and submit.
+   - **📝 Note** (optional): an observation stored on this repetition's history entry — shown later in the [Repetition History popup](Plugin-Widgets-Reference#212-increm-repetition-history--aggregated-view). If you choose **Start Timer**, the note is handed to the timer and saved when the session ends (you can still extend it there).
 
 ### Key Behavior
 
@@ -110,6 +111,7 @@ The timer provides a range of powerful controls to manage your session without t
 
 1.  **Review your material**: Read, edit, extract highlights, or create flashcards using the full power of the editor.
 2.  **Pause if needed**: If you need to step away mid-review, click the **⏸ Pause** button to freeze the timer. Click **▶ Resume** to continue. Only active (non-paused) time is recorded when the repetition is saved.
+    * **📝 Review note**: the button next to Pause toggles an inline note field — an observation saved onto this repetition's history entry when you hit **Next / End Review / Dismiss** (on Dismiss it becomes the *dismissal reason*). It prefills with any note typed earlier for this rem (in the queue's 📝 field or the `Ctrl+Shift+J` popup), so you can extend rather than retype.
 3.  **✓ Dismiss Button**: If you've completely finished with an item (e.g. you've finished reading the full chapter and extracted all your flashcards), click the **✓ Dismiss** button (red, placed just before the cancel ✕). It is available in **every** flow that starts the timer — Sequential Review *and* `Ctrl+Shift+J` (Review in Editor) + **Start Timer**.
     * *What happens under the hood*: Just like the "Dismiss" button in the queue, this records your final review time, transfers your history to the **Dismissed** powerup, and **removes the Incremental status** from the Rem, effectively clearing it from your active learning universe. The dismissal also appears in the [Incremental Rem History](Plugin-Widgets-Reference#221-incremental-rem-history) sidebar with a 🔴 **Dismissed** badge.
     * *When there are no further items queued* (e.g. single-item flows via `Ctrl+Shift+J`), Dismiss finalizes the item and ends the timer in place. When a queueList is present (Sequential Review), it dismisses the current item and advances to the next one.

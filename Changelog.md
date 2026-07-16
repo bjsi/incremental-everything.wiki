@@ -2,6 +2,32 @@
 
 This page documents the major changes and improvements for each version of the Incremental Everything (Plus) plugin.
 
+## v1.0.14 - July 16th, 2026
+
+### ✨ New: Review Notes — per-repetition observations, with automatic reading-context snapshots
+
+Every repetition event of an Incremental Rem can now carry a **📝 note** — a short observation attached to that specific entry in its history: *why* you postponed, *where* you stopped, what to check next time, why you dismissed it. Notes can be typed from every review surface:
+
+- **Queue**: a compact **📝 icon** in the answer-buttons bar (next to *Open Editor*) toggles an inline input. The note is parked as you type and saved with whichever action ends the review — **Next**, **Reschedule**, or **Dismiss** (a note saved on Dismiss becomes the *dismissal reason*, stored on the dismissed marker).
+- **Reschedule popup** (`Ctrl+J`, queue or editor): an optional **Note** field — "why postponed" lives on the reschedule entry itself.
+- **Execute Repetition popup** (editor review): a **Note** section between *Review time* and *Priority*. Choosing **Timer** instead of Confirm hands the note to the timer.
+- **Editor Review Timer**: a **📝 toggle** next to Pause. Prefills with a note typed earlier (in the queue or the review popup) so you can extend it; saved on **End Review / Next / Dismiss**. For queue→editor handoffs, the note is appended to the same entry the handoff already wrote.
+
+Alongside the user note, each entry now also records an **automatic context snapshot** for PDF/HTML readers: the **current page**, the active **page range**, the **PDF name**, and the text of the **last bookmark** of the session. Two reasons this matters:
+
+- **Trajectory, not just state**: the live reading-progress footer only shows where you are *now*; snapshots show where you were **at each rep** (`p.42 → p.57 → p.71`), so your reading pace per session becomes visible.
+- **Durability**: reading positions/ranges/bookmarks live in the plugin's synced storage, which RemNote's storage overhaul has been known to wipe; the snapshots live **inside the Rem's History property**, which survives. Dismissal snapshots also record *how far you got* before dropping an item.
+
+Where notes and context show up:
+
+- **Repetition History popup** (`Ctrl+Shift+H` / 📊): each row or event banner gains a sub-line with the 📝 note and a compact context line (`p.57 of 40–80 · Book.pdf · 🔖 "bookmark…"`).
+- **Aggregated History**: tree nodes with notes show a **📝 indicator** (with a count); hover to read them, dated, newest first.
+- **Study Dashboard**: hierarchy rows show the same **📝 indicator** after the rem name; hovering lists that rem's notes (capped at 8, with an overflow hint pointing to the Repetition History popup).
+
+Notes are capped at 500 characters and context strings truncated, so history entries stay lean for sync. Dismissed rems keep their notes — the full annotated history travels through dismissal and re-incrementalization untouched.
+
+📖 See [Reviewing in the Queue → Answer Buttons](Reviewing-Items-in-the-Queue#the-answer-buttons), [Widgets → IncRem Repetition History](Plugin-Widgets-Reference#212-increm-repetition-history--aggregated-view) and [Study Dashboard → Hierarchy](Study-Dashboard#hierarchy-section).
+
 ## v1.0.13 - July 16th, 2026
 
 ### 🐛 Fixed: "Break Inline List Into Children" silently erased trailing images and non-highlight pins

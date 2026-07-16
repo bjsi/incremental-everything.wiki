@@ -95,6 +95,7 @@ The hierarchy lists every rem with activity *inside the selected period*, organi
 - **Top-level rows** = rems whose parent is null or outside the scope. Sorted by total time descending.
 - Click ▶ to expand a branch and reveal the full subtree under it. Children are sorted by total time descending too.
 - Rems that are themselves *Incremental* or *Dismissed* get a colored dot (●) next to their name.
+- Rems whose history carries [review notes](Reviewing-Items-in-the-Queue#the-answer-buttons) show a **📝 icon** after the name — hover to read them (dated, newest first, capped at 8 with an overflow hint; open the Repetition History popup for the full list). All of the rem's notes are shown regardless of the selected period, so annotations never silently vanish when you narrow the filter.
 - The ↗ icon on each row opens the rem in the editor (PDF-aware: PDF highlights/extracts open as a page).
 - Branches with zero reps in the period are **pruned at every level**. If you change to *All*, more rems re-appear.
 - **Structural ancestor nodes** — rems that have no own data but are needed to keep the tree connected — render in italics with reduced opacity. Their numbers are the bottom-up aggregate of their descendants.

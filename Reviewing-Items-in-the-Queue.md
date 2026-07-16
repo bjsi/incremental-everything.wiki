@@ -96,6 +96,9 @@ For the same hybrid IncRems (a **PDF/HTML reading source that also has a read po
 * **[Open Editor in New Tab](#Open-Editor-in-New-Tab)**:
 Clicking this button instantly opens the full source document in a new browser tab, right at the location of your highlight/PDF document/Rem. Use it to take notes of what you are reading in a PDF section, to paste highlighted extracts right there (tagging it "incremental" in the editor note rather than in the PDF highlight itself, for easier manipulation and future flashcard creation), to have access to all of RemNote's formatting tools, and to link to other ideas.
 
+* **📝 Review Note** (compact icon, next to *Open Editor*):
+Toggles an inline text field to attach a short **observation to this repetition's history entry** — *"stopped mid-proof"*, *"re-read section 3 first"*, *"dismissing: superseded by newer source"*. The note is parked as you type and saved with whichever action ends the review: **Next**, **Reschedule** (`Ctrl+J`), or **Dismiss** (where it becomes the *dismissal reason*). The icon stays highlighted while a note is pending. Notes appear later in the [Repetition History popup](Plugin-Widgets-Reference#212-increm-repetition-history--aggregated-view), the Aggregated view, and the [Study Dashboard](Study-Dashboard#hierarchy-section). Each entry also gets an **automatic reading-context snapshot** (current page, page range, PDF name, last bookmark) — no typing needed for that part.
+
 * **Open URL for Web Clipper 📎** (for HTML-type Incremental Rems): When reviewing IncRems with web pages sources, this button opens the original URL in a new browser tab, allowing you to use the Clipper's side panel for additional notes and extracts, improving the experience of Incremental Reading web pages. The button features an animated design to highlight when you're reviewing web content.
 
 * **Document Notes (Sidebar):**
@@ -206,6 +209,9 @@ Instead of struggling or just clicking "Next" (a futile review), you can use "Re
 
 **A caveat:**
 Using "Reschedule" is a **one-time override**. The custom interval you set applies only to the next review. After that, the "Next" button will resume its normal scheduling based on your total number of reviews, not the custom interval you previously set. If an interval feels off again in the future, simply use "Reschedule" again.
+
+**📝 Note field:**
+The popup includes an optional **Note** input — record *why* you postponed ("waiting for prerequisite chapter", "revisit after exam"). The note is stored on this reschedule's history entry and shown later in the [Repetition History popup](Plugin-Widgets-Reference#212-increm-repetition-history--aggregated-view), so future-you knows what past-you was thinking.
 
 <img src="./assets/reschedule.png" width="400" alt="Reschedule Widget" />
 
