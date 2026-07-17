@@ -286,6 +286,51 @@ These commands tag a Rem with one of the [[Queue Display Utilities|Utilities#que
 
 ## System & Maintenance Commands
 
+- **Import Incremental Rems with History**
+  Bulk-imports Incremental Rems from a **JSON payload** — including each rem's **full repetition history**, priority and next-repetition date. Built for migrating an external study log (e.g. a spreadsheet with years of study sessions) into the plugin's native history format.
+  - **Input:** a version-1 JSON file following the format documented below. What matters is the JSON contract — how you produce the file is up to you. The repository ships `scripts/convert_study_log.py` **only as a sample** (an Excel → JSON converter tailored to one specific spreadsheet layout, with source-specific adjustments hardcoded); use it as a starting point, not as the reference.
+  - **Structure created:** a root document (name configurable in the popup) → one document per book → one child rem per chapter. A book with a top-level `history` becomes Incremental itself; chapters are always Incremental.
+  - **History entries** carry date, review time (`reviewTimeSeconds`, feeding the total-time-spent stats), interval, and free-form notes — displayed in the Repetition History popup like natively-recorded reps. A `madeIncremental` marker is appended **after** the imported reps, so the scheduler restarts interval counting at the import (counting hundreds of historical reps would explode the classic exponential scheduler's next interval).
+  - **Preview before import:** the popup validates the payload and shows books/rems/entries counts plus a warning list of histories **over 50 KB** (worth verifying for sync after import).
+  - **Resume-safe:** rems already created (matched by text under the same parent) that already carry the Incremental powerup are skipped, so an interrupted import can simply be re-run with the same file. Large imports can take a few minutes; keep the popup open.
+
+  #### Import JSON format (version 1)
+
+  ```jsonc
+  {
+    "version": 1,            // required — must be exactly 1
+    "defaultPriority": 90,   // optional, 0–100 (default 90) — priority given to every imported rem
+    "nextRepDays": 10,       // optional, ≥ 0 (default 10) — next repetition = import day + N days
+    "books": [               // required, at least one
+      {
+        "item": "2.01",                     // required — identifier (not displayed; used for bookkeeping)
+        "title": "2.01 - Arte Naval",       // required — text of the book document
+        "history": [ /* entries */ ],       // optional or null — if present, the book rem itself becomes Incremental with this history
+        "chapters": [                       // required (may be empty)
+          {
+            "chapter": "1",                 // required — raw grouping key (not displayed)
+            "title": "Chapter 1",           // required — text of the chapter rem
+            "history": [ /* entries */ ]    // required, at least one entry
+          }
+        ]
+      }
+    ]
+  }
+  ```
+
+  Each **history entry** follows the plugin's `IncrementalRep` interface. Fields used by an import:
+
+  | Field | Required | Meaning |
+  |---|---|---|
+  | `date` | ✅ | Timestamp in **milliseconds** of when the session/review happened |
+  | `scheduled` | ✅ | Scheduled timestamp (ms) — for external logs, usually the same as `date` |
+  | `eventType` | recommended | Use `"rep"` for imported sessions (omitted also counts as a rep) |
+  | `reviewTimeSeconds` | optional | Session duration in **seconds** — feeds the total-time-spent stats |
+  | `interval` | optional | Interval in days set at this rep (for external logs: days until the next session) |
+  | `notes` | optional | Free-form note shown in the Repetition History views for this entry |
+
+  Entries must be sorted by `date` ascending. Do **not** include a `madeIncremental` marker — the importer appends one automatically (stamped with the next-rep date). Unknown fields are ignored; keep the payload minimal.
+
 - **Update all inherited Card Priorities** — `quick: ucp`
   Crucial maintenance task. Recursively processes every flashcard and tagged Rem in your knowledge base, pre-computing and propagating `cardPriority` tags so that the queue loads instantly on startup.
 

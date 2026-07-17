@@ -2,6 +2,18 @@
 
 This page documents the major changes and improvements for each version of the Incremental Everything (Plus) plugin.
 
+## v1.0.15 - July 16th, 2026
+
+### ✨ New: Import Incremental Rems with History — migrate an external study log into native IncRem histories
+
+A new **Import Incremental Rems with History** command bulk-creates Incremental Rems from a JSON payload, each carrying a **complete pre-computed repetition history** — dates, review times, intervals, and per-entry notes — stored in the standard History slot, indistinguishable from natively-recorded reps.
+
+- **Made for study-log migration:** if you tracked study sessions outside RemNote (a spreadsheet, a time tracker), you can now convert that log into IncRems whose histories reflect years of real sessions. The **version-1 JSON contract is documented in [Commands → Import JSON format](Plugin-Commands-Reference#import-json-format-version-1)** — produce it with any tool. The repository ships **`scripts/convert_study_log.py`** as a *sample* converter (tailored to one specific Excel activity log, with source-specific adjustments like date cutoffs and time-discount factors): one document per book, one child IncRem per chapter, each session becoming a `rep` entry with `reviewTimeSeconds` (feeding total-time-spent stats), interval to the next session, and notes assembled from the log's cycle/pages/observations columns.
+- **Faithful slots:** priority, next-repetition date and Created date are set exactly like `initIncrementalRem` does. A `madeIncremental` marker (stamped with `nextRepMs`) is appended **after** the imported reps, so the scheduler restarts interval counting from the import — with the classic exponential scheduler, counting hundreds of historical reps would explode the next interval. The imported reps still feed the Repetition History views and total-time-spent stats in full.
+- **Safe by design:** the popup validates the payload (zod schema) and shows a **preview** — books/rems/entries counts and a warning list of histories over 50 KB (verify those sync after importing) — before anything is created. The import is **resume-safe**: already-imported rems are detected and skipped, so an interrupted run can simply be repeated with the same file. The session cache is updated in one bulk write at the end.
+
+📖 See [Commands → Import Incremental Rems with History](Plugin-Commands-Reference#system--maintenance-commands).
+
 ## v1.0.14 - July 16th, 2026
 
 ### ✨ New: Review Notes — per-repetition observations, with automatic reading-context snapshots
