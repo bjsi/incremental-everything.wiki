@@ -21,6 +21,32 @@ The Parent Selector shows all Rems associated with the current PDF, sorted with 
 
 **Note:** In case you don’t find the desired rem with that PDF as source, make sure you made it incremental, otherwise it will not be cached as necessary. (You can untag it later, and the cache will keep it)
 
+### Headings in the Tree
+
+Headings are a document's table of contents, so the selector treats them as the primary filing destinations. When you expand a branch, each **heading child (H1–H6)** shows an **`H1`–`H6` badge** on the right of its row, and two checkboxes at the top of the popup control how the branch is presented:
+
+| Option | Default | Effect |
+|--------|---------|--------|
+| **List headings first** | On | Heading children are listed **before** the rest, shallowest level first (`H2` above `H4`). Non-headings follow in their usual editor order. |
+| **Filter only headers** | Off | Hides non-heading rems inside expanded branches, leaving a clean chapter outline. |
+
+Both settings are **remembered per device**.
+
+Two deliberate exceptions keep the filter from hiding something you need:
+
+- A **plain rem that leads to headings below it** is kept, so a wrapper rem can never make its headings unreachable.
+- The **remembered destination** and the **suggested rem** are always shown, even when they aren't headings.
+
+Neither option affects the **initial list of Incremental Rem candidates** for the PDF — they only reshape a rem's own tree once you expand it.
+
+### Keeping the Suggested Destination
+
+The popup opens on your last destination (or its suggestion) and scrolls it into view. Because that scroll moves rows underneath the cursor, the selection used to be replaced by an accidental hover before you had done anything. Now:
+
+- **Hover only takes over once the mouse genuinely moves**, and arrow-key navigation disarms it again — so a resting cursor can't undo a keyboard selection.
+- **Clicks are ignored for a moment after the popup opens**, so a quick second click can't create the Rem under whatever row landed beneath the cursor.
+- If the selection still drifts, press **`L`** or click the **↩ Last destination** / **↩ Suggested** button in the header to jump back to it. If you collapsed the path in the meantime, it re-expands to reach it.
+
 ### Keyboard Shortcuts
 
 | Key | Action |
@@ -30,6 +56,7 @@ The Parent Selector shows all Rems associated with the current PDF, sorted with 
 | `←` | Collapse node, or jump to parent |
 | `Enter` | Select as destination |
 | `+` or `n` | Create a new child under selected node |
+| `L` | Reselect the last/suggested destination |
 | `Escape` | Close popup |
 
 ### Creating Children Inline

@@ -2,6 +2,24 @@
 
 This page documents the major changes and improvements for each version of the Incremental Everything (Plus) plugin.
 
+## v1.0.17 - July 20th, 2026
+
+### ✨ Improved: Parent Selector — headings-aware navigation, and a selection that stops slipping away
+
+The **Parent Selector** (the tree that opens when you extract a PDF highlight into a new Incremental Rem) now treats **headings** as the structure they are, and no longer loses the destination it suggested to you.
+
+**Headings first, and heading badges.** When you expand a branch, its **heading children (H1–H6) are listed before** the rest, shallowest level first (`H2` above `H4`), with non-headings following in their normal editor order. Every heading row carries an **`H1`–`H6` badge** on the right, using the same color scale as the Heading Levels previews. Since headings are effectively a chapter's table of contents, this puts the filing destinations you actually want at the top instead of buried among the branch's extracts.
+
+**Filter only headers.** A checkbox hides everything that isn't a heading inside expanded branches — but **not** blindly: a plain rem that is the only path to headings below it is **kept**, so a wrapper rem can never make its headings unreachable, and the rem you last filed under (or the one the popup is suggesting) is **always shown** even when it isn't a heading. The initial IncRem candidate list is never filtered — the option only reshapes a rem's own tree.
+
+Both **Filter only headers** and **List headings first** (on by default) are checkboxes at the top of the popup, **remembered per device**.
+
+**The suggestion stops getting knocked off.** Opening the popup scrolls the suggested/remembered parent into view — which used to drag rows *underneath a stationary cursor*, firing a hover that silently replaced the selection before you touched anything. Hover now only takes over once the pointer has **genuinely moved**, and arrow-key navigation disarms it again, so a resting mouse can't undo your keyboard selection. Row clicks are also ignored for a moment after the popup opens, so a quick second click can't create the rem under whatever row happened to land beneath the cursor.
+
+**Restore the destination.** If the selection does drift, press **`L`** — or click the **↩ Last destination** / **↩ Suggested** button in the popup header — to jump straight back to where the popup opened, re-expanding the path if you collapsed it since.
+
+📖 See [Create Incremental Rem from PDF Highlights → Parent Selector Features](Create-Incremental-Rem-from-PDF-Highlights#parent-selector-features).
+
 ## v1.0.15 - July 16th, 2026
 
 ### ✨ New: Import Incremental Rems with History — migrate an external study log into native IncRem histories
