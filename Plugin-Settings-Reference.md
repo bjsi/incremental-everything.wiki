@@ -65,7 +65,7 @@ This page documents all configurable settings available in the **Incremental Eve
 
 | Setting | Type | Default | Description |
 |---------|------|---------|-------------|
-| **Display FSRS DSR Stats (Flashcards)** | Boolean | `true` | Shows calculated FSRS Difficulty (D), Stability (S), and Retrievability (R) for flashcards in the [Card Priority Display](Plugin-Widgets-Reference#card-priority-display) widget. Requires FSRS v6 scheduler. |
+| **Display FSRS DSR Stats (Flashcards)** | Boolean | `true` | Shows calculated FSRS Difficulty (D), Stability (S), and Retrievability (R) for flashcards in the [Card Info Bar](Plugin-Widgets-Reference#11-card-info-bar) widget. Requires FSRS v6 scheduler. |
 | **FSRS Global Weights** | String | *(empty)* | Comma-separated list of 21 FSRS v6 weights (w0–w20). Paste from your RemNote scheduler settings. If left blank, the official FSRS v6.1.1 defaults are used. See [FSRS Configuration](Reviewing-Items-in-the-Queue#fsrs-configuration) for details. |
 
 ---

@@ -16,7 +16,7 @@ Where **SInc** compares the new stability to the *current* stability (`S_new / S
 
 Since FSRS defines stability as the interval at 90% retention, the resulting interval (`→ Xy`) is identical between the SInc and U-Factor tooltips — only the baseline of the ratio differs.
 
-📖 See [Widgets → Card Priority Display](Plugin-Widgets-Reference#11-card-priority-display).
+📖 See [Widgets → Card Info Bar](Plugin-Widgets-Reference#11-card-info-bar).
 
 ## v1.0.17 - July 20th, 2026
 

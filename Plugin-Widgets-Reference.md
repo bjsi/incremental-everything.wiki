@@ -3,7 +3,7 @@ This page serves as a comprehensive visual and functional guide to every widget 
 
 ## Table of Contents
 - [1. In-Queue Widgets](#1-in-queue-widgets)
-  - [1.1. Card Priority Display](#11-card-priority-display)
+  - [1.1. Card Info Bar](#11-card-info-bar)
   - [1.2. Queue Toolbar Priority](#12-queue-toolbar-priority)
   - [1.3. Answer Buttons Info Bar](#13-answer-buttons-info-bar)
   - [1.4. Document Notes Sidebar](#14-document-notes-sidebar)
@@ -45,8 +45,10 @@ This page serves as a comprehensive visual and functional guide to every widget 
 
 ## 1. In-Queue Widgets
 
-### 1.1. Card Priority Display
+### 1.1. Card Info Bar
 *(Flashcards only)*
+
+*(Formerly **Card Priority Display** — renamed as its scope grew beyond priority to full review, memory, and scheduling stats. Older Changelog entries refer to it by the old name.)*
 
 Displayed immediately below flashcards in the queue, this widget shows the card's priority, review statistics, and FSRS memory state.
 
@@ -63,14 +65,14 @@ Displayed immediately below flashcards in the queue, this widget shows the card'
 - **(8) 🔬**: Opens the Flashcard Repetition History popup
 - **(9) Incremental Rem Status Indicator**: An icon displayed on the right border whenever the current card is also an Incremental Rem, providing instant visual feedback of its dual-status.
 
-<img width="900" alt="Card Priority Display" src="./assets/card-priority-display.png" />
+<img width="900" alt="Card Info Bar" src="./assets/card-priority-display.png" />
 
 <img src="./assets/card-priority-display-full-queue.png" width="900" alt="Card Toolbar in the Queue" />
 
 ### 1.2. Queue Toolbar Priority
 Installed directly into the native RemNote Queue Toolbar, this widget guarantees that the **absolute priority** of the current item (both Flashcards and Incremental Rems) is persistently visible during review.
 
-Unlike the *Card Priority Display*, which lives at the bottom of flashcards and can be easily scrolled out of view on long documents, the Queue Toolbar Priority widget is anchored to the top toolbar, making it accessible instantly. 
+Unlike the *Card Info Bar*, which lives at the bottom of flashcards and can be easily scrolled out of view on long documents, the Queue Toolbar Priority widget is anchored to the top toolbar, making it accessible instantly. 
 
 - **Supports both types**: Shows absolute priorities for both Incremental Rems (e.g. `P10`) and Flashcards (percentile rank - relative priority - is shown on hover and also indicated by the badge color).
 - **Opt-in setting**: Controlled via the `Display Queue Toolbar Priority` plugin setting (enabled by default).
@@ -117,7 +119,7 @@ A compact PDF dropdown that appears in the Reader's top bar, just to the right o
 #### 2.1.1. Flashcard Repetition History
 *(Flashcards only)*
 
-A detailed popup for regular flashcards, enriched with FSRS analytics. Open it via the 🔬 button on the [Card Priority Display](#card-priority-display), or press `Ctrl+Shift+H` while a flashcard is showing. Press `Esc` to close.
+A detailed popup for regular flashcards, enriched with FSRS analytics. Open it via the 🔬 button on the [Card Info Bar](#11-card-info-bar), or press `Ctrl+Shift+H` while a flashcard is showing. Press `Esc` to close.
 
 <img src="./assets/flashcard-rep-history.png" width="900" alt="Flashcard Repetition History Popup" />
 

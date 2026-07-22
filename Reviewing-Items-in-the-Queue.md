@@ -332,7 +332,7 @@ See also: [Using the RemNote Clipper](https://help.remnote.com/en/articles/60308
 
 ## Card Stats & FSRS Integration
 
-When reviewing flashcards in the queue, the **Card Priority Display** widget shows additional card statistics and FSRS memory state information alongside the priority and shield data.
+When reviewing flashcards in the queue, the **Card Info Bar** widget (formerly *Card Priority Display*) shows additional card statistics and FSRS memory state information alongside the priority and shield data.
 
 ### What's Displayed
 
@@ -348,7 +348,7 @@ The info bar includes (from left to right):
 |(7) **🔬** | Opens the Flashcard Repetition History popup |
 |(8) **Incremental Rem Status Indicator** | An icon displayed on the right border whenever the current card is also an Incremental Rem |
 
-<img width="900" alt="Card Priority Display" src="./assets/card-priority-display.png" />
+<img width="900" alt="Card Info Bar" src="./assets/card-priority-display.png" />
 
 <img src="./assets/card-priority-display-full-queue.png" width="900" alt="Card Toolbar in the Queue" />
 
