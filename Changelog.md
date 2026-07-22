@@ -2,6 +2,24 @@
 
 This page documents the major changes and improvements for each version of the Incremental Everything (Plus) plugin.
 
+## v1.0.20 - July 22nd, 2026
+
+### 🪦 New: "Preserve history & remove" — delete stale content without losing your study time
+
+Deleting a flashcard, Incremental Rem, or Dismissed Rem normally throws away its **repetition history** — every review and every second of study time — so tools like the **Study Dashboard** quietly lose that record (your total time spent drops). The new **Preserve history & remove** command (`quick: phr`) lets you clear out stale/incorrect content **without** that loss.
+
+Run it on a rem and it will:
+- **Consolidate all repetition history in the rem's subtree** — flashcards, Incremental powerups, and Dismissed powerups — onto the rem itself, stored on its **Dismissed** powerup so the Study Dashboard keeps counting the time.
+- **Convert flashcard reviews** into history entries (tagged as imported), preserving the review time (capped like the Dashboard's flashcard cap) and the grade. Reviews with no response time are skipped.
+- **Delete the descendants and remove the flashcards**, then **scrub the rem's own content** to a neutral `🪦 Preserved history — content removed` tombstone and hide it from the editor and queue — so the stale text no longer pollutes your documents or search.
+- If there's **no history to preserve**, it simply deletes the rem and its subtree outright (like `Cmd+Opt+Shift+Backspace`).
+
+A confirmation first tells you exactly what will happen: how many descendants will be deleted, how many flashcards removed, how much study time (and how many reviews) will be preserved, and **how many references from elsewhere will break**.
+
+Imported reviews **count toward your Study Dashboard time and rep totals**, but are deliberately **ignored by the scheduler** — they never affect the rem's next-interval calculations, even if you later re-incrementalize it. In the repetition-history views they appear with a 🃏 marker showing the source card's name and grade.
+
+📖 See [Commands → Preserve history & remove](Plugin-Commands-Reference#system--maintenance-commands).
+
 ## v1.0.19 - July 22nd, 2026
 
 ### ✨ Improved: Orphan-card cleanup can now preserve your review history

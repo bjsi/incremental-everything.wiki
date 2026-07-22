@@ -353,6 +353,19 @@ These commands tag a Rem with one of the [[Queue Display Utilities|Utilities#que
 - **Refresh Card Priority Cache**
   Forces a manual recalculation of the queue caching system.
 
+- **Preserve history & remove** — `quick: phr`
+  Deletes a rem's content the way native delete does (the rem **and its whole subtree**), but first **rescues all repetition history** in that subtree so your study stats survive. Normally, deleting a flashcard / Incremental / Dismissed rem discards its reviews and time-spent — and the [[Study-Dashboard|Study Dashboard]] total silently drops. This command prevents that.
+
+  On the focused rem it will:
+  - **Consolidate every review in the subtree** — flashcard `repetitionHistory`, Incremental powerup history, and Dismissed powerup history — onto the rem's own **Dismissed** powerup, chronologically. Flashcard reviews are converted to history entries (review time preserved and capped like the Dashboard's flashcard limit; the grade is kept). Reviews with no response time are skipped.
+  - **Delete the descendants and remove the flashcards**, then **scrub the rem's content** to a `🪦 Preserved history — content removed` tombstone and hide it from the editor and queue (via the always-on `Preserved History` powerup) so the stale text stops polluting your documents and search.
+  - If **no history** is found to preserve, it just fully deletes the rem and its subtree (like `Cmd+Opt+Shift+Backspace`).
+
+  A confirmation summarises the impact first: descendants to be deleted, flashcards to be removed, reviews/study-time to be preserved, and **how many references from outside the subtree will break**. The action **cannot be undone**.
+
+  > [!NOTE]
+  > Preserved flashcard reviews (`importedRep`) **count toward the Study Dashboard's time and rep totals** but are **ignored by the scheduler** — they never influence the rem's next-interval calculations, even if it's later re-incrementalized. In the repetition-history views they show a 🃏 marker with the source card's name and grade.
+
 - **Remove All CardPriority Tags**
   Bulk maintenance to wipe priorities across a scope. Use with caution.
 
