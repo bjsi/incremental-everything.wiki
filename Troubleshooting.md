@@ -249,11 +249,15 @@ Future startups will be much faster!
 The plugin now handles this automatically! When you run **"Update all inherited Card Priorities"**, if any "Rem not found" errors are found, it will immediately offer to clean them up:
 
 1. A summary confirms how many orphan cards were found and across how many missing Rems.
-2. The full list is shown in pages of 25 (so the dialog always fits on screen).
-3. Each page asks for your confirmation before proceeding — you can cancel at any point.
-4. Confirmed orphan cards are removed in parallel batches of 25 with live progress toasts.
+2. **You choose whether to preserve reviewed cards.** If some orphans carry a review history (past reps and time-spent records, which still show up in some RemNote statistics), the cleanup asks whether to **delete only the cards without history** (keeping the reviewed ones so their stats stay retrievable) or **delete all** (a second confirmation warns you'll lose those records). When no orphan has any history, this step is skipped.
+3. The list of cards to be removed is shown in pages of 25 (so the dialog always fits on screen).
+4. Each page asks for your confirmation before proceeding — you can cancel at any point.
+5. The chosen set is removed in parallel batches of 25 with live progress toasts, and the final summary reports how many were removed and how many were **preserved**.
 
 Each candidate is **double-checked** with a fresh live lookup before removal, so cards belonging to Rems that were only transiently unavailable are never deleted.
+
+> [!NOTE]
+> Orphan cards are also detected at **startup**. When the Card Priority cache finishes its background pass, it counts any Rem whose cards exist but which can't be found, and shows a toast suggesting you run **"Update all inherited Card Priorities"**. **Nothing is deleted automatically at startup** — a Rem can briefly appear missing before sync finishes hydrating, so removal always stays behind the confirmed, on-demand cleanup above.
 
 > [!TIP]
 > If you prefer to investigate manually first, you can cancel the cleanup dialog and use the **"Jump to Rem by ID"** command (`Ctrl+/`) to inspect individual RemIds from the console log.

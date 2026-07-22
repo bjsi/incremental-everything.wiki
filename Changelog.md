@@ -2,6 +2,25 @@
 
 This page documents the major changes and improvements for each version of the Incremental Everything (Plus) plugin.
 
+## v1.0.19 - July 22nd, 2026
+
+### ✨ Improved: Orphan-card cleanup can now preserve your review history
+
+The orphan-card cleanup offered by **Update all inherited Card Priorities** — which removes flashcards whose parent Rem has been deleted — no longer forces an all-or-nothing deletion.
+
+When it finds orphan cards, it now **splits them by whether they carry a review history** (`repetitionHistory`: past reviews, intervals, and time-spent records that still surface in some RemNote statistics even after the Rem is gone) and lets you choose:
+
+- **Delete only cards without history** — keep the reviewed cards so their stats stay retrievable, cleaning up just the never-reviewed clutter, or
+- **Delete all** — remove everything, with a second confirmation warning that the reviewed cards' review/time-spent records will be permanently lost.
+
+If none of the orphans have any history, the prompt is skipped and they're all removed as before. The confirmation pages, the live re-check against transient errors, and the batched removal all now operate on the set you chose, and the final summary reports how many cards were **removed** vs. **preserved**.
+
+### 🩺 Better startup diagnostics for orphan cards
+
+When the Card Priority cache finishes its background pass, orphan Rems (cards that exist but whose Rem can't be found) are now **collected and logged once as a group** instead of emitting a noisy per-card warning with a stack trace for each one. If any are found, a toast points you to **Update all inherited Card Priorities** to review and clean them up. **Nothing is deleted automatically at startup** — a Rem can transiently appear missing before sync finishes hydrating, so irreversible removal stays behind the confirmed, on-demand cleanup.
+
+📖 See [Commands → Update all inherited Card Priorities](Plugin-Commands-Reference#system--maintenance-commands) and [Troubleshooting → "Rem not found" Errors](Troubleshooting#1-rem-not-found-errors).
+
 ## v1.0.18 - July 22nd, 2026
 
 ### 📈 New: U-Factor (Used-Interval Increase) in the card info bar

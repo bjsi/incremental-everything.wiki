@@ -336,10 +336,17 @@ These commands tag a Rem with one of the [[Queue Display Utilities|Utilities#que
 
   After the update completes, if any **"Rem not found"** errors were detected, the command automatically offers to **remove orphan cards** — flashcards whose parent Rem has since been deleted. The cleanup flow:
   - Shows a summary of all orphan cards found (count + affected Rem IDs)
+  - **Offers to preserve cards with review history.** Orphan cards are split by whether they carry a `repetitionHistory` (past reviews and time-spent records, which still feed some RemNote statistics even after the parent Rem is gone). When any orphan has history, you choose:
+    - **Delete only cards without history** — keep the reviewed ones so their stats remain retrievable, or
+    - **Delete all** — remove everything, including reviewed cards (a second confirmation warns that their review/time-spent records will be lost).
+
+    If no orphan has any history, this prompt is skipped and all are removed.
   - Presents the list in pages of **25 Rems at a time** so the dialog always fits on screen
   - Double-checks each candidate live before removal (transient errors are skipped)
-  - Removes confirmed orphan cards in batches of 25 with progress toasts
+  - Removes the chosen set in batches of 25 with progress toasts; the final summary reports how many were removed and how many were **preserved**
   - You can cancel at any page without affecting already-confirmed removals
+
+  Orphan cards are also flagged at **startup**: when the Card Priority cache finishes its background pass, any Rem whose cards exist but whose Rem cannot be found is counted and surfaced via a toast suggesting you run this command — **nothing is deleted automatically at startup**, since a Rem can transiently appear missing before sync finishes hydrating.
 
   📖 See [[Troubleshooting#rem-not-found-errors|Troubleshooting]] for more details.
 
