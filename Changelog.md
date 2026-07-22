@@ -2,6 +2,22 @@
 
 This page documents the major changes and improvements for each version of the Incremental Everything (Plus) plugin.
 
+## v1.0.18 - July 22nd, 2026
+
+### 📈 New: U-Factor (Used-Interval Increase) in the card info bar
+
+The FSRS stats strip under each flashcard now shows the **U-Factor** right after **SInc** — the factor by which the interval you *actually used* would grow if you graded the card **Good** now.
+
+Where **SInc** compares the new stability to the *current* stability (`S_new / S_old`), the **U-Factor** compares the interval that grade would schedule to the interval you just lived through — the real time since your last review (`S_new / usedInterval`). It answers a more grounded question: *"how much bigger is my next gap than the gap I just cleared?"* This mirrors the **U-Factor** metric from the companion **Flashcard Repetition History** plugin, computed the same way (`nextInterval / usedInterval`).
+
+- **Inline value:** e.g. `U-Factor: 4.00×` — the multiplier for pressing **Good**.
+- **Hover tooltip:** shows the U-Factor for all three recall grades (Hard / Good / Easy) with the resulting interval each would schedule, plus the elapsed time since your last review that forms the baseline.
+- **Shown only when meaningful:** hidden when there's no usable elapsed interval (e.g. a card reviewed moments ago), matching the history plugin's behavior.
+
+Since FSRS defines stability as the interval at 90% retention, the resulting interval (`→ Xy`) is identical between the SInc and U-Factor tooltips — only the baseline of the ratio differs.
+
+📖 See [Widgets → Card Priority Display](Plugin-Widgets-Reference#11-card-priority-display).
+
 ## v1.0.17 - July 20th, 2026
 
 ### ✨ Improved: Parent Selector — headings-aware navigation, and a selection that stops slipping away
