@@ -8,13 +8,14 @@ This page documents the major changes and improvements for each version of the I
 
 Deleting a flashcard, Incremental Rem, or Dismissed Rem normally throws away its **repetition history** — every review and every second of study time — so tools like the **Study Dashboard** quietly lose that record (your total time spent drops). The new **Preserve history & remove** command (`quick: phr`) lets you clear out stale/incorrect content **without** that loss.
 
-Run it on a rem and it will:
+Run it from the **editor** (on the focused rem) or from the **queue** (on the rem/card under review) and it will:
 - **Consolidate all repetition history in the rem's subtree** — flashcards, Incremental powerups, and Dismissed powerups — onto the rem itself, stored on its **Dismissed** powerup so the Study Dashboard keeps counting the time.
-- **Convert flashcard reviews** into history entries (tagged as imported), preserving the review time (capped like the Dashboard's flashcard cap) and the grade. Reviews with no response time are skipped.
+- **Convert flashcard reviews** into history entries (tagged as imported), preserving the review time (capped like the Dashboard's flashcard cap) and the grade. Reviews with no response time are skipped. For **cloze** cards, the preserved name wraps the clozed span in `{{…}}` (e.g. `flashcard {{inside}} that rem`) so multiple clozes from the same rem stay distinguishable.
 - **Delete the descendants and remove the flashcards**, then **scrub the rem's own content** to a neutral `🪦 Preserved history — content removed` tombstone and hide it from the editor and queue — so the stale text no longer pollutes your documents or search.
+- **Tidy the tombstone's tags** — its **Incremental** and **CardPriority** powerups are removed (no cards left, no inheritance role), leaving just **Dismissed** + **Preserved History**.
 - If there's **no history to preserve**, it simply deletes the rem and its subtree outright (like `Cmd+Opt+Shift+Backspace`).
 
-A confirmation first tells you exactly what will happen: how many descendants will be deleted, how many flashcards removed, how much study time (and how many reviews) will be preserved, and **how many references from elsewhere will break**.
+A confirmation first tells you exactly what will happen — **led by the name of the rem** so you can be sure of the target (important in the queue, where a previewer or sidebar can hold a different rem): how many descendants will be deleted, how many flashcards removed, how much study time (and how many reviews) will be preserved, and **how many references from elsewhere will break**. In the queue, the current card is advanced past before deletion so the queue never crashes trying to render a removed rem.
 
 Imported reviews **count toward your Study Dashboard time and rep totals**, but are deliberately **ignored by the scheduler** — they never affect the rem's next-interval calculations, even if you later re-incrementalize it. In the repetition-history views they appear with a 🃏 marker showing the source card's name and grade.
 
