@@ -2,6 +2,16 @@
 
 This page documents the major changes and improvements for each version of the Incremental Everything (Plus) plugin.
 
+## v1.0.23 - July 24th, 2026
+
+### ✨ Improved: Find Rem treats "Figure", "Fig" and "Fig." as the same word
+
+The **[Find Rem — Reference or Open](Utilities#find-rem--reference-or-open)** picker now matches figure abbreviations interchangeably. Typing **`fig 4.3`** lists a Rem named **`Figure 4.3`** — and typing **`figure 4.3`** finds one named **`Fig. 4.3`** or **`Fig 4.3`**. Any capitalisation works, and a trailing dot is optional.
+
+This rides on the same folded-text matching that already made the picker accent-insensitive: a standalone `fig`/`fig.` word is canonicalised to `figure` in both your query and each Rem's name (and alias) before they're compared, so the two spellings score identically — an exact match still floats to the top with its `EXACT` badge. The backend search is also seeded with the alternate spelling, so the Rem is retrieved regardless of which form is stored versus typed. Only the whole word is affected — `figs`, `configure`, and the like are left alone.
+
+📖 See [Utilities → Find Rem — Reference or Open](Utilities#accent-insensitive--selection-aware).
+
 ## v1.0.20 - July 22nd, 2026
 
 ### 🪦 New: "Preserve history & remove" — delete stale content without losing your study time
