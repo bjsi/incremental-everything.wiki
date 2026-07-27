@@ -39,6 +39,20 @@ Two deliberate exceptions keep the filter from hiding something you need:
 
 Neither option affects the **initial list of Incremental Rem candidates** for the PDF — they only reshape a rem's own tree once you expand it.
 
+### Portals in the Tree
+
+A **portal** shows a Rem that lives somewhere else inside the branch you're looking at, so you can read and edit it from both places. The Parent Selector now sees them: when you expand a branch, any Rem mirrored in by a portal is listed **in the portal's position in the branch**, marked with a **`⧉ portal`** badge — hover it to see which Rem it actually lives under.
+
+Portal rows behave like any other row: expand them to walk their children, or press `Enter` to file the new Rem there. Because the portal's target is an ordinary Rem, the new Rem is created in that **real home** — and therefore shows up inside the portal too, exactly as if you had typed it there.
+
+A few details:
+
+- The **portal itself is never offered** as a destination — a portal isn't a real parent. Only the Rems it mirrors are.
+- **Portal rows survive "Filter only headers"**, even when the mirrored Rem isn't a heading, since placing a portal in a branch is a deliberate structural choice.
+- If a Rem is both a real child and a portal target of the same parent, it's shown **once**.
+- **Embedded queues, scaffolds and search portals are ignored** — their contents are widgets or live query results, not a place you filed anything.
+- The **remembered destination** is found again even when the only route to it runs through a portal.
+
 ### Keeping the Suggested Destination
 
 The popup opens on your last destination (or its suggestion) and scrolls it into view. Because that scroll moves rows underneath the cursor, the selection used to be replaced by an accidental hover before you had done anything. Now:

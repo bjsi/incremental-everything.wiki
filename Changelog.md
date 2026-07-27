@@ -2,6 +2,27 @@
 
 This page documents the major changes and improvements for each version of the Incremental Everything (Plus) plugin.
 
+## v1.0.24 - July 27th, 2026
+
+### ✨ Improved: Parent Selector now sees through portals
+
+The **Parent Selector** (the tree that opens when you extract a highlight into a new Incremental Rem) previously had a blind spot: **portals**. A portal shows a Rem that lives elsewhere inside the branch you're reading, and you can see and edit it from both places — but the selector skipped it entirely, so a whole section of your outline was unavailable as a filing destination even though it's plainly visible in the editor.
+
+**What you see now.** Expanding a branch lists the Rems mirrored in by a portal **at the portal's position**, marked with a **`⧉ portal`** badge whose tooltip tells you which Rem they really live under. Expand them, add children to them, or press `Enter` to file there — the new Rem is created in that **real home**, and so also appears inside the portal, which is the round trip you'd expect.
+
+Details worth knowing:
+
+- The **portal rem itself is never offered** as a destination — it isn't a real parent. Only its targets are.
+- **Portal rows are kept by "Filter only headers"** even when the mirrored Rem isn't a heading: placing a portal in a branch is as deliberate a structural signal as a heading.
+- A Rem that is both a real child and a portal target of the same parent is listed **once**, and a portal pointing back at its own container can't offer it as its own child.
+- **Embedded queues, scaffolds and search portals are ignored** — their contents are widgets or live query results, not somewhere you filed anything.
+- The **remembered destination** is now re-found even when the only route from a candidate to it goes through a portal; the branch re-expands to reach it.
+- The **"Filter only headers"** probe follows portals too, so a heading reachable only through one keeps its branch visible.
+
+Detection is free for ordinary rows — a Rem's type arrives with the Rem itself — so only actual portals cost an extra lookup.
+
+📖 See [Create Incremental Rem from PDF Highlights → Portals in the Tree](Create-Incremental-Rem-from-PDF-Highlights#portals-in-the-tree).
+
 ## v1.0.23 - July 24th, 2026
 
 ### ✨ Improved: Find Rem treats "Figure", "Fig" and "Fig." as the same word
