@@ -41,12 +41,13 @@ Neither option affects the **initial list of Incremental Rem candidates** for th
 
 ### Portals in the Tree
 
-A **portal** shows a Rem that lives somewhere else inside the branch you're looking at, so you can read and edit it from both places. The Parent Selector now sees them: when you expand a branch, any Rem mirrored in by a portal is listed **in the portal's position in the branch**, marked with a **`⧉ portal`** badge — hover it to see which Rem it actually lives under.
+A **portal** shows a Rem that lives somewhere else inside the branch you're looking at, so you can read and edit it from both places. The Parent Selector now sees them: when you expand a branch, any Rem mirrored in by a portal is listed **in the portal's position in the branch**, marked with a **`⧉ portal`** badge. Hovering the badge shows the **full breadcrumb** of where the Rem actually lives (`Chapter › Section › Subsection`), using the same pin-aware rendering as the Reader's breadcrumb — a 📌 reference pin in an ancestor's title stays a 📌 instead of expanding into the whole referenced Rem.
 
 Portal rows behave like any other row: expand them to walk their children, or press `Enter` to file the new Rem there. Because the portal's target is an ordinary Rem, the new Rem is created in that **real home** — and therefore shows up inside the portal too, exactly as if you had typed it there.
 
 A few details:
 
+- **Mirrored Rems keep their own hierarchy.** A portal records every Rem it displays, so a branch and everything under it come back together. Only the **outermost** ones are listed at the portal's position; their descendants appear where they belong — under that Rem, once you expand it — instead of being flattened into a row of siblings.
 - The **portal itself is never offered** as a destination — a portal isn't a real parent. Only the Rems it mirrors are.
 - **Portal rows survive "Filter only headers"**, even when the mirrored Rem isn't a heading, since placing a portal in a branch is a deliberate structural choice.
 - If a Rem is both a real child and a portal target of the same parent, it's shown **once**.

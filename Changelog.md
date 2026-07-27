@@ -8,7 +8,9 @@ This page documents the major changes and improvements for each version of the I
 
 The **Parent Selector** (the tree that opens when you extract a highlight into a new Incremental Rem) previously had a blind spot: **portals**. A portal shows a Rem that lives elsewhere inside the branch you're reading, and you can see and edit it from both places — but the selector skipped it entirely, so a whole section of your outline was unavailable as a filing destination even though it's plainly visible in the editor.
 
-**What you see now.** Expanding a branch lists the Rems mirrored in by a portal **at the portal's position**, marked with a **`⧉ portal`** badge whose tooltip tells you which Rem they really live under. Expand them, add children to them, or press `Enter` to file there — the new Rem is created in that **real home**, and so also appears inside the portal, which is the round trip you'd expect.
+**What you see now.** Expanding a branch lists the Rems mirrored in by a portal **at the portal's position**, marked with a **`⧉ portal`** badge. Hovering the badge shows the **full breadcrumb** of where the Rem really lives (`Chapter › Section › Subsection`). Expand them, add children to them, or press `Enter` to file there — the new Rem is created in that **real home**, and so also appears inside the portal, which is the round trip you'd expect.
+
+**Mirrored Rems keep their own hierarchy.** A portal records *every* Rem it displays as included, so a branch and all its descendants come back as one flat set — which would list a Rem and its own children as siblings. Only the **outermost** Rems are now shown at the portal's position; their descendants appear where they belong, under that Rem, once you expand it.
 
 Details worth knowing:
 
@@ -22,6 +24,10 @@ Details worth knowing:
 Detection is free for ordinary rows — a Rem's type arrives with the Rem itself — so only actual portals cost an extra lookup.
 
 📖 See [Create Incremental Rem from PDF Highlights → Portals in the Tree](Create-Incremental-Rem-from-PDF-Highlights#portals-in-the-tree).
+
+### ✨ Improved: Breadcrumb tooltips no longer show `[Quote]` for references
+
+The shared ancestor-breadcrumb builder — used by the row tooltips in the **[IncRem List and Main View](IncRem-List-and-Main-View)**, and now by the Parent Selector's portal badge — resolves Rem references properly instead of printing a literal `[Quote]` placeholder. An ancestor whose title *is* a reference now reads as the referenced Rem's text, and a **reference pin** collapses to **📌** rather than dumping the entire referenced Rem into the tooltip. Segments are joined with `›`, matching the breadcrumbs in the Reader, Extract Viewer and Isolated Card Viewer.
 
 ## v1.0.23 - July 24th, 2026
 
