@@ -16,9 +16,12 @@ To get the most out of Incremental Everything, it's essential to understand how 
   - [Light Priority Popup](#light-priority-popup)
   - [Quick Priority Shortcuts](#quick-priority-shortcuts)
   - [Priority Editor Widget](#priority-editor-widget)
+  - [Bulk Priority for a Multi-Selection](#bulk-priority-for-a-multi-selection)
   - [Batch Priority Change (IncRems & Flashcards)](#batch-priority-change-increms--flashcards)
   - [Batch Card Priority (Flashcards)](#batch-card-priority-flashcards)
   - [Other Methods](#other-methods)
+- [Priorities in Tables](#priorities-in-tables)
+  - [Keeping the badges in sync](#keeping-the-badges-in-sync)
 - [Sorting Criteria](#sorting-criteria)
   - [Saved Presets](#saved-presets)
   - [1) Incremental Rem Randomness](#1-incremental-rem-randomness)
@@ -179,6 +182,34 @@ This widget provides a persistent visual indicator of the item's priority.
 
 ---
 
+### Bulk Priority for a Multi-Selection
+
+**Shortcuts:** `Opt+P` (full popup) and `Ctrl+Opt+P` (light popup), the same keys you use on a single Rem.
+
+Select several Rems — with the row checkboxes in a **table**, or by dragging across bullets in the editor — and either priority shortcut now opens in **batch mode**, applying your choice to every selected Rem at once. Previously these commands looked only at the *focused* Rem, and a table selection has no focused Rem, so they answered `No Rem found to set priority`.
+
+The popup header shows the scope (`Priority Settings — 6 rems`) along with what the selection is made of, e.g. `2 IncRems, 4 with cards`.
+
+**What gets written where.** Each Rem is routed by what it already is, mirroring the sections the single-Rem popup would have shown for it:
+
+| Selected Rem | Receives |
+|---|---|
+| Has the **Incremental** powerup | The Incremental priority |
+| Has flashcards or a **CardPriority** | The card priority |
+| Both | Both |
+| Neither | Nothing — it is skipped and counted in the header |
+
+An IncRem with no cards is therefore never tagged `CardPriority` just because it shared a selection with flashcards. A bulk edit also never creates an **inheritance anchor** on a bare Rem — that stays a deliberate single-Rem action.
+
+**Both sliders reflect the whole selection.** The sections shown come from every target, not from the first one: select a flashcard *first* and an IncRem second and you still get both sliders. Each one is labelled with how many Rems it will touch.
+
+**Sliders open on the class average.** With mixed values the header also reports the spread — `IncRem mixed 27–74 (avg 50)` — so an average is never mistaken for everyone's current value.
+
+> [!IMPORTANT]
+> **Only the sliders you actually move are applied.** Nudge a slider to write it. Without this rule, opening the popup over six rows and touching only the card slider would push the first Rem's Incremental value onto every IncRem in the selection.
+
+---
+
 ### Batch Priority Change (IncRems & Flashcards)
 **Access:** Document Menu (top right 3 dots) → "Batch Priority Change"
 
@@ -226,6 +257,37 @@ Designed specifically for **Flashcards**. You can now assign `CardPriority` to h
 <img src="./assets/reschedule.png" width="400" alt="Reschedule Widget" />
 
 *   **Extract with Priority (`Opt+Shift+X`):** When focused on a Rem or having a text selection, you can immediately create an extract and open the priority popup for the new item.
+
+---
+
+## Priorities in Tables
+
+Tables are the one place the **[Priority Editor Widget](#priority-editor-widget)** cannot follow you. RemNote does not render *any* plugin widget inside a table cell — the badge you see on every ordinary bullet simply has nowhere to mount there — so a table of flashcards gave you no way to see priorities at a glance.
+
+Instead, the plugin writes each Rem's priority band into a hidden tag and draws the badge with CSS, which works even in the lightweight rendering tables use before you hover a row.
+
+<!-- TODO: add screenshot of a table with band badges -->
+
+**What you see.** A small coloured pill in the **top-right of each cell**, reading the band the Rem falls in — `70s` for a priority of 70–79 — and coloured on the same scale as every other priority badge in the plugin. Green cells sit at one end, blue at the other, so scanning a column tells you the shape of a table at a glance.
+
+**Why bands and not the exact number.** The only channel that reaches inside a table cell is a tag, and a tag is a yes/no — it cannot carry a value. Ten band tags give you ten steps; showing `74` exactly would need a tag per possible priority.
+
+**Which Rems get a badge.** Only Rems that could actually appear as a table row: those carrying at least one **non-powerup tag that defines slots** (the tag whose slots become the table's columns). The plugin's own powerups don't count. Without that filter, every card and extract in a large knowledge base would be tagged — tens of thousands of synced writes for Rems that will never be seen in a table.
+
+> [!NOTE]
+> A table built from a **document or portal view** rather than from a tag has no tag to key on, so its rows show no badges.
+
+**Turning it off.** Setting: **Show Priority Badges in Table Cells** (default on). It takes effect after a reload. The band tags themselves are always hidden from the tag bar, whether or not the badges are drawn.
+
+### Keeping the badges in sync
+
+The band follows your priorities automatically — every priority write updates it, including inherited priorities flowing down a cascade. Two commands exist for the rest:
+
+- **Refresh Priority Badges (Tables)** — recomputes bands for every IncRem and every Rem with a card priority. Run it **once after enabling the feature** to fill in Rems whose priority was set before it existed, or any time you suspect drift. Progress and a completion summary are reported as toasts and in the developer console.
+- **Remove All Priority Band Tags** — strips every band tag. Unlike *Remove All CardPriority Tags*, **this destroys nothing**: bands are a derived mirror of priorities that still live in the Incremental and CardPriority slots, so *Refresh* rebuilds them exactly.
+
+> [!TIP]
+> If you ran the plugin before the eligibility filter existed, run **Remove All Priority Band Tags** once and then **Refresh Priority Badges (Tables)** to shed the bands that were applied to Rems outside any table.
 
 ---
 

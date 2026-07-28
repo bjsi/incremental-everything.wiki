@@ -2,6 +2,37 @@
 
 This page documents the major changes and improvements for each version of the Incremental Everything (Plus) plugin.
 
+## v1.0.25 - July 28th, 2026
+
+### ✨ New: Priority badges inside tables
+
+Tables were the one place the **Priority Editor** could not follow you. RemNote renders **no plugin widget at all** inside a table cell, so a table of flashcards showed you no priorities — and with several rows selected, `Opt+P` answered `No Rem found to set priority`. Both are fixed.
+
+**Seeing priorities.** Each cell now shows a small coloured pill in its **top-right corner**, reading the band the Rem falls in — `70s` for a priority of 70–79 — coloured on the same scale as every other priority badge in the plugin. Scanning a column now tells you the shape of a table at a glance.
+
+Because the only channel that reaches inside a table cell is a **tag**, and a tag is a yes/no rather than a value, the badge shows a band of ten rather than the exact number. Outside tables the Priority Editor still shows the precise value and remains the better badge.
+
+**Only Rems that can actually appear in a table are tagged** — those carrying at least one non-powerup tag that defines slots (the tag whose slots become the table's columns). Without that filter every card and extract in a large knowledge base would be tagged, which is tens of thousands of synced writes for Rems no table will ever show. A table built from a *document or portal* view rather than from a tag has no tag to key on, so its rows show no badges.
+
+The badges follow your priorities automatically, including inherited ones flowing down a cascade. Two commands cover the rest: **Refresh Priority Badges (Tables)** (run once after updating, to fill in existing Rems) and **Remove All Priority Band Tags**, which destroys nothing — the bands mirror priorities that still live in their own slots, so a refresh rebuilds them exactly. Both report progress and a completion summary as toasts and in the console. The feature can be switched off with the **Show Priority Badges in Table Cells** setting; the band tags stay hidden from the tag bar either way.
+
+📖 See [Prioritization & Sorting → Priorities in Tables](Prioritization-&-Sorting#priorities-in-tables).
+
+### ✨ New: Set priority for a whole selection at once
+
+`Opt+P` and `Ctrl+Opt+P` now work on **multi-selections** — table rows picked with the row checkboxes, or bullets dragged across in the editor — applying your choice to every selected Rem. Previously both commands read only the *focused* Rem, and a table selection has none, so they simply reported that no Rem was found. This brings them in line with `Opt+X` / `Opt+Shift+X`, which already understood multi-Rem selections.
+
+The popup states its scope in the header (`Priority Settings — 6 rems`) along with what the selection contains, e.g. `2 IncRems, 4 with cards`.
+
+Each Rem is routed by **what it already is**: IncRems receive the Incremental priority, Rems with flashcards receive the card priority, Rems that are both receive both, and Rems that are neither are skipped and counted. So an IncRem with no cards is never tagged `CardPriority` just for sharing a selection with flashcards, and a bulk edit never turns a bare Rem into an inheritance anchor — that stays a deliberate single-Rem action.
+
+Both sliders reflect the **whole selection** rather than the first Rem, so selecting a flashcard first and an IncRem second still offers both, each labelled with how many Rems it will touch. Sliders open on the **class average**, and when the targets disagree the header reports the spread — `IncRem mixed 27–74 (avg 50)` — so an average is never mistaken for everyone's current value.
+
+> [!IMPORTANT]
+> **Only the sliders you actually move are applied.** Otherwise, opening the popup over six rows and touching only the card slider would push the first Rem's Incremental value onto every IncRem in the selection.
+
+📖 See [Prioritization & Sorting → Bulk Priority for a Multi-Selection](Prioritization-&-Sorting#bulk-priority-for-a-multi-selection).
+
 ## v1.0.24 - July 27th, 2026
 
 ### ✨ Improved: Parent Selector now sees through portals

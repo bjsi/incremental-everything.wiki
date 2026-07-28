@@ -370,6 +370,12 @@ These commands tag a Rem with one of the [[Queue Display Utilities|Utilities#que
 - **Remove All CardPriority Tags**
   Bulk maintenance to wipe priorities across a scope. Use with caution.
 
+- **Refresh Priority Badges (Tables)**
+  Recomputes the band tag that draws the [[Prioritization-&-Sorting#priorities-in-tables|priority badge inside table cells]], for every IncRem and every Rem with a card priority. Bands are kept current by every priority write, so this is for the **first run after enabling the feature** and for repairing drift. Only Rems that can appear as a table row (those tagged with a non-powerup tag that defines slots) are banded. Progress and a final summary appear as toasts and in the developer console.
+
+- **Remove All Priority Band Tags**
+  Strips every `PriorityBand0-9` tag. **Destroys no data** — unlike *Remove All CardPriority Tags*, bands are a derived mirror of priorities that still live in the Incremental and CardPriority slots, so *Refresh Priority Badges (Tables)* rebuilds them exactly. Useful for shedding bands applied before the eligibility filter existed, or to fully disable the feature's footprint.
+
 - **Sanitize Rogue CardPriority Tags**
   Scans the whole knowledge base and removes "rogue" `cardPriority` tags — the powerup sitting on rems that own **no flashcards** with an `inherited`/`default` source (cascade artifacts on tag slots, property values, list items, etc.). Legitimate inheritance anchors (`manual`/`incremental` source, no cards) are preserved and never offered for deletion. Removals are confirmed in batches. 📖 See [[Troubleshooting#-rogue-cardpriority-tags-sanitization|Troubleshooting]].
 
