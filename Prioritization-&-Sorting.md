@@ -266,9 +266,11 @@ Tables are the one place the **[Priority Editor Widget](#priority-editor-widget)
 
 Instead, the plugin writes each Rem's priority band into a hidden tag and draws the badge with CSS, which works even in the lightweight rendering tables use before you hover a row.
 
-<!-- TODO: add screenshot of a table with band badges -->
+<img src="./assets/priority-band-tables.png" width="800" alt="Priority band badges in a table" />
 
-**What you see.** A small coloured pill in the **top-right of each cell**, reading the band the Rem falls in — `70s` for a priority of 70–79 — and coloured on the same scale as every other priority badge in the plugin. Green cells sit at one end, blue at the other, so scanning a column tells you the shape of a table at a glance.
+**What you see.** A small coloured pill at the **top-right of the row's first cell**, reading the band the Rem falls in — `50s` for a priority of 50–59 — and coloured on the same scale as every other priority badge in the plugin, so a more important `10s` reads warm and a less important `50s` reads green.
+
+One badge appears per **row**, not per cell: the row's priority belongs to the Rem in the primary column, while the other columns display that Rem's slot values, which have no priority of their own. Scanning that column tells you the shape of a whole table at a glance.
 
 **Why bands and not the exact number.** The only channel that reaches inside a table cell is a tag, and a tag is a yes/no — it cannot carry a value. Ten band tags give you ten steps; showing `74` exactly would need a tag per possible priority.
 

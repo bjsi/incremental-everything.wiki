@@ -8,7 +8,9 @@ This page documents the major changes and improvements for each version of the I
 
 Tables were the one place the **Priority Editor** could not follow you. RemNote renders **no plugin widget at all** inside a table cell, so a table of flashcards showed you no priorities — and with several rows selected, `Opt+P` answered `No Rem found to set priority`. Both are fixed.
 
-**Seeing priorities.** Each cell now shows a small coloured pill in its **top-right corner**, reading the band the Rem falls in — `70s` for a priority of 70–79 — coloured on the same scale as every other priority badge in the plugin. Scanning a column now tells you the shape of a table at a glance.
+**Seeing priorities.** Each row now shows a small coloured pill at the **top-right of its first cell**, reading the band the Rem falls in — `50s` for a priority of 50–59 — coloured on the same scale as every other priority badge in the plugin, so a more important `10s` reads warm and a less important `50s` reads green. Scanning that column now tells you the shape of a whole table at a glance.
+
+<img src="./assets/priority-band-tables.png" width="700" alt="Priority band badges in a table" />
 
 Because the only channel that reaches inside a table cell is a **tag**, and a tag is a yes/no rather than a value, the badge shows a band of ten rather than the exact number. Outside tables the Priority Editor still shows the precise value and remains the better badge.
 
