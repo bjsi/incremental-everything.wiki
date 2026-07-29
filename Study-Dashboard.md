@@ -63,6 +63,7 @@ Twelve presets in a tidy 5×3 grid, plus an **All** button and explicit **Start 
 - Editing either date directly switches the picker to **custom**.
 - **All** clears the inputs (no meaningful start date).
 - Default on first open is **This Year**.
+- Every boundary is **your local midnight**, so a range of `27/07` → `27/07` covers exactly the day you lived through, matching what RemNote's own Flashcards → Stats heatmap reports for that date.
 
 ---
 

@@ -2,6 +2,23 @@
 
 This page documents the major changes and improvements for each version of the Incremental Everything (Plus) plugin.
 
+## v1.0.26 - July 29th, 2026
+
+### 🐛 Fixed: Study Dashboard date filter reported the wrong day west of Greenwich
+
+Typing or picking an explicit **Start / End** date in the **Study Dashboard** reported the activity of the **previous day**. Filtering to `27/07/2026` in Brazil (UTC−3) returned Sunday the 26th's reps — so a heavy Monday looked light and a quiet Sunday looked busy, and the numbers disagreed with both RemNote's own Flashcards → Stats heatmap and the plugin's [Practiced Queues History](History-Queue-Dashboard-and-Mastery-Drill#practiced-queues-history--live-dashboard) widget.
+
+The cause was date **parsing**, not counting. A date-only string like `2026-07-27` is defined by JavaScript to mean *UTC* midnight, which in any timezone behind Greenwich is still the previous local afternoon (`26/07 21:00`); snapping that back to a local day landed a full day early. Dates are now built from local year/month/day components, so a filter boundary is always **your** midnight. The exclusive end of a range is likewise computed as the next local midnight rather than "+24 hours", so ranges stay aligned across a daylight-saving transition.
+
+Worth knowing:
+
+- **Presets were never affected.** *Today*, *Yesterday*, *This Week* and the rest were already derived from the local clock — only explicitly typed/picked dates and **Since…** were shifted. This is also why the discrepancy was easy to miss: clicking *Yesterday* fills the date boxes with the correct date, but editing anything afterwards made that same visible date mean a different day.
+- **Timezones ahead of Greenwich were correct by luck**, which is why the bug survived so long.
+- The same date resolver backs the **Card Priority × Memory Analytics** tab and the **FSRS Calibration** view, so their custom ranges are fixed too.
+- **No stored data was ever wrong** — only the window used to query it. Existing histories are untouched, and re-running a past filter now simply returns the right day.
+
+📖 See [Study Dashboard → Period](Study-Dashboard#period).
+
 ## v1.0.25 - July 28th, 2026
 
 ### ✨ New: Priority badges inside tables
