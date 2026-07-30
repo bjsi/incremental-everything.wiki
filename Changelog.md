@@ -2,6 +2,24 @@
 
 This page documents the major changes and improvements for each version of the Incremental Everything (Plus) plugin.
 
+## v1.0.27 - July 30th, 2026
+
+### ⚡ Improved: Bulk priority changes no longer trigger a storm of background cascades
+
+Applying a priority to a large selection — every Rem carrying a tag, say — left the console scrolling with hundreds of `Background inheritance cascade started` lines, each taking one to two seconds. A 625-Rem batch spent roughly **17 minutes** cascading in the background after the popup had already closed. The plugin stayed usable throughout, but everything it did was slower while the storm lasted.
+
+The cascades themselves were correct and necessary: a bulk change asks for a cascade rooted at every Rem it modified, because tagged Rems are scattered across the knowledge base rather than sitting under the tag, and a cascade rooted at the tag would leave their descendants holding stale inherited priorities. The waste was in *how* they ran. Every pass rebuilt an index of which Rems own flashcards, and building that index reads the entire card database — so a 625-Rem batch paid that multi-second read 625 times over, discarding it each time.
+
+All requested roots are now cascaded in a **single pass**. The card index is read once, and the roots' subtrees are merged and deduplicated before the walk, so a subtree shared by several changed Rems is visited once instead of once per Rem. The same 625-Rem batch now finishes in seconds. Nothing about *which* Rems get updated has changed — only the number of times the work is repeated.
+
+Also in this release:
+
+- **Suppression now holds for the whole cascade.** The internal flag that quiets the plugin's own change-listeners during a bulk write was being lowered and re-raised between every Rem, briefly exposing hundreds of internal writes to listeners meant to ignore them. It now stays up from the first root to the last.
+- **A cascade requested while one is running can no longer start a second in parallel.** There was a narrow window at the boundary between Rems where a newly-requested cascade could begin alongside the one still finishing.
+- **Rems with empty titles no longer vanish from the Batch Card Priority list.** A Rem whose own text — or any ancestor's text in its breadcrumb — was empty threw `richText.toString: Invalid input` and was dropped from the list with a console error, so it could not be selected. Empty and malformed titles now fall back to *Untitled*, and Rem references in a breadcrumb resolve to their names instead of rendering blank.
+
+📖 See [Priorities for Flashcards → Bulk operations and cascade cost](Priorities-for-Flashcards#bulk-cascade-performance).
+
 ## v1.0.26 - July 29th, 2026
 
 ### 🐛 Fixed: Study Dashboard date filter reported the wrong day west of Greenwich

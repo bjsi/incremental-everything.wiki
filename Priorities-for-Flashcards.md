@@ -197,15 +197,33 @@ In **Full Mode**, the plugin **automatically cascades inheritance** whenever you
 | **Quick Increase/Decrease Priority** (`Ctrl+Shift+Up/Down`) | ✅ Yes |
 | **Reschedule widget** | ✅ Yes |
 | **Priority & Interval popup** (new IncRem creation) | ✅ Yes |
+| **Batch Card Priority** / **Batch Priority Change** (bulk over a tag or selection) | ✅ Yes |
 
 *   The cascade runs silently in the background — the popup closes immediately with no delay.
 *   Descendants with `inherited` card priority (that haven't been manually overridden) update automatically.
 *   The cascade only touches descendants that **actually own flashcards** (and existing inheritance anchors). Non-flashcard nodes — tag slots, property values, list items — are never tagged; they still inherit the priority dynamically without a physical `cardPriority` tag. (Earlier versions tagged the whole subtree indiscriminately, which produced [rogue CardPriority tags](Troubleshooting#-rogue-cardpriority-tags-sanitization); fixed in v0.2.272.)
 *   This covers both **Flashcard priority** saves and **Incremental Rem priority** saves (for descendants whose inherited card priority traces back to that IncRem).
-*   **5-second debounce:** Rapid consecutive saves within a 5-second window are consolidated — all changed Rems accumulate and cascade together after 5 seconds of quiet. Same-Rem duplicate requests are deduplicated automatically.
+*   **Requests are consolidated, not queued one-by-one.** Rapid consecutive saves and bulk operations accumulate into a single cascade pass: duplicate Rems are dropped, and where several changed Rems share a subtree that subtree is walked once rather than once per Rem. A cascade already in flight absorbs anything requested while it runs and sweeps it up at the end, still in one pass.
 
 > [!NOTE]
 > The auto-cascade only fires in **Full Mode**. If you use Light Mode, inheritance updates are not cascaded automatically.
+
+<a id="bulk-cascade-performance"></a>
+#### Bulk operations and cascade cost
+
+A bulk priority change asks for a cascade rooted at **every Rem it modified** — not at the tag or folder you ran it from. This is deliberate: Rems carrying a tag are scattered all over the knowledge base and are *not* descendants of the tag, so a cascade rooted at the tag would never reach the subtrees whose inherited priorities just went stale.
+
+Each cascade pass needs an index of which Rems actually own flashcards, and building that index reads the whole card database — the single most expensive step in the operation. Because all requested roots are now handled in **one pass**, that index is built **once per bulk operation** instead of once per Rem. On a 600-Rem batch this is the difference between a cascade finishing in about as long as a single Rem's would take, and grinding through several hundred full-database reads while the console fills with `Background inheritance cascade started` lines.
+
+Progress is reported in the console. Long runs log a `Cascade progress: n/total descendants` line, and the closing line reports how many roots were covered and how many Rems were actually updated:
+
+```
+[Tracker] Cascade triggered for 625 remId(s)
+[Tracker] Background inheritance cascade started for 625 root(s)
+[Tracker] Background inheritance cascade complete in 4180ms (625 root(s), 1174 rem(s) updated)
+```
+
+Seeing a *long stream* of one-root-at-a-time cascade lines after a bulk change means you are on a version before v1.0.27.
 
 ### Manual Full-KB Sweep: "Update all inherited Card Priorities"
 
