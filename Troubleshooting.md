@@ -9,6 +9,7 @@ This page contains guides for troubleshooting common issues and using diagnostic
 - [📄 PDF Highlight Repair Tool](#-pdf-highlight-repair-tool)
 - [📊 Page History Diagnostic & Cleanup (Debug Widget)](#-page-history-diagnostic--cleanup-debug-widget)
 - [🔎 Search / Linkage Diagnostics (Debug Widget)](#-search--linkage-diagnostics-debug-widget)
+- [📦 Priorities Lost When Importing Between Knowledge Bases](#-priorities-lost-when-importing-between-knowledge-bases)
 
 ---
 
@@ -602,3 +603,53 @@ Run it on a Rem that *works* and one that *doesn't* to compare — the differenc
 ### The Fix
 
 There is **no API to boost a Rem's search ranking**, and the Rem itself is healthy — so the solution is to bypass RemNote's ranking. Use the **[Find Rem — Reference or Open](Utilities#find-rem--reference-or-open)** picker (`Opt+Shift+F`): it searches each word separately and floats the exact-name match to the top, so you can insert a reference or open the otherwise-invisible Rem.
+
+---
+
+## 📦 Priorities Lost When Importing Between Knowledge Bases
+
+### The Symptom
+
+You export a document from one knowledge base and import it into another. The flashcards arrive at the **default** priority instead of the ones you set. Incremental Rems usually come through untouched — priority *and* full review history — which makes the loss look arbitrary.
+
+It is not consistent: the **same export file** can import perfectly into one knowledge base and lose every card priority in another.
+
+### What Causes It
+
+**This is a defect in RemNote's importer, not in the plugin.** It reproduces with the plugin completely disabled.
+
+A powerup is an ordinary Rem, and the import has to connect incoming tags to the powerup already registered in the target knowledge base. In the affected knowledge bases it does not manage that in one step. It first attaches a **transient CardPriority powerup** — a freshly generated Rem that does not resolve to anything — and roughly 250 milliseconds later corrects itself: it tags the Rem with the real registered CardPriority, discards the transient one, and **loses the slot values in the swap**.
+
+Reading the raw export files makes the sequence visible. In a knowledge base where the import succeeds, a card's tag and its values are written together, eight milliseconds apart, and the values are intact. In one where it fails, the tag is swapped and all three priority fields are blanked in the *same millisecond*.
+
+**Incremental Rems escape this** because their powerup is matched correctly on the importer's first pass, so no swap ever happens. That asymmetry — same import, same document, one powerup preserved and the other destroyed — is the clearest fingerprint of the problem.
+
+The failure appears to correlate with how much the target knowledge base already uses card priorities: it was reproducible in a knowledge base with over 2,000 prioritised Rems and not in one with 18.
+
+> [!IMPORTANT]
+> The values are **destroyed, not hidden**. Nothing is left behind to recover, and no plugin setting or command can prevent it. The priorities the plugin then displays — 50 for flashcards, 10 for Incremental Rems — are fallbacks shown when nothing can be read, not values that were written over your data.
+
+### Checking What Actually Happened
+
+The plugin ships a script that reads a `.rem` export directly. It involves neither RemNote nor the plugin, so nothing can have altered the data before you look:
+
+```
+node scripts/analyze_rem_export.js path/to/export.rem
+```
+
+It lists, per Rem, the Incremental and CardPriority values the file carries. Export the **same document from both knowledge bases** and compare:
+
+| Source export | Target export | Meaning |
+|---|---|---|
+| values present | values present | The transfer worked. |
+| values present | values blank | RemNote's importer lost them. Nothing to recover in the target. |
+| values absent | — | They never left the source knowledge base. |
+
+There is also a **Diagnose Read Path** button in the debug widget's Card Priority section. For the focused Rem it compares the powerup the plugin resolves by code against the tags the Rem actually carries, and probes every slot of both powerups. Use it to confirm that a Rem is correctly tagged and still reads empty — the signature of this bug. Both tools are read-only.
+
+### What To Do
+
+- **Re-import does not help** — it fails the same way each time.
+- **Reapply in bulk instead.** Note the priorities before transferring (a [Priority Review Document](Priority-Review-Document) is a convenient snapshot) and use **[Batch Assign Card Priority](Priorities-for-Flashcards#assigning-priorities-in-bulk)** in the target knowledge base afterwards.
+- **Incremental Rem data is safe** to move as-is.
+- If you hit this, it is worth reporting to RemNote: the same export file succeeding in one knowledge base and failing in another, with the plugin disabled, is a precise reproduction.

@@ -31,6 +31,23 @@ That last change also fixes a quieter bug: Batch Card Priority stored each Rem's
 
 📖 See [Priorities for Flashcards → Bulk operations and cascade cost](Priorities-for-Flashcards#bulk-cascade-performance).
 
+### 🔍 Investigated: Card priorities lost when importing between knowledge bases
+
+Flashcard priorities carried across knowledge bases arrive at the **default**, while Incremental Rem priorities and histories come through untouched — and the *same* export file can import perfectly into one knowledge base and lose everything in another.
+
+This turned out to be a **defect in RemNote's importer**, reproducible with the plugin completely disabled. The importer attaches a transient CardPriority powerup that resolves to nothing, then corrects itself about 250 milliseconds later and discards the priority values in the swap. Incremental Rems are matched correctly on the first pass, which is exactly why they survive the same import.
+
+Nothing in the plugin causes it and no plugin change can prevent it. The 50s and 10s you see afterwards are fallbacks displayed when no value can be read, not values written over your data — the originals are destroyed by the import itself, with nothing left to recover.
+
+Two read-only diagnostics came out of the investigation:
+
+- **`scripts/analyze_rem_export.js`** reads a `.rem` export directly and reports the Incremental and CardPriority values it carries. It touches neither RemNote nor the plugin, so it can settle "did the data survive?" without anything being able to alter it first. Running it on exports from both knowledge bases localises a loss to the export, the import, or afterwards.
+- **Diagnose Read Path**, in the debug widget's Card Priority section, compares the powerup the plugin resolves by code against the tags a Rem actually carries and probes every slot of both powerups.
+
+Also fixed along the way, on its own merits: the startup cache build's background pass was recomputing priorities **without** being told what each Rem already had, which left its protection for manual and incremental values unreachable. Any Rem missing from the powerup's tagged list could have its manual priority recomputed away. It now reads the current value first, and skips the write entirely when nothing changed — safer and faster.
+
+📖 See [Troubleshooting → Priorities Lost When Importing Between Knowledge Bases](Troubleshooting#-priorities-lost-when-importing-between-knowledge-bases).
+
 ## v1.0.26 - July 29th, 2026
 
 ### 🐛 Fixed: Study Dashboard date filter reported the wrong day west of Greenwich
