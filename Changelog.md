@@ -18,6 +18,17 @@ Also in this release:
 - **A cascade requested while one is running can no longer start a second in parallel.** There was a narrow window at the boundary between Rems where a newly-requested cascade could begin alongside the one still finishing.
 - **Rems with empty titles no longer vanish from the Batch Card Priority list.** A Rem whose own text — or any ancestor's text in its breadcrumb — was empty threw `richText.toString: Invalid input` and was dropped from the list with a console error, so it could not be selected. Empty and malformed titles now fall back to *Untitled*, and Rem references in a breadcrumb resolve to their names instead of rendering blank.
 
+### 🐛 Fixed: Table badges went stale after a batch priority change
+
+The [priority badge shown inside table cells](Prioritization-&-Sorting#priorities-in-tables) kept showing the old band after **Batch Priority Change**, **Batch Card Priority**, the **Priority & Interval** batch save, reschedules, editor reviews and priority edits made from the IncRem List, Main View and Page Range widgets. The priority itself was always written correctly — only the badge mirroring it was left behind, and running **Refresh Priority Badges (Tables)** repaired it.
+
+The cause was structural rather than a single oversight. Card priority has always had one write path, `setCardPriority`, which updates the badge as part of the write. Incremental priority had no equivalent, so each of its eleven call sites was individually responsible for remembering — and eight did not. Incremental priority now has the same single write path, and every caller goes through it, so a badge can no longer be forgotten. Batch Card Priority likewise now writes through `setCardPriority` instead of setting the underlying fields itself.
+
+That last change also fixes a quieter bug: Batch Card Priority stored each Rem's *last updated* stamp in a format the reader could not parse, recording every bulk-assigned priority as last touched in **1970**.
+
+> [!NOTE]
+> Badges only exist for Rems that can appear as a table row, so most knowledge bases will see no visible difference. If yours has stale badges from before this release, one run of **Refresh Priority Badges (Tables)** clears the backlog.
+
 📖 See [Priorities for Flashcards → Bulk operations and cascade cost](Priorities-for-Flashcards#bulk-cascade-performance).
 
 ## v1.0.26 - July 29th, 2026
