@@ -370,8 +370,14 @@ These commands tag a Rem with one of the [[Queue Display Utilities|Utilities#que
 - **Remove All CardPriority Tags**
   Bulk maintenance to wipe priorities across a scope. Use with caution.
 
-- **Refresh Priority Badges (Tables)**
-  Recomputes the band tag that draws the [[Prioritization-&-Sorting#priorities-in-tables|priority badge inside table cells]], for every IncRem and every Rem with a card priority. Bands are kept current by every priority write, so this is for the **first run after enabling the feature** and for repairing drift. Only Rems that can appear as a table row (those tagged with a non-powerup tag that defines slots) are banded. Progress and a final summary appear as toasts and in the developer console.
+- **Refresh Priority Badges (Tables and PDF Highlights)**
+  Recomputes the band tags behind both the [[Prioritization-&-Sorting#priorities-in-tables|table-cell badges]] and the [[Prioritization-&-Sorting#priorities-on-pdf-highlights|PDF highlight badges]]. Bands are kept current by every priority write, so this is for the **first run after enabling the feature** and for repairing drift.
+
+  Runs in two phases, reported separately in the developer console:
+  1. **Table badges** — walks every IncRem and every Rem with a card priority. Only Rems that can appear as a table row (tagged with a non-powerup tag that defines slots) are banded. Links are harvested along the way for phase 2.
+  2. **Highlight badges** — takes each highlight and pulls from every Rem referencing it, averaging where several link to one highlight and falling back to dismissed Rems only when nothing live does.
+
+  The summary distinguishes badges *updated* from those *already correct* and those that *resolved to no priority*, so a `0 updated` run is unambiguous.
 
 - **Remove All Priority Band Tags**
   Strips every `PriorityBand0-9` tag. **Destroys no data** — unlike *Remove All CardPriority Tags*, bands are a derived mirror of priorities that still live in the Incremental and CardPriority slots, so *Refresh Priority Badges (Tables)* rebuilds them exactly. Useful for shedding bands applied before the eligibility filter existed, or to fully disable the feature's footprint.

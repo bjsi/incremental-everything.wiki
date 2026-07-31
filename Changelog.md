@@ -2,6 +2,40 @@
 
 This page documents the major changes and improvements for each version of the Incremental Everything (Plus) plugin.
 
+## v1.0.28 - July 31st, 2026
+
+### ✨ New: Priority badges on PDF highlights
+
+Priorities were invisible in the one place you most need them — the **source document**. A highlight's importance lived only on the Incremental Rem or the flashcards made from it, so re-reading a PDF told you nothing about what you had already judged worth studying.
+
+Highlights now carry a **priority badge** in the Highlights side panel, and their **marker in the PDF itself takes the band colour**, so importance reads at a glance while skimming.
+
+**Colour means priority; line style means provenance.** An **extracted** highlight (one you made an Incremental Rem from) keeps a dashed underline with a **solid** side bar; a highlight that is merely **linked** — referenced by flashcards or other prioritised Rems, never extracted — gets a **dotted** underline and bar. Both in the band's colour. The marker respects the existing "peek" toggle, so switching PDF highlight borders off leaves just the side-panel badge.
+
+**A highlight inherits from everything that links to it**, by any route: an Incremental Rem extracted from it, flashcards or any prioritised Rem referencing it — *including links made by hand long before this feature existed* — or a Rem whose direct child holds the reference, which is what keeps the badge working when you retitle an extract as a concept and break its prose into children.
+
+Where several Rems link to one highlight, the badge shows their **plain average**. **Dismissed** Rems contribute their last recorded priority, but only when no live Rem links the highlight: dismissal means the material was processed and its cards made, not that it was unimportant.
+
+Setting a priority on an extract updates its highlight immediately. **Refresh Priority Badges (Tables)** reconciles everything else, now in two clearly-labelled phases — table badges first, then highlight badges — each reporting its own progress and totals in the developer console.
+
+> [!TIP]
+> Highlights linked only to hand-made flashcards are reached through those links rather than through any tag the plugin applies, so a PDF you annotated years ago picks up its badges on the first *Refresh*, with nothing to migrate.
+
+📖 See [Prioritization & Sorting → Priorities on PDF Highlights](Prioritization-&-Sorting#priorities-on-pdf-highlights).
+
+### ✨ Improved: Badge colours now match the Priority Editor
+
+A table badge showing `P20` was drawn mid-scale while the Priority Editor drew the same Rem near the top. The editor colours by **relative** priority — where a value ranks among its peers — and in a knowledge base whose priorities cluster low, `P20` can be the 9th percentile. The badges were colouring by the absolute number.
+
+Badges now use the same relative reading, and rank each Rem against **its own population**: Incremental Rems against Incremental Rems, flashcards against flashcards, exactly as the popup does. A table mixing both colours each row on its own scale, chosen automatically from the tags the Rem already carries. The mapping is recalculated at startup and after each *Refresh*.
+
+### ⚡ Improved: Faster refresh, and honest counters
+
+Two problems with **Refresh Priority Badges (Tables)**, both visible in its own output:
+
+- **It always reported `0 updated`,** even while writing hundreds of badges. The counter only ever saw a Rem's own table badge, so every badge written onto a highlight was invisible. The summary now breaks the run down into table badges and highlight badges, and distinguishes *already correct* from *resolved to no priority* — so `0 updated` finally means what it says.
+- **Each phase was doing the other's work.** The first phase pushed bands onto highlights that the second phase then recomputed from scratch, at the cost of a reference lookup for every Incremental Rem in the knowledge base. The phases are now cleanly split — tables first, highlights second — which cut a 50,000-Rem sweep from roughly 390 seconds to 100.
+
 ## v1.0.27 - July 30th, 2026
 
 ### ⚡ Improved: Bulk priority changes no longer trigger a storm of background cascades

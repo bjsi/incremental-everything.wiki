@@ -22,6 +22,9 @@ To get the most out of Incremental Everything, it's essential to understand how 
   - [Other Methods](#other-methods)
 - [Priorities in Tables](#priorities-in-tables)
   - [Keeping the badges in sync](#keeping-the-badges-in-sync)
+- [Priorities on PDF Highlights](#priorities-on-pdf-highlights)
+  - [Where a highlight's priority comes from](#where-a-highlights-priority-comes-from)
+  - [Keeping highlight badges in sync](#keeping-highlight-badges-in-sync)
 - [Sorting Criteria](#sorting-criteria)
   - [Saved Presets](#saved-presets)
   - [1) Incremental Rem Randomness](#1-incremental-rem-randomness)
@@ -272,6 +275,8 @@ Instead, the plugin writes each Rem's priority band into a hidden tag and draws 
 
 One badge appears per **row**, not per cell: the row's priority belongs to the Rem in the primary column, while the other columns display that Rem's slot values, which have no priority of their own. Scanning that column tells you the shape of a whole table at a glance.
 
+**Colour follows relative priority, per population.** Like the Priority Editor, a badge is coloured by where its priority *ranks*, not by its absolute number — in a knowledge base whose priorities cluster low, `P20` can be the 9th percentile and is drawn accordingly. Incremental Rems are ranked against Incremental Rems and flashcards against flashcards, exactly as the popup does it, so a table mixing both colours each row on its own scale. The mapping is recalculated at startup and after a *Refresh*, so it is a recent snapshot rather than a live figure.
+
 **Why bands and not the exact number.** The only channel that reaches inside a table cell is a tag, and a tag is a yes/no — it cannot carry a value. Ten band tags give you ten steps; showing `74` exactly would need a tag per possible priority.
 
 **Which Rems get a badge.** Only Rems that could actually appear as a table row: those carrying at least one **non-powerup tag that defines slots** (the tag whose slots become the table's columns). The plugin's own powerups don't count. Without that filter, every card and extract in a large knowledge base would be tagged — tens of thousands of synced writes for Rems that will never be seen in a table.
@@ -295,6 +300,50 @@ The band follows your priorities automatically — every priority write updates 
 > **Before v1.0.27**, only some priority writes updated the band: batch changes, the Priority & Interval batch save, reschedules, editor reviews and the list-view widgets all left the badge showing the previous value until the next *Refresh*. If you have been using tables since before that release, one run of **Refresh Priority Badges (Tables)** clears any badges left stale by it.
 >
 > One category is still not covered automatically: **removing** a card priority outright, via *Remove All CardPriority Tags* or the single-Rem cleanup. A Rem that is also an Incremental Rem keeps the correct badge (it falls back to the incremental priority), but a plain flashcard Rem holds its old badge until a *Refresh*.
+
+---
+
+## Priorities on PDF Highlights
+
+The same band mechanism carries priorities back into your **PDF and web highlights** — the one place they were previously invisible. Until now a highlight's importance lived only on the Incremental Rem or flashcards made from it, so re-reading a source told you nothing about what you had judged important.
+
+**Two places it shows.** A small coloured pill on the highlight in the **Highlights side panel**, and the highlight's **marker in the PDF itself** takes the band colour, so importance is legible while skimming the document.
+
+**Colour means priority; line style means provenance.** Both markers carry the band colour, and the line distinguishes what the highlight is to you:
+
+| Highlight | Underline | Side bar |
+|---|---|---|
+| **Extracted** — an Incremental Rem was made from it | dashed | **solid** |
+| **Linked only** — flashcards or other prioritised Rems reference it, but nothing was extracted | dotted | **dotted** |
+
+The marker follows the existing "peek" toggle: with PDF highlight borders switched off, no marker is drawn and only the side-panel badge remains.
+
+### Where a highlight's priority comes from
+
+A highlight has no priority of its own — it inherits from **every Rem that links to it**, by any route:
+
+- an **Incremental Rem extracted** from it (the pin reference the extraction flow leaves behind);
+- **flashcards or any prioritised Rem that references it**, including links you made by hand, long before this feature existed;
+- a rem whose **direct child** holds the pin. This supports the concept workflow: retitle an extract with the concept it defines, break its prose into children, and the pin moves down with the prose — the priority stays on the concept and is still found.
+
+**Several links average, plainly.** When more than one Rem links to a highlight, the badge shows the plain average of their priorities. No weighting: a highlight cited by one high-priority card and three low-priority ones lands in between, which is what "how much does this passage matter" should mean.
+
+**Dismissed Rems count only as a fallback.** A dismissed Rem contributes its last recorded priority — dismissal means the material was *processed and its cards made*, not that it was unimportant — but only when **no live Rem** links the highlight. If anything still active points at it, that is what the badge reflects. A Rem dismissed before it was ever reviewed recorded no priority and contributes nothing.
+
+> [!NOTE]
+> Unlike table badges, highlight badges are **not** gated by the *Show Priority Badges in Table Cells* setting; that setting governs tables only.
+
+### Keeping highlight badges in sync
+
+Setting a priority on an extract updates its highlight **immediately**. Everything else is reconciled by **Refresh Priority Badges (Tables)**, which runs in two phases and reports each separately in the developer console:
+
+1. **Table badges** — walks every Incremental Rem and every Rem with a card priority, updating their own badges, and harvests the links it sees along the way.
+2. **Highlight badges** — takes each highlight and pulls from everything referencing it, applying the averaging and fallback rules above.
+
+The second phase works in reverse deliberately. Pushing from each Rem outward made the result depend on processing order when several Rems shared a highlight, and it could never see links from dismissed Rems or from flashcards that were never extracted.
+
+> [!TIP]
+> Highlights linked only to hand-made flashcards are found through those links, not through any tag the plugin applies — so a PDF you annotated and built cards from years ago picks up badges on the first *Refresh*, with nothing to migrate.
 
 ---
 
