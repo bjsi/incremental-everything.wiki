@@ -1,3 +1,7 @@
+🔍 **[Search this Wiki](https://github.com/bjsi/incremental-everything/search?type=wikis)**
+
+---
+
 ## User's Manual
 * **1. [Getting Started](Getting-Started)**
 * **2. The Philosophy: [What is Incrementalism?](What-is-Incrementalism%3F)**
