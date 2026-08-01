@@ -1,3 +1,9 @@
+> ⚠️ **This wiki has moved!**
+> The documentation is now hosted at: **[https://bjsi.github.io/incremental-everything/](https://bjsi.github.io/incremental-everything/)**
+> This GitHub Wiki is no longer updated. Please update your bookmarks.
+
+---
+
 <p align="center">
   <img src="./assets/inc-logo.png" width="400" alt="Incremental Everything Logo" />
 </p>

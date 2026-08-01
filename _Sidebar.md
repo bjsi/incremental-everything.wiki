@@ -1,4 +1,6 @@
-🔍 **[Search this Wiki](https://github.com/bjsi/incremental-everything/search?type=wikis)**
+⚠️ **[Docs have moved → New site](https://bjsi.github.io/incremental-everything/)**
+
+🔍 **[Search the new docs](https://bjsi.github.io/incremental-everything/)**
 
 ---
 
