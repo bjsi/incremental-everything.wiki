@@ -1,5 +1,5 @@
 > ⚠️ **This wiki has moved!**
-> The documentation is now hosted at: **[https://bjsi.github.io/incremental-everything/](https://bjsi.github.io/incremental-everything/)**
+> The documentation is now hosted at: **[https://hugomarins.github.io/incremental-everything/](https://hugomarins.github.io/incremental-everything/)**
 > This GitHub Wiki is no longer updated. Please update your bookmarks.
 
 ---
