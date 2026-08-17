@@ -1,3 +1,5 @@
+> ⚠️ **This page has moved** → <https://hugomarins.github.io/incremental-remnote/PDF-Incremental-Reading-Workflow/> — the copy below is frozen and no longer updated.
+
 # PDF Incremental Reading Workflow
 
 This page documents how to use the **Incremental Everything** plugin to incrementally read long PDFs by breaking them into chapters or sections, each managed as a separate Incremental Rem.

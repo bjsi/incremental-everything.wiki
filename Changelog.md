@@ -1,3 +1,5 @@
+> ⚠️ **This page has moved** → <https://hugomarins.github.io/incremental-remnote/Changelog/> — the copy below is frozen and no longer updated.
+
 # Changelog
 
 This page documents the major changes and improvements for each version of the Incremental Everything (Plus) plugin.

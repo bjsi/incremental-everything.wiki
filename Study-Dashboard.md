@@ -1,3 +1,5 @@
+> ⚠️ **This page has moved** → <https://hugomarins.github.io/incremental-remnote/Study-Dashboard/> — the copy below is frozen and no longer updated.
+
 # Study Dashboard
 
 The **Study Dashboard** is a filterable popup that summarizes your *Incremental*, *Dismissed*, and *Flashcard* activity across the whole knowledge base or scoped to a single document, with a fully expandable **hierarchy view** showing time, reps, retention, and speed at every level of your rem tree.

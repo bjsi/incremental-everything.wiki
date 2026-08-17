@@ -1,3 +1,5 @@
+> ⚠️ **This page has moved** → <https://hugomarins.github.io/incremental-remnote/Priority-Review-Document/> — the copy below is frozen and no longer updated.
+
 
 
 The **Priority Review Document** is a powerful feature designed to solve the "information overflow" problem inherent to Incremental Reading. It allows you to generate a custom, disposable review queue containing your highest-priority material — both Flashcards and Incremental Rems — sorted exactly how you want them.

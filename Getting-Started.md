@@ -1,3 +1,5 @@
+> ⚠️ **This page has moved** → <https://hugomarins.github.io/incremental-remnote/Getting-Started/> — the copy below is frozen and no longer updated.
+
 # Getting Started with Incremental Everything
 
 Welcome to **Incremental Everything**! This guide will walk you through the basics of making Rems incremental, reviewing them, and managing your learning workflow.

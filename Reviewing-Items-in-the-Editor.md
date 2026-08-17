@@ -1,3 +1,5 @@
+> ⚠️ **This page has moved** → <https://hugomarins.github.io/incremental-remnote/Reviewing-Items-in-the-Editor/> — the copy below is frozen and no longer updated.
+
 # Reviewing Items in the Editor
 
 While the Queue (Flashcard) interface is the primary way to review Incremental Rems, there are times when you need the full power of the RemNote editor to process complex information. 

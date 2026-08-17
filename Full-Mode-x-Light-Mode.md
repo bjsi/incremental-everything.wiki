@@ -1,3 +1,5 @@
+> ⚠️ **This page has moved** → <https://hugomarins.github.io/incremental-remnote/Full-Mode-x-Light-Mode/> — the copy below is frozen and no longer updated.
+
 # Performance Modes: Quick Reference Card
 
 ## 🎯 Choose Your Mode in 30 Seconds

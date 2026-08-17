@@ -1,3 +1,5 @@
+> ⚠️ **This page has moved** → <https://hugomarins.github.io/incremental-remnote/IR-Flow--Reading-Extracting-and-Clozing/> — the copy below is frozen and no longer updated.
+
 # IR Flow: Reading, Extracting, and Clozing
 
 This page describes the **Incremental Reading workflow** supported by the plugin — a SuperMemo-inspired loop for breaking down large documents into smaller, reviewable pieces and converting key passages into flashcards, all without leaving the editor.

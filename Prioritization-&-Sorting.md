@@ -1,3 +1,5 @@
+> ⚠️ **This page has moved** → <https://hugomarins.github.io/incremental-remnote/Prioritization-&-Sorting/> — the copy below is frozen and no longer updated.
+
 **Mastering the Queue: Prioritization & Sorting**
 
 

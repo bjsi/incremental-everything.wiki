@@ -1,3 +1,5 @@
+> ⚠️ **This page has moved** → <https://hugomarins.github.io/incremental-remnote/IncRem-Scheduler/> — the copy below is frozen and no longer updated.
+
 # IncRem Scheduler
 
 This page explains how the plugin calculates the **next review interval** each time you press **Next** on an Incremental Rem in the queue.

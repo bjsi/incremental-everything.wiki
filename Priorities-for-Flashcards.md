@@ -1,3 +1,5 @@
+> ⚠️ **This page has moved** → <https://hugomarins.github.io/incremental-remnote/Priorities-for-Flashcards/> — the copy below is frozen and no longer updated.
+
 While **Incremental Rem Prioritization** helps you manage the intake of *new* information (articles, PDFs, videos), **Flashcard Prioritization** helps you manage the retention of what you've already learned.
 
 Standard Spaced Repetition Systems (SRS) treat every due card as equally urgent. If you have 500 due cards, "Card #1" is mathematically just as important as "Card #500". In reality, remembering a core concept for your exam is far more critical than remembering a piece of trivia you added months ago.

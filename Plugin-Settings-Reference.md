@@ -1,3 +1,5 @@
+> ⚠️ **This page has moved** → <https://hugomarins.github.io/incremental-remnote/Plugin-Settings-Reference/> — the copy below is frozen and no longer updated.
+
 # Plugin Settings Reference
 
 This page documents all configurable settings available in the **Incremental Everything (Plus)** plugin. Access them via **RemNote Settings → Plugins → Incremental Everything**.

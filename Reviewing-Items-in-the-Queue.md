@@ -1,3 +1,5 @@
+> ⚠️ **This page has moved** → <https://hugomarins.github.io/incremental-remnote/Reviewing-Items-in-the-Queue/> — the copy below is frozen and no longer updated.
+
 # The Core Loop: Reviewing Items in the Queue
 
 This is where you'll spend most of your time with the plugin. 

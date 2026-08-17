@@ -1,3 +1,5 @@
+> ⚠️ **This page has moved** → <https://hugomarins.github.io/incremental-remnote/Troubleshooting/> — the copy below is frozen and no longer updated.
+
 # Troubleshooting & Error Guides
 
 This page contains guides for troubleshooting common issues and using diagnostic tools.

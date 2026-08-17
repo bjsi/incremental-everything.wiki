@@ -1,3 +1,5 @@
+> ⚠️ **This page has moved** → <https://hugomarins.github.io/incremental-remnote/IncRem-List-and-Main-View/> — the copy below is frozen and no longer updated.
+
 # IncRem List & Main View
 
 The **IncRem List** and **All Inc Rems (Main View)** are popup widgets that let you browse, filter, sort, and manage your Incremental Rems outside the queue. They provide a spreadsheet-like overview of your learning material with powerful inline controls.

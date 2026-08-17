@@ -1,3 +1,5 @@
+> ⚠️ **This page has moved** → <https://hugomarins.github.io/incremental-remnote/How-the-Incremental-Queue-takes-priority-and-due-date-in-consideration/> — the copy below is frozen and no longer updated.
+
 > I do wonder - because there is priority and due date - how is next element in Incremental Queue prioritised? does it take priority first and then what is "due" the most? (@kamilsien on Discord, March 3, 2026)
 
 To answer your question directly: 

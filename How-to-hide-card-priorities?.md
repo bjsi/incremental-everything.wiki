@@ -1,3 +1,5 @@
+> ⚠️ **This page has moved** → <https://hugomarins.github.io/incremental-remnote/How-to-hide-card-priorities%3F/> — the copy below is frozen and no longer updated.
+
 ## Hiding the cardPriority tag
 
 The cardPriority tag is hidden by default using injected CSS (see user settings - Hide CardPriority Tag in Editor).

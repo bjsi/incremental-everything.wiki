@@ -1,3 +1,5 @@
+> ⚠️ **This page has moved** → <https://hugomarins.github.io/incremental-remnote/Incremental-Video/> — the copy below is frozen and no longer updated.
+
 # Incremental Video
 
 ## The Philosophy of Incremental Video

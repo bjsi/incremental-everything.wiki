@@ -1,3 +1,5 @@
+> ⚠️ **This page has moved** → <https://hugomarins.github.io/incremental-remnote/Utilities/> — the copy below is frozen and no longer updated.
+
 # Table of Contents
 - [Queue Display Utilities](#queue-display-utilities)
   - [Activation](#activation)

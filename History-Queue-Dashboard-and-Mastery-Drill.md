@@ -1,3 +1,5 @@
+> ⚠️ **This page has moved** → <https://hugomarins.github.io/incremental-remnote/History-Queue-Dashboard-and-Mastery-Drill/> — the copy below is frozen and no longer updated.
+
 # History, Queue Dashboard & Mastery Drill
 
 These features were originally developed as a companion plugin (*History, Queue Dashboard and Mastery Drill*) and have been fully integrated into **Incremental Everything** as of v0.2.182.

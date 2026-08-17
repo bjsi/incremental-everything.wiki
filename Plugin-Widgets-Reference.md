@@ -1,3 +1,5 @@
+> ⚠️ **This page has moved** → <https://hugomarins.github.io/incremental-remnote/Plugin-Widgets-Reference/> — the copy below is frozen and no longer updated.
+
 # Plugin Widgets Reference
 This page serves as a comprehensive visual and functional guide to every widget in the **Incremental Everything (Plus)** plugin.
 

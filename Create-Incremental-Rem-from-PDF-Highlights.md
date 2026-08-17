@@ -1,3 +1,5 @@
+> ⚠️ **This page has moved** → <https://hugomarins.github.io/incremental-remnote/Create-Incremental-Rem-from-PDF-Highlights/> — the copy below is frozen and no longer updated.
+
 This feature allows you to extract PDF highlights into standalone Incremental Rems, organizing them under any parent in your knowledge structure.
 
 ## How to Use

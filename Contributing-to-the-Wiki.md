@@ -1,3 +1,5 @@
+> ⚠️ **This page has moved** → <https://hugomarins.github.io/incremental-remnote/Contributing-to-the-Wiki/> — the copy below is frozen and no longer updated.
+
 # Contributing to this Wiki
 
 We welcome and encourage community contributions to this documentation! If you find something missing, unclear, or out of date, please help us improve it.
